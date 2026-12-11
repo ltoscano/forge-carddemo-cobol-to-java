@@ -1,0 +1,233 @@
+{
+ "program": "COBIL00C",
+ "scenarios": [
+  {
+   "id": "confirmed-payment-ignores-inactive-status",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "screen": {
+     "map": "COBIL0A",
+     "fields": {
+      "CURBAL": "+0000000999.99"
+     }
+    },
+    "data": [
+     {
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-ACTIVE-STATUS": "N",
+       "ACCT-CURR-BAL": "+0000000123.45",
+       "ACCT-CREDIT-LIMIT": "+0000005000.00",
+       "ACCT-CASH-CREDIT-LIMIT": "+0000001000.00",
+       "ACCT-OPEN-DATE": "2020-01-02",
+       "ACCT-EXPIRAION-DATE": "2030-01-02",
+       "ACCT-REISSUE-DATE": "2021-01-02",
+       "ACCT-CURR-CYC-CREDIT": "+0000000040.00",
+       "ACCT-CURR-CYC-DEBIT": "+0000000070.00",
+       "ACCT-ADDR-ZIP": "12345     ",
+       "ACCT-GROUP-ID": "GROUP00001"
+      },
+      "absent": false
+     },
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-ACCT-ID": "00000000001",
+       "XREF-CARD-NUM": "4000000000000001",
+       "XREF-CUST-ID": "000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000041",
+      "fields": {
+       "TRAN-ID": "0000000000000041",
+       "FILLER": "abcdefghijklmnopqrst"
+      },
+      "absent": false
+     }
+    ],
+    "cics": [
+     {
+      "command": "READPREV",
+      "store": "TRANSACT",
+      "response": "NORMAL",
+      "key": "0000000000000041"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COBIL0A",
+    "fields": {
+     "ACTIDIN": "00000000001",
+     "CONFIRM": "Y"
+    }
+   }
+  },
+  {
+   "id": "lowercase-confirmation-first-transaction",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-CURR-BAL": "+0000000123.45"
+      },
+      "absent": false
+     },
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-ACCT-ID": "00000000001",
+       "XREF-CARD-NUM": "4000000000000001"
+      },
+      "absent": false
+     }
+    ],
+    "cics": [
+     {
+      "command": "STARTBR",
+      "store": "TRANSACT",
+      "response": "NORMAL"
+     },
+     {
+      "command": "READPREV",
+      "store": "TRANSACT",
+      "response": "ENDFILE"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COBIL0A",
+    "fields": {
+     "ACTIDIN": "00000000001",
+     "CONFIRM": "y"
+    }
+   }
+  },
+  {
+   "id": "startbr-not-found-continues-to-readprev",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-CURR-BAL": "+0000000123.45"
+      },
+      "absent": false
+     },
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-ACCT-ID": "00000000001",
+       "XREF-CARD-NUM": "4000000000000001"
+      },
+      "absent": false
+     }
+    ],
+    "cics": [
+     {
+      "command": "STARTBR",
+      "store": "TRANSACT",
+      "response": "NOTFND"
+     },
+     {
+      "command": "READPREV",
+      "store": "TRANSACT",
+      "response": "ENDFILE"
+     },
+     {
+      "command": "ENDBR",
+      "store": "TRANSACT",
+      "response": "NORMAL"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COBIL0A",
+    "fields": {
+     "ACTIDIN": "00000000001",
+     "CONFIRM": "Y"
+    }
+   }
+  },
+  {
+   "id": "startbr-other-error-continues-to-readprev",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-CURR-BAL": "+0000000123.45"
+      },
+      "absent": false
+     },
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-ACCT-ID": "00000000001",
+       "XREF-CARD-NUM": "4000000000000001"
+      },
+      "absent": false
+     }
+    ],
+    "cics": [
+     {
+      "command": "STARTBR",
+      "store": "TRANSACT",
+      "response": "IOERR"
+     },
+     {
+      "command": "READPREV",
+      "store": "TRANSACT",
+      "response": "ENDFILE"
+     },
+     {
+      "command": "ENDBR",
+      "store": "TRANSACT",
+      "response": "NORMAL"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COBIL0A",
+    "fields": {
+     "ACTIDIN": "00000000001",
+     "CONFIRM": "Y"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,4507 @@
+{
+ "nodes": [
+  {
+   "id": "CPY:AUTHFRDS",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CCPAUERY",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CCPAURLY",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CCPAURQY",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CIPAUDTY",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CIPAUSMY",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CMQGMOV",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CMQMDV",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CMQODV",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CMQPMOV",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CMQTML",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CMQV",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COACTUP",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COACTVW",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COADM01",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COADM02Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COBIL00",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COCOM01Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COCRDLI",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COCRDSL",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COCRDUP",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CODATECN",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COMEN01",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COMEN02Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COPAU00",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COPAU01",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CORPT00",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COSGN00",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COSTM01",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COTRN00",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COTRN01",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COTRN02",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COTRTLI",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COTRTUP",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COTTL01Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COUSR00",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COUSR01",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COUSR02",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:COUSR03",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CSDAT01Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CSDB2RPY",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CSDB2RWY",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CSLKPCDY",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CSMSG01Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CSMSG02Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CSSETATY",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CSSTRPFY",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CSUSR01Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CSUTLDPY",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CSUTLDWY",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CUSTREC",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVACT01Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVACT02Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVACT03Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVCRD01Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVCUS01Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVEXPORT",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVTRA01Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVTRA02Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVTRA03Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVTRA04Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVTRA05Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVTRA06Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:CVTRA07Y",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:DCLTRCAT",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:DCLTRTYP",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:DFHAID",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:DFHBMSCA",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:IMSFUNCS",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:PADFLPCB",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:PASFLPCB",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:PAUTBPCB",
+   "type": "copybook"
+  },
+  {
+   "id": "CPY:SQLCA",
+   "type": "copybook"
+  },
+  {
+   "id": "DATA:ACCTFILE",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX.PATH",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.DALYREJS(+1)",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.DALYTRAN.PS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.DATEPARM",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.EXPORT.DATA",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.IMPORT.ERRORS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.STATEMNT.HTML",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.STATEMNT.PS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.SYSTRAN(+1)",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.TRANREPT(+1)",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "type": "data"
+  },
+  {
+   "id": "DATA:CARDFILE",
+   "type": "data"
+  },
+  {
+   "id": "DATA:CARDOUT",
+   "type": "data"
+  },
+  {
+   "id": "DATA:CUSTFILE",
+   "type": "data"
+  },
+  {
+   "id": "DATA:DALYTRAN",
+   "type": "data"
+  },
+  {
+   "id": "DATA:INPFILE",
+   "type": "data"
+  },
+  {
+   "id": "DATA:TRANFILE",
+   "type": "data"
+  },
+  {
+   "id": "DATA:XREFFILE",
+   "type": "data"
+  },
+  {
+   "id": "JOB:CBEXPORT",
+   "type": "job"
+  },
+  {
+   "id": "JOB:CBIMPORT",
+   "type": "job"
+  },
+  {
+   "id": "JOB:CBPAUP0J",
+   "type": "job"
+  },
+  {
+   "id": "JOB:CREASTMT",
+   "type": "job"
+  },
+  {
+   "id": "JOB:INTCALC",
+   "type": "job"
+  },
+  {
+   "id": "JOB:LOADPADB",
+   "type": "job"
+  },
+  {
+   "id": "JOB:MNTTRDB2",
+   "type": "job"
+  },
+  {
+   "id": "JOB:POSTTRAN",
+   "type": "job"
+  },
+  {
+   "id": "JOB:READACCT",
+   "type": "job"
+  },
+  {
+   "id": "JOB:READCARD",
+   "type": "job"
+  },
+  {
+   "id": "JOB:READCUST",
+   "type": "job"
+  },
+  {
+   "id": "JOB:READXREF",
+   "type": "job"
+  },
+  {
+   "id": "JOB:TRANREPT",
+   "type": "job"
+  },
+  {
+   "id": "JOB:TRANREPT(proc)",
+   "type": "job"
+  },
+  {
+   "id": "JOB:UNLDGSAM",
+   "type": "job"
+  },
+  {
+   "id": "JOB:UNLDPADB",
+   "type": "job"
+  },
+  {
+   "id": "JOB:WAITSTEP",
+   "type": "job"
+  },
+  {
+   "id": "MAP:CCARD-NEXT-MAP",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COADM1A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COBIL0A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COMEN1A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COPAU0A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COPAU1A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:CORPT0A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COSGN0A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COTRN0A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COTRN1A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COTRN2A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COUSR0A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COUSR1A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COUSR2A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:COUSR3A",
+   "type": "screen"
+  },
+  {
+   "id": "MAP:LIT-THISMAP",
+   "type": "screen"
+  },
+  {
+   "id": "PGM:CBACT01C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CBACT02C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CBACT03C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CBACT04C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CBCUS01C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CBEXPORT",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CBIMPORT",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CBLTDLI",
+   "type": "external-program"
+  },
+  {
+   "id": "PGM:CBPAUP0C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CBSTM03A",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CBSTM03B",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CBTRN01C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CBTRN02C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CBTRN03C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CEE3ABD",
+   "type": "external-program"
+  },
+  {
+   "id": "PGM:CEEDAYS",
+   "type": "external-program"
+  },
+  {
+   "id": "PGM:COACCT01",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COACTUPC",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COACTVWC",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COADM01C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COBDATFT",
+   "type": "external-program"
+  },
+  {
+   "id": "PGM:COBIL00C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COBSWAIT",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COBTUPDT",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COCRDLIC",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COCRDSLC",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COCRDUPC",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CODATE01",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COMEN01C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COPAUA0C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COPAUS0C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COPAUS1C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COPAUS2C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CORPT00C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COSGN00C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COTRN00C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COTRN01C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COTRN02C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COTRTLIC",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COTRTUPC",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COUSR00C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COUSR01C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COUSR02C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:COUSR03C",
+   "type": "program"
+  },
+  {
+   "id": "PGM:CSUTLDTC",
+   "type": "program"
+  },
+  {
+   "id": "PGM:DBUNLDGS",
+   "type": "program"
+  },
+  {
+   "id": "PGM:MQCLOSE",
+   "type": "external-program"
+  },
+  {
+   "id": "PGM:MQGET",
+   "type": "external-program"
+  },
+  {
+   "id": "PGM:MQOPEN",
+   "type": "external-program"
+  },
+  {
+   "id": "PGM:MQPUT",
+   "type": "external-program"
+  },
+  {
+   "id": "PGM:MQPUT1",
+   "type": "external-program"
+  },
+  {
+   "id": "PGM:MVSWAIT",
+   "type": "external-program"
+  },
+  {
+   "id": "PGM:PAUDBLOD",
+   "type": "program"
+  },
+  {
+   "id": "PGM:PAUDBUNL",
+   "type": "program"
+  },
+  {
+   "id": "QUEUE:in",
+   "type": "queue"
+  },
+  {
+   "id": "QUEUE:out",
+   "type": "queue"
+  },
+  {
+   "id": "TABLE:CARDDEMO.AUTHFRDS",
+   "type": "table"
+  },
+  {
+   "id": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "type": "table"
+  },
+  {
+   "id": "TRN:CA00",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CAUP",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CAVW",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CB00",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CC00",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CCDL",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CCLI",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CCUP",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CDRA",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CDRD",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CM00",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CP00",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CPVD",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CPVS",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CR00",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CT00",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CT01",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CT02",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CTLI",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CTTU",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CU00",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CU01",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CU02",
+   "type": "transaction"
+  },
+  {
+   "id": "TRN:CU03",
+   "type": "transaction"
+  }
+ ],
+ "edges": [
+  {
+   "from": "JOB:CBEXPORT",
+   "to": "PGM:CBEXPORT",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:CBIMPORT",
+   "to": "PGM:CBIMPORT",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:CBPAUP0J",
+   "to": "PGM:CBPAUP0C",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:CREASTMT",
+   "to": "PGM:CBSTM03A",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:INTCALC",
+   "to": "PGM:CBACT04C",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:LOADPADB",
+   "to": "PGM:PAUDBLOD",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:MNTTRDB2",
+   "to": "PGM:COBTUPDT",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:POSTTRAN",
+   "to": "PGM:CBTRN02C",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:READACCT",
+   "to": "PGM:CBACT01C",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:READCARD",
+   "to": "PGM:CBACT02C",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:READCUST",
+   "to": "PGM:CBCUS01C",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:READXREF",
+   "to": "PGM:CBACT03C",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:TRANREPT",
+   "to": "PGM:CBTRN03C",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:TRANREPT(proc)",
+   "to": "PGM:CBTRN03C",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:UNLDGSAM",
+   "to": "PGM:DBUNLDGS",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:UNLDPADB",
+   "to": "PGM:PAUDBUNL",
+   "kind": "EXEC"
+  },
+  {
+   "from": "JOB:WAITSTEP",
+   "to": "PGM:COBSWAIT",
+   "kind": "EXEC"
+  },
+  {
+   "from": "MAP:COADM1A",
+   "to": "PGM:COADM01C",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COADM01C.cbl:194"
+  },
+  {
+   "from": "MAP:COBIL0A",
+   "to": "PGM:COBIL00C",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COBIL00C.cbl:308"
+  },
+  {
+   "from": "MAP:COMEN1A",
+   "to": "PGM:COMEN01C",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COMEN01C.cbl:227"
+  },
+  {
+   "from": "MAP:COPAU0A",
+   "to": "PGM:COPAUS0C",
+   "kind": "RECEIVE",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:715"
+  },
+  {
+   "from": "MAP:COPAU1A",
+   "to": "PGM:COPAUS1C",
+   "kind": "RECEIVE",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:400"
+  },
+  {
+   "from": "MAP:CORPT0A",
+   "to": "PGM:CORPT00C",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/CORPT00C.cbl:598"
+  },
+  {
+   "from": "MAP:COSGN0A",
+   "to": "PGM:COSGN00C",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COSGN00C.cbl:110"
+  },
+  {
+   "from": "MAP:COTRN0A",
+   "to": "PGM:COTRN00C",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COTRN00C.cbl:556"
+  },
+  {
+   "from": "MAP:COTRN1A",
+   "to": "PGM:COTRN01C",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COTRN01C.cbl:232"
+  },
+  {
+   "from": "MAP:COTRN2A",
+   "to": "PGM:COTRN02C",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COTRN02C.cbl:541"
+  },
+  {
+   "from": "MAP:COUSR0A",
+   "to": "PGM:COUSR00C",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COUSR00C.cbl:551"
+  },
+  {
+   "from": "MAP:COUSR1A",
+   "to": "PGM:COUSR01C",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COUSR01C.cbl:203"
+  },
+  {
+   "from": "MAP:COUSR2A",
+   "to": "PGM:COUSR02C",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COUSR02C.cbl:285"
+  },
+  {
+   "from": "MAP:COUSR3A",
+   "to": "PGM:COUSR03C",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COUSR03C.cbl:232"
+  },
+  {
+   "from": "MAP:LIT-THISMAP",
+   "to": "PGM:COACTUPC",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COACTUPC.cbl:1040"
+  },
+  {
+   "from": "MAP:LIT-THISMAP",
+   "to": "PGM:COACTVWC",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COACTVWC.cbl:611"
+  },
+  {
+   "from": "MAP:LIT-THISMAP",
+   "to": "PGM:COCRDLIC",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COCRDLIC.cbl:963"
+  },
+  {
+   "from": "MAP:LIT-THISMAP",
+   "to": "PGM:COCRDSLC",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COCRDSLC.cbl:597"
+  },
+  {
+   "from": "MAP:LIT-THISMAP",
+   "to": "PGM:COCRDUPC",
+   "kind": "RECEIVE",
+   "evidence": "app/cbl/COCRDUPC.cbl:579"
+  },
+  {
+   "from": "MAP:LIT-THISMAP",
+   "to": "PGM:COTRTLIC",
+   "kind": "RECEIVE",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:931"
+  },
+  {
+   "from": "MAP:LIT-THISMAP",
+   "to": "PGM:COTRTUPC",
+   "kind": "RECEIVE",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:642"
+  },
+  {
+   "from": "PGM:CBACT01C",
+   "to": "CPY:CODATECN",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBACT01C.cbl:90"
+  },
+  {
+   "from": "PGM:CBACT01C",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBACT01C.cbl:89"
+  },
+  {
+   "from": "PGM:CBACT01C",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBACT01C.cbl:264"
+  },
+  {
+   "from": "PGM:CBACT01C",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBACT01C.cbl:243"
+  },
+  {
+   "from": "PGM:CBACT01C",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBACT01C.cbl:290"
+  },
+  {
+   "from": "PGM:CBACT01C",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBACT01C.cbl:166"
+  },
+  {
+   "from": "PGM:CBACT01C",
+   "to": "PGM:CEE3ABD",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBACT01C.cbl:410"
+  },
+  {
+   "from": "PGM:CBACT01C",
+   "to": "PGM:COBDATFT",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBACT01C.cbl:231"
+  },
+  {
+   "from": "PGM:CBACT02C",
+   "to": "CPY:CVACT02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBACT02C.cbl:45"
+  },
+  {
+   "from": "PGM:CBACT02C",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBACT02C.cbl:93"
+  },
+  {
+   "from": "PGM:CBACT02C",
+   "to": "PGM:CEE3ABD",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBACT02C.cbl:158"
+  },
+  {
+   "from": "PGM:CBACT03C",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBACT03C.cbl:45"
+  },
+  {
+   "from": "PGM:CBACT03C",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBACT03C.cbl:93"
+  },
+  {
+   "from": "PGM:CBACT03C",
+   "to": "PGM:CEE3ABD",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBACT03C.cbl:158"
+  },
+  {
+   "from": "PGM:CBACT04C",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBACT04C.cbl:112"
+  },
+  {
+   "from": "PGM:CBACT04C",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBACT04C.cbl:102"
+  },
+  {
+   "from": "PGM:CBACT04C",
+   "to": "CPY:CVTRA01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBACT04C.cbl:97"
+  },
+  {
+   "from": "PGM:CBACT04C",
+   "to": "CPY:CVTRA02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBACT04C.cbl:107"
+  },
+  {
+   "from": "PGM:CBACT04C",
+   "to": "CPY:CVTRA05Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBACT04C.cbl:117"
+  },
+  {
+   "from": "PGM:CBACT04C",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBACT04C.cbl:373"
+  },
+  {
+   "from": "PGM:CBACT04C",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBACT04C.cbl:373"
+  },
+  {
+   "from": "PGM:CBACT04C",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBACT04C.cbl:394"
+  },
+  {
+   "from": "PGM:CBACT04C",
+   "to": "DATA:AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBACT04C.cbl:416"
+  },
+  {
+   "from": "PGM:CBACT04C",
+   "to": "DATA:AWS.M2.CARDDEMO.SYSTRAN(+1)",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBACT04C.cbl:500"
+  },
+  {
+   "from": "PGM:CBACT04C",
+   "to": "DATA:AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBACT04C.cbl:326"
+  },
+  {
+   "from": "PGM:CBACT04C",
+   "to": "PGM:CEE3ABD",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBACT04C.cbl:632"
+  },
+  {
+   "from": "PGM:CBCUS01C",
+   "to": "CPY:CVCUS01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBCUS01C.cbl:45"
+  },
+  {
+   "from": "PGM:CBCUS01C",
+   "to": "DATA:AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBCUS01C.cbl:93"
+  },
+  {
+   "from": "PGM:CBCUS01C",
+   "to": "PGM:CEE3ABD",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBCUS01C.cbl:158"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBEXPORT.cbl:78"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "CPY:CVACT02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBEXPORT.cbl:87"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBEXPORT.cbl:81"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "CPY:CVCUS01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBEXPORT.cbl:75"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "CPY:CVEXPORT",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBEXPORT.cbl:96"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "CPY:CVTRA05Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBEXPORT.cbl:84"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBEXPORT.cbl:329"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBEXPORT.cbl:513"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBEXPORT.cbl:393"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "DATA:AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBEXPORT.cbl:260"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "DATA:AWS.M2.CARDDEMO.EXPORT.DATA",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBEXPORT.cbl:301"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBEXPORT.cbl:448"
+  },
+  {
+   "from": "PGM:CBEXPORT",
+   "to": "PGM:CEE3ABD",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBEXPORT.cbl:579"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBIMPORT.cbl:89"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "CPY:CVACT02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBIMPORT.cbl:104"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBIMPORT.cbl:94"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "CPY:CVCUS01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBIMPORT.cbl:84"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "CPY:CVEXPORT",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBIMPORT.cbl:113"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "CPY:CVTRA05Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBIMPORT.cbl:99"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBIMPORT.cbl:341"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBIMPORT.cbl:361"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "DATA:AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBIMPORT.cbl:312"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "DATA:AWS.M2.CARDDEMO.EXPORT.DATA",
+   "kind": "READ",
+   "evidence": "app/cbl/CBIMPORT.cbl:261"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "DATA:AWS.M2.CARDDEMO.IMPORT.ERRORS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBIMPORT.cbl:439"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBIMPORT.cbl:391"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "DATA:CARDOUT",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBIMPORT.cbl:414"
+  },
+  {
+   "from": "PGM:CBIMPORT",
+   "to": "PGM:CEE3ABD",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBIMPORT.cbl:484"
+  },
+  {
+   "from": "PGM:CBPAUP0C",
+   "to": "CPY:CIPAUDTY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:121"
+  },
+  {
+   "from": "PGM:CBPAUP0C",
+   "to": "CPY:CIPAUSMY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:117"
+  },
+  {
+   "from": "PGM:CBSTM03A",
+   "to": "CPY:COSTM01",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBSTM03A.CBL:51"
+  },
+  {
+   "from": "PGM:CBSTM03A",
+   "to": "CPY:CUSTREC",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBSTM03A.CBL:55"
+  },
+  {
+   "from": "PGM:CBSTM03A",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBSTM03A.CBL:57"
+  },
+  {
+   "from": "PGM:CBSTM03A",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBSTM03A.CBL:53"
+  },
+  {
+   "from": "PGM:CBSTM03A",
+   "to": "DATA:AWS.M2.CARDDEMO.STATEMNT.HTML",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBSTM03A.CBL:440"
+  },
+  {
+   "from": "PGM:CBSTM03A",
+   "to": "DATA:AWS.M2.CARDDEMO.STATEMNT.PS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBSTM03A.CBL:435"
+  },
+  {
+   "from": "PGM:CBSTM03A",
+   "to": "PGM:CBSTM03B",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBSTM03A.CBL:351"
+  },
+  {
+   "from": "PGM:CBSTM03A",
+   "to": "PGM:CEE3ABD",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBSTM03A.CBL:923"
+  },
+  {
+   "from": "PGM:CBSTM03B",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBSTM03B.CBL:215"
+  },
+  {
+   "from": "PGM:CBSTM03B",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBSTM03B.CBL:165"
+  },
+  {
+   "from": "PGM:CBSTM03B",
+   "to": "DATA:AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBSTM03B.CBL:190"
+  },
+  {
+   "from": "PGM:CBSTM03B",
+   "to": "DATA:AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBSTM03B.CBL:141"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN01C.cbl:119"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "CPY:CVACT02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN01C.cbl:114"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN01C.cbl:109"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "CPY:CVCUS01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN01C.cbl:104"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "CPY:CVTRA05Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN01C.cbl:124"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "CPY:CVTRA06Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN01C.cbl:99"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "DATA:ACCTFILE",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN01C.cbl:243"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "DATA:CARDFILE",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN01C.cbl:309"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "DATA:CUSTFILE",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN01C.cbl:273"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "DATA:DALYTRAN",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN01C.cbl:203"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "DATA:TRANFILE",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN01C.cbl:345"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "DATA:XREFFILE",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN01C.cbl:229"
+  },
+  {
+   "from": "PGM:CBTRN01C",
+   "to": "PGM:CEE3ABD",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBTRN01C.cbl:473"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN02C.cbl:121"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN02C.cbl:112"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "CPY:CVTRA01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN02C.cbl:126"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "CPY:CVTRA05Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN02C.cbl:107"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "CPY:CVTRA06Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN02C.cbl:102"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN02C.cbl:395"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBTRN02C.cbl:395"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN02C.cbl:383"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "DATA:AWS.M2.CARDDEMO.DALYREJS(+1)",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBTRN02C.cbl:451"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "DATA:AWS.M2.CARDDEMO.DALYTRAN.PS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN02C.cbl:346"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "DATA:AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN02C.cbl:474"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "DATA:AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBTRN02C.cbl:474"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBTRN02C.cbl:564"
+  },
+  {
+   "from": "PGM:CBTRN02C",
+   "to": "PGM:CEE3ABD",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBTRN02C.cbl:711"
+  },
+  {
+   "from": "PGM:CBTRN03C",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN03C.cbl:98"
+  },
+  {
+   "from": "PGM:CBTRN03C",
+   "to": "CPY:CVTRA03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN03C.cbl:103"
+  },
+  {
+   "from": "PGM:CBTRN03C",
+   "to": "CPY:CVTRA04Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN03C.cbl:108"
+  },
+  {
+   "from": "PGM:CBTRN03C",
+   "to": "CPY:CVTRA05Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN03C.cbl:93"
+  },
+  {
+   "from": "PGM:CBTRN03C",
+   "to": "CPY:CVTRA07Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CBTRN03C.cbl:113"
+  },
+  {
+   "from": "PGM:CBTRN03C",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN03C.cbl:485"
+  },
+  {
+   "from": "PGM:CBTRN03C",
+   "to": "DATA:AWS.M2.CARDDEMO.DATEPARM",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN03C.cbl:221"
+  },
+  {
+   "from": "PGM:CBTRN03C",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN03C.cbl:505"
+  },
+  {
+   "from": "PGM:CBTRN03C",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANREPT(+1)",
+   "kind": "WRITE",
+   "evidence": "app/cbl/CBTRN03C.cbl:345"
+  },
+  {
+   "from": "PGM:CBTRN03C",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN03C.cbl:249"
+  },
+  {
+   "from": "PGM:CBTRN03C",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/CBTRN03C.cbl:495"
+  },
+  {
+   "from": "PGM:CBTRN03C",
+   "to": "PGM:CEE3ABD",
+   "kind": "CALL",
+   "evidence": "app/cbl/CBTRN03C.cbl:630"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "CPY:CMQGMOV",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:71"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "CPY:CMQMDV",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:79"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "CPY:CMQODV",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:83"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "CPY:CMQPMOV",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:75"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "CPY:CMQTML",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:90"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "CPY:CMQV",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:87"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:171"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:396"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "PGM:MQCLOSE",
+   "kind": "CALL",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:557"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "PGM:MQGET",
+   "kind": "CALL",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:352"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "PGM:MQOPEN",
+   "kind": "CALL",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:233"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "PGM:MQPUT",
+   "kind": "CALL",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:479"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "QUEUE:out",
+   "kind": "MQPUT",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:479"
+  },
+  {
+   "from": "PGM:COACCT01",
+   "to": "QUEUE:out",
+   "kind": "MQPUT",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:516"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:COACTUP",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:623"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:650"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:620"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:626"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CSLKPCDY",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:602"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:629"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CSMSG02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:632"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CSSETATY",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:3208"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CSSTRPFY",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:4199"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:635"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CSUTLDPY",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:4232"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CSUTLDWY",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:166"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:640"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:643"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CVCRD01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:597"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:CVCUS01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:646"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:616"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTUPC.cbl:615"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COACTUPC.cbl:3703"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/COACTUPC.cbl:3703"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+   "kind": "READ",
+   "evidence": "app/cbl/COACTUPC.cbl:3654"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "DATA:AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COACTUPC.cbl:3753"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "DATA:AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/COACTUPC.cbl:3753"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "MAP:CCARD-NEXT-MAP",
+   "kind": "SEND",
+   "evidence": "app/cbl/COACTUPC.cbl:3594"
+  },
+  {
+   "from": "PGM:COACTUPC",
+   "to": "PGM:COMEN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:COACTVW",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:229"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:211"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:226"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:232"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:235"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:CSMSG02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:238"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:CSSTRPFY",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:913"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:241"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:244"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:CVACT02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:248"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:251"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:CVCRD01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:207"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:CVCUS01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:254"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:222"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COACTVWC.cbl:221"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COACTVWC.cbl:776"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+   "kind": "READ",
+   "evidence": "app/cbl/COACTVWC.cbl:727"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "DATA:AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COACTVWC.cbl:826"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "MAP:CCARD-NEXT-MAP",
+   "kind": "SEND",
+   "evidence": "app/cbl/COACTVWC.cbl:583"
+  },
+  {
+   "from": "PGM:COACTVWC",
+   "to": "PGM:COMEN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "CPY:COADM01",
+   "kind": "COPY",
+   "evidence": "app/cbl/COADM01C.cbl:53"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "CPY:COADM02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COADM01C.cbl:51"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COADM01C.cbl:50"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COADM01C.cbl:55"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COADM01C.cbl:56"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COADM01C.cbl:57"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COADM01C.cbl:58"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COADM01C.cbl:60"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COADM01C.cbl:61"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "MAP:COADM1A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COADM01C.cbl:182"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "PGM:COSGN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "PGM:COTRTLIC",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "PGM:COTRTUPC",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "PGM:COUSR00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "PGM:COUSR01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "PGM:COUSR02C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COADM01C",
+   "to": "PGM:COUSR03C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "CPY:COBIL00",
+   "kind": "COPY",
+   "evidence": "app/cbl/COBIL00C.cbl:74"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COBIL00C.cbl:63"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COBIL00C.cbl:76"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COBIL00C.cbl:77"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COBIL00C.cbl:78"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COBIL00C.cbl:80"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COBIL00C.cbl:81"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "CPY:CVTRA05Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COBIL00C.cbl:82"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COBIL00C.cbl:84"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COBIL00C.cbl:85"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COBIL00C.cbl:345"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/COBIL00C.cbl:345"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+   "kind": "READ",
+   "evidence": "app/cbl/COBIL00C.cbl:410"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COBIL00C.cbl:443"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/COBIL00C.cbl:443"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "MAP:COBIL0A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COBIL00C.cbl:295"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "PGM:COMEN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COBIL00C",
+   "to": "PGM:COSGN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COBSWAIT",
+   "to": "PGM:MVSWAIT",
+   "kind": "CALL",
+   "evidence": "app/cbl/COBSWAIT.cbl:38"
+  },
+  {
+   "from": "PGM:COBTUPDT",
+   "to": "CPY:DCLTRTYP",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:54"
+  },
+  {
+   "from": "PGM:COBTUPDT",
+   "to": "CPY:SQLCA",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:50"
+  },
+  {
+   "from": "PGM:COBTUPDT",
+   "to": "DATA:INPFILE",
+   "kind": "READ",
+   "evidence": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:101"
+  },
+  {
+   "from": "PGM:COBTUPDT",
+   "to": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "kind": "SQL-DELETE",
+   "evidence": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:201"
+  },
+  {
+   "from": "PGM:COBTUPDT",
+   "to": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "kind": "SQL-INSERT",
+   "evidence": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:137"
+  },
+  {
+   "from": "PGM:COBTUPDT",
+   "to": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "kind": "SQL-UPDATE",
+   "evidence": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:171"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDLIC.cbl:227"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "CPY:COCRDLI",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDLIC.cbl:276"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDLIC.cbl:272"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDLIC.cbl:279"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDLIC.cbl:281"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "CPY:CSSTRPFY",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDLIC.cbl:1416"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDLIC.cbl:285"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "CPY:CVACT02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDLIC.cbl:290"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "CPY:CVCRD01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDLIC.cbl:221"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDLIC.cbl:268"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDLIC.cbl:267"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COCRDLIC.cbl:1129"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "MAP:LIT-THISMAP",
+   "kind": "SEND",
+   "evidence": "app/cbl/COCRDLIC.cbl:939"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "PGM:COCRDLIC",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "PGM:COCRDSLC",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "PGM:COCRDUPC",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COCRDLIC",
+   "to": "PGM:COMEN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:198"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:COCRDSL",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:215"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:213"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:218"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:221"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:CSMSG02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:224"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:CSSTRPFY",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:855"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:227"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:CVACT02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:234"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:CVCRD01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:194"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:CVCUS01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:240"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:209"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDSLC.cbl:208"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX.PATH",
+   "kind": "READ",
+   "evidence": "app/cbl/COCRDSLC.cbl:783"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COCRDSLC.cbl:742"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "MAP:CCARD-NEXT-MAP",
+   "kind": "SEND",
+   "evidence": "app/cbl/COCRDSLC.cbl:569"
+  },
+  {
+   "from": "PGM:COCRDSLC",
+   "to": "PGM:COMEN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:272"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:COCRDUP",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:334"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:332"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:337"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:340"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:CSMSG02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:343"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:CSSTRPFY",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:1528"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:346"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:CVACT02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:353"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:CVCRD01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:268"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:CVCUS01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:359"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:328"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COCRDUPC.cbl:327"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COCRDUPC.cbl:1382"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/COCRDUPC.cbl:1382"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "MAP:CCARD-NEXT-MAP",
+   "kind": "SEND",
+   "evidence": "app/cbl/COCRDUPC.cbl:1329"
+  },
+  {
+   "from": "PGM:COCRDUPC",
+   "to": "PGM:COMEN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:CODATE01",
+   "to": "CPY:CMQGMOV",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:71"
+  },
+  {
+   "from": "PGM:CODATE01",
+   "to": "CPY:CMQMDV",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:79"
+  },
+  {
+   "from": "PGM:CODATE01",
+   "to": "CPY:CMQODV",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:83"
+  },
+  {
+   "from": "PGM:CODATE01",
+   "to": "CPY:CMQPMOV",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:75"
+  },
+  {
+   "from": "PGM:CODATE01",
+   "to": "CPY:CMQTML",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:90"
+  },
+  {
+   "from": "PGM:CODATE01",
+   "to": "CPY:CMQV",
+   "kind": "COPY",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:87"
+  },
+  {
+   "from": "PGM:CODATE01",
+   "to": "PGM:MQCLOSE",
+   "kind": "CALL",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:461"
+  },
+  {
+   "from": "PGM:CODATE01",
+   "to": "PGM:MQGET",
+   "kind": "CALL",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:301"
+  },
+  {
+   "from": "PGM:CODATE01",
+   "to": "PGM:MQOPEN",
+   "kind": "CALL",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:182"
+  },
+  {
+   "from": "PGM:CODATE01",
+   "to": "PGM:MQPUT",
+   "kind": "CALL",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:383"
+  },
+  {
+   "from": "PGM:CODATE01",
+   "to": "QUEUE:out",
+   "kind": "MQPUT",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:383"
+  },
+  {
+   "from": "PGM:CODATE01",
+   "to": "QUEUE:out",
+   "kind": "MQPUT",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:420"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COMEN01C.cbl:50"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "CPY:COMEN01",
+   "kind": "COPY",
+   "evidence": "app/cbl/COMEN01C.cbl:53"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "CPY:COMEN02Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COMEN01C.cbl:51"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COMEN01C.cbl:55"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COMEN01C.cbl:56"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COMEN01C.cbl:57"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COMEN01C.cbl:58"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COMEN01C.cbl:60"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COMEN01C.cbl:61"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "MAP:COMEN1A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COMEN01C.cbl:215"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "PGM:COACTUPC",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "PGM:COACTVWC",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "PGM:COBIL00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "PGM:COCRDLIC",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "PGM:COCRDSLC",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "PGM:COCRDUPC",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "PGM:COPAUS0C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "PGM:CORPT00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "PGM:COSGN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "PGM:COTRN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "PGM:COTRN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COMEN01C",
+   "to": "PGM:COTRN02C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CCPAUERY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:185"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CCPAURLY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:182"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CCPAURQY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:178"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CIPAUDTY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:197"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CIPAUSMY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:193"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CMQGMOV",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:170"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CMQMDV",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:152"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CMQODV",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:149"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CMQPMOV",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:167"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CMQTML",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:164"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CMQV",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:161"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:206"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:203"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "CPY:CVCUS01Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:209"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:525"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:477"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "DATA:AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:573"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "PGM:MQCLOSE",
+   "kind": "CALL",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:956"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "PGM:MQGET",
+   "kind": "CALL",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:400"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "PGM:MQOPEN",
+   "kind": "CALL",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:262"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "PGM:MQPUT1",
+   "kind": "CALL",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:758"
+  },
+  {
+   "from": "PGM:COPAUA0C",
+   "to": "QUEUE:out",
+   "kind": "MQPUT1",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:758"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:CIPAUDTY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:165"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:CIPAUSMY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:161"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:116"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:COPAU00",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:129"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:132"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:135"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:138"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:CSMSG02Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:141"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:144"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:CVACT02Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:147"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:150"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:CVCUS01Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:153"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:168"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:169"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "DATA:AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:869"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+   "kind": "READ",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:818"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "DATA:AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:920"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "MAP:COPAU0A",
+   "kind": "SEND",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:695"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "MAP:COPAU0A",
+   "kind": "SEND",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:703"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "PGM:COMEN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "PGM:COPAUS0C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "PGM:COPAUS1C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COPAUS0C",
+   "to": "PGM:COSGN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "CPY:CIPAUDTY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:146"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "CPY:CIPAUSMY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:142"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:109"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "CPY:COPAU01",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:122"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:126"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:129"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:132"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "CPY:CSMSG02Y",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:135"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:148"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:149"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "MAP:COPAU1A",
+   "kind": "SEND",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:381"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "MAP:COPAU1A",
+   "kind": "SEND",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:389"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "PGM:COPAUS0C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COPAUS1C",
+   "to": "PGM:COPAUS2C",
+   "kind": "LINK"
+  },
+  {
+   "from": "PGM:COPAUS2C",
+   "to": "CPY:AUTHFRDS",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:68"
+  },
+  {
+   "from": "PGM:COPAUS2C",
+   "to": "CPY:CIPAUDTY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:78"
+  },
+  {
+   "from": "PGM:COPAUS2C",
+   "to": "CPY:SQLCA",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:65"
+  },
+  {
+   "from": "PGM:COPAUS2C",
+   "to": "TABLE:CARDDEMO.AUTHFRDS",
+   "kind": "SQL-INSERT",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:141"
+  },
+  {
+   "from": "PGM:COPAUS2C",
+   "to": "TABLE:CARDDEMO.AUTHFRDS",
+   "kind": "SQL-UPDATE",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:222"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CORPT00C.cbl:138"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "CPY:CORPT00",
+   "kind": "COPY",
+   "evidence": "app/cbl/CORPT00C.cbl:140"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CORPT00C.cbl:142"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CORPT00C.cbl:143"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CORPT00C.cbl:144"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "CPY:CVTRA05Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/CORPT00C.cbl:146"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/CORPT00C.cbl:148"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/CORPT00C.cbl:149"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "JOB:TRANREPT",
+   "kind": "SUBMIT",
+   "evidence": "app/cbl/CORPT00C.cbl:94"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "MAP:CORPT0A",
+   "kind": "SEND",
+   "evidence": "app/cbl/CORPT00C.cbl:563"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "MAP:CORPT0A",
+   "kind": "SEND",
+   "evidence": "app/cbl/CORPT00C.cbl:571"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "PGM:COMEN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "PGM:COSGN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:CORPT00C",
+   "to": "PGM:CSUTLDTC",
+   "kind": "CALL",
+   "evidence": "app/cbl/CORPT00C.cbl:392"
+  },
+  {
+   "from": "PGM:COSGN00C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COSGN00C.cbl:48"
+  },
+  {
+   "from": "PGM:COSGN00C",
+   "to": "CPY:COSGN00",
+   "kind": "COPY",
+   "evidence": "app/cbl/COSGN00C.cbl:50"
+  },
+  {
+   "from": "PGM:COSGN00C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COSGN00C.cbl:52"
+  },
+  {
+   "from": "PGM:COSGN00C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COSGN00C.cbl:53"
+  },
+  {
+   "from": "PGM:COSGN00C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COSGN00C.cbl:54"
+  },
+  {
+   "from": "PGM:COSGN00C",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COSGN00C.cbl:55"
+  },
+  {
+   "from": "PGM:COSGN00C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COSGN00C.cbl:57"
+  },
+  {
+   "from": "PGM:COSGN00C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COSGN00C.cbl:58"
+  },
+  {
+   "from": "PGM:COSGN00C",
+   "to": "DATA:AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COSGN00C.cbl:211"
+  },
+  {
+   "from": "PGM:COSGN00C",
+   "to": "MAP:COSGN0A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COSGN00C.cbl:151"
+  },
+  {
+   "from": "PGM:COSGN00C",
+   "to": "PGM:COADM01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COSGN00C",
+   "to": "PGM:COMEN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN00C.cbl:61"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "CPY:COTRN00",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN00C.cbl:72"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN00C.cbl:74"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN00C.cbl:75"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN00C.cbl:76"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "CPY:CVTRA05Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN00C.cbl:78"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN00C.cbl:80"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN00C.cbl:81"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COTRN00C.cbl:593"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "MAP:COTRN0A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COTRN00C.cbl:534"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "MAP:COTRN0A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COTRN00C.cbl:542"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "PGM:COMEN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "PGM:COSGN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COTRN00C",
+   "to": "PGM:COTRN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN01C.cbl:52"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "CPY:COTRN01",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN01C.cbl:63"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN01C.cbl:65"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN01C.cbl:66"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN01C.cbl:67"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "CPY:CVTRA05Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN01C.cbl:69"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN01C.cbl:71"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN01C.cbl:72"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COTRN01C.cbl:269"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "MAP:COTRN1A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COTRN01C.cbl:219"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "PGM:COMEN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "PGM:COSGN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COTRN01C",
+   "to": "PGM:COTRN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN02C.cbl:71"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "CPY:COTRN02",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN02C.cbl:82"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN02C.cbl:84"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN02C.cbl:85"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN02C.cbl:86"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "CPY:CVACT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN02C.cbl:89"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "CPY:CVACT03Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN02C.cbl:90"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "CPY:CVTRA05Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN02C.cbl:88"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN02C.cbl:92"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COTRN02C.cbl:93"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+   "kind": "READ",
+   "evidence": "app/cbl/COTRN02C.cbl:578"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "DATA:AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COTRN02C.cbl:611"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COTRN02C.cbl:644"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "DATA:AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/COTRN02C.cbl:644"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "MAP:COTRN2A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COTRN02C.cbl:522"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "PGM:COMEN01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "PGM:COSGN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COTRN02C",
+   "to": "PGM:CSUTLDTC",
+   "kind": "CALL",
+   "evidence": "app/cbl/COTRN02C.cbl:393"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:375"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:COTRTLI",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:433"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:430"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:480"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:CSDB2RPY",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2055"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:CSDB2RWY",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:304"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:482"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:CSSTRPFY",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2060"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:485"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:CVACT02Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:490"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:CVCRD01Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:327"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:DCLTRTYP",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:333"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:426"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:425"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "CPY:SQLCA",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:331"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "MAP:LIT-THISMAP",
+   "kind": "SEND",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1588"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "PGM:COADM01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "PGM:COTRTUPC",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "kind": "SQL-DECLARE",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:338"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "kind": "SQL-DECLARE",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:354"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "kind": "SQL-DELETE",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "kind": "SQL-SELECT",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1803"
+  },
+  {
+   "from": "PGM:COTRTLIC",
+   "to": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "kind": "SQL-UPDATE",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1846"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:292"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:COTRTUP",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:265"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:262"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:268"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:271"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:CSMSG02Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:274"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:CSSETATY",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1358"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:CSSTRPFY",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1671"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:277"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:CSUTLDWY",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:76"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:CVCRD01Y",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:241"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:DCLTRCAT",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:288"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:DCLTRTYP",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:286"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:258"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:257"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "CPY:SQLCA",
+   "kind": "COPY",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:282"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "MAP:CCARD-NEXT-MAP",
+   "kind": "SEND",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1433"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "PGM:COADM01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "kind": "SQL-DELETE",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1627"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "kind": "SQL-INSERT",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1597"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "kind": "SQL-SELECT",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1475"
+  },
+  {
+   "from": "PGM:COTRTUPC",
+   "to": "TABLE:CARDDEMO.TRANSACTION_TYPE",
+   "kind": "SQL-UPDATE",
+   "evidence": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1544"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR00C.cbl:66"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR00C.cbl:78"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "CPY:COUSR00",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR00C.cbl:76"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR00C.cbl:79"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR00C.cbl:80"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR00C.cbl:81"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR00C.cbl:83"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR00C.cbl:84"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "DATA:AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COUSR00C.cbl:588"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "MAP:COUSR0A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COUSR00C.cbl:529"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "MAP:COUSR0A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COUSR00C.cbl:537"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "PGM:COADM01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "PGM:COSGN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "PGM:COUSR02C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COUSR00C",
+   "to": "PGM:COUSR03C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COUSR01C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR01C.cbl:46"
+  },
+  {
+   "from": "PGM:COUSR01C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR01C.cbl:50"
+  },
+  {
+   "from": "PGM:COUSR01C",
+   "to": "CPY:COUSR01",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR01C.cbl:48"
+  },
+  {
+   "from": "PGM:COUSR01C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR01C.cbl:51"
+  },
+  {
+   "from": "PGM:COUSR01C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR01C.cbl:52"
+  },
+  {
+   "from": "PGM:COUSR01C",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR01C.cbl:53"
+  },
+  {
+   "from": "PGM:COUSR01C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR01C.cbl:55"
+  },
+  {
+   "from": "PGM:COUSR01C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR01C.cbl:56"
+  },
+  {
+   "from": "PGM:COUSR01C",
+   "to": "DATA:AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/COUSR01C.cbl:240"
+  },
+  {
+   "from": "PGM:COUSR01C",
+   "to": "MAP:COUSR1A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COUSR01C.cbl:190"
+  },
+  {
+   "from": "PGM:COUSR01C",
+   "to": "PGM:COADM01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COUSR01C",
+   "to": "PGM:COSGN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR02C.cbl:49"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR02C.cbl:62"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "CPY:COUSR02",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR02C.cbl:60"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR02C.cbl:63"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR02C.cbl:64"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR02C.cbl:65"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR02C.cbl:67"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR02C.cbl:68"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "DATA:AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COUSR02C.cbl:322"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "DATA:AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/COUSR02C.cbl:322"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "MAP:COUSR2A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COUSR02C.cbl:272"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "PGM:COADM01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COUSR02C",
+   "to": "PGM:COSGN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "CPY:COCOM01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR03C.cbl:49"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "CPY:COTTL01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR03C.cbl:62"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "CPY:COUSR03",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR03C.cbl:60"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "CPY:CSDAT01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR03C.cbl:63"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "CPY:CSMSG01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR03C.cbl:64"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "CPY:CSUSR01Y",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR03C.cbl:65"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "CPY:DFHAID",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR03C.cbl:67"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "CPY:DFHBMSCA",
+   "kind": "COPY",
+   "evidence": "app/cbl/COUSR03C.cbl:68"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "DATA:AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "kind": "READ",
+   "evidence": "app/cbl/COUSR03C.cbl:269"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "DATA:AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "kind": "WRITE",
+   "evidence": "app/cbl/COUSR03C.cbl:269"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "MAP:COUSR3A",
+   "kind": "SEND",
+   "evidence": "app/cbl/COUSR03C.cbl:219"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "PGM:COADM01C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:COUSR03C",
+   "to": "PGM:COSGN00C",
+   "kind": "XCTL"
+  },
+  {
+   "from": "PGM:CSUTLDTC",
+   "to": "PGM:CEEDAYS",
+   "kind": "CALL",
+   "evidence": "app/cbl/CSUTLDTC.cbl:116"
+  },
+  {
+   "from": "PGM:DBUNLDGS",
+   "to": "CPY:CIPAUDTY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:147"
+  },
+  {
+   "from": "PGM:DBUNLDGS",
+   "to": "CPY:CIPAUSMY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:143"
+  },
+  {
+   "from": "PGM:DBUNLDGS",
+   "to": "CPY:IMSFUNCS",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:136"
+  },
+  {
+   "from": "PGM:DBUNLDGS",
+   "to": "CPY:PADFLPCB",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:156"
+  },
+  {
+   "from": "PGM:DBUNLDGS",
+   "to": "CPY:PASFLPCB",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:155"
+  },
+  {
+   "from": "PGM:DBUNLDGS",
+   "to": "CPY:PAUTBPCB",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:154"
+  },
+  {
+   "from": "PGM:DBUNLDGS",
+   "to": "PGM:CBLTDLI",
+   "kind": "CALL",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:222"
+  },
+  {
+   "from": "PGM:PAUDBLOD",
+   "to": "CPY:CIPAUDTY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:153"
+  },
+  {
+   "from": "PGM:PAUDBLOD",
+   "to": "CPY:CIPAUSMY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:149"
+  },
+  {
+   "from": "PGM:PAUDBLOD",
+   "to": "CPY:IMSFUNCS",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:142"
+  },
+  {
+   "from": "PGM:PAUDBLOD",
+   "to": "CPY:PAUTBPCB",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:161"
+  },
+  {
+   "from": "PGM:PAUDBLOD",
+   "to": "DATA:AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+   "kind": "READ",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:272"
+  },
+  {
+   "from": "PGM:PAUDBLOD",
+   "to": "DATA:AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+   "kind": "READ",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:226"
+  },
+  {
+   "from": "PGM:PAUDBLOD",
+   "to": "PGM:CBLTDLI",
+   "kind": "CALL",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:244"
+  },
+  {
+   "from": "PGM:PAUDBUNL",
+   "to": "CPY:CIPAUDTY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:143"
+  },
+  {
+   "from": "PGM:PAUDBUNL",
+   "to": "CPY:CIPAUSMY",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:139"
+  },
+  {
+   "from": "PGM:PAUDBUNL",
+   "to": "CPY:IMSFUNCS",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:132"
+  },
+  {
+   "from": "PGM:PAUDBUNL",
+   "to": "CPY:PAUTBPCB",
+   "kind": "COPY",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:150"
+  },
+  {
+   "from": "PGM:PAUDBUNL",
+   "to": "DATA:AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+   "kind": "WRITE",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:271"
+  },
+  {
+   "from": "PGM:PAUDBUNL",
+   "to": "DATA:AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+   "kind": "WRITE",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:233"
+  },
+  {
+   "from": "PGM:PAUDBUNL",
+   "to": "PGM:CBLTDLI",
+   "kind": "CALL",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:213"
+  },
+  {
+   "from": "QUEUE:in",
+   "to": "PGM:COACCT01",
+   "kind": "MQGET",
+   "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:352"
+  },
+  {
+   "from": "QUEUE:in",
+   "to": "PGM:CODATE01",
+   "kind": "MQGET",
+   "evidence": "app/app-vsam-mq/cbl/CODATE01.cbl:301"
+  },
+  {
+   "from": "QUEUE:in",
+   "to": "PGM:COPAUA0C",
+   "kind": "MQGET",
+   "evidence": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:400"
+  },
+  {
+   "from": "TRN:CA00",
+   "to": "PGM:COADM01C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CAUP",
+   "to": "PGM:COACTUPC",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CAVW",
+   "to": "PGM:COACTVWC",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CB00",
+   "to": "PGM:COBIL00C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CC00",
+   "to": "PGM:COSGN00C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CCDL",
+   "to": "PGM:COCRDSLC",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CCLI",
+   "to": "PGM:COCRDLIC",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CCUP",
+   "to": "PGM:COCRDUPC",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CDRA",
+   "to": "PGM:COACCT01",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CDRD",
+   "to": "PGM:CODATE01",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CM00",
+   "to": "PGM:COMEN01C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CP00",
+   "to": "PGM:COPAUA0C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CPVD",
+   "to": "PGM:COPAUS1C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CPVS",
+   "to": "PGM:COPAUS0C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CR00",
+   "to": "PGM:CORPT00C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CT00",
+   "to": "PGM:COTRN00C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CT01",
+   "to": "PGM:COTRN01C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CT02",
+   "to": "PGM:COTRN02C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CTLI",
+   "to": "PGM:COTRTLIC",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CTTU",
+   "to": "PGM:COTRTUPC",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CU00",
+   "to": "PGM:COUSR00C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CU01",
+   "to": "PGM:COUSR01C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CU02",
+   "to": "PGM:COUSR02C",
+   "kind": "STARTS"
+  },
+  {
+   "from": "TRN:CU03",
+   "to": "PGM:COUSR03C",
+   "kind": "STARTS"
+  }
+ ]
+}

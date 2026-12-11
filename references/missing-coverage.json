@@ -1,0 +1,3547 @@
+{
+ "programs": [
+  {
+   "program": "CBACT01C",
+   "source": "app/cbl/CBACT01C.cbl",
+   "statements": 190,
+   "not_run_by_legacy_data": 60,
+   "run_only_by_constructed_cases": 14,
+   "not_run_at_all": 46,
+   "gaps": [
+    {
+     "lines": "183",
+     "statements": 1,
+     "paragraph": "1000-ACCTFILE-GET-NEXT",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "192-195",
+     "statements": 4,
+     "paragraph": "1000-ACCTFILE-GET-NEXT",
+     "first_line": "DISPLAY 'ERROR READING ACCOUNT FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "246-249",
+     "statements": 4,
+     "paragraph": "1350-WRITE-ACCT-RECORD",
+     "first_line": "DISPLAY 'ACCOUNT FILE WRITE STATUS IS:'  OUTFILE-STATUS",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a WRITE to a sequential output file fails only when space or the device fails, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "268-272",
+     "statements": 4,
+     "paragraph": "1450-WRITE-ARRY-RECORD",
+     "first_line": "DISPLAY 'ACCOUNT FILE WRITE STATUS IS:'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a WRITE to a sequential output file fails only when space or the device fails, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "294-298",
+     "statements": 4,
+     "paragraph": "1550-WRITE-VB1-RECORD",
+     "first_line": "DISPLAY 'ACCOUNT FILE WRITE STATUS IS:'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a WRITE to a sequential output file fails only when space or the device fails, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "309-313",
+     "statements": 4,
+     "paragraph": "1575-WRITE-VB2-RECORD",
+     "first_line": "DISPLAY 'ACCOUNT FILE WRITE STATUS IS:'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a WRITE to a sequential output file fails only when space or the device fails, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "323",
+     "statements": 1,
+     "paragraph": "0000-ACCTFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBACT01C/no-acctfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "328-331",
+     "statements": 4,
+     "paragraph": "0000-ACCTFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING ACCTFILE'",
+     "constructed_cases": [
+      "CBACT01C/no-acctfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "340",
+     "statements": 1,
+     "paragraph": "2000-OUTFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason.",
+      "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "345-348",
+     "statements": 4,
+     "paragraph": "2000-OUTFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING OUTFILE'  OUTFILE-STATUS",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "358",
+     "statements": 1,
+     "paragraph": "3000-ARRFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason.",
+      "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "363-366",
+     "statements": 4,
+     "paragraph": "3000-ARRFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING ARRAYFILE'  ARRYFILE-STATUS",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "376",
+     "statements": 1,
+     "paragraph": "4000-VBRFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason.",
+      "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "381-384",
+     "statements": 4,
+     "paragraph": "4000-VBRFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING VBRC FILE'  VBRCFILE-STATUS",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "394",
+     "statements": 1,
+     "paragraph": "9000-ACCTFILE-CLOSE",
+     "first_line": "ADD 12 TO ZERO GIVING APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "399-402",
+     "statements": 4,
+     "paragraph": "9000-ACCTFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING ACCOUNT FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "407-410",
+     "statements": 4,
+     "paragraph": "9999-ABEND-PROGRAM",
+     "first_line": "DISPLAY 'ABENDING PROGRAM'",
+     "constructed_cases": [
+      "CBACT01C/no-acctfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "414-426",
+     "statements": 10,
+     "paragraph": "9910-DISPLAY-IO-STATUS",
+     "first_line": "IF  IO-STATUS NOT NUMERIC",
+     "constructed_cases": [
+      "CBACT01C/no-acctfile"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): the branch of the status display for a status that is not numeric or begins with 9 (implementor-defined; on z/OS mostly VSAM return codes). The other branch is run by the missing-dataset cases (status 35, 22, 23). No input found here makes the reference runtime return such a status; not tried further."
+     ],
+     "unexplained_lines": []
+    }
+   ]
+  },
+  {
+   "program": "CBACT02C",
+   "source": "app/cbl/CBACT02C.cbl",
+   "statements": 63,
+   "not_run_by_legacy_data": 29,
+   "run_only_by_constructed_cases": 14,
+   "not_run_at_all": 15,
+   "gaps": [
+    {
+     "lines": "101",
+     "statements": 1,
+     "paragraph": "1000-CARDFILE-GET-NEXT",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "110-113",
+     "statements": 4,
+     "paragraph": "1000-CARDFILE-GET-NEXT",
+     "first_line": "DISPLAY 'ERROR READING CARDFILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "124",
+     "statements": 1,
+     "paragraph": "0000-CARDFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBACT02C/no-cardfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "129-132",
+     "statements": 4,
+     "paragraph": "0000-CARDFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING CARDFILE'",
+     "constructed_cases": [
+      "CBACT02C/no-cardfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "142",
+     "statements": 1,
+     "paragraph": "9000-CARDFILE-CLOSE",
+     "first_line": "ADD 12 TO ZERO GIVING APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "147-150",
+     "statements": 4,
+     "paragraph": "9000-CARDFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING CARDFILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "155-158",
+     "statements": 4,
+     "paragraph": "9999-ABEND-PROGRAM",
+     "first_line": "DISPLAY 'ABENDING PROGRAM'",
+     "constructed_cases": [
+      "CBACT02C/no-cardfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "162-174",
+     "statements": 10,
+     "paragraph": "9910-DISPLAY-IO-STATUS",
+     "first_line": "IF  IO-STATUS NOT NUMERIC",
+     "constructed_cases": [
+      "CBACT02C/no-cardfile"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): the branch of the status display for a status that is not numeric or begins with 9 (implementor-defined; on z/OS mostly VSAM return codes). The other branch is run by the missing-dataset cases (status 35, 22, 23). No input found here makes the reference runtime return such a status; not tried further."
+     ],
+     "unexplained_lines": []
+    }
+   ]
+  },
+  {
+   "program": "CBACT03C",
+   "source": "app/cbl/CBACT03C.cbl",
+   "statements": 64,
+   "not_run_by_legacy_data": 29,
+   "run_only_by_constructed_cases": 14,
+   "not_run_at_all": 15,
+   "gaps": [
+    {
+     "lines": "101",
+     "statements": 1,
+     "paragraph": "1000-XREFFILE-GET-NEXT",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "110-113",
+     "statements": 4,
+     "paragraph": "1000-XREFFILE-GET-NEXT",
+     "first_line": "DISPLAY 'ERROR READING XREFFILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "124",
+     "statements": 1,
+     "paragraph": "0000-XREFFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBACT03C/no-xreffile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "129-132",
+     "statements": 4,
+     "paragraph": "0000-XREFFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING XREFFILE'",
+     "constructed_cases": [
+      "CBACT03C/no-xreffile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "142",
+     "statements": 1,
+     "paragraph": "9000-XREFFILE-CLOSE",
+     "first_line": "ADD 12 TO ZERO GIVING APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "147-150",
+     "statements": 4,
+     "paragraph": "9000-XREFFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING XREFFILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "155-158",
+     "statements": 4,
+     "paragraph": "9999-ABEND-PROGRAM",
+     "first_line": "DISPLAY 'ABENDING PROGRAM'",
+     "constructed_cases": [
+      "CBACT03C/no-xreffile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "162-174",
+     "statements": 10,
+     "paragraph": "9910-DISPLAY-IO-STATUS",
+     "first_line": "IF  IO-STATUS NOT NUMERIC",
+     "constructed_cases": [
+      "CBACT03C/no-xreffile"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): the branch of the status display for a status that is not numeric or begins with 9 (implementor-defined; on z/OS mostly VSAM return codes). The other branch is run by the missing-dataset cases (status 35, 22, 23). No input found here makes the reference runtime return such a status; not tried further."
+     ],
+     "unexplained_lines": []
+    }
+   ]
+  },
+  {
+   "program": "CBACT04C",
+   "source": "app/cbl/CBACT04C.cbl",
+   "statements": 294,
+   "not_run_by_legacy_data": 102,
+   "run_only_by_constructed_cases": 41,
+   "not_run_at_all": 61,
+   "gaps": [
+    {
+     "lines": "220",
+     "statements": 1,
+     "paragraph": "Default Error Handler",
+     "first_line": "PERFORM 1050-UPDATE-ACCOUNT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Unreachable in the source: the statement is in the ELSE of `IF END-OF-FILE = 'N'` inside `PERFORM UNTIL END-OF-FILE = 'Y'` (CBACT04C.cbl:188-222); the flag changes only in the THEN branch, and the loop ends before the IF is evaluated again. Consequence, recorded by the legacy-data case and to be kept by the translation: the account of the last group of category balances is never rewritten with its interest (decision M27)."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "240",
+     "statements": 1,
+     "paragraph": "0000-TCATBALF-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBACT04C/no-tcatbalf"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "245-248",
+     "statements": 4,
+     "paragraph": "0000-TCATBALF-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING TRANSACTION CATEGORY BALANCE'",
+     "constructed_cases": [
+      "CBACT04C/no-tcatbalf"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "258",
+     "statements": 1,
+     "paragraph": "0100-XREFFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBACT04C/no-xreffile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "263-266",
+     "statements": 4,
+     "paragraph": "0100-XREFFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING CROSS REF FILE'   XREFFILE-STATUS",
+     "constructed_cases": [
+      "CBACT04C/no-xreffile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "276",
+     "statements": 1,
+     "paragraph": "0200-DISCGRP-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBACT04C/no-discgrp"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "281-284",
+     "statements": 4,
+     "paragraph": "0200-DISCGRP-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING DALY REJECTS FILE'",
+     "constructed_cases": [
+      "CBACT04C/no-discgrp"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "295",
+     "statements": 1,
+     "paragraph": "0300-ACCTFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBACT04C/no-acctfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "300-303",
+     "statements": 4,
+     "paragraph": "0300-ACCTFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING ACCOUNT MASTER FILE'",
+     "constructed_cases": [
+      "CBACT04C/no-acctfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "313",
+     "statements": 1,
+     "paragraph": "0400-TRANFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason.",
+      "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "318-321",
+     "statements": 4,
+     "paragraph": "0400-TRANFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING TRANSACTION FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "333",
+     "statements": 1,
+     "paragraph": "1000-TCATBALF-GET-NEXT",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "342-345",
+     "statements": 4,
+     "paragraph": "1000-TCATBALF-GET-NEXT",
+     "first_line": "DISPLAY 'ERROR READING TRANSACTION CATEGORY FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "360",
+     "statements": 1,
+     "paragraph": "1050-UPDATE-ACCOUNT",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason.",
+      "REWRITE of the account just read with the same key (CBACT04C.cbl:350-356): it fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "365-368",
+     "statements": 4,
+     "paragraph": "1050-UPDATE-ACCOUNT",
+     "first_line": "DISPLAY 'ERROR RE-WRITING ACCOUNT FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "REWRITE of the account just read with the same key (CBACT04C.cbl:350-356): it fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "375",
+     "statements": 1,
+     "paragraph": "1100-GET-ACCT-DATA",
+     "first_line": "DISPLAY 'ACCOUNT NOT FOUND: ' FD-ACCT-ID",
+     "constructed_cases": [
+      "CBACT04C/unknown-account"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "381",
+     "statements": 1,
+     "paragraph": "1100-GET-ACCT-DATA",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBACT04C/unknown-account"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "386-389",
+     "statements": 4,
+     "paragraph": "1100-GET-ACCT-DATA",
+     "first_line": "DISPLAY 'ERROR READING ACCOUNT FILE'",
+     "constructed_cases": [
+      "CBACT04C/unknown-account"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "397",
+     "statements": 1,
+     "paragraph": "1110-GET-XREF-DATA",
+     "first_line": "DISPLAY 'ACCOUNT NOT FOUND: ' FD-XREF-ACCT-ID",
+     "constructed_cases": [
+      "CBACT04C/account-without-xref"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "403",
+     "statements": 1,
+     "paragraph": "1110-GET-XREF-DATA",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBACT04C/account-without-xref"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "408-411",
+     "statements": 4,
+     "paragraph": "1110-GET-XREF-DATA",
+     "first_line": "DISPLAY 'ERROR READING XREF FILE'",
+     "constructed_cases": [
+      "CBACT04C/account-without-xref"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "425",
+     "statements": 1,
+     "paragraph": "1200-GET-INTEREST-RATE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "431-434",
+     "statements": 4,
+     "paragraph": "1200-GET-INTEREST-RATE",
+     "first_line": "DISPLAY 'ERROR READING DISCLOSURE GROUP FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "449",
+     "statements": 1,
+     "paragraph": "1200-A-GET-DEFAULT-INT-RATE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "455-458",
+     "statements": 4,
+     "paragraph": "1200-A-GET-DEFAULT-INT-RATE",
+     "first_line": "DISPLAY 'ERROR READING DEFAULT DISCLOSURE GROUP'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "504",
+     "statements": 1,
+     "paragraph": "1300-B-WRITE-TX",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason.",
+      "WRITE to a sequential output file fails only when space or the device fails, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "510-513",
+     "statements": 4,
+     "paragraph": "1300-B-WRITE-TX",
+     "first_line": "DISPLAY 'ERROR WRITING TRANSACTION RECORD'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "WRITE to a sequential output file fails only when space or the device fails, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "528",
+     "statements": 1,
+     "paragraph": "9000-TCATBALF-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "533-536",
+     "statements": 4,
+     "paragraph": "9000-TCATBALF-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING TRANSACTION BALANCE FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "547",
+     "statements": 1,
+     "paragraph": "9100-XREFFILE-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "552-555",
+     "statements": 4,
+     "paragraph": "9100-XREFFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING CROSS REF FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "565",
+     "statements": 1,
+     "paragraph": "9200-DISCGRP-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "570-573",
+     "statements": 4,
+     "paragraph": "9200-DISCGRP-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING DISCLOSURE GROUP FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "583",
+     "statements": 1,
+     "paragraph": "9300-ACCTFILE-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "588-591",
+     "statements": 4,
+     "paragraph": "9300-ACCTFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING ACCOUNT FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "601",
+     "statements": 1,
+     "paragraph": "9400-TRANFILE-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "606-609",
+     "statements": 4,
+     "paragraph": "9400-TRANFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING TRANSACTION FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "629-632",
+     "statements": 4,
+     "paragraph": "9999-ABEND-PROGRAM",
+     "first_line": "DISPLAY 'ABENDING PROGRAM'",
+     "constructed_cases": [
+      "CBACT04C/account-without-xref",
+      "CBACT04C/no-acctfile",
+      "CBACT04C/no-discgrp",
+      "CBACT04C/no-tcatbalf",
+      "CBACT04C/no-xreffile",
+      "CBACT04C/unknown-account"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "636-648",
+     "statements": 10,
+     "paragraph": "9910-DISPLAY-IO-STATUS",
+     "first_line": "IF  IO-STATUS NOT NUMERIC",
+     "constructed_cases": [
+      "CBACT04C/account-without-xref",
+      "CBACT04C/no-acctfile",
+      "CBACT04C/no-discgrp",
+      "CBACT04C/no-tcatbalf",
+      "CBACT04C/no-xreffile",
+      "CBACT04C/unknown-account"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): the branch of the status display for a status that is not numeric or begins with 9 (implementor-defined; on z/OS mostly VSAM return codes). The other branch is run by the missing-dataset cases (status 35, 22, 23). No input found here makes the reference runtime return such a status; not tried further."
+     ],
+     "unexplained_lines": []
+    }
+   ]
+  },
+  {
+   "program": "CBCUS01C",
+   "source": "app/cbl/CBCUS01C.cbl",
+   "statements": 64,
+   "not_run_by_legacy_data": 29,
+   "run_only_by_constructed_cases": 14,
+   "not_run_at_all": 15,
+   "gaps": [
+    {
+     "lines": "101",
+     "statements": 1,
+     "paragraph": "1000-CUSTFILE-GET-NEXT",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "110-113",
+     "statements": 4,
+     "paragraph": "1000-CUSTFILE-GET-NEXT",
+     "first_line": "DISPLAY 'ERROR READING CUSTOMER FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "124",
+     "statements": 1,
+     "paragraph": "0000-CUSTFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBCUS01C/no-custfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "129-132",
+     "statements": 4,
+     "paragraph": "0000-CUSTFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING CUSTFILE'",
+     "constructed_cases": [
+      "CBCUS01C/no-custfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "142",
+     "statements": 1,
+     "paragraph": "9000-CUSTFILE-CLOSE",
+     "first_line": "ADD 12 TO ZERO GIVING APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "147-150",
+     "statements": 4,
+     "paragraph": "9000-CUSTFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING CUSTOMER FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "155-158",
+     "statements": 4,
+     "paragraph": "Z-ABEND-PROGRAM",
+     "first_line": "DISPLAY 'ABENDING PROGRAM'",
+     "constructed_cases": [
+      "CBCUS01C/no-custfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "162-174",
+     "statements": 10,
+     "paragraph": "Z-DISPLAY-IO-STATUS",
+     "first_line": "IF  IO-STATUS NOT NUMERIC",
+     "constructed_cases": [
+      "CBCUS01C/no-custfile"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): the branch of the status display for a status that is not numeric or begins with 9 (implementor-defined; on z/OS mostly VSAM return codes). The other branch is run by the missing-dataset cases (status 35, 22, 23). No input found here makes the reference runtime return such a status; not tried further."
+     ],
+     "unexplained_lines": []
+    }
+   ]
+  },
+  {
+   "program": "CBTRN01C",
+   "source": "app/cbl/CBTRN01C.cbl",
+   "statements": 216,
+   "not_run_by_legacy_data": 85,
+   "run_only_by_constructed_cases": 45,
+   "not_run_at_all": 40,
+   "gaps": [
+    {
+     "lines": "178-181",
+     "statements": 2,
+     "paragraph": "MAIN-PARA",
+     "first_line": "DISPLAY 'ACCOUNT ' ACCT-ID ' NOT FOUND'",
+     "constructed_cases": [
+      "CBTRN01C/unknown-card-and-account"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "210",
+     "statements": 1,
+     "paragraph": "1000-DALYTRAN-GET-NEXT",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "219-222",
+     "statements": 4,
+     "paragraph": "1000-DALYTRAN-GET-NEXT",
+     "first_line": "DISPLAY 'ERROR READING DAILY TRANSACTION FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "232-233",
+     "statements": 2,
+     "paragraph": "2000-LOOKUP-XREF",
+     "first_line": "DISPLAY 'INVALID CARD NUMBER FOR XREF'",
+     "constructed_cases": [
+      "CBTRN01C/unknown-card-and-account"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "246-247",
+     "statements": 2,
+     "paragraph": "3000-READ-ACCOUNT",
+     "first_line": "DISPLAY 'INVALID ACCOUNT NUMBER FOUND'",
+     "constructed_cases": [
+      "CBTRN01C/unknown-card-and-account"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "258",
+     "statements": 1,
+     "paragraph": "0000-DALYTRAN-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBTRN01C/no-dalytran"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "263-266",
+     "statements": 4,
+     "paragraph": "0000-DALYTRAN-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING DAILY TRANSACTION FILE'",
+     "constructed_cases": [
+      "CBTRN01C/no-dalytran"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "277",
+     "statements": 1,
+     "paragraph": "0100-CUSTFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBTRN01C/no-custfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "282-285",
+     "statements": 4,
+     "paragraph": "0100-CUSTFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING CUSTOMER FILE'",
+     "constructed_cases": [
+      "CBTRN01C/no-custfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "295",
+     "statements": 1,
+     "paragraph": "0200-XREFFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBTRN01C/no-xreffile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "300-303",
+     "statements": 4,
+     "paragraph": "0200-XREFFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING CROSS REF FILE'",
+     "constructed_cases": [
+      "CBTRN01C/no-xreffile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "313",
+     "statements": 1,
+     "paragraph": "0300-CARDFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBTRN01C/no-cardfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "318-321",
+     "statements": 4,
+     "paragraph": "0300-CARDFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING CARD FILE'",
+     "constructed_cases": [
+      "CBTRN01C/no-cardfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "331",
+     "statements": 1,
+     "paragraph": "0400-ACCTFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBTRN01C/no-acctfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "336-339",
+     "statements": 4,
+     "paragraph": "0400-ACCTFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING ACCOUNT FILE'",
+     "constructed_cases": [
+      "CBTRN01C/no-acctfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "349",
+     "statements": 1,
+     "paragraph": "0500-TRANFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBTRN01C/no-tranfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "354-357",
+     "statements": 4,
+     "paragraph": "0500-TRANFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING TRANSACTION FILE'",
+     "constructed_cases": [
+      "CBTRN01C/no-tranfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "367",
+     "statements": 1,
+     "paragraph": "9000-DALYTRAN-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "372-375",
+     "statements": 4,
+     "paragraph": "9000-DALYTRAN-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING CUSTOMER FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "385",
+     "statements": 1,
+     "paragraph": "9100-CUSTFILE-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "390-393",
+     "statements": 4,
+     "paragraph": "9100-CUSTFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING CUSTOMER FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "403",
+     "statements": 1,
+     "paragraph": "9200-XREFFILE-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "408-411",
+     "statements": 4,
+     "paragraph": "9200-XREFFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING CROSS REF FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "421",
+     "statements": 1,
+     "paragraph": "9300-CARDFILE-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "426-429",
+     "statements": 4,
+     "paragraph": "9300-CARDFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING CARD FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "439",
+     "statements": 1,
+     "paragraph": "9400-ACCTFILE-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "444-447",
+     "statements": 4,
+     "paragraph": "9400-ACCTFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING ACCOUNT FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "457",
+     "statements": 1,
+     "paragraph": "9500-TRANFILE-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "462-465",
+     "statements": 4,
+     "paragraph": "9500-TRANFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING TRANSACTION FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "470-473",
+     "statements": 4,
+     "paragraph": "Z-ABEND-PROGRAM",
+     "first_line": "DISPLAY 'ABENDING PROGRAM'",
+     "constructed_cases": [
+      "CBTRN01C/no-acctfile",
+      "CBTRN01C/no-cardfile",
+      "CBTRN01C/no-custfile",
+      "CBTRN01C/no-dalytran",
+      "CBTRN01C/no-tranfile",
+      "CBTRN01C/no-xreffile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "477-489",
+     "statements": 10,
+     "paragraph": "Z-DISPLAY-IO-STATUS",
+     "first_line": "IF  IO-STATUS NOT NUMERIC",
+     "constructed_cases": [
+      "CBTRN01C/no-acctfile",
+      "CBTRN01C/no-cardfile",
+      "CBTRN01C/no-custfile",
+      "CBTRN01C/no-dalytran",
+      "CBTRN01C/no-tranfile",
+      "CBTRN01C/no-xreffile"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): the branch of the status display for a status that is not numeric or begins with 9 (implementor-defined; on z/OS mostly VSAM return codes). The other branch is run by the missing-dataset cases (status 35, 22, 23). No input found here makes the reference runtime return such a status; not tried further."
+     ],
+     "unexplained_lines": []
+    }
+   ]
+  },
+  {
+   "program": "CBTRN02C",
+   "source": "app/cbl/CBTRN02C.cbl",
+   "statements": 339,
+   "not_run_by_legacy_data": 113,
+   "run_only_by_constructed_cases": 41,
+   "not_run_at_all": 72,
+   "gaps": [
+    {
+     "lines": "242",
+     "statements": 1,
+     "paragraph": "0000-DALYTRAN-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBTRN02C/no-dalytran"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "247-250",
+     "statements": 4,
+     "paragraph": "0000-DALYTRAN-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING DALYTRAN'",
+     "constructed_cases": [
+      "CBTRN02C/no-dalytran"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "260",
+     "statements": 1,
+     "paragraph": "0100-TRANFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason.",
+      "OPEN OUTPUT of the transaction master: the reference runtime recreates the indexed file, so the branch is not reached here. On z/OS an OPEN OUTPUT of a KSDS that holds records and was defined without REUSE (TRANFILE.jcl:49-60, one record loaded at :74) is expected to fail and take this branch: a difference of the platform, not verified by execution (decision R11)."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "265-268",
+     "statements": 4,
+     "paragraph": "0100-TRANFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING TRANSACTION FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "OPEN OUTPUT of the transaction master: the reference runtime recreates the indexed file, so the branch is not reached here. On z/OS an OPEN OUTPUT of a KSDS that holds records and was defined without REUSE (TRANFILE.jcl:49-60, one record loaded at :74) is expected to fail and take this branch: a difference of the platform, not verified by execution (decision R11)."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "279",
+     "statements": 1,
+     "paragraph": "0200-XREFFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBTRN02C/no-xreffile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "284-287",
+     "statements": 4,
+     "paragraph": "0200-XREFFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING CROSS REF FILE'",
+     "constructed_cases": [
+      "CBTRN02C/no-xreffile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "297",
+     "statements": 1,
+     "paragraph": "0300-DALYREJS-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason.",
+      "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "302-305",
+     "statements": 4,
+     "paragraph": "0300-DALYREJS-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING DALY REJECTS FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "315",
+     "statements": 1,
+     "paragraph": "0400-ACCTFILE-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBTRN02C/no-acctfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "320-323",
+     "statements": 4,
+     "paragraph": "0400-ACCTFILE-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING ACCOUNT MASTER FILE'",
+     "constructed_cases": [
+      "CBTRN02C/no-acctfile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "333",
+     "statements": 1,
+     "paragraph": "0500-TCATBALF-OPEN",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBTRN02C/no-tcatbalf"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "338-341",
+     "statements": 4,
+     "paragraph": "0500-TCATBALF-OPEN",
+     "first_line": "DISPLAY 'ERROR OPENING TRANSACTION BALANCE FILE'",
+     "constructed_cases": [
+      "CBTRN02C/no-tcatbalf"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "354",
+     "statements": 1,
+     "paragraph": "1000-DALYTRAN-GET-NEXT",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "363-366",
+     "statements": 4,
+     "paragraph": "1000-DALYTRAN-GET-NEXT",
+     "first_line": "DISPLAY 'ERROR READING DALYTRAN FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "375",
+     "statements": 1,
+     "paragraph": "1500-VALIDATE-TRAN",
+     "first_line": "CONTINUE",
+     "constructed_cases": [
+      "CBTRN02C/validation-rejects"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "385-386",
+     "statements": 2,
+     "paragraph": "1500-A-LOOKUP-XREF",
+     "first_line": "MOVE 100 TO WS-VALIDATION-FAIL-REASON",
+     "constructed_cases": [
+      "CBTRN02C/validation-rejects"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "397-398",
+     "statements": 2,
+     "paragraph": "1500-B-LOOKUP-ACCT",
+     "first_line": "MOVE 101 TO WS-VALIDATION-FAIL-REASON",
+     "constructed_cases": [
+      "CBTRN02C/validation-rejects"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "417-418",
+     "statements": 2,
+     "paragraph": "1500-B-LOOKUP-ACCT",
+     "first_line": "MOVE 103 TO WS-VALIDATION-FAIL-REASON",
+     "constructed_cases": [
+      "CBTRN02C/boundaries",
+      "CBTRN02C/validation-rejects"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "455",
+     "statements": 1,
+     "paragraph": "2500-WRITE-REJECT-REC",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "460-463",
+     "statements": 4,
+     "paragraph": "2500-WRITE-REJECT-REC",
+     "first_line": "DISPLAY 'ERROR WRITING TO REJECTS FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a WRITE to a sequential output file fails only when space or the device fails, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "484",
+     "statements": 1,
+     "paragraph": "2700-UPDATE-TCATBAL",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "489-492",
+     "statements": 4,
+     "paragraph": "2700-UPDATE-TCATBAL",
+     "first_line": "DISPLAY 'ERROR READING TRANSACTION BALANCE FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "515",
+     "statements": 1,
+     "paragraph": "2700-A-CREATE-TCATBAL-REC",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "520-523",
+     "statements": 4,
+     "paragraph": "2700-A-CREATE-TCATBAL-REC",
+     "first_line": "DISPLAY 'ERROR WRITING TRANSACTION BALANCE FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "WRITE of a category balance just looked up and found missing (INVALID KEY of the READ at CBTRN02C.cbl:474-479): the key cannot be there, so only a device or runtime error remains."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "533",
+     "statements": 1,
+     "paragraph": "2700-B-UPDATE-TCATBAL-REC",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "538-541",
+     "statements": 4,
+     "paragraph": "2700-B-UPDATE-TCATBAL-REC",
+     "first_line": "DISPLAY 'ERROR REWRITING TRANSACTION BALANCE FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "REWRITE of the category balance the program has just read with the same key: only a device or runtime error remains."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "556-557",
+     "statements": 2,
+     "paragraph": "2800-UPDATE-ACCOUNT-REC",
+     "first_line": "MOVE 109 TO WS-VALIDATION-FAIL-REASON",
+     "constructed_cases": [],
+     "statements_still_not_run": 2,
+     "reasons": [
+      "REWRITE INVALID KEY of the account the program has just read with the same key (CBTRN02C.cbl:395): the key exists, so INVALID KEY cannot be raised; only a device or runtime error remains."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "569",
+     "statements": 1,
+     "paragraph": "2900-WRITE-TRANSACTION-FILE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [
+      "CBTRN02C/duplicate-tran-id"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "574-577",
+     "statements": 4,
+     "paragraph": "2900-WRITE-TRANSACTION-FILE",
+     "first_line": "DISPLAY 'ERROR WRITING TO TRANSACTION FILE'",
+     "constructed_cases": [
+      "CBTRN02C/duplicate-tran-id"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "588",
+     "statements": 1,
+     "paragraph": "9000-DALYTRAN-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "593-596",
+     "statements": 4,
+     "paragraph": "9000-DALYTRAN-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING DALYTRAN FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "606",
+     "statements": 1,
+     "paragraph": "9100-TRANFILE-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "611-614",
+     "statements": 4,
+     "paragraph": "9100-TRANFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING TRANSACTION FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "625",
+     "statements": 1,
+     "paragraph": "9200-XREFFILE-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "630-633",
+     "statements": 4,
+     "paragraph": "9200-XREFFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING CROSS REF FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "643",
+     "statements": 1,
+     "paragraph": "9300-DALYREJS-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "648-651",
+     "statements": 4,
+     "paragraph": "9300-DALYREJS-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING DAILY REJECTS FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "661",
+     "statements": 1,
+     "paragraph": "9400-ACCTFILE-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "666-669",
+     "statements": 4,
+     "paragraph": "9400-ACCTFILE-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING ACCOUNT FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "680",
+     "statements": 1,
+     "paragraph": "9500-TCATBALF-CLOSE",
+     "first_line": "MOVE 12 TO APPL-RESULT",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "685-688",
+     "statements": 4,
+     "paragraph": "9500-TCATBALF-CLOSE",
+     "first_line": "DISPLAY 'ERROR CLOSING TRANSACTION BALANCE FILE'",
+     "constructed_cases": [],
+     "statements_still_not_run": 4,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "708-711",
+     "statements": 4,
+     "paragraph": "9999-ABEND-PROGRAM",
+     "first_line": "DISPLAY 'ABENDING PROGRAM'",
+     "constructed_cases": [
+      "CBTRN02C/duplicate-tran-id",
+      "CBTRN02C/no-acctfile",
+      "CBTRN02C/no-dalytran",
+      "CBTRN02C/no-tcatbalf",
+      "CBTRN02C/no-xreffile"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "715-727",
+     "statements": 10,
+     "paragraph": "9910-DISPLAY-IO-STATUS",
+     "first_line": "IF  IO-STATUS NOT NUMERIC",
+     "constructed_cases": [
+      "CBTRN02C/duplicate-tran-id",
+      "CBTRN02C/no-acctfile",
+      "CBTRN02C/no-dalytran",
+      "CBTRN02C/no-tcatbalf",
+      "CBTRN02C/no-xreffile"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): the branch of the status display for a status that is not numeric or begins with 9 (implementor-defined; on z/OS mostly VSAM return codes). The other branch is run by the missing-dataset cases (status 35, 22, 23). No input found here makes the reference runtime return such a status; not tried further."
+     ],
+     "unexplained_lines": []
+    }
+   ]
+  },
+  {
+   "program": "CBTRN03C",
+   "source": "app/cbl/CBTRN03C.cbl",
+   "statements": 315,
+   "not_run_by_legacy_data": 315,
+   "run_only_by_constructed_cases": 259,
+   "not_run_at_all": 56,
+   "gaps": [
+    {
+     "lines": "160-217",
+     "statements": 41,
+     "paragraph": "Default Error Handler",
+     "first_line": "DISPLAY 'START OF EXECUTION OF PROGRAM CBTRN03C'.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/no-cardxref",
+      "CBTRN03C/no-dateparm",
+      "CBTRN03C/no-trancatg",
+      "CBTRN03C/no-tranfile",
+      "CBTRN03C/no-trantype",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Limit of the measurement (decision R10): NEXT SENTENCE is in the compiler's list but never named by the trace. The constructed case CBTRN03C/date-outside-range reaches it: after two transactions in range the third, out of range, ends the reading loop (sysout.txt: two records, no totals, then END OF EXECUTION)."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "221-241",
+     "statements": 13,
+     "paragraph": "0550-DATEPARM-READ",
+     "first_line": "READ DATE-PARMS-FILE INTO WS-DATEPARM-RECORD",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "249-272",
+     "statements": 14,
+     "paragraph": "1000-TRANFILE-GET-NEXT",
+     "first_line": "READ TRANSACT-FILE INTO TRAN-RECORD.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "275-290",
+     "statements": 11,
+     "paragraph": "1100-WRITE-TRANSACTION-REPORT",
+     "first_line": "IF WS-FIRST-TIME = 'Y'",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "294-304",
+     "statements": 10,
+     "paragraph": "1110-WRITE-PAGE-TOTALS",
+     "first_line": "MOVE WS-PAGE-TOTAL TO REPT-PAGE-TOTAL",
+     "constructed_cases": [
+      "CBTRN03C/tranrept-chain"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "307-316",
+     "statements": 9,
+     "paragraph": "1120-WRITE-ACCOUNT-TOTALS",
+     "first_line": "MOVE WS-ACCOUNT-TOTAL   TO REPT-ACCOUNT-TOTAL",
+     "constructed_cases": [
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "319-322",
+     "statements": 4,
+     "paragraph": "1110-WRITE-GRAND-TOTALS",
+     "first_line": "MOVE WS-GRAND-TOTAL TO REPT-GRAND-TOTAL",
+     "constructed_cases": [
+      "CBTRN03C/tranrept-chain"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "325-341",
+     "statements": 13,
+     "paragraph": "1120-WRITE-HEADERS",
+     "first_line": "MOVE REPORT-NAME-HEADER TO FD-REPTFILE-REC",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "345-359",
+     "statements": 11,
+     "paragraph": "1111-WRITE-REPORT-REC",
+     "first_line": "WRITE FD-REPTFILE-REC",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): a WRITE to a sequential output file fails only when space or the device fails, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "362-374",
+     "statements": 13,
+     "paragraph": "1120-WRITE-DETAIL",
+     "first_line": "INITIALIZE TRANSACTION-DETAIL-REPORT",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "377-392",
+     "statements": 12,
+     "paragraph": "0000-TRANFILE-OPEN",
+     "first_line": "MOVE 8 TO APPL-RESULT.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/no-cardxref",
+      "CBTRN03C/no-dateparm",
+      "CBTRN03C/no-trancatg",
+      "CBTRN03C/no-tranfile",
+      "CBTRN03C/no-trantype",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "395-410",
+     "statements": 12,
+     "paragraph": "0100-REPTFILE-OPEN",
+     "first_line": "MOVE 8 TO APPL-RESULT.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/no-cardxref",
+      "CBTRN03C/no-dateparm",
+      "CBTRN03C/no-trancatg",
+      "CBTRN03C/no-trantype",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "413-428",
+     "statements": 12,
+     "paragraph": "0200-CARDXREF-OPEN",
+     "first_line": "MOVE 8 TO APPL-RESULT.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/no-cardxref",
+      "CBTRN03C/no-dateparm",
+      "CBTRN03C/no-trancatg",
+      "CBTRN03C/no-trantype",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "431-446",
+     "statements": 12,
+     "paragraph": "0300-TRANTYPE-OPEN",
+     "first_line": "MOVE 8 TO APPL-RESULT.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/no-dateparm",
+      "CBTRN03C/no-trancatg",
+      "CBTRN03C/no-trantype",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "449-464",
+     "statements": 12,
+     "paragraph": "0400-TRANCATG-OPEN",
+     "first_line": "MOVE 8 TO APPL-RESULT.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/no-dateparm",
+      "CBTRN03C/no-trancatg",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "467-482",
+     "statements": 12,
+     "paragraph": "0500-DATEPARM-OPEN",
+     "first_line": "MOVE 8 TO APPL-RESULT.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/no-dateparm",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "485-492",
+     "statements": 6,
+     "paragraph": "1500-A-LOOKUP-XREF",
+     "first_line": "READ XREF-FILE INTO CARD-XREF-RECORD",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "495-502",
+     "statements": 6,
+     "paragraph": "1500-B-LOOKUP-TRANTYPE",
+     "first_line": "READ TRANTYPE-FILE INTO TRAN-TYPE-RECORD",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "505-512",
+     "statements": 6,
+     "paragraph": "1500-C-LOOKUP-TRANCATG",
+     "first_line": "READ TRANCATG-FILE INTO TRAN-CAT-RECORD",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/tranrept-chain",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "515-530",
+     "statements": 12,
+     "paragraph": "9000-TRANFILE-CLOSE",
+     "first_line": "ADD 8 TO ZERO GIVING APPL-RESULT.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/tranrept-chain"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "533-548",
+     "statements": 12,
+     "paragraph": "9100-REPTFILE-CLOSE",
+     "first_line": "ADD 8 TO ZERO GIVING APPL-RESULT.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/tranrept-chain"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "552-567",
+     "statements": 12,
+     "paragraph": "9200-CARDXREF-CLOSE",
+     "first_line": "MOVE 8 TO APPL-RESULT.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/tranrept-chain"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "570-585",
+     "statements": 12,
+     "paragraph": "9300-TRANTYPE-CLOSE",
+     "first_line": "MOVE 8 TO APPL-RESULT.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/tranrept-chain"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "588-603",
+     "statements": 12,
+     "paragraph": "9400-TRANCATG-CLOSE",
+     "first_line": "MOVE 8 TO APPL-RESULT.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/tranrept-chain"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "606-621",
+     "statements": 12,
+     "paragraph": "9500-DATEPARM-CLOSE",
+     "first_line": "MOVE 8 TO APPL-RESULT.",
+     "constructed_cases": [
+      "CBTRN03C/date-outside-range",
+      "CBTRN03C/empty-dateparm",
+      "CBTRN03C/tranrept-chain"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+     ],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "627-630",
+     "statements": 4,
+     "paragraph": "9999-ABEND-PROGRAM",
+     "first_line": "DISPLAY 'ABENDING PROGRAM'",
+     "constructed_cases": [
+      "CBTRN03C/no-cardxref",
+      "CBTRN03C/no-dateparm",
+      "CBTRN03C/no-trancatg",
+      "CBTRN03C/no-tranfile",
+      "CBTRN03C/no-trantype",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 0,
+     "reasons": [],
+     "unexplained_lines": []
+    },
+    {
+     "lines": "634-646",
+     "statements": 10,
+     "paragraph": "9910-DISPLAY-IO-STATUS",
+     "first_line": "IF IO-STATUS NOT NUMERIC",
+     "constructed_cases": [
+      "CBTRN03C/no-cardxref",
+      "CBTRN03C/no-dateparm",
+      "CBTRN03C/no-trancatg",
+      "CBTRN03C/no-tranfile",
+      "CBTRN03C/no-trantype",
+      "CBTRN03C/unknown-card",
+      "CBTRN03C/unknown-category",
+      "CBTRN03C/unknown-type"
+     ],
+     "statements_still_not_run": 5,
+     "reasons": [
+      "Class reason (decision R9): the branch of the status display for a status that is not numeric or begins with 9 (implementor-defined; on z/OS mostly VSAM return codes). The other branch is run by the missing-dataset cases (status 35, 22, 23). No input found here makes the reference runtime return such a status; not tried further."
+     ],
+     "unexplained_lines": []
+    }
+   ]
+  },
+  {
+   "program": "COBSWAIT",
+   "source": "app/cbl/COBSWAIT.cbl",
+   "statements": 4,
+   "not_run_by_legacy_data": 1,
+   "run_only_by_constructed_cases": 0,
+   "not_run_at_all": 1,
+   "gaps": [
+    {
+     "lines": "40",
+     "statements": 1,
+     "paragraph": "",
+     "first_line": "STOP RUN.",
+     "constructed_cases": [],
+     "statements_still_not_run": 1,
+     "reasons": [
+      "Limit of the measurement (decision R10): the reference runtime's trace never names a STOP RUN (verb STOP is in the compiler's list of statements of every program and in no trace). That it runs is shown by the exit status of every case that ends normally, and by COBSWAIT/waitstep-wait, where it is the last statement."
+     ],
+     "unexplained_lines": []
+    }
+   ]
+  }
+ ],
+ "constructed_cases": [
+  {
+   "case": "CBACT01C/filler-not-spaces",
+   "program": "CBACT01C",
+   "origin": "constructed",
+   "purpose": "Records whose FILLER X(178) holds text: DISPLAY of the group shows it (same defect as issue #205)",
+   "targets": [
+    "app/cbl/CBACT01C.cbl:151"
+   ],
+   "inputs": [
+    "ACCTFILE = written for the case"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {
+    "ARRYFILE": 3,
+    "OUTFILE": 3,
+    "VBRCFILE": "177 bytes, as written by the runtime"
+   }
+  },
+  {
+   "case": "CBACT01C/no-acctfile",
+   "program": "CBACT01C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBACT01C/readacct-step05` without the dataset of ACCTFILE: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBACT01C.cbl: the OPEN error branch for ACCTFILE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [],
+   "passed": true,
+   "exit": 99,
+   "outputs": {}
+  },
+  {
+   "case": "CBACT02C/filler-not-spaces",
+   "program": "CBACT02C",
+   "origin": "constructed",
+   "purpose": "Records whose FILLER X(59) holds text: DISPLAY of the group shows it (same defect as issue #205)",
+   "targets": [
+    "app/cbl/CBACT02C.cbl:78"
+   ],
+   "inputs": [
+    "CARDFILE = written for the case"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBACT02C/no-cardfile",
+   "program": "CBACT02C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBACT02C/readcard-step05` without the dataset of CARDFILE: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBACT02C.cbl: the OPEN error branch for CARDFILE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [],
+   "passed": true,
+   "exit": 99,
+   "outputs": {}
+  },
+  {
+   "case": "CBACT03C/empty-file",
+   "program": "CBACT03C",
+   "origin": "constructed",
+   "purpose": "XREFFILE allocated and empty: OPEN 00, first READ 10, end of file at once",
+   "targets": [
+    "app/cbl/CBACT03C.cbl:74-81",
+    "app/cbl/CBACT03C.cbl:92-116"
+   ],
+   "inputs": [
+    "XREFFILE = written for the case"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBACT03C/filler-not-spaces",
+   "program": "CBACT03C",
+   "origin": "constructed",
+   "purpose": "Records whose FILLER X(14) holds text: DISPLAY of the group shows it",
+   "targets": [
+    "app/cbl/CBACT03C.cbl:74-81",
+    "app/cbl/CBACT03C.cbl:92-116"
+   ],
+   "inputs": [
+    "XREFFILE = written for the case"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBACT03C/no-xreffile",
+   "program": "CBACT03C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBACT03C/readxref-step05` without the dataset of XREFFILE: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBACT03C.cbl: the OPEN error branch for XREFFILE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [],
+   "passed": true,
+   "exit": 99,
+   "outputs": {}
+  },
+  {
+   "case": "CBACT03C/one-record-largest-values",
+   "program": "CBACT03C",
+   "origin": "constructed",
+   "purpose": "A file of one record whose XREF-CUST-ID and XREF-ACCT-ID hold the largest value of their picture",
+   "targets": [
+    "app/cbl/CBACT03C.cbl:74-81",
+    "app/cbl/CBACT03C.cbl:92-116"
+   ],
+   "inputs": [
+    "XREFFILE = written for the case"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBACT04C/account-without-xref",
+   "program": "CBACT04C",
+   "origin": "constructed",
+   "purpose": "An account of the category balances with no card in the cross-reference: INVALID KEY on the read by account id (alternate key), then the read error and the abend",
+   "targets": [
+    "app/cbl/CBACT04C.cbl:397"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DISCGRP = `app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS`",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "XREFFILE = written for the case"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "ACCTFILE": 50,
+    "TRANSACT": 0
+   }
+  },
+  {
+   "case": "CBACT04C/no-acctfile",
+   "program": "CBACT04C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBACT04C/intcalc-step15` without the dataset of ACCTFILE (account master): OPEN of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBACT04C.cbl:300-303",
+    "app/cbl/CBACT04C.cbl:629-632"
+   ],
+   "inputs": [
+    "DISCGRP = `app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS`",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {}
+  },
+  {
+   "case": "CBACT04C/no-discgrp",
+   "program": "CBACT04C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBACT04C/intcalc-step15` without the dataset of DISCGRP (disclosure group file): OPEN of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBACT04C.cbl:281-284",
+    "app/cbl/CBACT04C.cbl:629-632"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "ACCTFILE": 50
+   }
+  },
+  {
+   "case": "CBACT04C/no-tcatbalf",
+   "program": "CBACT04C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBACT04C/intcalc-step15` without the dataset of TCATBALF (category balance file): OPEN of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBACT04C.cbl:245-248",
+    "app/cbl/CBACT04C.cbl:629-632"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DISCGRP = `app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "ACCTFILE": 50
+   }
+  },
+  {
+   "case": "CBACT04C/no-xreffile",
+   "program": "CBACT04C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBACT04C/intcalc-step15` without the dataset of XREFFILE (cross-reference): OPEN of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBACT04C.cbl:263-266",
+    "app/cbl/CBACT04C.cbl:629-632"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DISCGRP = `app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS`",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "ACCTFILE": 50
+   }
+  },
+  {
+   "case": "CBACT04C/unknown-account",
+   "program": "CBACT04C",
+   "origin": "constructed",
+   "purpose": "A category balance for an account that is not in the account master: INVALID KEY on the account read, then the read error and the abend",
+   "targets": [
+    "app/cbl/CBACT04C.cbl:375"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DISCGRP = `app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS`",
+    "TCATBALF = written for the case",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "ACCTFILE": 50,
+    "TRANSACT": 2
+   }
+  },
+  {
+   "case": "CBCUS01C/empty-file",
+   "program": "CBCUS01C",
+   "origin": "constructed",
+   "purpose": "Adversarial review: A customer master with no record: OPEN succeeds, the first READ is end of file",
+   "targets": [
+    "app/cbl/CBCUS01C.cbl:74-105"
+   ],
+   "inputs": [
+    "CUSTFILE = written for the case"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBCUS01C/filler-not-spaces",
+   "program": "CBCUS01C",
+   "origin": "constructed",
+   "purpose": "Adversarial review: Two records whose FILLER X(168) is not spaces ('NOTE 123', then character zeros); DISPLAY CUSTOMER-RECORD shows the FILLER",
+   "targets": [
+    "app/cbl/CBCUS01C.cbl:78, 96; app/cpy/CVCUS01Y.cpy:23"
+   ],
+   "inputs": [
+    "CUSTFILE = written for the case"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBCUS01C/key-zero-and-leading-spaces",
+   "program": "CBCUS01C",
+   "origin": "constructed",
+   "purpose": "Adversarial review: A record with CUST-ID 000000000 before the 50 shipped ones, first name with leading spaces, middle name blank, FICO 000",
+   "targets": [
+    "app/cbl/CBCUS01C.cbl:78, 96"
+   ],
+   "inputs": [
+    "CUSTFILE = written for the case"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBCUS01C/no-custfile",
+   "program": "CBCUS01C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBCUS01C/readcust-step05` without the dataset of CUSTFILE: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBCUS01C.cbl: the OPEN error branch for CUSTFILE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [],
+   "passed": true,
+   "exit": 99,
+   "outputs": {}
+  },
+  {
+   "case": "CBCUS01C/one-record-largest-key",
+   "program": "CBCUS01C",
+   "origin": "constructed",
+   "purpose": "Adversarial review: One record with CUST-ID 999999999, SSN zero, FICO 999, country CAN, indicator N: field limits and values absent from the shipped data",
+   "targets": [
+    "app/cbl/CBCUS01C.cbl:78, 96"
+   ],
+   "inputs": [
+    "CUSTFILE = written for the case"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBTRN01C/no-acctfile",
+   "program": "CBTRN01C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBTRN01C/s6-contract` without the dataset of ACCTFILE: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN01C.cbl: the OPEN error branch for ACCTFILE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "CARDFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS`",
+    "CUSTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS`",
+    "DALYTRAN = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {}
+  },
+  {
+   "case": "CBTRN01C/no-cardfile",
+   "program": "CBTRN01C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBTRN01C/s6-contract` without the dataset of CARDFILE: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN01C.cbl: the OPEN error branch for CARDFILE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "CUSTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS`",
+    "DALYTRAN = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {}
+  },
+  {
+   "case": "CBTRN01C/no-custfile",
+   "program": "CBTRN01C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBTRN01C/s6-contract` without the dataset of CUSTFILE: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN01C.cbl: the OPEN error branch for CUSTFILE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "CARDFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS`",
+    "DALYTRAN = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {}
+  },
+  {
+   "case": "CBTRN01C/no-dalytran",
+   "program": "CBTRN01C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBTRN01C/s6-contract` without the dataset of DALYTRAN: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN01C.cbl: the OPEN error branch for DALYTRAN, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "CARDFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS`",
+    "CUSTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {}
+  },
+  {
+   "case": "CBTRN01C/no-tranfile",
+   "program": "CBTRN01C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBTRN01C/s6-contract` without the dataset of TRANFILE: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN01C.cbl: the OPEN error branch for TRANFILE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "CARDFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS`",
+    "CUSTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS`",
+    "DALYTRAN = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {}
+  },
+  {
+   "case": "CBTRN01C/no-xreffile",
+   "program": "CBTRN01C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBTRN01C/s6-contract` without the dataset of XREFFILE: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN01C.cbl: the OPEN error branch for XREFFILE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "CARDFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS`",
+    "CUSTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS`",
+    "DALYTRAN = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {}
+  },
+  {
+   "case": "CBTRN01C/unknown-card-and-account",
+   "program": "CBTRN01C",
+   "origin": "constructed",
+   "purpose": "A daily transaction whose card is not in the cross-reference and one whose account is missing, next to one found everywhere (launch contract of S6)",
+   "targets": [
+    "app/cbl/CBTRN01C.cbl:178-181",
+    "app/cbl/CBTRN01C.cbl:232-233",
+    "app/cbl/CBTRN01C.cbl:246-247"
+   ],
+   "inputs": [
+    "ACCTFILE = written for the case",
+    "CARDFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS`",
+    "CUSTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS`",
+    "DALYTRAN = written for the case",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBTRN02C/add-overflow",
+   "program": "CBTRN02C",
+   "origin": "constructed",
+   "purpose": "Adversarial review, invented: ADD without ON SIZE ERROR overflowing TRAN-CAT-BAL (999999999.00 + 504.77), ACCT-CURR-BAL (9999999999.00 + 504.77) and ACCT-CURR-CYC-CREDIT (9999999999.00 + 454.66)",
+   "targets": [
+    "app/cbl/CBTRN02C.cbl:527",
+    "app/cbl/CBTRN02C.cbl:546-548"
+   ],
+   "inputs": [
+    "ACCTFILE = written for the case",
+    "DALYTRAN = written for the case",
+    "TCATBALF = written for the case",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {
+    "ACCTFILE": 50,
+    "DALYREJS": 0,
+    "TCATBALF": 50,
+    "TRANFILE": 2
+   }
+  },
+  {
+   "case": "CBTRN02C/boundaries",
+   "program": "CBTRN02C",
+   "origin": "constructed",
+   "purpose": "Adversarial review, invented: transaction date equal to the expiration date, amount making WS-TEMP-BAL equal to the limit, and a transaction failing both 102 and 103",
+   "targets": [
+    "app/cbl/CBTRN02C.cbl:406-419"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DALYTRAN = written for the case",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 4,
+   "outputs": {
+    "ACCTFILE": 50,
+    "DALYREJS": 1,
+    "TCATBALF": 50,
+    "TRANFILE": 2
+   }
+  },
+  {
+   "case": "CBTRN02C/create-then-update",
+   "program": "CBTRN02C",
+   "origin": "constructed",
+   "purpose": "Adversarial review, invented: a category balance created by the first transaction and found by the second of the same key",
+   "targets": [
+    "app/cbl/CBTRN02C.cbl:503-542"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DALYTRAN = written for the case",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {
+    "ACCTFILE": 50,
+    "DALYREJS": 0,
+    "TCATBALF": 51,
+    "TRANFILE": 3
+   }
+  },
+  {
+   "case": "CBTRN02C/duplicate-tran-id",
+   "program": "CBTRN02C",
+   "origin": "constructed",
+   "purpose": "Two daily transactions with the same id: the WRITE of the transaction master fails on the second (duplicate key), error display and abend after the balances of that transaction were already updated",
+   "targets": [
+    "app/cbl/CBTRN02C.cbl:569",
+    "app/cbl/CBTRN02C.cbl:574-577"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DALYTRAN = written for the case",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "ACCTFILE": 50,
+    "DALYREJS": 0,
+    "TCATBALF": 50,
+    "TRANFILE": 1
+   }
+  },
+  {
+   "case": "CBTRN02C/empty-dalytran",
+   "program": "CBTRN02C",
+   "origin": "constructed",
+   "purpose": "Adversarial review, invented: an empty daily transaction file",
+   "targets": [
+    "app/cbl/CBTRN02C.cbl:193-234"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DALYTRAN = written for the case",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {
+    "ACCTFILE": 50,
+    "DALYREJS": 0,
+    "TCATBALF": 50,
+    "TRANFILE": 0
+   }
+  },
+  {
+   "case": "CBTRN02C/no-acctfile",
+   "program": "CBTRN02C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBTRN02C/posttran-step15` without the dataset of ACCTFILE: OPEN I-O of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN02C.cbl: the OPEN error branch for ACCTFILE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "DALYTRAN = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS`",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "DALYREJS": 0,
+    "TCATBALF": 50,
+    "TRANFILE": 0
+   }
+  },
+  {
+   "case": "CBTRN02C/no-dalytran",
+   "program": "CBTRN02C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBTRN02C/posttran-step15` without the dataset of DALYTRAN: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN02C.cbl: the OPEN error branch for DALYTRAN, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "ACCTFILE": 50,
+    "TCATBALF": 50,
+    "TRANFILE": 1
+   }
+  },
+  {
+   "case": "CBTRN02C/no-tcatbalf",
+   "program": "CBTRN02C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBTRN02C/posttran-step15` without the dataset of TCATBALF: OPEN I-O of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN02C.cbl: the OPEN error branch for TCATBALF, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DALYTRAN = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "ACCTFILE": 50,
+    "DALYREJS": 0,
+    "TRANFILE": 0
+   }
+  },
+  {
+   "case": "CBTRN02C/no-xreffile",
+   "program": "CBTRN02C",
+   "origin": "constructed",
+   "purpose": "The legacy-data case `CBTRN02C/posttran-step15` without the dataset of XREFFILE: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN02C.cbl: the OPEN error branch for XREFFILE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DALYTRAN = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS`",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "ACCTFILE": 50,
+    "TCATBALF": 50,
+    "TRANFILE": 0
+   }
+  },
+  {
+   "case": "CBTRN02C/temp-bal-overflow",
+   "program": "CBTRN02C",
+   "origin": "constructed",
+   "purpose": "Adversarial review, invented: WS-TEMP-BAL S9(09)V99 receives credit - debit + amount of ten integer digits (account 7 cycle credit +1000000000.00)",
+   "targets": [
+    "app/cbl/CBTRN02C.cbl:403-410"
+   ],
+   "inputs": [
+    "ACCTFILE = written for the case",
+    "DALYTRAN = written for the case",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {
+    "ACCTFILE": 50,
+    "DALYREJS": 0,
+    "TCATBALF": 50,
+    "TRANFILE": 2
+   }
+  },
+  {
+   "case": "CBTRN02C/validation-rejects",
+   "program": "CBTRN02C",
+   "origin": "constructed",
+   "purpose": "Daily transactions rejected for the three reasons the shipped data never gives (100 unknown card, 101 account not found, 103 received after expiration), next to one that posts",
+   "targets": [
+    "app/cbl/CBTRN02C.cbl:375",
+    "app/cbl/CBTRN02C.cbl:385-386",
+    "app/cbl/CBTRN02C.cbl:397-398",
+    "app/cbl/CBTRN02C.cbl:417-418"
+   ],
+   "inputs": [
+    "ACCTFILE = written for the case",
+    "DALYTRAN = written for the case",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 4,
+   "outputs": {
+    "ACCTFILE": 49,
+    "DALYREJS": 3,
+    "TCATBALF": 50,
+    "TRANFILE": 1
+   }
+  },
+  {
+   "case": "CBTRN02C/xref-customer-differs",
+   "program": "CBTRN02C",
+   "origin": "constructed",
+   "purpose": "The daily transactions of the legacy with a cross-reference whose customer id differs from the account id in every record: the account posted is the one of XREF-ACCT-ID",
+   "targets": [
+    "app/cbl/CBTRN02C.cbl:380-399"
+   ],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DALYTRAN = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS`",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = written for the case"
+   ],
+   "passed": true,
+   "exit": 4,
+   "outputs": {
+    "ACCTFILE": 50,
+    "DALYREJS": 38,
+    "TCATBALF": 100,
+    "TRANFILE": 262
+   }
+  },
+  {
+   "case": "CBTRN03C/date-outside-range",
+   "program": "CBTRN03C",
+   "origin": "constructed",
+   "purpose": "A transaction outside the report dates after two inside: NEXT SENTENCE leaves the reading loop",
+   "targets": [
+    "app/cbl/CBTRN03C.cbl:177"
+   ],
+   "inputs": [
+    "CARDXREF = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`",
+    "DATEPARM = written for the case",
+    "TRANCATG = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS`",
+    "TRANFILE = written for the case",
+    "TRANTYPE = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {
+    "TRANREPT": 6
+   }
+  },
+  {
+   "case": "CBTRN03C/empty-dateparm",
+   "program": "CBTRN03C",
+   "origin": "constructed",
+   "purpose": "DATEPARM allocated but empty: the first read ends the file, no transaction is read, headers and totals are not written",
+   "targets": [
+    "app/cbl/CBTRN03C.cbl:228",
+    "app/cbl/CBTRN03C.cbl:235-236"
+   ],
+   "inputs": [
+    "CARDXREF = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`",
+    "DATEPARM = empty",
+    "TRANCATG = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS`",
+    "TRANFILE = written for the case",
+    "TRANTYPE = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {
+    "TRANREPT": 0
+   }
+  },
+  {
+   "case": "CBTRN03C/no-cardxref",
+   "program": "CBTRN03C",
+   "origin": "constructed",
+   "purpose": "The inputs of `CBTRN03C/tranrept-chain` without the dataset of CARDXREF: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN03C.cbl: the OPEN error branch for CARDXREF, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "DATEPARM = written for the case",
+    "TRANCATG = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS`",
+    "TRANFILE = written for the case",
+    "TRANTYPE = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "TRANREPT": 0
+   }
+  },
+  {
+   "case": "CBTRN03C/no-dateparm",
+   "program": "CBTRN03C",
+   "origin": "constructed",
+   "purpose": "The inputs of `CBTRN03C/tranrept-chain` without the dataset of DATEPARM: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN03C.cbl: the OPEN error branch for DATEPARM, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "CARDXREF = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`",
+    "TRANCATG = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS`",
+    "TRANFILE = written for the case",
+    "TRANTYPE = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "TRANREPT": 0
+   }
+  },
+  {
+   "case": "CBTRN03C/no-trancatg",
+   "program": "CBTRN03C",
+   "origin": "constructed",
+   "purpose": "The inputs of `CBTRN03C/tranrept-chain` without the dataset of TRANCATG: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN03C.cbl: the OPEN error branch for TRANCATG, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "CARDXREF = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`",
+    "DATEPARM = written for the case",
+    "TRANFILE = written for the case",
+    "TRANTYPE = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "TRANREPT": 0
+   }
+  },
+  {
+   "case": "CBTRN03C/no-tranfile",
+   "program": "CBTRN03C",
+   "origin": "constructed",
+   "purpose": "The inputs of `CBTRN03C/tranrept-chain` without the dataset of TRANFILE: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN03C.cbl: the OPEN error branch for TRANFILE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "CARDXREF = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`",
+    "DATEPARM = written for the case",
+    "TRANCATG = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS`",
+    "TRANTYPE = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {}
+  },
+  {
+   "case": "CBTRN03C/no-trantype",
+   "program": "CBTRN03C",
+   "origin": "constructed",
+   "purpose": "The inputs of `CBTRN03C/tranrept-chain` without the dataset of TRANTYPE: OPEN INPUT of a file that does not exist, error display and abend",
+   "targets": [
+    "app/cbl/CBTRN03C.cbl: the OPEN error branch for TRANTYPE, the I/O status display and the abend paragraph"
+   ],
+   "inputs": [
+    "CARDXREF = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`",
+    "DATEPARM = written for the case",
+    "TRANCATG = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS`",
+    "TRANFILE = written for the case"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "TRANREPT": 0
+   }
+  },
+  {
+   "case": "CBTRN03C/tranrept-chain",
+   "program": "CBTRN03C",
+   "origin": "constructed",
+   "purpose": "Job TRANREPT step STEP10R on the transactions posted by CBTRN02C/posttran-step15, filtered and sorted by script as the job's SORT step does, with the job's report dates",
+   "targets": [
+    "app/cbl/CBTRN03C.cbl: the whole program (no sample exists for its daily transaction file or for DATEPARM)"
+   ],
+   "inputs": [
+    "CARDXREF = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`",
+    "DATEPARM = written for the case",
+    "TRANCATG = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS`",
+    "TRANFILE = written for the case",
+    "TRANTYPE = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {
+    "TRANREPT": 451
+   }
+  },
+  {
+   "case": "CBTRN03C/unknown-card",
+   "program": "CBTRN03C",
+   "origin": "constructed",
+   "purpose": "A transaction whose card is not in the cross-reference: error display and abend",
+   "targets": [
+    "app/cbl/CBTRN03C.cbl:487-490"
+   ],
+   "inputs": [
+    "CARDXREF = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`",
+    "DATEPARM = written for the case",
+    "TRANCATG = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS`",
+    "TRANFILE = written for the case",
+    "TRANTYPE = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "TRANREPT": 7
+   }
+  },
+  {
+   "case": "CBTRN03C/unknown-category",
+   "program": "CBTRN03C",
+   "origin": "constructed",
+   "purpose": "A transaction whose type and category are not in the category file: error display and abend",
+   "targets": [
+    "app/cbl/CBTRN03C.cbl:507-510"
+   ],
+   "inputs": [
+    "CARDXREF = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`",
+    "DATEPARM = written for the case",
+    "TRANCATG = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS`",
+    "TRANFILE = written for the case",
+    "TRANTYPE = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "TRANREPT": 5
+   }
+  },
+  {
+   "case": "CBTRN03C/unknown-type",
+   "program": "CBTRN03C",
+   "origin": "constructed",
+   "purpose": "A transaction whose type is not in the type file: error display and abend",
+   "targets": [
+    "app/cbl/CBTRN03C.cbl:497-500"
+   ],
+   "inputs": [
+    "CARDXREF = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`",
+    "DATEPARM = written for the case",
+    "TRANCATG = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS`",
+    "TRANFILE = written for the case",
+    "TRANTYPE = `app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS`"
+   ],
+   "passed": true,
+   "exit": 99,
+   "outputs": {
+    "TRANREPT": 5
+   }
+  },
+  {
+   "case": "COBSWAIT/large-delay",
+   "program": "COBSWAIT",
+   "origin": "constructed",
+   "purpose": "A delay of 123456 centiseconds: more than four digits, the recorded case has 3600 (high-order digits are all zero)",
+   "targets": [],
+   "inputs": [],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "COBSWAIT/largest-delay",
+   "program": "COBSWAIT",
+   "origin": "constructed",
+   "purpose": "The largest value PARM-VALUE can carry into MVSWAIT-TIME PIC 9(8) COMP: 99999999",
+   "targets": [],
+   "inputs": [],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "COBSWAIT/two-cards",
+   "program": "COBSWAIT",
+   "origin": "constructed",
+   "purpose": "Two SYSIN records: ACCEPT reads only the first one (00000100); the second is never read",
+   "targets": [],
+   "inputs": [],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "COBSWAIT/zero-delay",
+   "program": "COBSWAIT",
+   "origin": "constructed",
+   "purpose": "A delay of zero: MVSWAIT is still called (COBSWAIT.cbl:37-38 have no condition)",
+   "targets": [],
+   "inputs": [],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  }
+ ],
+ "no_reference_by_execution": [
+  {
+   "program": "CBEXPORT",
+   "source": "app/cbl/CBEXPORT.cbl",
+   "reason": "Does not compile with the reference compiler: RECORD KEY IS EXPORT-SEQUENCE-NUM (CBEXPORT.cbl:68) names a field of working storage (CVEXPORT), not of the file's record, which is PIC X(500) (:89-92); cobc: \"'EXPORT-SEQUENCE-NUM' is not defined\". The standard wants the key inside the file's record; whether Enterprise COBOL accepts it is not verified. Sources are not edited (decision R4)."
+  },
+  {
+   "program": "CBIMPORT",
+   "source": "app/cbl/CBIMPORT.cbl",
+   "reason": "Does not compile with the reference compiler, for the same reason as CBEXPORT: RECORD KEY IS EXPORT-SEQUENCE-NUM (CBIMPORT.cbl:40) is not a field of the file's record; cobc: \"'EXPORT-SEQUENCE-NUM' is not defined\". Sources are not edited (decision R4)."
+  },
+  {
+   "program": "CBPAUP0C",
+   "source": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+   "reason": "cannot be run off the mainframe: EXEC DLI"
+  },
+  {
+   "program": "CBSTM03A",
+   "source": "app/cbl/CBSTM03A.CBL",
+   "reason": "Cannot run off the mainframe: it walks z/OS control blocks from absolute address 0 (PSA, then TCB and TIOT: CBSTM03A.CBL:266-268), memory that does not exist in the reference container, and no stub can stand in for it (S9). It does not compile either: its copybook CUSTREC is indented with tabs that push the pictures past column 72 (D1; cobc: 'unbalanced parentheses' at CUSTREC.cpy:6). Decision R4."
+  },
+  {
+   "program": "CBSTM03B",
+   "source": "app/cbl/CBSTM03B.CBL",
+   "reason": "Subprogram called only by CBSTM03A (CBSTM03A.CBL), which has no reference; the runner runs a program as the main one, and CBSTM03B receives its request through PROCEDURE DIVISION USING. Decision R4."
+  },
+  {
+   "program": "COBTUPDT",
+   "source": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+   "reason": "cannot be run off the mainframe: EXEC SQL"
+  },
+  {
+   "program": "CSUTLDTC",
+   "source": "app/cbl/CSUTLDTC.cbl",
+   "reason": "Subprogram called only by online programs (CORPT00C, COTRN02C, and COACTUPC through CSUTLDPY), which this step does not run; its result is entirely the answer of the Language Environment service CEEDAYS (CSUTLDTC.cbl:116), so a run with a stub written here would record the stub. Its behaviour is to be tested with its callers, labelled not verified by execution. Decision R4."
+  },
+  {
+   "program": "DBUNLDGS",
+   "source": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+   "reason": "cannot be run off the mainframe: call to a database or queue interface"
+  },
+  {
+   "program": "PAUDBLOD",
+   "source": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+   "reason": "cannot be run off the mainframe: call to a database or queue interface"
+  },
+  {
+   "program": "PAUDBUNL",
+   "source": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+   "reason": "cannot be run off the mainframe: call to a database or queue interface"
+  }
+ ],
+ "unexplained": 0
+}

@@ -1,0 +1,31 @@
+{
+ "case": "CBACT03C/readxref-step05",
+ "program": "CBACT03C",
+ "origin": "legacy-data",
+ "parm": null,
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "XREFFILE": {
+   "sha256": "b07ab2e5fa2500501c1dcaffe478ee74c4562a290174020a093dfa6f0e6325d3",
+   "bytes": 2500,
+   "records": 50,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "2abe3f2da28f77aa229835c7e3c035daffb144d08ae4997ce5f7262ff034ee3e",
+ "sysout_lines": 102,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBACT03C.cbl": "ee1019bc3ef7bc4e0f807b6e9b7167c9386ee7c2f647c63dfddc6fc464487855"
+ },
+ "compile_warnings": 0
+}

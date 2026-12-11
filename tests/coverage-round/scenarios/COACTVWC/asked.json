@@ -1,0 +1,10 @@
+{
+ "program": "COACTVWC",
+ "tool": "codex exec",
+ "sandbox": "read-only",
+ "model": [
+  "gpt-6.1-sol"
+ ],
+ "tokens": 78899,
+ "seconds": 133
+}

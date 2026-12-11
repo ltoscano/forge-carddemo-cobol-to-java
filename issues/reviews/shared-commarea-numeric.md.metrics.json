@@ -1,0 +1,80 @@
+{
+ "step": "review-unit-98",
+ "output": "issues/reviews/shared-commarea-numeric.md",
+ "duration": {
+  "started_at": "2026-12-01T11:11:24+00:00",
+  "finished_at": "2026-12-01T11:13:18+00:00",
+  "seconds": 115.0
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-12-01T11:11:28+00:00",
+   "seconds": 19.0
+  },
+  {
+   "phase": "2/5 reading",
+   "started_at": "2026-12-01T11:11:47+00:00",
+   "seconds": 36.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-01T11:12:23+00:00",
+   "seconds": 51.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-01T11:13:14+00:00",
+   "seconds": 5.0
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 28,
+    "input": 58,
+    "output": 11675,
+    "cache_read": 2315728,
+    "cache_write_5m": 213271,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 28,
+     "input": 58,
+     "output": 11675,
+     "cache_read": 2315728,
+     "cache_write_5m": 213271,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.7632,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.7632,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-af1da161d22e93027.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T11:11:18+00:00",
+  "last_at": "2026-12-01T11:28:06+00:00",
+  "seconds": 1007.4
+ }
+}

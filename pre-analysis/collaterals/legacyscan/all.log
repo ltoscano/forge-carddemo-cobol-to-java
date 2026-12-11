@@ -1,0 +1,14 @@
+scan: ok -> <repo>/pre-analysis/collaterals/legacyscan/all
+chosen: cards
+accounts                 ['CBACT01C', 'CBACT04C', 'CBCUS01C', 'CBSTM03A', 'CBSTM03B', 'COACTUPC', 'COACTVWC']  M=21
+branch-migration         ['CBEXPORT', 'CBIMPORT']  M=7
+cards                    ['CBACT02C', 'COCRDLIC', 'COCRDSLC', 'COCRDUPC']  M=6
+messaging                ['COACCT01', 'CODATE01']  M=3
+transactions             ['CBACT03C', 'CBTRN02C', 'CBTRN03C', 'COBIL00C', 'CORPT00C', 'COTRN00C', 'COTRN01C', 'COTRN02C']  M=26
+users-security           ['COSGN00C', 'COUSR00C', 'COUSR01C', 'COUSR02C', 'COUSR03C']  M=10
+kernel                   ['COBSWAIT', 'CSUTLDTC']  M=4
+navigation               ['COADM01C', 'COMEN01C']  M=34
+statements-consumers     ['CBTRN01C']  M=6
+partition: ok -> <repo>/pre-analysis/collaterals/legacyscan/all
+nondeterminism: 253 occurrences
+test-groups: components [['accounts', 'branch-migration', 'cards', 'messaging', 'statements-consumers', 'transactions', 'users-security']]

@@ -1,0 +1,299 @@
+{
+ "program": "COPAUS1C",
+ "scenarios": [
+  {
+   "id": "pf5-remove-confirmed-fraud",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000123",
+     "CDEMO-CPVD-PAU-SELECTED": {
+      "hex": "07766C000123456C"
+     }
+    },
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "ACCNTID": "00000000001"
+      },
+      "fields": {},
+      "absent": false
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "ACCNTID": "00000000001",
+       "PAUT9CTS": {
+        "hex": "07766C000123456C"
+       }
+      },
+      "fields": {
+       "PA-AUTHORIZATION-KEY": {
+        "hex": "07766C000123456C"
+       },
+       "PA-AUTH-ORIG-DATE": "220609",
+       "PA-AUTH-ORIG-TIME": "123456",
+       "PA-CARD-NUM": "4111111111111111",
+       "PA-AUTH-RESP-CODE": "05",
+       "PA-AUTH-RESP-REASON": "4400",
+       "PA-AUTH-FRAUD": "F",
+       "PA-FRAUD-RPT-DATE": "20220601"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "command": "CICS LINK COPAUS2C",
+      "EIBRESP": "NORMAL",
+      "commarea": {
+       "WS-FRD-UPDATE-STATUS": "S",
+       "WS-FRAUD-AUTH-RECORD": {
+        "PA-AUTHORIZATION-KEY": {
+         "hex": "07766C000123456C"
+        },
+        "PA-AUTH-ORIG-DATE": "220609",
+        "PA-AUTH-ORIG-TIME": "123456",
+        "PA-CARD-NUM": "4111111111111111",
+        "PA-AUTH-RESP-CODE": "05",
+        "PA-AUTH-RESP-REASON": "4400",
+        "PA-AUTH-FRAUD": "R",
+        "PA-FRAUD-RPT-DATE": "20220610"
+       }
+      }
+     },
+     {
+      "command": "REPL PAUTDTL1",
+      "DIBSTAT": "  "
+     },
+     {
+      "command": "CICS SYNCPOINT"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "COPAU1A",
+    "fields": {}
+   }
+  },
+  {
+   "id": "pf5-report-fraud-commits-returned-record",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000123",
+     "CDEMO-CPVD-PAU-SELECTED": {
+      "hex": "07766C000123456C"
+     }
+    },
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "ACCNTID": "00000000001"
+      },
+      "fields": {
+       "PA-CUST-ID": "999999999"
+      },
+      "absent": false
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "ACCNTID": "00000000001",
+       "PAUT9CTS": {
+        "hex": "07766C000123456C"
+       }
+      },
+      "fields": {
+       "PA-AUTHORIZATION-KEY": {
+        "hex": "07766C000123456C"
+       },
+       "PA-AUTH-ORIG-DATE": "220609",
+       "PA-AUTH-ORIG-TIME": "123456",
+       "PA-CARD-NUM": "4111111111111111",
+       "PA-AUTH-RESP-CODE": "05",
+       "PA-AUTH-RESP-REASON": "4300",
+       "PA-FRAUD-RPT-DATE": "20220101"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "command": "CICS LINK COPAUS2C",
+      "EIBRESP": "NORMAL",
+      "commarea": {
+       "WS-FRD-UPDATE-STATUS": "S",
+       "WS-FRAUD-AUTH-RECORD": {
+        "PA-AUTHORIZATION-KEY": {
+         "hex": "07766C000123456C"
+        },
+        "PA-AUTH-ORIG-DATE": "220609",
+        "PA-AUTH-ORIG-TIME": "123456",
+        "PA-CARD-NUM": "4111111111111111",
+        "PA-AUTH-RESP-CODE": "05",
+        "PA-AUTH-RESP-REASON": "4300",
+        "PA-APPROVED-AMT": "+0000000042.75",
+        "PA-MERCHANT-NAME": "ABCDEFGHIJKLMNOPQRSTUV",
+        "PA-AUTH-FRAUD": "F",
+        "PA-FRAUD-RPT-DATE": "20220610",
+        "FILLER": "ABCDEFGHIJKLMNOPQ"
+       }
+      }
+     },
+     {
+      "command": "REPL PAUTDTL1",
+      "DIBSTAT": "  "
+     },
+     {
+      "command": "CICS SYNCPOINT"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "COPAU1A",
+    "fields": {}
+   }
+  },
+  {
+   "id": "pf5-rereports-removed-fraud-and-accepts-fw",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000123",
+     "CDEMO-CPVD-PAU-SELECTED": {
+      "hex": "07766C000123456C"
+     }
+    },
+    "responses": [
+     {
+      "command": "SCHD",
+      "DIBSTAT": "FW"
+     },
+     {
+      "command": "GU PAUTSUM0",
+      "DIBSTAT": "FW"
+     },
+     {
+      "command": "GNP PAUTDTL1 WHERE PAUT9CTS",
+      "DIBSTAT": "FW",
+      "fields": {
+       "PA-AUTHORIZATION-KEY": {
+        "hex": "07766C000123456C"
+       },
+       "PA-AUTH-ORIG-DATE": "220609",
+       "PA-AUTH-ORIG-TIME": "123456",
+       "PA-CARD-NUM": "4111111111111111",
+       "PA-AUTH-RESP-CODE": "05",
+       "PA-AUTH-RESP-REASON": "5100",
+       "PA-AUTH-FRAUD": "R",
+       "PA-FRAUD-RPT-DATE": "20220601"
+      }
+     },
+     {
+      "command": "CICS LINK COPAUS2C",
+      "EIBRESP": "NORMAL",
+      "commarea": {
+       "WS-FRD-UPDATE-STATUS": "S",
+       "WS-FRAUD-AUTH-RECORD": {
+        "PA-AUTHORIZATION-KEY": {
+         "hex": "07766C000123456C"
+        },
+        "PA-AUTH-ORIG-DATE": "220609",
+        "PA-AUTH-ORIG-TIME": "123456",
+        "PA-CARD-NUM": "4111111111111111",
+        "PA-AUTH-RESP-CODE": "05",
+        "PA-AUTH-RESP-REASON": "5100",
+        "PA-AUTH-FRAUD": "F",
+        "PA-FRAUD-RPT-DATE": "20220610"
+       }
+      }
+     },
+     {
+      "command": "REPL PAUTDTL1",
+      "DIBSTAT": "FW"
+     },
+     {
+      "command": "CICS SYNCPOINT"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "COPAU1A",
+    "fields": {}
+   }
+  },
+  {
+   "id": "enter-declined-negative-amount-confirmed-fraud",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CPVD-PAU-SELECTED": {
+      "hex": "07766C000123456C"
+     }
+    },
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "ACCNTID": "00000000001"
+      },
+      "fields": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "ACCNTID": "00000000001",
+       "PAUT9CTS": {
+        "hex": "07766C000123456C"
+       }
+      },
+      "fields": {
+       "PA-AUTHORIZATION-KEY": {
+        "hex": "07766C000123456C"
+       },
+       "PA-AUTH-ORIG-DATE": "220609",
+       "PA-AUTH-ORIG-TIME": "123456",
+       "PA-CARD-NUM": "4111111111111111",
+       "PA-AUTH-RESP-CODE": "05",
+       "PA-AUTH-RESP-REASON": "3100",
+       "PA-APPROVED-AMT": "-0000000123.45",
+       "PA-AUTH-FRAUD": "F",
+       "PA-FRAUD-RPT-DATE": "20220601"
+      },
+      "absent": false
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COPAU1A",
+    "fields": {
+     "CARDNUM": "9999999999999999"
+    }
+   }
+  }
+ ]
+}

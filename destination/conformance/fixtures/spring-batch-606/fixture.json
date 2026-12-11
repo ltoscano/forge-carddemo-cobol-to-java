@@ -1,0 +1,6 @@
+{
+ "rule": "spring-batch",
+ "what": "module batch pins spring-batch-core 6.0.6",
+ "command": "./conformance/check.sh spring-batch",
+ "expect_in_output": "conformance: FAIL spring-batch"
+}

@@ -1,0 +1,4 @@
+{"program": "CBACT02C", "origin": "legacy-data",
+ "purpose": "Job READCARD step STEP05 on the shipped card master",
+ "inputs": {"CARDFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS"}},
+ "stubs": ["stubs/CEE3ABD.cbl"], "expect_exit": 0}

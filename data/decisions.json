@@ -1,0 +1,97 @@
+{
+ "stores": {
+  "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS": {
+   "layout": "CBACT01C:ARR-ARRAY-REC",
+   "reason": "D2. CBACT01C writes its FD record directly (legacy/app/cbl/CBACT01C.cbl:72-78, WRITE at :264); it holds COMP-3 fields, so the program record is the layout, not text."
+  },
+  "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP": {
+   "layout": "CBACT01C:OUT-ACCT-REC",
+   "reason": "D2. CBACT01C writes its FD record directly (legacy/app/cbl/CBACT01C.cbl:57-69, WRITE at :243); OUT-ACCT-CURR-CYC-DEBIT is COMP-3."
+  },
+  "AWS.M2.CARDDEMO.ACCTDATA.VBPS": {
+   "layout": "text",
+   "reason": "D2. Variable-length file (RECORDING MODE V, 10 to 80 bytes, legacy/app/cbl/CBACT01C.cbl:80-85) with two records told apart by length only: VBRC-REC1 12 bytes and VBRC-REC2 39 bytes (:296-309, :123-130). Both are DISPLAY only (zoned overpunch is a character), so the bytes are characters; 80 is the maximum length, not a fixed one."
+  },
+  "AWS.M2.CARDDEMO.STATEMNT.PS": {
+   "layout": "text",
+   "reason": "D3. Statement print lines, FD record PIC X(80) (legacy/app/cbl/CBSTM03A.CBL:44-45)."
+  },
+  "AWS.M2.CARDDEMO.STATEMNT.HTML": {
+   "layout": "text",
+   "reason": "D3. HTML lines, FD record PIC X(100) (legacy/app/cbl/CBSTM03A.CBL:46-47, lines from HTML-LINES :148)."
+  },
+  "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS": {
+   "layout": "COSTM01:TRNX-RECORD",
+   "reason": "D4. The record read through CBSTM03B (FD X(32)+X(318), legacy/app/cbl/CBSTM03B.CBL:59-63) is moved into TRNX-RECORD (legacy/app/cbl/CBSTM03A.CBL:756, :839); 350 bytes, key = TRNX-CARD-NUM + TRNX-ID, as the sort that builds the file puts them (legacy/app/jcl/CREASTMT.JCL SORT FIELDS=(263,16,CH,A,1,16,CH,A))."
+  },
+  "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO": {
+   "layout": "CIPAUSMY:CIPAUSMY",
+   "reason": "D5. PAUDBUNL moves the root segment PENDING-AUTH-SUMMARY into the record it writes (legacy/app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:227-233) and PAUDBLOD moves it back (PAUDBLOD.CBL:229)."
+  },
+  "AWS.M2.CARDDEMO.ACCTDATA.IMPORT": {
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "reason": "D6. The FD of ACCOUNT-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:86-89)."
+  },
+  "AWS.M2.CARDDEMO.CARDXREF.IMPORT": {
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "reason": "D6. The FD of XREF-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:91-94)."
+  },
+  "AWS.M2.CARDDEMO.CUSTDATA.IMPORT": {
+   "layout": "CVCUS01Y:CUSTOMER-RECORD",
+   "reason": "D6. The FD of CUSTOMER-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:81-84); CVEXPORT is the input record, not this file's."
+  },
+  "AWS.M2.CARDDEMO.TRANSACT.IMPORT": {
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "reason": "D6. The FD of TRANSACTION-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:96-99)."
+  },
+  "CARDOUT": {
+   "layout": "CVACT02Y:CARD-RECORD",
+   "reason": "D6. The FD of CARD-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:101-104)."
+  },
+  "AWS.M2.CARDDEMO.IMPORT.ERRORS": {
+   "layout": "text",
+   "reason": "D6. Written FROM WS-ERROR-RECORD, DISPLAY fields only (legacy/app/cbl/CBIMPORT.cbl:152-159, :439)."
+  },
+  "AWS.M2.CARDDEMO.EXPORT.DATA": {
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS",
+   "key": {
+    "offset": 27,
+    "length": 4
+   },
+   "discriminator": {
+    "field": "EXPORT-REC-TYPE",
+    "values": {
+     "C": "EXPORT-CUSTOMER-DATA",
+     "A": "EXPORT-ACCOUNT-DATA",
+     "X": "EXPORT-CARD-XREF-DATA",
+     "T": "EXPORT-TRANSACTION-DATA",
+     "D": "EXPORT-CARD-DATA"
+    }
+   },
+   "columns": {
+    "EXPORT-RECORD-DATA": "bytea"
+   },
+   "reason": "D7. Discriminator: the EVALUATE of CBIMPORT (legacy/app/cbl/CBIMPORT.cbl:272-285). Sample: the 500 records of 500 bytes in the tree, not named by any load job. Key: the RECORD KEY the programs declare, EXPORT-SEQUENCE-NUM at offset 27 (CBIMPORT.cbl:40; CVEXPORT.cpy), not KEYS(4 28) of the cluster (legacy/app/jcl/CBEXPORT.jcl:32), which starts one byte later and splits two fields. EXPORT-RECORD-DATA holds binary and packed fields in four of its five readings, so its column keeps the bytes."
+  },
+  "INPFILE": {
+   "layout": "text",
+   "reason": "D8. Update cards of COBTUPDT, PIC X fields only (legacy/app/app-transaction-type-db2/cbl/COBTUPDT.cbl:39-46; card format in jcl/MNTTRDB2.jcl:8-16)."
+  },
+  "AWS.M2.CARDDEMO.DALYREJS(+1)": {
+   "layout": "text",
+   "reason": "D9. Written FROM REJECT-RECORD: the daily transaction (X(350), CVTRA06Y is DISPLAY only) and a trailer 9(04)+X(76) (legacy/app/cbl/CBTRN02C.cbl:176-182, :451)."
+  },
+  "AWS.M2.CARDDEMO.DATEPARM": {
+   "layout": "text",
+   "reason": "D10. Parameter card PIC X(80) read INTO two dates (legacy/app/cbl/CBTRN03C.cbl:88, :122-125, :221)."
+  },
+  "AWS.M2.CARDDEMO.TRANREPT(+1)": {
+   "layout": "text",
+   "reason": "D10. Report lines PIC X(133) moved from headers and edited totals (legacy/app/cbl/CBTRN03C.cbl:85, :295-329)."
+  },
+  "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS": {
+   "irregular_data_accepted": "The only sample is the record of low values that the definition job loads (legacy/app/jcl/TRANFILE.jcl:70-74); its three numeric fields are low values, carried as NULL by the destination.",
+   "reason": "Decisions D12 and D15, recorded for the data check by M25."
+  }
+ }
+}

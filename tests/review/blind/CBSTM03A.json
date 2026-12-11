@@ -1,0 +1,203 @@
+{
+ "program": "CBSTM03A",
+ "scenarios": [
+  {
+   "id": "literal-report",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "TRNXFILE",
+      "key": "00000000000000020000000000000001",
+      "fields": {
+       "TRNX-CARD-NUM": "0000000000000002",
+       "TRNX-ID": "0000000000000001",
+       "TRNX-DESC": "PURCHASE",
+       "TRNX-AMT": "+000000012.34",
+       "TRNX-ORIG-TS": "1900-01-01 00:00:00.000000"
+      }
+     },
+     {
+      "store": "TRNXFILE",
+      "key": "00000000000000020000000000000002",
+      "fields": {
+       "TRNX-CARD-NUM": "0000000000000002",
+       "TRNX-ID": "0000000000000002",
+       "TRNX-DESC": "REFUND",
+       "TRNX-AMT": "-000000002.34",
+       "TRNX-ORIG-TS": "2099-12-31 23:59:59.999999"
+      }
+     },
+     {
+      "store": "TRNXFILE",
+      "key": "00000000000000020000000000000003",
+      "fields": {
+       "TRNX-CARD-NUM": "0000000000000002",
+       "TRNX-ID": "0000000000000003",
+       "TRNX-DESC": "1234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890",
+       "TRNX-AMT": "+000000000.00"
+      }
+     },
+     {
+      "store": "XREFFILE",
+      "key": "0000000000000002",
+      "fields": {
+       "XREF-CARD-NUM": "0000000000000002",
+       "XREF-CUST-ID": "000000001",
+       "XREF-ACCT-ID": "00000000101"
+      }
+     },
+     {
+      "store": "CUSTFILE",
+      "key": "000000001",
+      "fields": {
+       "CUST-ID": "000000001",
+       "CUST-FIRST-NAME": "Ada",
+       "CUST-MIDDLE-NAME": "Jane",
+       "CUST-LAST-NAME": "Lovelace",
+       "CUST-ADDR-LINE-1": "1 Main St",
+       "CUST-ADDR-LINE-2": "Suite 2",
+       "CUST-ADDR-LINE-3": "New York",
+       "CUST-ADDR-STATE-CD": "NY",
+       "CUST-ADDR-COUNTRY-CD": "USA",
+       "CUST-ADDR-ZIP": "10001",
+       "CUST-FICO-CREDIT-SCORE": "007"
+      }
+     },
+     {
+      "store": "ACCTFILE",
+      "key": "00000000101",
+      "fields": {
+       "ACCT-ID": "00000000101",
+       "ACCT-ACTIVE-STATUS": "N",
+       "ACCT-CURR-BAL": "-0000000123.45"
+      }
+     }
+    ]
+   },
+   "when": {
+    "run": true,
+    "parm": ""
+   }
+  },
+  {
+   "id": "accept-04-on-opens-first-read-and-closes",
+   "given": {
+    "commarea": null,
+    "platform": {
+     "PSA_TCB_TIOT_address_chain": "valid",
+     "TIOTNJOB": "CREASTMT",
+     "TIOTJSTP": "STEP040 ",
+     "TIOT_entries_at_20_byte_strides": [
+      {
+       "TIO-LEN_hex": "00",
+       "TIOCDDNM": "ZERO    ",
+       "UCB-ADDR_hex": "000001",
+       "END-OF-TIOT": false
+      }
+     ]
+    },
+    "data": [
+     {
+      "store": "TRNXFILE",
+      "key": "00000000000000020000000000000001",
+      "fields": {
+       "TRNX-CARD-NUM": "0000000000000002",
+       "TRNX-ID": "0000000000000001",
+       "TRNX-AMT": "+000000000.00"
+      }
+     },
+     {
+      "store": "XREFFILE",
+      "records": []
+     }
+    ],
+    "CBSTM03B_responses": [
+     {
+      "WS-M03B-DD": "TRNXFILE",
+      "WS-M03B-OPER": "O",
+      "WS-M03B-RC": "04"
+     },
+     {
+      "WS-M03B-DD": "TRNXFILE",
+      "WS-M03B-OPER": "R",
+      "occurrence": 1,
+      "WS-M03B-RC": "04",
+      "WS-M03B-FLDT_from_record": 1
+     },
+     {
+      "WS-M03B-DD": "XREFFILE",
+      "WS-M03B-OPER": "O",
+      "WS-M03B-RC": "04"
+     },
+     {
+      "WS-M03B-DD": "CUSTFILE",
+      "WS-M03B-OPER": "O",
+      "WS-M03B-RC": "04"
+     },
+     {
+      "WS-M03B-DD": "ACCTFILE",
+      "WS-M03B-OPER": "O",
+      "WS-M03B-RC": "04"
+     },
+     {
+      "WS-M03B-DD": "TRNXFILE",
+      "WS-M03B-OPER": "C",
+      "WS-M03B-RC": "04"
+     },
+     {
+      "WS-M03B-DD": "XREFFILE",
+      "WS-M03B-OPER": "C",
+      "WS-M03B-RC": "04"
+     },
+     {
+      "WS-M03B-DD": "CUSTFILE",
+      "WS-M03B-OPER": "C",
+      "WS-M03B-RC": "04"
+     },
+     {
+      "WS-M03B-DD": "ACCTFILE",
+      "WS-M03B-OPER": "C",
+      "WS-M03B-RC": "04"
+     }
+    ]
+   },
+   "when": {
+    "run": true,
+    "parm": "IGNORED"
+   }
+  },
+  {
+   "id": "account-close-fails",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "TRNXFILE",
+      "key": "00000000000000020000000000000001",
+      "fields": {
+       "TRNX-CARD-NUM": "0000000000000002",
+       "TRNX-ID": "0000000000000001",
+       "TRNX-AMT": "+000000000.00"
+      }
+     },
+     {
+      "store": "XREFFILE",
+      "records": []
+     }
+    ],
+    "CBSTM03B_responses": [
+     {
+      "WS-M03B-DD": "ACCTFILE",
+      "WS-M03B-OPER": "C",
+      "WS-M03B-RC": "30"
+     }
+    ]
+   },
+   "when": {
+    "run": true,
+    "parm": ""
+   }
+  }
+ ]
+}

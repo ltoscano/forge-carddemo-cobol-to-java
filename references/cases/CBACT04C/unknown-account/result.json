@@ -1,0 +1,74 @@
+{
+ "case": "CBACT04C/unknown-account",
+ "program": "CBACT04C",
+ "origin": "constructed",
+ "parm": "2022071800",
+ "passed": true,
+ "exit": 99,
+ "expected_exit": 99,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {
+  "TRANSACT": [
+   {
+    "field": "TRAN-ORIG-TS",
+    "offset": 298,
+    "length": 2,
+    "why": "hundredths of a second of FUNCTION CURRENT-DATE (CBACT04C.cbl:614), which COB_CURRENT_DATE does not fix; same decision as R8 (M27)"
+   },
+   {
+    "field": "TRAN-PROC-TS",
+    "offset": 324,
+    "length": 2,
+    "why": "hundredths of a second of FUNCTION CURRENT-DATE (CBACT04C.cbl:614), which COB_CURRENT_DATE does not fix; same decision as R8 (M27)"
+   }
+  ]
+ },
+ "outputs": {
+  "ACCTFILE": {
+   "sha256": "23167cdff65ca6dfa2e5bccee89112e3e83a80247a38e251f3981377ab098ec9",
+   "bytes": 15000,
+   "records": 50,
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "written_by_the_program": true
+  },
+  "DISCGRP": {
+   "sha256": "722df78926c1ac01ed8e1138d2bba72593ac21046c994685c64fc7c87a5851d3",
+   "bytes": 2550,
+   "records": 51,
+   "layout": "CVTRA02Y:DIS-GROUP-RECORD",
+   "written_by_the_program": false
+  },
+  "TCATBALF": {
+   "sha256": "3627f9baf2a7d51aa697c19cf88241146928d39012b0d4fb8a2100c69b559954",
+   "bytes": 150,
+   "records": 3,
+   "layout": "CVTRA01Y:TRAN-CAT-BAL-RECORD",
+   "written_by_the_program": false
+  },
+  "TRANSACT": {
+   "sha256": "0f6f804ab83e1ed8203816edcbbbcb7af35be226fe5706798498a106c8971e48",
+   "bytes": 700,
+   "records": 2,
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "written_by_the_program": true
+  },
+  "XREFFILE": {
+   "sha256": "b07ab2e5fa2500501c1dcaffe478ee74c4562a290174020a093dfa6f0e6325d3",
+   "bytes": 2500,
+   "records": 50,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "90778b11b0b397b75e7190aa7da4422af5fb7efaf79a51b8dc7fb06c18932a64",
+ "sysout_lines": 13,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of TRANSACT-FILE ('TRANSACT')\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of ACCOUNT-FILE ('ACCTFILE')\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of DISCGRP-FILE ('DISCGRP')\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of XREF-FILE ('XREFFILE')\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of TCATBAL-FILE ('TCATBALF')\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBACT04C.cbl": "5084bb8b0c9a0f0199f737487ae1863f12e43cabbdc459a62b6b67bedc683cc4"
+ },
+ "compile_warnings": 0
+}

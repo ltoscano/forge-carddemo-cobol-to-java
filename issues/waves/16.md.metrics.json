@@ -1,0 +1,81 @@
+{
+ "step": "next-wave-16",
+ "output": "issues/waves/16.md",
+ "duration": {
+  "started_at": "2026-12-02T11:44:38+00:00",
+  "finished_at": "2026-12-02T11:45:45+00:00",
+  "seconds": 67.5
+ },
+ "phases": [
+  {
+   "phase": "1/4 what the last wave taught",
+   "started_at": "2026-12-02T11:44:43+00:00",
+   "seconds": 20.0
+  },
+  {
+   "phase": "2/4 choose",
+   "started_at": "2026-12-02T11:45:03+00:00",
+   "seconds": 25.0
+  },
+  {
+   "phase": "3/4 open",
+   "started_at": "2026-12-02T11:45:28+00:00",
+   "seconds": 0.0,
+   "skipped": "queue.py next --per-context 2 offers 0 units"
+  },
+  {
+   "phase": "4/4 report",
+   "started_at": "2026-12-02T11:45:28+00:00",
+   "seconds": 17.5
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 19,
+    "input": 40,
+    "output": 8072,
+    "cache_read": 1195455,
+    "cache_write_5m": 80998,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 19,
+     "input": 40,
+     "output": 8072,
+     "cache_read": 1195455,
+     "cache_write_5m": 80998,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 0.8057,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.8057,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a14a0fe0b19d8b417.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T11:44:02+00:00",
+  "last_at": "2026-12-02T11:45:51+00:00",
+  "seconds": 109.3
+ }
+}

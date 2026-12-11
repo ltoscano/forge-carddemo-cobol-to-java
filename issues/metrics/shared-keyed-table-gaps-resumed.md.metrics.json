@@ -1,0 +1,79 @@
+{
+ "step": "implement-issue-92",
+ "output": ".agents/shared-keyed-table-gaps/issues/metrics/shared-keyed-table-gaps-resumed.md",
+ "duration": {
+  "started_at": "2026-12-01T09:21:06+00:00",
+  "finished_at": "2026-12-01T09:29:15+00:00",
+  "seconds": 489.3
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that the resumed branch can start",
+   "started_at": "2026-12-01T09:21:23+00:00",
+   "seconds": 3.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "2/6 read the test to correct and the work already done",
+   "started_at": "2026-12-01T09:21:26+00:00",
+   "seconds": 16.0
+  },
+  {
+   "phase": "3/6 correct the users test as KR1 says",
+   "started_at": "2026-12-01T09:21:42+00:00",
+   "seconds": 103.0
+  },
+  {
+   "phase": "4/6 prove it: acceptance command on the committed branch",
+   "started_at": "2026-12-01T09:23:25+00:00",
+   "seconds": 350.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-01T09:29:15+00:00",
+   "seconds": 0.3,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "d54979fe-0452-4aa6-89ad-90ef681c3e5e",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 22,
+    "input": 48,
+    "output": 11312,
+    "cache_read": 2074861,
+    "cache_write_5m": 0,
+    "cache_write_1h": 53260
+   },
+   "by_scope": {
+    "main": {
+     "requests": 22,
+     "input": 48,
+     "output": 11312,
+     "cache_read": 2074861,
+     "cache_write_5m": 0,
+     "cache_write_1h": 53260
+    }
+   },
+   "cost_usd": 1.0675,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.0675,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "rule": "base-images",
+ "what": "a compose override adds a service with the untagged image busybox",
+ "command": "./conformance/check.sh base-images",
+ "expect_in_output": "conformance: FAIL base-images"
+}

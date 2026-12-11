@@ -1,0 +1,51 @@
+{
+ "program": "COMEN01C",
+ "scenarios": [
+  {
+   "id": "blank-option-normalizes-to-zero",
+   "given": {
+    "commarea": {
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COMEN1A",
+    "fields": {
+     "OPTION": "  ",
+     "OPTN012": "                                        "
+    }
+   }
+  },
+  {
+   "id": "entry-without-commarea",
+   "given": {
+    "commarea": null,
+    "initial_working_storage": {
+     "CDEMO-TO-PROGRAM": "        "
+    }
+   },
+   "when": {
+    "link": {
+     "commarea": null
+    }
+   }
+  },
+  {
+   "id": "entry-without-commarea-keeps-nonblank-destination",
+   "given": {
+    "commarea": null,
+    "initial_working_storage": {
+     "CDEMO-TO-PROGRAM": "COACTVWC"
+    }
+   },
+   "when": {
+    "link": {
+     "commarea": null
+    }
+   }
+  }
+ ]
+}

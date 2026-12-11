@@ -1,0 +1,1 @@
+reference.py run refused this case before running the legacy: 'input DALYTRAN: 800 bytes is not a whole number of records of 350'. Not recorded, not given to the translation.

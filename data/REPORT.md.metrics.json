@@ -1,0 +1,91 @@
+{
+ "step": "data-2-java",
+ "output": "data/REPORT.md",
+ "duration": {
+  "started_at": "2026-11-29T15:08:08+00:00",
+  "finished_at": "2026-11-29T15:25:05+00:00",
+  "seconds": 1017.8
+ },
+ "phases": [
+  {
+   "phase": "1/8 Check what we are standing on",
+   "started_at": "2026-11-29T15:08:10+00:00",
+   "seconds": 34.0
+  },
+  {
+   "phase": "2/8 Layouts",
+   "started_at": "2026-11-29T15:08:44+00:00",
+   "seconds": 48.0
+  },
+  {
+   "phase": "3/8 Stores and their decisions",
+   "started_at": "2026-11-29T15:09:32+00:00",
+   "seconds": 359.0
+  },
+  {
+   "phase": "4/8 Screens",
+   "started_at": "2026-11-29T15:15:31+00:00",
+   "seconds": 5.0
+  },
+  {
+   "phase": "5/8 Tables",
+   "started_at": "2026-11-29T15:15:36+00:00",
+   "seconds": 47.0
+  },
+  {
+   "phase": "6/8 Loader and unloader",
+   "started_at": "2026-11-29T15:16:23+00:00",
+   "seconds": 322.0
+  },
+  {
+   "phase": "7/8 From a clean state",
+   "started_at": "2026-11-29T15:21:45+00:00",
+   "seconds": 193.0
+  },
+  {
+   "phase": "8/8 Report, metrics, hand-over",
+   "started_at": "2026-11-29T15:24:58+00:00",
+   "seconds": 7.8
+  }
+ ],
+ "session_id": "0161cbc1-02d4-4d10-aaf4-4661c7828618",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 77,
+    "input": 158,
+    "output": 90049,
+    "cache_read": 14796096,
+    "cache_write_5m": 0,
+    "cache_write_1h": 224437
+   },
+   "by_scope": {
+    "main": {
+     "requests": 77,
+     "input": 158,
+     "output": 90049,
+     "cache_read": 14796096,
+     "cache_write_5m": 0,
+     "cache_write_1h": 224437
+    }
+   },
+   "cost_usd": 6.5563,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 6.5563,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

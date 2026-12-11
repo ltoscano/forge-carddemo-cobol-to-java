@@ -1,0 +1,98 @@
+{
+ "step": "foundation-2-java",
+ "output": "foundation/REPORT.md",
+ "duration": {
+  "started_at": "2026-11-28T22:45:45+00:00",
+  "finished_at": "2026-11-28T23:39:23+00:00",
+  "seconds": 3218.9
+ },
+ "phases": [
+  {
+   "phase": "1/9 Read what was decided",
+   "started_at": "2026-11-28T22:45:56+00:00",
+   "seconds": 47.0
+  },
+  {
+   "phase": "2/9 One module per context",
+   "started_at": "2026-11-28T22:46:43+00:00",
+   "seconds": 171.0
+  },
+  {
+   "phase": "3/9 Containers: build, run, test",
+   "started_at": "2026-11-28T22:49:34+00:00",
+   "seconds": 751.0
+  },
+  {
+   "phase": "4/9 Conformance checks",
+   "started_at": "2026-11-28T23:02:05+00:00",
+   "seconds": 463.0
+  },
+  {
+   "phase": "5/9 Prove that each check can fail",
+   "started_at": "2026-11-28T23:09:48+00:00",
+   "seconds": 66.0
+  },
+  {
+   "phase": "6/9 The shared core",
+   "started_at": "2026-11-28T23:10:54+00:00",
+   "seconds": 847.0
+  },
+  {
+   "phase": "7/9 The interfaces between contexts",
+   "started_at": "2026-11-28T23:25:01+00:00",
+   "seconds": 219.0
+  },
+  {
+   "phase": "8/9 From a clean state",
+   "started_at": "2026-11-28T23:28:40+00:00",
+   "seconds": 639.0
+  },
+  {
+   "phase": "9/9 Finish the report, write the metrics, hand over",
+   "started_at": "2026-11-28T23:39:19+00:00",
+   "seconds": 4.9,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "a0a56165-ab32-422f-81a6-f8809e3f4016",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 109,
+    "input": 220,
+    "output": 257781,
+    "cache_read": 28968908,
+    "cache_write_5m": 0,
+    "cache_write_1h": 369436
+   },
+   "by_scope": {
+    "main": {
+     "requests": 109,
+     "input": 220,
+     "output": 257781,
+     "cache_read": 28968908,
+     "cache_write_5m": 0,
+     "cache_write_1h": 369436
+    }
+   },
+   "cost_usd": 13.9058,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 13.9058,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

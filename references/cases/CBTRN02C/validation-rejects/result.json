@@ -1,0 +1,75 @@
+{
+ "case": "CBTRN02C/validation-rejects",
+ "program": "CBTRN02C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 4,
+ "expected_exit": 4,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {
+  "TRANFILE": [
+   {
+    "field": "TRAN-PROC-TS (hundredths of a second)",
+    "offset": 324,
+    "length": 2,
+    "why": "set from FUNCTION CURRENT-DATE (CBTRN02C.cbl:693, :700); COB_CURRENT_DATE fixes the clock to the second, not the hundredths"
+   }
+  ]
+ },
+ "outputs": {
+  "ACCTFILE": {
+   "sha256": "c6e08ec0502ca64721aa3994d35d4c3c50f5deadde653b17d8bf4af2f4243a21",
+   "bytes": 14700,
+   "records": 49,
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "written_by_the_program": true
+  },
+  "DALYREJS": {
+   "sha256": "2a6b1df35e094bd38087d41fca14a79246b47b201b46ed4eb177efcbb1e42084",
+   "bytes": 1290,
+   "records": 3,
+   "layout": "text",
+   "written_by_the_program": true
+  },
+  "DALYTRAN": {
+   "sha256": "b090df1f4d05ce360878c890d6b1352ac9bf027cf6ea43da7f1bd6eba921a4ea",
+   "bytes": 1400,
+   "records": 4,
+   "layout": "CVTRA06Y:DALYTRAN-RECORD",
+   "written_by_the_program": false
+  },
+  "TCATBALF": {
+   "sha256": "6a447fd976c050950dfd92809f7a88311b07360404e6d045104725aba941b780",
+   "bytes": 2500,
+   "records": 50,
+   "layout": "CVTRA01Y:TRAN-CAT-BAL-RECORD",
+   "written_by_the_program": true
+  },
+  "TRANFILE": {
+   "sha256": "6f329bd32cd02e107bc419a38f56835fd66b7d5098b11bba6d1275d3436f2394",
+   "bytes": 350,
+   "records": 1,
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "written_by_the_program": true
+  },
+  "XREFFILE": {
+   "sha256": "b07ab2e5fa2500501c1dcaffe478ee74c4562a290174020a093dfa6f0e6325d3",
+   "bytes": 2500,
+   "records": 50,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "e68d4ca89e0a060b345eab3ddb5f065fb39609276ab56fb9cf024c4d2cbc90d5",
+ "sysout_lines": 4,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBTRN02C.cbl": "708f3cadc555acab63f11e2f3238f5372ac7180e6b01197bf960d96bf0d2e83f"
+ },
+ "compile_warnings": 0
+}

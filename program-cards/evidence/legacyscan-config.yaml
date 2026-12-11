@@ -1,0 +1,53 @@
+# legacyscan configuration for this legacy (AWS CardDemo, commit 59cc6c2), written for the program-cards step.
+# Scope: everything in the tree (decision recorded in suggested-destination-stack.md, section 2), so every
+# module is in_scope and samples/ (JCL members and procedures) is scanned too.
+# Derived from collaterals/legacyscan/configs/carddemo.yaml; only the module list differs.
+name: carddemo-full
+encoding: latin-1
+modules:
+  - id: base
+    root: app
+    in_scope: true
+    dirs:
+      cobol: [cbl]
+      copybook: [cpy, cpy-bms]
+      jcl: [jcl]
+      proc: [proc]
+      bms: [bms]
+      asm: [asm]
+      csd: [csd]
+      scheduler: [scheduler]
+      data: [data/ASCII, data/EBCDIC]
+      misc: [maclib, catlg, ctl]
+  - id: authorization-ims-db2-mq
+    root: app/app-authorization-ims-db2-mq
+    in_scope: true
+    dirs: {cobol: [cbl], copybook: [cpy, cpy-bms], jcl: [jcl], bms: [bms], csd: [csd], data: [data/EBCDIC], misc: [dcl, ddl, ims]}
+  - id: transaction-type-db2
+    root: app/app-transaction-type-db2
+    in_scope: true
+    dirs: {cobol: [cbl], copybook: [cpy, cpy-bms], jcl: [jcl], bms: [bms], csd: [csd], misc: [ctl, dcl, ddl]}
+  - id: vsam-mq
+    root: app/app-vsam-mq
+    in_scope: true
+    dirs: {cobol: [cbl], csd: [csd]}
+  - id: samples
+    root: samples
+    in_scope: true
+    dirs: {jcl: [jcl], proc: [proc]}
+cobol:
+  extensions: [cbl]
+  copybook_extensions: [cpy]
+  fixed_format: {indicator_col: 7, text_end_col: 72}
+  layout_regex: '^(REQUEST-MSG-COPY|WS-ACCT-RESPONSE|WS-DATE-TIME|MQ-ERR-DISPLAY|ERROR-MESSAGE|QUEUE-INFO)$'
+  system_copybook_prefixes: [DFH]
+  dynamic_target_tables:
+    variable_regex: 'OPT-PGMNAME'
+    table_copybooks: [COMEN02Y, COADM02Y]
+jcl: {proc_suffix: '(proc)'}
+scheduler: {controlm_extensions: [controlm]}
+datasets:
+  prefix: 'AWS.M2.CARDDEMO.'
+  canon_suffix_regex: '(\.VSAM)?(\.(KSDS|ESDS|RRDS|AIX\.PATH|AIX|DATA|INDEX))?$'
+partition:
+  messaging: {enabled: false}

@@ -1,0 +1,6 @@
+{
+ "rule": "context-api-only",
+ "what": "transactions uses an internal class of accounts",
+ "command": "./conformance/check.sh context-api-only",
+ "expect_in_output": "conformance: FAIL context-api-only"
+}

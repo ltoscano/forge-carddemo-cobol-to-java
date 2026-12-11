@@ -1,0 +1,11 @@
+{
+ "_doc": "USD per million tokens, Anthropic first-party API list prices. Used only to turn token counts into an API-equivalent cost: on a subscription plan this is not what was billed. input/output/cache_read come from the price table cached on 2026-11-03 in the Claude API reference bundled with Claude Code; cache_write_5m and cache_write_1h are NOT from that table: they assume the usual multipliers (1.25x and 2x the input price) and must be checked on the pricing page before the figures are published. A null price makes the cost of that component null, never zero.",
+ "source_checked_on": "2026-11-03",
+ "pricing_page": "https://platform.claude.com/docs/en/about-claude/pricing",
+ "models": {
+  "claude-fable-5-2":  {"input": 8.00, "output": 40.00, "cache_read": 0.20, "cache_write_5m": 10.00, "cache_write_1h": 16.00, "cache_write_assumed": true},
+  "claude-opus-5-5":   {"input": 4.00, "output": 20.00, "cache_read": 0.20, "cache_write_5m": 5.00,  "cache_write_1h": 8.00,  "cache_write_assumed": true},
+  "claude-sonnet-5-5": {"input": 2.00, "output": 10.00, "cache_read": 0.10, "cache_write_5m": 2.50,  "cache_write_1h": 4.00,  "cache_write_assumed": true},
+  "claude-haiku-5-5":  {"input": 0.10, "output": 0.50,  "cache_read": null, "cache_write_5m": 0.125, "cache_write_1h": 0.20,  "cache_write_assumed": true, "note": "prices for prompts up to 100K tokens (0.50 / 2.50 beyond); cache read price not in the cached table"}
+ }
+}

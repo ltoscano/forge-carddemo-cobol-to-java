@@ -1,0 +1,16 @@
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PADFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PADFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: child-gb-is-fatal: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: child-gsam-insert-fails: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: given.data: store 'DDPAUTP0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: given.data: store 'DDPAUTP0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: then.data_changes: store 'DDPAUTP0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: then.data_changes: store 'DDPAUTP0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: duplicate-root-is-not-replaced: given.data: store 'DDPAUTP0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: root-insert-fw-returns-sixteen: given.data: store 'DDPAUTP0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: duplicate-child-is-not-replaced: given.data: store 'DDPAUTP0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: duplicate-child-is-not-replaced: given.data: store 'DDPAUTP0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: ... and 11 more (scenario-check.json)
+check: 35 programs, 1127 scenarios, 25 problems

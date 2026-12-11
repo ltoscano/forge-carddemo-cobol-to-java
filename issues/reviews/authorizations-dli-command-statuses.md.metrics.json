@@ -1,0 +1,82 @@
+{
+ "step": "review-unit-136",
+ "output": "issues/reviews/authorizations-dli-command-statuses.md",
+ "duration": {
+  "started_at": "2026-12-02T02:52:18+00:00",
+  "finished_at": "2026-12-02T02:53:59+00:00",
+  "seconds": 101.5
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-12-02T02:52:21+00:00",
+   "seconds": 11.0
+  },
+  {
+   "phase": "2/5 reading the diff",
+   "started_at": "2026-12-02T02:52:32+00:00",
+   "seconds": 41.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-02T02:53:13+00:00",
+   "seconds": 46.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-02T02:53:59+00:00",
+   "seconds": 0.5,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 17,
+    "input": 36,
+    "output": 10105,
+    "cache_read": 1301371,
+    "cache_write_5m": 82747,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 17,
+     "input": 36,
+     "output": 10105,
+     "cache_read": 1301371,
+     "cache_write_5m": 82747,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 0.8763,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.8763,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-ac06b49ff69fd7b28.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T02:52:13+00:00",
+  "last_at": "2026-12-02T02:54:09+00:00",
+  "seconds": 115.7
+ }
+}

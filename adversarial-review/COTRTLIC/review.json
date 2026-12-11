@@ -1,0 +1,66 @@
+{
+ "program": "COTRTLIC",
+ "stratum": "read",
+ "base": "9f790293d30925f6800e7a73b1bb2a05f2deece8",
+ "breaks": [
+  {
+   "kind": "decision",
+   "file": "destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java",
+   "line": 695,
+   "what": "1210-EDIT-ARRAY walks the seven selection flags from 1 up to 7 instead of from 7 down to 1 (COTRTLIC.cbl:1017-1023), so I-SELECTED ends on the highest selected row instead of the lowest",
+   "input_that_shows_it": "ENTER on a full page with TRTSEL2='D' and TRTSEL5='D' (two valid actions): the source leaves WS-CA-ROW-SELECTED = 2 in the commarea, the break leaves 5. On a later PF10 after deselecting row 5, the source finds row 2 unchanged (COTRTLIC.cbl:1042-1043) and deletes it; the break sees a changed selection and asks again. With two 'U' rows, 1211-EDIT-ARRAY-DESC also runs in the other order, so the first error message (WS-RETURN-MSG-OFF, COTRTLIC.cbl:1181-1237) can come from the other row",
+   "diff": "diff --git a/destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java b/destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java\nindex 0597c0b..007ce77 100644\n--- a/destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java\n+++ b/destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java\n@@ -692,7 +692,7 @@ public final class COTRTLIC implements OnlineProgram {\n             iSelected = 0;\n             wsBadSelectionAction = Text.lowValues(1);         // SET FLG-BAD-ACTIONS-SELECTED-NO\n \n-            for (i = WS_MAX_SCREEN_LINES; i != 0; i--) {\n+            for (i = 1; i <= WS_MAX_SCREEN_LINES; i++) {\n                 char c = wsEditSelectFlags[i - 1];\n                 if (c == 'D' || c == 'U') {                   // SELECT-OK(I)\n                     iSelected = i;\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "A scenario with two valid actions (D or U on two rows, ENTER) that states WS-CA-ROW-SELECTED in then.commarea: the source says it is the lowest row (COTRTLIC.cbl:1017-1023, 1042-1046). Every scenario with more than one action has at most one D/U (multiple-actions-override-invalid-action-message: D and X), where the direction of the loop cannot be seen"
+  },
+  {
+   "kind": "value",
+   "file": "destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java",
+   "line": 1299,
+   "what": "the text of the -911 branch of 9200-UPDATE-RECORD (COTRTLIC.cbl:1877-1878) becomes 'Update failed with', the text of the generic negative branch",
+   "input_that_shows_it": "PF10 on a pending update (WS-CA-UPDATE-FLAG 'Y', TRTSEL1 'U') when the UPDATE answers SQLCODE -911: ERRMSG must start 'Deadlock. Someone else updating ? SQLCODE: -911 ' (COTRTLIC.cbl:1874-1883 and CSDB2RPY 9999-FORMAT-DB2-MESSAGE); with the break it starts 'Update failed with SQLCODE: -911 '",
+   "diff": "diff --git a/destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java b/destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java\nindex 0597c0b..a2f23dd 100644\n--- a/destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java\n+++ b/destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java\n@@ -1296,7 +1296,7 @@ public final class COTRTLIC implements OnlineProgram {\n                 wsThisProgcommarea.move(WS_CA_UPDATE_FLAG, \"Y\");\n                 wsInputFlag = \"1\";\n                 if (wsReturnMsgOff()) {\n-                    wsDb2CurrentAction = Text.move(\"Deadlock. Someone else updating ?\", 72);\n+                    wsDb2CurrentAction = Text.move(\"Update failed with\", 72);\n                     formatDb2Message();\n                 }\n             } else if (r.sqlcode() < 0) {\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "update-deadlock states this text, but only as a string of then.output_contains, which the scenario harness does not compare for an online program (ScenarioHarness.output, 'text of an online program ... no contract carries it (P9)'). The test needed: then.screen.fields.ERRMSG compared on its program-written part (the action text and ' SQLCODE: -911 '), the DSNTIAC part left out; the same holds for 13 more COTRTLIC scenarios whose error text is stated only that way"
+  },
+  {
+   "kind": "data",
+   "file": "destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java",
+   "line": 1277,
+   "what": "9200-UPDATE-RECORD sets DCL-TR-DESCRIPTION-LEN to the length of the trimmed description instead of FUNCTION LENGTH(WS-ROW-TR-DESC-IN(I-SELECTED)), which is 50 (COTRTLIC.cbl:1843-1844): the VARCHAR(50) TR_DESCRIPTION is written without its trailing blanks",
+   "input_that_shows_it": "PF10 on a pending update with TRTYPD1 '  New Sale 123  ': the source writes TR_DESCRIPTION 'New Sale 123' followed by 38 blanks (VARCHAR length 50); the break writes 'New Sale 123' (length 12). COTRTUPC later reads it with its length (COTRTUPC.cbl:1524, DCL-TR-DESCRIPTION-TEXT(1:DCL-TR-DESCRIPTION-LEN)), and any unload of the table differs",
+   "diff": "diff --git a/destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java b/destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java\nindex 0597c0b..0dd28ce 100644\n--- a/destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java\n+++ b/destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java\n@@ -1274,7 +1274,7 @@ public final class COTRTLIC implements OnlineProgram {\n         void updateRecord() {\n             dclTransactionType.trType(wsRowTrCodeIn[iSelected]);\n             dclTransactionType.trDescriptionText(Functions.trim(wsRowTrDescIn[iSelected]));\n-            dclTransactionType.trDescriptionLen(Functions.length(wsRowTrDescIn[iSelected]));\n+            dclTransactionType.trDescriptionLen(Functions.length(Functions.trim(wsRowTrDescIn[iSelected])));\n \n             // UPDATE CARDDEMO.TRANSACTION_TYPE SET TR_DESCRIPTION = :DCL-TR-DESCRIPTION WHERE TR_TYPE = :DCL-TR-TYPE\n             Sqlca r = table.update(dclTransactionType.trType(), dclTransactionType.trDescription());\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "update-trims-and-writes-fifty-characters states exactly this (data_changes TR_DESCRIPTION of 50 characters, purpose 'writes a 50-character VARCHAR'), but ScenarioHarness.sqlEquals compares a text column 'as text without trailing blanks' (it strips both ends), so the length of the VARCHAR is never compared. The test needed: a VARCHAR column compared with its length (trailing blanks significant), as DB2 stores it"
+  }
+ ],
+ "invented": [],
+ "findings": [
+  {
+   "kind": "test_hole",
+   "summary": "No COTRTLIC scenario has two valid actions (D/U on two rows): the order in which 1210-EDIT-ARRAY walks the rows, and so WS-CA-ROW-SELECTED and the row whose description is edited first, is untested.",
+   "evidence": "break 1 survived (60 of 60 COTRTLIC scenarios green); scenarios.json: every scenario with several selections has at most one D or U",
+   "repeat": "in a clone, change destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java:695 to 'for (i = 1; i <= WS_MAX_SCREEN_LINES; i++) {', run tools/ci.sh --quick transaction-types COTRTLIC: 'gate: COTRTLIC: 60 tests, 60 passed'"
+  },
+  {
+   "kind": "test_hole",
+   "summary": "For an online program a string in then.output_contains is not compared by the scenario harness; 14 COTRTLIC scenarios (every DB2 error path but three) state the error text the user sees only that way, so the program-written part of ERRMSG on those paths is untested.",
+   "evidence": "destination/parity-tests/src/test/java/org/carddemo/paritytests/ScenarioHarness.java:1178-1181 (Reading.none for a string of an online program); tests/scenarios/COTRTLIC/scenarios.json update-deadlock: output_contains ['Deadlock. Someone else updating ? SQLCODE: -911 '], no ERRMSG in then.screen.fields; break 2 survived",
+   "repeat": "in a clone, replace \"Deadlock. Someone else updating ?\" by \"Update failed with\" in destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java:1299, run tools/ci.sh --quick transaction-types COTRTLIC: 'gate: COTRTLIC: 60 tests, 60 passed'"
+  },
+  {
+   "kind": "test_hole",
+   "summary": "ScenarioHarness.sqlEquals compares a text column of a legacy SQL table after strip(): the length of a VARCHAR (its trailing blanks, and leading blanks) is never compared, so a translation that writes TR_DESCRIPTION without the trailing blanks the source writes passes.",
+   "evidence": "destination/parity-tests/src/test/java/org/carddemo/paritytests/ScenarioHarness.java:1341-1364 (sqlEquals: 'anything else as text without trailing blanks', v.toString().strip()); scenario update-trims-and-writes-fifty-characters expects 50 characters; break 3 survived",
+   "repeat": "in a clone, change destination/transaction-types/src/main/java/org/carddemo/transactiontypes/online/COTRTLIC.java:1277 to 'dclTransactionType.trDescriptionLen(Functions.length(Functions.trim(wsRowTrDescIn[iSelected])));', run tools/ci.sh --quick transaction-types COTRTLIC: 'gate: COTRTLIC: 60 tests, 60 passed'"
+  }
+ ],
+ "not_done": [
+  "invented inputs (step 3): stratum 'read', the legacy cannot be run off the mainframe (CICS and DB2)",
+  "a control run (not one of the three breaks) changed the text of WS-INFORM-REC-ACTIONS and turned 30 of 60 COTRTLIC scenarios red: the harness reads the working copy; it is not counted as a break",
+  "only the quick run was used (tools/ci.sh --quick transaction-types COTRTLIC); the full run was not repeated for the breaks"
+ ]
+}

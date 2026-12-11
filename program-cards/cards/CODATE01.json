@@ -1,0 +1,160 @@
+{
+ "program": "CODATE01",
+ "path": "app/app-vsam-mq/cbl/CODATE01.cbl",
+ "module": "vsam-mq",
+ "lines": 524,
+ "code_lines": 508,
+ "family": "online",
+ "starts": {
+  "transactions": [
+   "CDRD"
+  ],
+  "jobs": [],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [
+   {
+    "api": "MQGET",
+    "evidence": {
+     "at": "app/app-vsam-mq/cbl/CODATE01.cbl:301",
+     "expect": "MQGET"
+    }
+   }
+  ],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [
+   {
+    "api": "MQPUT",
+    "evidence": {
+     "at": "app/app-vsam-mq/cbl/CODATE01.cbl:383",
+     "expect": "MQPUT"
+    }
+   },
+   {
+    "api": "MQPUT",
+    "evidence": {
+     "at": "app/app-vsam-mq/cbl/CODATE01.cbl:420",
+     "expect": "MQPUT"
+    }
+   }
+  ],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "MQCLOSE",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/app-vsam-mq/cbl/CODATE01.cbl:461",
+     "expect": "MQCLOSE"
+    }
+   },
+   {
+    "target": "MQGET",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/app-vsam-mq/cbl/CODATE01.cbl:301",
+     "expect": "MQGET"
+    }
+   },
+   {
+    "target": "MQOPEN",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/app-vsam-mq/cbl/CODATE01.cbl:182",
+     "expect": "MQOPEN"
+    }
+   },
+   {
+    "target": "MQPUT",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/app-vsam-mq/cbl/CODATE01.cbl:383",
+     "expect": "MQPUT"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {
+   "ASKTIME": 1,
+   "FORMATTIME": 1,
+   "RETRIEVE": 1,
+   "RETURN": 1,
+   "SYNCPOINT": 1
+  }
+ },
+ "copybooks": [
+  {
+   "name": "CMQGMOV",
+   "path": null,
+   "evidence": {
+    "at": "app/app-vsam-mq/cbl/CODATE01.cbl:71",
+    "expect": "CMQGMOV"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "CMQMDV",
+   "path": null,
+   "evidence": {
+    "at": "app/app-vsam-mq/cbl/CODATE01.cbl:79",
+    "expect": "CMQMDV"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "CMQODV",
+   "path": null,
+   "evidence": {
+    "at": "app/app-vsam-mq/cbl/CODATE01.cbl:83",
+    "expect": "CMQODV"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "CMQPMOV",
+   "path": null,
+   "evidence": {
+    "at": "app/app-vsam-mq/cbl/CODATE01.cbl:75",
+    "expect": "CMQPMOV"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "CMQTML",
+   "path": null,
+   "evidence": {
+    "at": "app/app-vsam-mq/cbl/CODATE01.cbl:90",
+    "expect": "CMQTML"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "CMQV",
+   "path": null,
+   "evidence": {
+    "at": "app/app-vsam-mq/cbl/CODATE01.cbl:87",
+    "expect": "CMQV"
+   },
+   "in_tree": false
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

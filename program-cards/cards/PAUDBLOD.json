@@ -1,0 +1,133 @@
+{
+ "program": "PAUDBLOD",
+ "path": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+ "module": "authorization-ims-db2-mq",
+ "lines": 369,
+ "code_lines": 274,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "LOADPADB",
+    "step": "STEP01",
+    "path": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL",
+    "parm": "BMP,PAUDBLOD,PSBPAUTB"
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": true,
+  "screens": [],
+  "data": [
+   {
+    "store": "INFILE1",
+    "dataset": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:226",
+      "expect": "READ"
+     }
+    ],
+    "file": "INFILE1",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "INFILE2",
+    "dataset": "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:272",
+      "expect": "READ"
+     }
+    ],
+    "file": "INFILE2",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "INPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": true
+ },
+ "outputs": {
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CBLTDLI",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:244",
+     "expect": "CBLTDLI"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "CIPAUDTY",
+   "path": "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:153",
+    "expect": "CIPAUDTY"
+   }
+  },
+  {
+   "name": "CIPAUSMY",
+   "path": "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:149",
+    "expect": "CIPAUSMY"
+   }
+  },
+  {
+   "name": "IMSFUNCS",
+   "path": "app/app-authorization-ims-db2-mq/cpy/IMSFUNCS.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:142",
+    "expect": "IMSFUNCS"
+   }
+  },
+  {
+   "name": "PAUTBPCB",
+   "path": "app/app-authorization-ims-db2-mq/cpy/PAUTBPCB.CPY",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:161",
+    "expect": "PAUTBPCB"
+   }
+  }
+ ],
+ "unresolved": [
+  "uses IMS (DL/I): segments read and written are not extracted"
+ ],
+ "notes": null
+}

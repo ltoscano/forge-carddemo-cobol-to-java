@@ -1,0 +1,18 @@
+{
+ "program": "CBACT03C",
+ "origin": "constructed",
+ "purpose": "XREFFILE allocated and empty: OPEN 00, first READ 10, end of file at once",
+ "targets": [
+  "app/cbl/CBACT03C.cbl:74-81",
+  "app/cbl/CBACT03C.cbl:92-116"
+ ],
+ "inputs": {
+  "XREFFILE": {
+   "file": "XREFFILE"
+  }
+ },
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "expect_exit": 0
+}

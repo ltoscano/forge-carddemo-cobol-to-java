@@ -1,0 +1,1309 @@
+{
+ "contexts": [
+  {
+   "id": "accounts",
+   "anchor": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "provisional": false,
+   "programs": [
+    {
+     "program": "CBACT01C",
+     "family": "batch",
+     "rule": "P2 reads most in this context"
+    },
+    {
+     "program": "CBCUS01C",
+     "family": "batch",
+     "rule": "P2 reads most in this context"
+    },
+    {
+     "program": "CBSTM03A",
+     "family": "batch",
+     "rule": "P4 touches no shared data itself; follows the programs it calls"
+    },
+    {
+     "program": "CBSTM03B",
+     "family": "subprogram",
+     "rule": "P2 reads most in this context"
+    },
+    {
+     "program": "COACCT01",
+     "family": "online",
+     "rule": "P2 reads most in this context"
+    },
+    {
+     "program": "COACTUPC",
+     "family": "online",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "COACTVWC",
+     "family": "online",
+     "rule": "P2 reads most in this context"
+    }
+   ],
+   "families": {
+    "batch": 3,
+    "online": 3,
+    "subprogram": 1
+   },
+   "lines": 7559,
+   "entities": [
+    {
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+     "names": [
+      "ARRYFILE"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBACT01C"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+     "names": [
+      "OUTFILE"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBACT01C"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+     "names": [
+      "VBRCFILE"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBACT01C"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+     "names": [
+      "ACCTDAT",
+      "ACCTFILE"
+     ],
+     "rule": "E3 anchor",
+     "writers": [
+      "CBACT04C",
+      "CBTRN02C",
+      "COACTUPC",
+      "COBIL00C"
+     ],
+     "readers": [
+      "CBACT01C",
+      "CBEXPORT",
+      "CBSTM03B",
+      "CBTRN01C",
+      "COACCT01",
+      "COACTVWC",
+      "COPAUA0C",
+      "COPAUS0C"
+     ]
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+     "names": [
+      "CUSTDAT",
+      "CUSTFILE"
+     ],
+     "rule": "E2 writers are a subset of the writers of AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+     "writers": [
+      "COACTUPC"
+     ],
+     "readers": [
+      "CBCUS01C",
+      "CBEXPORT",
+      "CBSTM03B",
+      "CBTRN01C",
+      "COACTVWC",
+      "COPAUA0C",
+      "COPAUS0C"
+     ]
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.STATEMNT.HTML",
+     "names": [
+      "HTMLFILE"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBSTM03A"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.STATEMNT.PS",
+     "names": [
+      "STMTFILE"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBSTM03A"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+     "names": [
+      "TRNXFILE"
+     ],
+     "rule": "E4 written by no program; owner is the context with most reader programs",
+     "writers": [],
+     "readers": [
+      "CBSTM03B"
+     ]
+    }
+   ],
+   "uses_other_contexts": {
+    "reads": 1,
+    "writes": 0
+   },
+   "used_by_other_contexts": {
+    "reads": 6,
+    "writes": 1
+   }
+  },
+  {
+   "id": "authorizations",
+   "anchor": "hierarchical database (segments not extracted)",
+   "provisional": true,
+   "programs": [
+    {
+     "program": "CBPAUP0C",
+     "family": "batch",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "COPAUA0C",
+     "family": "online",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "COPAUS0C",
+     "family": "online",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "COPAUS1C",
+     "family": "online",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "COPAUS2C",
+     "family": "online",
+     "rule": "P4 touches no shared data; follows the programs that call it"
+    },
+    {
+     "program": "DBUNLDGS",
+     "family": "batch",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "PAUDBLOD",
+     "family": "batch",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "PAUDBUNL",
+     "family": "batch",
+     "rule": "P1 writes most in this context"
+    }
+   ],
+   "families": {
+    "batch": 4,
+    "online": 4
+   },
+   "lines": 4344,
+   "entities": [
+    {
+     "entity": "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+     "names": [
+      "INFILE2",
+      "OUTFIL2"
+     ],
+     "rule": "E2 writers are a subset of the writers of hierarchical database (segments not extracted)",
+     "writers": [
+      "PAUDBUNL"
+     ],
+     "readers": [
+      "PAUDBLOD"
+     ]
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+     "names": [
+      "INFILE1",
+      "OUTFIL1"
+     ],
+     "rule": "E2 writers are a subset of the writers of hierarchical database (segments not extracted)",
+     "writers": [
+      "PAUDBUNL"
+     ],
+     "readers": [
+      "PAUDBLOD"
+     ]
+    },
+    {
+     "entity": "hierarchical database (segments not extracted)",
+     "names": [
+      "IMS"
+     ],
+     "rule": "E3 anchor",
+     "writers": [
+      "CBPAUP0C",
+      "COPAUA0C",
+      "COPAUS0C",
+      "COPAUS1C",
+      "DBUNLDGS",
+      "PAUDBLOD",
+      "PAUDBUNL"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "table CARDDEMO.AUTHFRDS",
+     "names": [
+      "CARDDEMO.AUTHFRDS"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "COPAUS2C"
+     ],
+     "readers": []
+    }
+   ],
+   "uses_other_contexts": {
+    "reads": 3,
+    "writes": 0
+   },
+   "used_by_other_contexts": {
+    "reads": 0,
+    "writes": 0
+   }
+  },
+  {
+   "id": "cards",
+   "anchor": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "provisional": false,
+   "programs": [
+    {
+     "program": "CBACT02C",
+     "family": "batch",
+     "rule": "P2 reads most in this context"
+    },
+    {
+     "program": "CBACT03C",
+     "family": "batch",
+     "rule": "P2 reads most in this context"
+    },
+    {
+     "program": "COCRDLIC",
+     "family": "online",
+     "rule": "P2 reads most in this context"
+    },
+    {
+     "program": "COCRDSLC",
+     "family": "online",
+     "rule": "P2 reads most in this context"
+    },
+    {
+     "program": "COCRDUPC",
+     "family": "online",
+     "rule": "P1 writes most in this context"
+    }
+   ],
+   "families": {
+    "batch": 2,
+    "online": 3
+   },
+   "lines": 4262,
+   "entities": [
+    {
+     "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+     "names": [
+      "CARDAIX",
+      "CARDDAT",
+      "CARDFILE"
+     ],
+     "rule": "E3 anchor",
+     "writers": [
+      "COCRDUPC"
+     ],
+     "readers": [
+      "CBACT02C",
+      "CBEXPORT",
+      "CBTRN01C",
+      "COCRDLIC",
+      "COCRDSLC"
+     ]
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+     "names": [
+      "CARDXREF",
+      "CCXREF",
+      "CXACAIX",
+      "XREFFILE"
+     ],
+     "rule": "owner fixed by decision: Decision C1, approved by the user on 2026-11-28. No program writes the card cross-reference; it maps card number to account and customer (legacy/app/cpy/CVACT03Y.cpy) and is loaded by its own job next to the card data (legacy/app/jcl/XREFFILE.jcl). The rule (vote among 12 reader programs) changes owner when one program is moved.",
+     "writers": [],
+     "readers": [
+      "CBACT03C",
+      "CBACT04C",
+      "CBEXPORT",
+      "CBSTM03B",
+      "CBTRN01C",
+      "CBTRN02C",
+      "CBTRN03C",
+      "COACTUPC",
+      "COACTVWC",
+      "COBIL00C",
+      "COPAUA0C",
+      "COPAUS0C",
+      "COTRN02C"
+     ]
+    }
+   ],
+   "uses_other_contexts": {
+    "reads": 0,
+    "writes": 0
+   },
+   "used_by_other_contexts": {
+    "reads": 6,
+    "writes": 0
+   }
+  },
+  {
+   "id": "export-import",
+   "anchor": "AWS.M2.CARDDEMO.EXPORT.DATA",
+   "provisional": false,
+   "programs": [
+    {
+     "program": "CBEXPORT",
+     "family": "batch",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "CBIMPORT",
+     "family": "batch",
+     "rule": "P2 reads most in this context"
+    }
+   ],
+   "families": {
+    "batch": 2
+   },
+   "lines": 1069,
+   "entities": [
+    {
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+     "names": [
+      "ACCTOUT"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBIMPORT"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+     "names": [
+      "XREFOUT"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBIMPORT"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+     "names": [
+      "CUSTOUT"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBIMPORT"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.EXPORT.DATA",
+     "names": [
+      "EXPFILE"
+     ],
+     "rule": "E3 anchor",
+     "writers": [
+      "CBEXPORT"
+     ],
+     "readers": [
+      "CBIMPORT"
+     ]
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.IMPORT.ERRORS",
+     "names": [
+      "ERROUT"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBIMPORT"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+     "names": [
+      "TRNXOUT"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBIMPORT"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "CARDOUT",
+     "names": [
+      "CARDOUT"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBIMPORT"
+     ],
+     "readers": []
+    }
+   ],
+   "uses_other_contexts": {
+    "reads": 5,
+    "writes": 0
+   },
+   "used_by_other_contexts": {
+    "reads": 0,
+    "writes": 0
+   }
+  },
+  {
+   "id": "no-shared-data",
+   "anchor": null,
+   "provisional": false,
+   "programs": [
+    {
+     "program": "COADM01C",
+     "family": "online",
+     "rule": "P5 touches no shared data and is not called from a single context"
+    },
+    {
+     "program": "COBSWAIT",
+     "family": "batch",
+     "rule": "P5 touches no shared data and is not called from a single context"
+    },
+    {
+     "program": "CODATE01",
+     "family": "online",
+     "rule": "P5 touches no shared data and is not called from a single context"
+    },
+    {
+     "program": "COMEN01C",
+     "family": "online",
+     "rule": "P5 touches no shared data and is not called from a single context"
+    }
+   ],
+   "families": {
+    "batch": 1,
+    "online": 3
+   },
+   "lines": 1161,
+   "entities": [],
+   "uses_other_contexts": {
+    "reads": 0,
+    "writes": 0
+   },
+   "used_by_other_contexts": {
+    "reads": 0,
+    "writes": 0
+   }
+  },
+  {
+   "id": "transaction-types",
+   "anchor": "table CARDDEMO.TRANSACTION_TYPE",
+   "provisional": false,
+   "programs": [
+    {
+     "program": "COBTUPDT",
+     "family": "batch",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "COTRTLIC",
+     "family": "online",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "COTRTUPC",
+     "family": "online",
+     "rule": "P1 writes most in this context"
+    }
+   ],
+   "families": {
+    "batch": 1,
+    "online": 2
+   },
+   "lines": 4037,
+   "entities": [
+    {
+     "entity": "INPFILE",
+     "names": [
+      "INPFILE"
+     ],
+     "rule": "E4 written by no program; owner is the context with most reader programs",
+     "writers": [],
+     "readers": [
+      "COBTUPDT"
+     ]
+    },
+    {
+     "entity": "table CARDDEMO.TRANSACTION_TYPE",
+     "names": [
+      "CARDDEMO.TRANSACTION_TYPE"
+     ],
+     "rule": "E3 anchor",
+     "writers": [
+      "COBTUPDT",
+      "COTRTLIC",
+      "COTRTUPC"
+     ],
+     "readers": []
+    }
+   ],
+   "uses_other_contexts": {
+    "reads": 0,
+    "writes": 0
+   },
+   "used_by_other_contexts": {
+    "reads": 0,
+    "writes": 0
+   }
+  },
+  {
+   "id": "transactions",
+   "anchor": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "provisional": false,
+   "programs": [
+    {
+     "program": "CBACT04C",
+     "family": "batch",
+     "rule": "moved by decision: Decision C2, approved by the user on 2026-11-28. Interest calculation is the only program of accounts that reads transaction data (category balances, legacy/app/cbl/CBACT04C.cbl:326) and its output is merged into the transaction master by the daily cycle (legacy/app/jcl/COMBTRAN.jcl:24-46). With C1 this removes the cycle between accounts and transactions."
+    },
+    {
+     "program": "CBTRN01C",
+     "family": "batch-not-run-by-any-jcl",
+     "rule": "moved by decision: Decision S6 (2026-11-28, assistant by delegation, after council with Codex). No job starts it; scope is everything, so it is migrated as a job without schedule. It validates the daily transaction input that CBTRN02C posts (legacy/app/cbl/CBTRN01C.cbl:203,229,243). Its dataset bindings are an assumption, not proven by any job."
+    },
+    {
+     "program": "CBTRN02C",
+     "family": "batch",
+     "rule": "P1 writes most in this context; also writes in AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS"
+    },
+    {
+     "program": "CBTRN03C",
+     "family": "batch",
+     "rule": "moved by decision: Decision C5, approved by the user on 2026-11-28. The transaction report reads a sorted copy of the transaction master made by utility steps (legacy/app/jcl/TRANREPT.jcl:27-55); the rule placed it in accounts only through reference data that no program writes."
+    },
+    {
+     "program": "COBIL00C",
+     "family": "online",
+     "rule": "P1 writes most in this context; also writes in AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS"
+    },
+    {
+     "program": "CORPT00C",
+     "family": "online",
+     "rule": "moved by decision: Decision C5, approved by the user on 2026-11-28. The screen touches no data and submits job TRANREPT, which runs CBTRN03C; it goes with the report it starts."
+    },
+    {
+     "program": "COTRN00C",
+     "family": "online",
+     "rule": "P2 reads most in this context"
+    },
+    {
+     "program": "COTRN01C",
+     "family": "online",
+     "rule": "P2 reads most in this context"
+    },
+    {
+     "program": "COTRN02C",
+     "family": "online",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "CSUTLDTC",
+     "family": "subprogram",
+     "rule": "P4 touches no shared data; follows the programs that call it"
+    }
+   ],
+   "families": {
+    "batch": 3,
+    "batch-not-run-by-any-jcl": 1,
+    "online": 5,
+    "subprogram": 1
+   },
+   "lines": 5716,
+   "entities": [
+    {
+     "entity": "AWS.M2.CARDDEMO.DALYREJS(+1)",
+     "names": [
+      "DALYREJS"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBTRN02C"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.DALYTRAN.PS",
+     "names": [
+      "DALYTRAN"
+     ],
+     "rule": "E4 written by no program; owner is the context with most reader programs",
+     "writers": [],
+     "readers": [
+      "CBTRN01C",
+      "CBTRN02C"
+     ]
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.DATEPARM",
+     "names": [
+      "DATEPARM"
+     ],
+     "rule": "E4 written by no program; owner is the context with most reader programs",
+     "writers": [],
+     "readers": [
+      "CBTRN03C"
+     ]
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+     "names": [
+      "DISCGRP"
+     ],
+     "rule": "E4 written by no program; owner is the context with most reader programs",
+     "writers": [],
+     "readers": [
+      "CBACT04C"
+     ]
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.SYSTRAN(+1)",
+     "names": [
+      "TRANSACT"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBACT04C"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+     "names": [
+      "TCATBALF"
+     ],
+     "rule": "E2 writers are a subset of the writers of AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+     "writers": [
+      "CBTRN02C"
+     ],
+     "readers": [
+      "CBACT04C"
+     ]
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+     "names": [
+      "TRANCATG"
+     ],
+     "rule": "E4 written by no program; owner is the context with most reader programs",
+     "writers": [],
+     "readers": [
+      "CBTRN03C"
+     ]
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.TRANREPT(+1)",
+     "names": [
+      "TRANREPT"
+     ],
+     "rule": "E1 private output of its only writer",
+     "writers": [
+      "CBTRN03C"
+     ],
+     "readers": []
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+     "names": [
+      "TRANFILE"
+     ],
+     "rule": "E4 written by no program; owner is the context with most reader programs",
+     "writers": [],
+     "readers": [
+      "CBTRN03C"
+     ]
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+     "names": [
+      "TRANFILE",
+      "TRANSACT"
+     ],
+     "rule": "E3 anchor",
+     "writers": [
+      "CBTRN02C",
+      "COBIL00C",
+      "COTRN02C"
+     ],
+     "readers": [
+      "CBEXPORT",
+      "CBTRN01C",
+      "COTRN00C",
+      "COTRN01C"
+     ]
+    },
+    {
+     "entity": "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+     "names": [
+      "TRANTYPE"
+     ],
+     "rule": "E4 written by no program; owner is the context with most reader programs",
+     "writers": [],
+     "readers": [
+      "CBTRN03C"
+     ]
+    }
+   ],
+   "uses_other_contexts": {
+    "reads": 4,
+    "writes": 1
+   },
+   "used_by_other_contexts": {
+    "reads": 1,
+    "writes": 0
+   }
+  },
+  {
+   "id": "users",
+   "anchor": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "provisional": false,
+   "programs": [
+    {
+     "program": "COSGN00C",
+     "family": "online",
+     "rule": "P2 reads most in this context"
+    },
+    {
+     "program": "COUSR00C",
+     "family": "online",
+     "rule": "P2 reads most in this context"
+    },
+    {
+     "program": "COUSR01C",
+     "family": "online",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "COUSR02C",
+     "family": "online",
+     "rule": "P1 writes most in this context"
+    },
+    {
+     "program": "COUSR03C",
+     "family": "online",
+     "rule": "P1 writes most in this context"
+    }
+   ],
+   "families": {
+    "online": 5
+   },
+   "lines": 2027,
+   "entities": [
+    {
+     "entity": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+     "names": [
+      "USRSEC"
+     ],
+     "rule": "E3 anchor",
+     "writers": [
+      "COUSR01C",
+      "COUSR02C",
+      "COUSR03C"
+     ],
+     "readers": [
+      "COSGN00C",
+      "COUSR00C"
+     ]
+    }
+   ],
+   "uses_other_contexts": {
+    "reads": 0,
+    "writes": 0
+   },
+   "used_by_other_contexts": {
+    "reads": 0,
+    "writes": 0
+   }
+  }
+ ],
+ "interfaces": [
+  {
+   "consumer": "accounts",
+   "provider": "cards",
+   "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "CBSTM03B",
+    "COACTUPC",
+    "COACTVWC"
+   ],
+   "evidence": [
+    "app/cbl/CBSTM03B.CBL:165",
+    "app/cbl/COACTUPC.cbl:3654",
+    "app/cbl/COACTVWC.cbl:727"
+   ]
+  },
+  {
+   "consumer": "authorizations",
+   "provider": "accounts",
+   "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "COPAUA0C",
+    "COPAUS0C"
+   ],
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:525",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:869"
+   ]
+  },
+  {
+   "consumer": "authorizations",
+   "provider": "accounts",
+   "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "COPAUA0C",
+    "COPAUS0C"
+   ],
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:573",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:920"
+   ]
+  },
+  {
+   "consumer": "authorizations",
+   "provider": "cards",
+   "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "COPAUA0C",
+    "COPAUS0C"
+   ],
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:477",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:818"
+   ]
+  },
+  {
+   "consumer": "export-import",
+   "provider": "accounts",
+   "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "CBEXPORT"
+   ],
+   "evidence": [
+    "app/cbl/CBEXPORT.cbl:329"
+   ]
+  },
+  {
+   "consumer": "export-import",
+   "provider": "accounts",
+   "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "CBEXPORT"
+   ],
+   "evidence": [
+    "app/cbl/CBEXPORT.cbl:260"
+   ]
+  },
+  {
+   "consumer": "export-import",
+   "provider": "cards",
+   "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "CBEXPORT"
+   ],
+   "evidence": [
+    "app/cbl/CBEXPORT.cbl:513"
+   ]
+  },
+  {
+   "consumer": "export-import",
+   "provider": "cards",
+   "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "CBEXPORT"
+   ],
+   "evidence": [
+    "app/cbl/CBEXPORT.cbl:393"
+   ]
+  },
+  {
+   "consumer": "export-import",
+   "provider": "transactions",
+   "entity": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "CBEXPORT"
+   ],
+   "evidence": [
+    "app/cbl/CBEXPORT.cbl:448"
+   ]
+  },
+  {
+   "consumer": "transactions",
+   "provider": "accounts",
+   "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "CBACT04C",
+    "CBTRN01C",
+    "CBTRN02C",
+    "COBIL00C"
+   ],
+   "evidence": [
+    "app/cbl/CBACT04C.cbl:373",
+    "app/cbl/CBTRN01C.cbl:243",
+    "app/cbl/CBTRN02C.cbl:395",
+    "app/cbl/COBIL00C.cbl:345"
+   ]
+  },
+  {
+   "consumer": "transactions",
+   "provider": "accounts",
+   "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "kind": "write",
+   "programs": [
+    "CBACT04C",
+    "CBTRN02C",
+    "COBIL00C"
+   ],
+   "evidence": [
+    "app/cbl/CBACT04C.cbl:356",
+    "app/cbl/CBTRN02C.cbl:554",
+    "app/cbl/COBIL00C.cbl:379"
+   ]
+  },
+  {
+   "consumer": "transactions",
+   "provider": "accounts",
+   "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "CBTRN01C"
+   ],
+   "evidence": [
+    "app/cbl/CBTRN01C.cbl:273"
+   ]
+  },
+  {
+   "consumer": "transactions",
+   "provider": "cards",
+   "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "CBTRN01C"
+   ],
+   "evidence": [
+    "app/cbl/CBTRN01C.cbl:309"
+   ]
+  },
+  {
+   "consumer": "transactions",
+   "provider": "cards",
+   "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "kind": "read",
+   "programs": [
+    "CBACT04C",
+    "CBTRN01C",
+    "CBTRN02C",
+    "CBTRN03C",
+    "COBIL00C",
+    "COTRN02C"
+   ],
+   "evidence": [
+    "app/cbl/CBACT04C.cbl:394",
+    "app/cbl/CBTRN01C.cbl:229",
+    "app/cbl/CBTRN02C.cbl:383",
+    "app/cbl/CBTRN03C.cbl:485",
+    "app/cbl/COBIL00C.cbl:410",
+    "app/cbl/COTRN02C.cbl:578",
+    "app/cbl/COTRN02C.cbl:611"
+   ]
+  }
+ ],
+ "control_transfers_between_contexts": [
+  {
+   "from": "accounts",
+   "to": "no-shared-data",
+   "count": 2
+  },
+  {
+   "from": "authorizations",
+   "to": "no-shared-data",
+   "count": 1
+  },
+  {
+   "from": "authorizations",
+   "to": "users",
+   "count": 1
+  },
+  {
+   "from": "cards",
+   "to": "no-shared-data",
+   "count": 3
+  },
+  {
+   "from": "no-shared-data",
+   "to": "accounts",
+   "count": 2
+  },
+  {
+   "from": "no-shared-data",
+   "to": "authorizations",
+   "count": 1
+  },
+  {
+   "from": "no-shared-data",
+   "to": "cards",
+   "count": 3
+  },
+  {
+   "from": "no-shared-data",
+   "to": "transaction-types",
+   "count": 2
+  },
+  {
+   "from": "no-shared-data",
+   "to": "transactions",
+   "count": 5
+  },
+  {
+   "from": "no-shared-data",
+   "to": "users",
+   "count": 6
+  },
+  {
+   "from": "transaction-types",
+   "to": "no-shared-data",
+   "count": 2
+  },
+  {
+   "from": "transactions",
+   "to": "no-shared-data",
+   "count": 5
+  },
+  {
+   "from": "transactions",
+   "to": "users",
+   "count": 5
+  },
+  {
+   "from": "users",
+   "to": "no-shared-data",
+   "count": 6
+  }
+ ],
+ "order": [
+  [
+   {
+    "contexts": [
+     "cards"
+    ],
+    "cycle": false
+   },
+   {
+    "contexts": [
+     "no-shared-data"
+    ],
+    "cycle": false
+   },
+   {
+    "contexts": [
+     "transaction-types"
+    ],
+    "cycle": false
+   },
+   {
+    "contexts": [
+     "users"
+    ],
+    "cycle": false
+   }
+  ],
+  [
+   {
+    "contexts": [
+     "accounts"
+    ],
+    "cycle": false
+   }
+  ],
+  [
+   {
+    "contexts": [
+     "authorizations"
+    ],
+    "cycle": false
+   },
+   {
+    "contexts": [
+     "transactions"
+    ],
+    "cycle": false
+   }
+  ],
+  [
+   {
+    "contexts": [
+     "export-import"
+    ],
+    "cycle": false
+   }
+  ]
+ ],
+ "decisions_applied": {
+  "aliases": [
+   {
+    "store": "AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX.PATH",
+    "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+    "reason": "Alternate-index path over the card master: the path is defined over the AIX (legacy/app/jcl/CARDFILE.jcl:100-102, DEFINE PATH ... PATHENTRY(AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX)) and the AIX over the base cluster (legacy/app/jcl/CARDFILE.jcl:83-84, DEFINE ALTERNATEINDEX ... RELATE(AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS))."
+   },
+   {
+    "store": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+    "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+    "reason": "Alternate-index path over the card cross-reference: the path is defined over the AIX (legacy/app/jcl/XREFFILE.jcl:90-92, DEFINE PATH ... PATHENTRY(AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX)) and the AIX over the base cluster (legacy/app/jcl/XREFFILE.jcl:72-73, DEFINE ALTERNATEINDEX ... RELATE(AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS))."
+   },
+   {
+    "program": "CBTRN01C",
+    "store": "DALYTRAN",
+    "entity": "AWS.M2.CARDDEMO.DALYTRAN.PS",
+    "reason": "Decisions S6 and M15. No job runs CBTRN01C, so no JCL binds its DD names: the binding is an assumption of its launch contract. DALYTRAN (legacy/app/cbl/CBTRN01C.cbl:29-32) is taken as AWS.M2.CARDDEMO.DALYTRAN.PS: the same DD name is bound to it by the job of the sibling program CBTRN02C (legacy/app/jcl/POSTTRAN.jcl:30-31)."
+   },
+   {
+    "program": "CBTRN01C",
+    "store": "TRANFILE",
+    "entity": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+    "reason": "Decisions S6 and M15. No job runs CBTRN01C, so no JCL binds its DD names: the binding is an assumption of its launch contract. TRANFILE (legacy/app/cbl/CBTRN01C.cbl:58-62) is taken as AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS: the same DD name is bound to it by the job of the sibling program CBTRN02C (legacy/app/jcl/POSTTRAN.jcl:28-29)."
+   },
+   {
+    "program": "CBTRN01C",
+    "store": "XREFFILE",
+    "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+    "reason": "Decisions S6 and M15. No job runs CBTRN01C, so no JCL binds its DD names: the binding is an assumption of its launch contract. XREFFILE (legacy/app/cbl/CBTRN01C.cbl:40-44) is taken as AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS: the same DD name is bound to it by the job of the sibling program CBTRN02C (legacy/app/jcl/POSTTRAN.jcl:32-33)."
+   },
+   {
+    "program": "CBTRN01C",
+    "store": "ACCTFILE",
+    "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+    "reason": "Decisions S6 and M15. No job runs CBTRN01C, so no JCL binds its DD names: the binding is an assumption of its launch contract. ACCTFILE (legacy/app/cbl/CBTRN01C.cbl:52-56) is taken as AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS: the same DD name is bound to it by the job of the sibling program CBTRN02C (legacy/app/jcl/POSTTRAN.jcl:39-40)."
+   },
+   {
+    "program": "CBTRN01C",
+    "store": "CUSTFILE",
+    "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+    "reason": "Decisions S6 and M15. No job runs CBTRN01C, so no JCL binds its DD names: the binding is an assumption of its launch contract. CUSTFILE (legacy/app/cbl/CBTRN01C.cbl:34-38) is taken as AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS: no job binds this name for a sibling program; the file is indexed with the key of that master and is only opened and closed, never read."
+   },
+   {
+    "program": "CBTRN01C",
+    "store": "CARDFILE",
+    "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+    "reason": "Decisions S6 and M15. No job runs CBTRN01C, so no JCL binds its DD names: the binding is an assumption of its launch contract. CARDFILE (legacy/app/cbl/CBTRN01C.cbl:46-50) is taken as AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS: no job binds this name for a sibling program; the file is indexed with the key of that master and is only opened and closed, never read."
+   }
+  ],
+  "moves": [
+   {
+    "program": "CBACT04C",
+    "context": "transactions",
+    "reason": "Decision C2, approved by the user on 2026-11-28. Interest calculation is the only program of accounts that reads transaction data (category balances, legacy/app/cbl/CBACT04C.cbl:326) and its output is merged into the transaction master by the daily cycle (legacy/app/jcl/COMBTRAN.jcl:24-46). With C1 this removes the cycle between accounts and transactions."
+   },
+   {
+    "program": "CBTRN03C",
+    "context": "transactions",
+    "reason": "Decision C5, approved by the user on 2026-11-28. The transaction report reads a sorted copy of the transaction master made by utility steps (legacy/app/jcl/TRANREPT.jcl:27-55); the rule placed it in accounts only through reference data that no program writes."
+   },
+   {
+    "program": "CORPT00C",
+    "context": "transactions",
+    "reason": "Decision C5, approved by the user on 2026-11-28. The screen touches no data and submits job TRANREPT, which runs CBTRN03C; it goes with the report it starts."
+   },
+   {
+    "program": "CBTRN01C",
+    "context": "transactions",
+    "reason": "Decision S6 (2026-11-28, assistant by delegation, after council with Codex). No job starts it; scope is everything, so it is migrated as a job without schedule. It validates the daily transaction input that CBTRN02C posts (legacy/app/cbl/CBTRN01C.cbl:203,229,243). Its dataset bindings are an assumption, not proven by any job."
+   }
+  ],
+  "names": [
+   {
+    "context": "acctdat",
+    "name": "accounts",
+    "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+   },
+   {
+    "context": "cardaix",
+    "name": "cards",
+    "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+   },
+   {
+    "context": "tranfile",
+    "name": "transactions",
+    "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+   },
+   {
+    "context": "transaction_type",
+    "name": "transaction-types",
+    "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+   },
+   {
+    "context": "usrsec",
+    "name": "users",
+    "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+   },
+   {
+    "context": "expfile",
+    "name": "export-import",
+    "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+   },
+   {
+    "context": "hierarchical-db",
+    "name": "authorizations",
+    "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+   }
+  ],
+  "owners": [
+   {
+    "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+    "context": "cards",
+    "reason": "Decision C1, approved by the user on 2026-11-28. No program writes the card cross-reference; it maps card number to account and customer (legacy/app/cpy/CVACT03Y.cpy) and is loaded by its own job next to the card data (legacy/app/jcl/XREFFILE.jcl). The rule (vote among 12 reader programs) changes owner when one program is moved."
+   }
+  ]
+ }
+}

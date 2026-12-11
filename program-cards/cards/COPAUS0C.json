@@ -1,0 +1,262 @@
+{
+ "program": "COPAUS0C",
+ "path": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+ "module": "authorization-ims-db2-mq",
+ "lines": 1032,
+ "code_lines": 803,
+ "family": "online",
+ "starts": {
+  "transactions": [
+   "CPVS"
+  ],
+  "jobs": [],
+  "called_by": [],
+  "control_from": [
+   {
+    "program": "COMEN01C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COPAUS0C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COPAUS1C",
+    "kind": "XCTL"
+   }
+  ]
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [
+   {
+    "map": "COPAU0A",
+    "mapset": "COPAU00",
+    "evidence": {
+     "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:715",
+     "expect": "RECEIVE"
+    }
+   }
+  ],
+  "data": [
+   {
+    "store": "ACCTDAT",
+    "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+    "access": "cics",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "ACCOUNT-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:869",
+      "expect": "READ"
+     }
+    ]
+   },
+   {
+    "store": "CUSTDAT",
+    "dataset": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+    "access": "cics",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "CUSTOMER-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:920",
+      "expect": "READ"
+     }
+    ]
+   },
+   {
+    "store": "CXACAIX",
+    "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+    "access": "cics",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "CARD-XREF-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:818",
+      "expect": "READ"
+     }
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": true
+ },
+ "outputs": {
+  "screens": [
+   {
+    "map": "COPAU0A",
+    "mapset": "COPAU00",
+    "evidence": {
+     "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:695",
+     "expect": "SEND"
+    }
+   },
+   {
+    "map": "COPAU0A",
+    "mapset": "COPAU00",
+    "evidence": {
+     "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:703",
+     "expect": "SEND"
+    }
+   }
+  ],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [],
+  "calls_dynamic": [],
+  "xctl": [
+   "COMEN01C",
+   "COPAUS0C",
+   "COPAUS1C",
+   "COSGN00C"
+  ],
+  "link": [],
+  "start": [],
+  "return_transid": [
+   "CPVS"
+  ],
+  "other_cics_commands": {
+   "RETURN": 1,
+   "SYNCPOINT": 1,
+   "XCTL": 2
+  }
+ },
+ "copybooks": [
+  {
+   "name": "CIPAUDTY",
+   "path": "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:165",
+    "expect": "CIPAUDTY"
+   }
+  },
+  {
+   "name": "CIPAUSMY",
+   "path": "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:161",
+    "expect": "CIPAUSMY"
+   }
+  },
+  {
+   "name": "COCOM01Y",
+   "path": "app/cpy/COCOM01Y.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:116",
+    "expect": "COCOM01Y"
+   }
+  },
+  {
+   "name": "COPAU00",
+   "path": "app/app-authorization-ims-db2-mq/cpy-bms/COPAU00.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:129",
+    "expect": "COPAU00"
+   }
+  },
+  {
+   "name": "COTTL01Y",
+   "path": "app/cpy/COTTL01Y.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:132",
+    "expect": "COTTL01Y"
+   }
+  },
+  {
+   "name": "CSDAT01Y",
+   "path": "app/cpy/CSDAT01Y.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:135",
+    "expect": "CSDAT01Y"
+   }
+  },
+  {
+   "name": "CSMSG01Y",
+   "path": "app/cpy/CSMSG01Y.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:138",
+    "expect": "CSMSG01Y"
+   }
+  },
+  {
+   "name": "CSMSG02Y",
+   "path": "app/cpy/CSMSG02Y.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:141",
+    "expect": "CSMSG02Y"
+   }
+  },
+  {
+   "name": "CVACT01Y",
+   "path": "app/cpy/CVACT01Y.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:144",
+    "expect": "CVACT01Y"
+   }
+  },
+  {
+   "name": "CVACT02Y",
+   "path": "app/cpy/CVACT02Y.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:147",
+    "expect": "CVACT02Y"
+   }
+  },
+  {
+   "name": "CVACT03Y",
+   "path": "app/cpy/CVACT03Y.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:150",
+    "expect": "CVACT03Y"
+   }
+  },
+  {
+   "name": "CVCUS01Y",
+   "path": "app/cpy/CVCUS01Y.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:153",
+    "expect": "CVCUS01Y"
+   }
+  },
+  {
+   "name": "DFHAID",
+   "path": null,
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:168",
+    "expect": "DFHAID"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "DFHBMSCA",
+   "path": null,
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:169",
+    "expect": "DFHBMSCA"
+   },
+   "in_tree": false
+  }
+ ],
+ "unresolved": [
+  "uses IMS (DL/I): segments read and written are not extracted"
+ ],
+ "notes": null
+}

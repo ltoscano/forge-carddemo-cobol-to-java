@@ -1,0 +1,113 @@
+{
+ "program": "COBTUPDT",
+ "path": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+ "module": "transaction-type-db2",
+ "lines": 237,
+ "code_lines": 205,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "MNTTRDB2",
+    "step": "STEP1",
+    "path": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+    "parm": null
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [
+   {
+    "store": "INPFILE",
+    "dataset": "INPFILE",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:101",
+      "expect": "READ"
+     }
+    ],
+    "file": "TR-RECORD",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "INPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [],
+  "sql": [
+   {
+    "verb": "INSERT",
+    "table": "CARDDEMO.TRANSACTION_TYPE",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:137",
+     "expect": "INSERT"
+    }
+   },
+   {
+    "verb": "UPDATE",
+    "table": "CARDDEMO.TRANSACTION_TYPE",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:171",
+     "expect": "UPDATE"
+    }
+   },
+   {
+    "verb": "DELETE",
+    "table": "CARDDEMO.TRANSACTION_TYPE",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:201",
+     "expect": "DELETE"
+    }
+   }
+  ],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "DCLTRTYP",
+   "path": null,
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:54",
+    "expect": "DCLTRTYP"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "SQLCA",
+   "path": null,
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:50",
+    "expect": "SQLCA"
+   },
+   "in_tree": false
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

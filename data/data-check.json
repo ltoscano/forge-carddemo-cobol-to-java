@@ -1,0 +1,181 @@
+{
+ "checked": 12,
+ "failed": 0,
+ "results": [
+  {
+   "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+   "failures": [],
+   "non_text_fields": {},
+   "invalid_numeric": {},
+   "records": 50,
+   "key_order_same_in_ascii": true
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS",
+   "failures": [],
+   "non_text_fields": {},
+   "invalid_numeric": {},
+   "records": 50,
+   "key_order_same_in_ascii": true
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS",
+   "failures": [],
+   "non_text_fields": {},
+   "invalid_numeric": {},
+   "records": 50,
+   "key_order_same_in_ascii": true
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+   "failures": [],
+   "non_text_fields": {},
+   "invalid_numeric": {},
+   "records": 50,
+   "key_order_same_in_ascii": true
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.EXPORT.DATA",
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS",
+   "failures": [],
+   "non_text_fields": {
+    "EXP-ACCT-ADDR-ZIP": {
+     "records": 2,
+     "example": "00000000000000000000"
+    },
+    "EXP-ACCT-GROUP-ID": {
+     "records": 2,
+     "example": "00000000000000000000"
+    }
+   },
+   "invalid_numeric": {},
+   "records": 500,
+   "key_order_same_in_ascii": false
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.DALYTRAN.PS",
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS",
+   "failures": [],
+   "non_text_fields": {},
+   "invalid_numeric": {},
+   "records": 300
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS",
+   "failures": [],
+   "non_text_fields": {},
+   "invalid_numeric": {},
+   "records": 51,
+   "key_order_same_in_ascii": true
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS",
+   "failures": [],
+   "non_text_fields": {},
+   "invalid_numeric": {},
+   "records": 50,
+   "key_order_same_in_ascii": true
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS",
+   "failures": [],
+   "non_text_fields": {},
+   "invalid_numeric": {},
+   "records": 18,
+   "key_order_same_in_ascii": true
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+   "failures": [],
+   "non_text_fields": {
+    "TRAN-ID": {
+     "records": 1,
+     "example": "00000000000000000000000000000000"
+    },
+    "TRAN-TYPE-CD": {
+     "records": 1,
+     "example": "0000"
+    },
+    "TRAN-SOURCE": {
+     "records": 1,
+     "example": "00000000000000000000"
+    },
+    "TRAN-DESC": {
+     "records": 1,
+     "example": "0000000000000000000000000000000000000000"
+    },
+    "TRAN-MERCHANT-NAME": {
+     "records": 1,
+     "example": "0000000000000000000000000000000000000000"
+    },
+    "TRAN-MERCHANT-CITY": {
+     "records": 1,
+     "example": "0000000000000000000000000000000000000000"
+    },
+    "TRAN-MERCHANT-ZIP": {
+     "records": 1,
+     "example": "00000000000000000000"
+    },
+    "TRAN-CARD-NUM": {
+     "records": 1,
+     "example": "00000000000000000000000000000000"
+    },
+    "TRAN-ORIG-TS": {
+     "records": 1,
+     "example": "0000000000000000000000000000000000000000"
+    },
+    "TRAN-PROC-TS": {
+     "records": 1,
+     "example": "0000000000000000000000000000000000000000"
+    },
+    "FILLER": {
+     "records": 1,
+     "example": "000000000000000000000000f0f0f0f0f0f1f0f0"
+    }
+   },
+   "invalid_numeric": {
+    "TRAN-CAT-CD": {
+     "records": 1,
+     "example": "00000000"
+    },
+    "TRAN-AMT": {
+     "records": 1,
+     "example": "0000000000000000000000"
+    },
+    "TRAN-MERCHANT-ID": {
+     "records": 1,
+     "example": "000000000000000000"
+    }
+   },
+   "records": 1,
+   "accepted": "The only sample is the record of low values that the definition job loads (legacy/app/jcl/TRANFILE.jcl:70-74); its three numeric fields are low values, carried as NULL by the destination.",
+   "key_order_same_in_ascii": true
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS",
+   "failures": [],
+   "non_text_fields": {},
+   "invalid_numeric": {},
+   "records": 7,
+   "key_order_same_in_ascii": true
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.USRSEC.PS",
+   "failures": [],
+   "non_text_fields": {},
+   "invalid_numeric": {},
+   "records": 10,
+   "key_order_same_in_ascii": true
+  }
+ ]
+}

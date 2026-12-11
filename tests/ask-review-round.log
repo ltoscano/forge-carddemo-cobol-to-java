@@ -1,0 +1,5 @@
+ask: COACTUPC: 39 scenarios (186097 tokens, 717 s)
+ask: CODATE01: 6 scenarios (56783 tokens, 239 s)
+ask: COTRTLIC: 22 scenarios (169560 tokens, 648 s)
+ask: COUSR02C: 6 scenarios (71008 tokens, 309 s)
+ask: 4 programs, 0 failed; 483448 tokens and 1913 s in all (for the metrics: --external codex:<model>:483448:1913)

@@ -1,0 +1,67 @@
+{
+ "program": "CBPAUP0C",
+ "path": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+ "module": "authorization-ims-db2-mq",
+ "lines": 386,
+ "code_lines": 266,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "CBPAUP0J",
+    "step": "STEP01",
+    "path": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl",
+    "parm": "BMP,CBPAUP0C,PSBPAUTB"
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": true,
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "ims": true
+ },
+ "outputs": {
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "CIPAUDTY",
+   "path": "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:121",
+    "expect": "CIPAUDTY"
+   }
+  },
+  {
+   "name": "CIPAUSMY",
+   "path": "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:117",
+    "expect": "CIPAUSMY"
+   }
+  }
+ ],
+ "unresolved": [
+  "uses IMS (DL/I): segments read and written are not extracted"
+ ],
+ "notes": null
+}

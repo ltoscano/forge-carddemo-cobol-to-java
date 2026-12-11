@@ -1,0 +1,35 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. LOADER.
+       ENVIRONMENT DIVISION.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT IN-FILE ASSIGN TO INFILE
+               ORGANIZATION IS LINE SEQUENTIAL.
+           SELECT OUT-FILE ASSIGN TO OUTFILE
+               ORGANIZATION IS INDEXED
+               ACCESS MODE IS SEQUENTIAL
+               RECORD KEY IS OUT-KEY
+               FILE STATUS IS ST.
+       DATA DIVISION.
+       FILE SECTION.
+       FD  IN-FILE.
+       01  IN-REC PIC X(150).
+       FD  OUT-FILE.
+       01  OUT-REC.
+           05 OUT-KEY PIC X(16).
+           05 OUT-REST PIC X(134).
+       WORKING-STORAGE SECTION.
+       01  ST PIC XX.
+       01  EOF-FLAG PIC X VALUE 'N'.
+       PROCEDURE DIVISION.
+           OPEN INPUT IN-FILE OUTPUT OUT-FILE
+           PERFORM UNTIL EOF-FLAG = 'Y'
+               READ IN-FILE AT END MOVE 'Y' TO EOF-FLAG
+               NOT AT END
+                   MOVE IN-REC TO OUT-REC
+                   WRITE OUT-REC
+                   IF ST NOT = '00' DISPLAY 'LOAD ERROR ' ST STOP RUN
+               END-READ
+           END-PERFORM
+           CLOSE IN-FILE OUT-FILE
+           STOP RUN.

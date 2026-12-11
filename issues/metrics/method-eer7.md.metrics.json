@@ -1,0 +1,50 @@
+{
+ "step": "method-eer7",
+ "output": "issues/metrics/method-eer7.md",
+ "duration": {
+  "started_at": "2026-12-03T01:36:22+00:00",
+  "finished_at": "2026-12-03T01:36:22+00:00",
+  "seconds": 0.3
+ },
+ "phases": [],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-fable-5-2": {
+   "tokens": {
+    "requests": 1,
+    "input": 2,
+    "output": 730,
+    "cache_read": 161026,
+    "cache_write_5m": 0,
+    "cache_write_1h": 684
+   },
+   "by_scope": {
+    "main": {
+     "requests": 1,
+     "input": 2,
+     "output": 730,
+     "cache_read": 161026,
+     "cache_write_5m": 0,
+     "cache_write_1h": 684
+    }
+   },
+   "cost_usd": 0.0724,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.0724,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

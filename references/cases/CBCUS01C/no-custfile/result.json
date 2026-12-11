@@ -1,0 +1,23 @@
+{
+ "case": "CBCUS01C/no-custfile",
+ "program": "CBCUS01C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 99,
+ "expected_exit": 99,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {},
+ "sysout_sha256": "f8635e5a2957132794fcf275aeaacb849f082ccfb601ac6b4228a7543788bf3f",
+ "sysout_lines": 5,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBCUS01C.cbl": "233dbc3bc33a3b9ac555922085a92be56e88d16316bff624b5723c4c36c99714"
+ },
+ "compile_warnings": 0
+}

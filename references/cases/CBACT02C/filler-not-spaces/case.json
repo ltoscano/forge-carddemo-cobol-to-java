@@ -1,0 +1,17 @@
+{
+ "program": "CBACT02C",
+ "origin": "constructed",
+ "purpose": "Records whose FILLER X(59) holds text: DISPLAY of the group shows it (same defect as issue #205)",
+ "inputs": {
+  "CARDFILE": {
+   "file": "CARDFILE"
+  }
+ },
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "expect_exit": 0,
+ "targets": [
+  "app/cbl/CBACT02C.cbl:78"
+ ]
+}

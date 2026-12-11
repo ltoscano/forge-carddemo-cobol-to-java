@@ -1,0 +1,76 @@
+{
+ "program": "CODATE01",
+ "scenarios": [
+  {
+   "id": "drain-zero-length-and-ordinary-requests",
+   "given": {
+    "commarea": null,
+    "clock": "2024-02-29 00:00:00",
+    "platform": {
+     "initial_storage": {
+      "MQ-MSG-COUNT": "000000000"
+     },
+     "MQGET": [
+      {
+       "MQ-CONDITION-CODE": 0,
+       "MQ-REASON-CODE": 0,
+       "MQ-DATA-LENGTH": 0,
+       "MQMD-MSGID": "111111111111111111111111",
+       "MQMD-CORRELID": "AAAAAAAAAAAAAAAAAAAAAAAA",
+       "MQMD-REPLYTOQ": "                                                "
+      },
+      {
+       "MQ-CONDITION-CODE": 0,
+       "MQ-REASON-CODE": 0,
+       "MQ-DATA-LENGTH": 15,
+       "body": "DATE00000000001",
+       "MQMD-MSGID": "222222222222222222222222",
+       "MQMD-CORRELID": "BBBBBBBBBBBBBBBBBBBBBBBB",
+       "MQMD-REPLYTOQ": "SECOND.REPLY                                    "
+      },
+      {
+       "MQ-CONDITION-CODE": 2,
+       "MQ-REASON-CODE": 2033
+      }
+     ]
+    }
+   },
+   "when": {
+    "message": {
+     "queue": "CARD.DEMO.REQUEST.DATE",
+     "body": ""
+    }
+   }
+  },
+  {
+   "id": "error-close-failure-is-logged-and-retried",
+   "given": {
+    "commarea": null,
+    "platform": {
+     "CICS_RETRIEVE": {
+      "WS-CICS-RESP1-CD": 16,
+      "WS-CICS-RESP2-CD": 7
+     },
+     "MQCLOSE": {
+      "CARD.DEMO.ERROR": [
+       {
+        "MQ-CONDITION-CODE": 2,
+        "MQ-REASON-CODE": 2019
+       },
+       {
+        "MQ-CONDITION-CODE": 0,
+        "MQ-REASON-CODE": 0
+       }
+      ]
+     }
+    }
+   },
+   "when": {
+    "message": {
+     "queue": "CARD.DEMO.REQUEST.DATE",
+     "body": "DATE00000000001"
+    }
+   }
+  }
+ ]
+}

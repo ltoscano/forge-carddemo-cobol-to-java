@@ -1,0 +1,79 @@
+{
+ "step": "review-unit-43",
+ "output": "issues/reviews/loader-batch-metadata.md",
+ "duration": {
+  "started_at": "2026-12-01T09:05:21+00:00",
+  "finished_at": "2026-12-01T09:06:23+00:00",
+  "seconds": 62.4
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical checks",
+   "started_at": "2026-12-01T09:05:21+00:00",
+   "seconds": 12.0
+  },
+  {
+   "phase": "2/5 reading the pull request",
+   "started_at": "2026-12-01T09:05:33+00:00",
+   "seconds": 11.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-01T09:05:44+00:00",
+   "seconds": 39.0
+  },
+  {
+   "phase": "4/5 stop",
+   "started_at": "2026-12-01T09:06:23+00:00",
+   "seconds": 0.0,
+   "skipped": "a pull request, no stop"
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-01T09:06:23+00:00",
+   "seconds": 0.4,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "b48dc686-6c30-45fb-b6db-88e89a89db39",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 8,
+    "input": 16,
+    "output": 4148,
+    "cache_read": 829048,
+    "cache_write_5m": 0,
+    "cache_write_1h": 13046
+   },
+   "by_scope": {
+    "main": {
+     "requests": 8,
+     "input": 16,
+     "output": 4148,
+     "cache_read": 829048,
+     "cache_write_5m": 0,
+     "cache_write_1h": 13046
+    }
+   },
+   "cost_usd": 0.3532,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.3532,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

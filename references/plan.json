@@ -1,0 +1,1627 @@
+{
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC",
+ "programs": {
+  "CBACT01C": {
+   "path": "app/cbl/CBACT01C.cbl",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "READACCT",
+     "step": "STEP05",
+     "path": "app/jcl/READACCT.jcl",
+     "parm": null
+    }
+   ],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [
+    {
+     "dd": "ACCTFILE",
+     "fd": "ACCTFILE-FILE",
+     "organization": "INDEXED",
+     "record_length": 300,
+     "fd_records": [
+      "CBACT01C:FD-ACCTFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-ACCT-ID",
+       "offset": 0,
+       "length": 11,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+     "layout": "CVACT01Y:ACCOUNT-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "OUTFILE",
+     "fd": "OUT-FILE",
+     "organization": "SEQUENTIAL",
+     "record_length": 107,
+     "fd_records": [
+      "CBACT01C:OUT-ACCT-REC"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+     "layout": "CBACT01C:OUT-ACCT-REC",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    },
+    {
+     "dd": "ARRYFILE",
+     "fd": "ARRY-FILE",
+     "organization": "SEQUENTIAL",
+     "record_length": 110,
+     "fd_records": [
+      "CBACT01C:ARR-ARRAY-REC"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+     "layout": "CBACT01C:ARR-ARRAY-REC",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    },
+    {
+     "dd": "VBRCFILE",
+     "fd": "VBRC-FILE",
+     "organization": "SEQUENTIAL",
+     "record_length": 80,
+     "fd_records": [
+      "CBACT01C:VBR-REC"
+     ],
+     "keys": [],
+     "problems": [
+      "variable-length records"
+     ],
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+     "layout": "text",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CEE3ABD",
+    "COBDATFT"
+   ],
+   "uses_parm": false
+  },
+  "CBACT02C": {
+   "path": "app/cbl/CBACT02C.cbl",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "READCARD",
+     "step": "STEP05",
+     "path": "app/jcl/READCARD.jcl",
+     "parm": null
+    }
+   ],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [
+    {
+     "dd": "CARDFILE",
+     "fd": "CARDFILE-FILE",
+     "organization": "INDEXED",
+     "record_length": 150,
+     "fd_records": [
+      "CBACT02C:FD-CARDFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-CARD-NUM",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+     "layout": "CVACT02Y:CARD-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CEE3ABD"
+   ],
+   "uses_parm": false
+  },
+  "CBACT03C": {
+   "path": "app/cbl/CBACT03C.cbl",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "READXREF",
+     "step": "STEP05",
+     "path": "app/jcl/READXREF.jcl",
+     "parm": null
+    }
+   ],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [
+    {
+     "dd": "XREFFILE",
+     "fd": "XREFFILE-FILE",
+     "organization": "INDEXED",
+     "record_length": 50,
+     "fd_records": [
+      "CBACT03C:FD-XREFFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-XREF-CARD-NUM",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+     "layout": "CVACT03Y:CARD-XREF-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CEE3ABD"
+   ],
+   "uses_parm": false
+  },
+  "CBACT04C": {
+   "path": "app/cbl/CBACT04C.cbl",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "INTCALC",
+     "step": "STEP15",
+     "path": "app/jcl/INTCALC.jcl",
+     "parm": "2022071800"
+    }
+   ],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [
+    {
+     "dd": "TCATBALF",
+     "fd": "TCATBAL-FILE",
+     "organization": "INDEXED",
+     "record_length": 50,
+     "fd_records": [
+      "CBACT04C:FD-TRAN-CAT-BAL-RECORD"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-TRAN-CAT-KEY",
+       "offset": 0,
+       "length": 17,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+     "layout": "CVTRA01Y:TRAN-CAT-BAL-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "XREFFILE",
+     "fd": "XREF-FILE",
+     "organization": "INDEXED",
+     "record_length": 50,
+     "fd_records": [
+      "CBACT04C:FD-XREFFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-XREF-CARD-NUM",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      },
+      {
+       "kind": "alternate",
+       "field": "FD-XREF-ACCT-ID",
+       "offset": 25,
+       "length": 11,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+     "layout": "CVACT03Y:CARD-XREF-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "ACCTFILE",
+     "fd": "ACCOUNT-FILE",
+     "organization": "INDEXED",
+     "record_length": 300,
+     "fd_records": [
+      "CBACT04C:FD-ACCTFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-ACCT-ID",
+       "offset": 0,
+       "length": 11,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+     "layout": "CVACT01Y:ACCOUNT-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+     "open_modes": [
+      "I-O"
+     ]
+    },
+    {
+     "dd": "DISCGRP",
+     "fd": "DISCGRP-FILE",
+     "organization": "INDEXED",
+     "record_length": 50,
+     "fd_records": [
+      "CBACT04C:FD-DISCGRP-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-DISCGRP-KEY",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+     "layout": "CVTRA02Y:DIS-GROUP-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "TRANSACT",
+     "fd": "TRANSACT-FILE",
+     "organization": "SEQUENTIAL",
+     "record_length": 350,
+     "fd_records": [
+      "CBACT04C:FD-TRANFILE-REC"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.SYSTRAN(+1)",
+     "layout": "CVTRA05Y:TRAN-RECORD",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CEE3ABD"
+   ],
+   "uses_parm": true
+  },
+  "CBCUS01C": {
+   "path": "app/cbl/CBCUS01C.cbl",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "READCUST",
+     "step": "STEP05",
+     "path": "app/jcl/READCUST.jcl",
+     "parm": null
+    }
+   ],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [
+    {
+     "dd": "CUSTFILE",
+     "fd": "CUSTFILE-FILE",
+     "organization": "INDEXED",
+     "record_length": 500,
+     "fd_records": [
+      "CBCUS01C:FD-CUSTFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-CUST-ID",
+       "offset": 0,
+       "length": 9,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+     "layout": "CVCUS01Y:CUSTOMER-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CEE3ABD"
+   ],
+   "uses_parm": false
+  },
+  "CBEXPORT": {
+   "path": "app/cbl/CBEXPORT.cbl",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "CBEXPORT",
+     "step": "STEP02",
+     "path": "app/jcl/CBEXPORT.jcl",
+     "parm": null
+    }
+   ],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [
+    {
+     "dd": "CUSTFILE",
+     "fd": "CUSTOMER-INPUT",
+     "organization": "INDEXED",
+     "record_length": 500,
+     "fd_records": [
+      "CVCUS01Y:CUSTOMER-RECORD"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "CUST-ID",
+       "offset": 0,
+       "length": 9,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+     "layout": "CVCUS01Y:CUSTOMER-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "ACCTFILE",
+     "fd": "ACCOUNT-INPUT",
+     "organization": "INDEXED",
+     "record_length": 300,
+     "fd_records": [
+      "CVACT01Y:ACCOUNT-RECORD"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "ACCT-ID",
+       "offset": 0,
+       "length": 11,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+     "layout": "CVACT01Y:ACCOUNT-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "XREFFILE",
+     "fd": "XREF-INPUT",
+     "organization": "INDEXED",
+     "record_length": 50,
+     "fd_records": [
+      "CVACT03Y:CARD-XREF-RECORD"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "XREF-CARD-NUM",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+     "layout": "CVACT03Y:CARD-XREF-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "TRANSACT",
+     "fd": "TRANSACTION-INPUT",
+     "organization": "INDEXED",
+     "record_length": 350,
+     "fd_records": [
+      "CVTRA05Y:TRAN-RECORD"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "TRAN-ID",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+     "layout": "CVTRA05Y:TRAN-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "CARDFILE",
+     "fd": "CARD-INPUT",
+     "organization": "INDEXED",
+     "record_length": 150,
+     "fd_records": [
+      "CVACT02Y:CARD-RECORD"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "CARD-NUM",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+     "layout": "CVACT02Y:CARD-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "EXPFILE",
+     "fd": "EXPORT-OUTPUT",
+     "organization": "INDEXED",
+     "record_length": 500,
+     "fd_records": [
+      "CBEXPORT:EXPORT-OUTPUT-RECORD"
+     ],
+     "keys": [],
+     "problems": [
+      "key EXPORT-SEQUENCE-NUM not found in the records of the FD",
+      "no primary key found"
+     ],
+     "entity": "AWS.M2.CARDDEMO.EXPORT.DATA",
+     "layout": "CVEXPORT:EXPORT-RECORD",
+     "discriminator": {
+      "field": "EXPORT-REC-TYPE",
+      "values": {
+       "C": "EXPORT-CUSTOMER-DATA",
+       "A": "EXPORT-ACCOUNT-DATA",
+       "X": "EXPORT-CARD-XREF-DATA",
+       "T": "EXPORT-TRANSACTION-DATA",
+       "D": "EXPORT-CARD-DATA"
+      }
+     },
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS",
+     "open_modes": [
+      "OUTPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CEE3ABD"
+   ],
+   "uses_parm": false
+  },
+  "CBIMPORT": {
+   "path": "app/cbl/CBIMPORT.cbl",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "CBIMPORT",
+     "step": "STEP01",
+     "path": "app/jcl/CBIMPORT.jcl",
+     "parm": null
+    }
+   ],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [
+    {
+     "dd": "EXPFILE",
+     "fd": "EXPORT-INPUT",
+     "organization": "INDEXED",
+     "record_length": 500,
+     "fd_records": [
+      "CBIMPORT:EXPORT-INPUT-RECORD"
+     ],
+     "keys": [],
+     "problems": [
+      "key EXPORT-SEQUENCE-NUM not found in the records of the FD",
+      "no primary key found"
+     ],
+     "entity": "AWS.M2.CARDDEMO.EXPORT.DATA",
+     "layout": "CVEXPORT:EXPORT-RECORD",
+     "discriminator": {
+      "field": "EXPORT-REC-TYPE",
+      "values": {
+       "C": "EXPORT-CUSTOMER-DATA",
+       "A": "EXPORT-ACCOUNT-DATA",
+       "X": "EXPORT-CARD-XREF-DATA",
+       "T": "EXPORT-TRANSACTION-DATA",
+       "D": "EXPORT-CARD-DATA"
+      }
+     },
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "CUSTOUT",
+     "fd": "CUSTOMER-OUTPUT",
+     "organization": "SEQUENTIAL",
+     "record_length": 500,
+     "fd_records": [
+      "CVCUS01Y:CUSTOMER-RECORD"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+     "layout": "CVCUS01Y:CUSTOMER-RECORD",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    },
+    {
+     "dd": "ACCTOUT",
+     "fd": "ACCOUNT-OUTPUT",
+     "organization": "SEQUENTIAL",
+     "record_length": 300,
+     "fd_records": [
+      "CVACT01Y:ACCOUNT-RECORD"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+     "layout": "CVACT01Y:ACCOUNT-RECORD",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    },
+    {
+     "dd": "XREFOUT",
+     "fd": "XREF-OUTPUT",
+     "organization": "SEQUENTIAL",
+     "record_length": 50,
+     "fd_records": [
+      "CVACT03Y:CARD-XREF-RECORD"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+     "layout": "CVACT03Y:CARD-XREF-RECORD",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    },
+    {
+     "dd": "TRNXOUT",
+     "fd": "TRANSACTION-OUTPUT",
+     "organization": "SEQUENTIAL",
+     "record_length": 350,
+     "fd_records": [
+      "CVTRA05Y:TRAN-RECORD"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+     "layout": "CVTRA05Y:TRAN-RECORD",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    },
+    {
+     "dd": "CARDOUT",
+     "fd": "CARD-OUTPUT",
+     "organization": "SEQUENTIAL",
+     "record_length": 150,
+     "fd_records": [
+      "CVACT02Y:CARD-RECORD"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "CARDOUT",
+     "layout": "CVACT02Y:CARD-RECORD",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    },
+    {
+     "dd": "ERROUT",
+     "fd": "ERROR-OUTPUT",
+     "organization": "SEQUENTIAL",
+     "record_length": 132,
+     "fd_records": [
+      "CBIMPORT:ERROR-OUTPUT-RECORD"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.IMPORT.ERRORS",
+     "layout": "text",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CEE3ABD"
+   ],
+   "uses_parm": false
+  },
+  "CBPAUP0C": {
+   "path": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "CBPAUP0J",
+     "step": "STEP01",
+     "path": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl",
+     "parm": "BMP,CBPAUP0C,PSBPAUTB"
+    }
+   ],
+   "executable": false,
+   "not_executable_because": [
+    "EXEC DLI"
+   ],
+   "files": [],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [],
+   "uses_parm": true
+  },
+  "CBSTM03A": {
+   "path": "app/cbl/CBSTM03A.CBL",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "CREASTMT",
+     "step": "STEP040",
+     "path": "app/jcl/CREASTMT.JCL",
+     "parm": null
+    }
+   ],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [
+    {
+     "dd": "STMTFILE",
+     "fd": "STMT-FILE",
+     "organization": "SEQUENTIAL",
+     "record_length": 80,
+     "fd_records": [
+      "CBSTM03A:FD-STMTFILE-REC"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.STATEMNT.PS",
+     "layout": "text",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    },
+    {
+     "dd": "HTMLFILE",
+     "fd": "HTML-FILE",
+     "organization": "SEQUENTIAL",
+     "record_length": 100,
+     "fd_records": [
+      "CBSTM03A:FD-HTMLFILE-REC"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.STATEMNT.HTML",
+     "layout": "text",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": []
+    }
+   ],
+   "calls_in_tree": [
+    "CBSTM03B"
+   ],
+   "calls_needing_a_stub": [
+    "CEE3ABD"
+   ],
+   "uses_parm": false
+  },
+  "CBSTM03B": {
+   "path": "app/cbl/CBSTM03B.CBL",
+   "family": "subprogram",
+   "jobs": [],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [
+    {
+     "dd": "TRNXFILE",
+     "fd": "TRNX-FILE",
+     "organization": "INDEXED",
+     "record_length": 350,
+     "fd_records": [
+      "CBSTM03B:FD-TRNXFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-TRNXS-ID",
+       "offset": 0,
+       "length": 32,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+     "layout": "COSTM01:TRNX-RECORD",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "XREFFILE",
+     "fd": "XREF-FILE",
+     "organization": "INDEXED",
+     "record_length": 50,
+     "fd_records": [
+      "CBSTM03B:FD-XREFFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-XREF-CARD-NUM",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+     "layout": "CVACT03Y:CARD-XREF-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "CUSTFILE",
+     "fd": "CUST-FILE",
+     "organization": "INDEXED",
+     "record_length": 500,
+     "fd_records": [
+      "CBSTM03B:FD-CUSTFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-CUST-ID",
+       "offset": 0,
+       "length": 9,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+     "layout": "CVCUS01Y:CUSTOMER-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "ACCTFILE",
+     "fd": "ACCT-FILE",
+     "organization": "INDEXED",
+     "record_length": 300,
+     "fd_records": [
+      "CBSTM03B:FD-ACCTFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-ACCT-ID",
+       "offset": 0,
+       "length": 11,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+     "layout": "CVACT01Y:ACCOUNT-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [],
+   "uses_parm": true
+  },
+  "CBTRN01C": {
+   "path": "app/cbl/CBTRN01C.cbl",
+   "family": "batch-not-run-by-any-jcl",
+   "jobs": [],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [
+    {
+     "dd": "DALYTRAN",
+     "fd": "DALYTRAN-FILE",
+     "organization": "SEQUENTIAL",
+     "record_length": 350,
+     "fd_records": [
+      "CBTRN01C:FD-TRAN-RECORD"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.DALYTRAN.PS",
+     "layout": "CVTRA06Y:DALYTRAN-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "CUSTFILE",
+     "fd": "CUSTOMER-FILE",
+     "organization": "INDEXED",
+     "record_length": 500,
+     "fd_records": [
+      "CBTRN01C:FD-CUSTFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-CUST-ID",
+       "offset": 0,
+       "length": 9,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+     "layout": "CVCUS01Y:CUSTOMER-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "XREFFILE",
+     "fd": "XREF-FILE",
+     "organization": "INDEXED",
+     "record_length": 50,
+     "fd_records": [
+      "CBTRN01C:FD-XREFFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-XREF-CARD-NUM",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+     "layout": "CVACT03Y:CARD-XREF-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "CARDFILE",
+     "fd": "CARD-FILE",
+     "organization": "INDEXED",
+     "record_length": 150,
+     "fd_records": [
+      "CBTRN01C:FD-CARDFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-CARD-NUM",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+     "layout": "CVACT02Y:CARD-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "ACCTFILE",
+     "fd": "ACCOUNT-FILE",
+     "organization": "INDEXED",
+     "record_length": 300,
+     "fd_records": [
+      "CBTRN01C:FD-ACCTFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-ACCT-ID",
+       "offset": 0,
+       "length": 11,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+     "layout": "CVACT01Y:ACCOUNT-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "TRANFILE",
+     "fd": "TRANSACT-FILE",
+     "organization": "INDEXED",
+     "record_length": 350,
+     "fd_records": [
+      "CBTRN01C:FD-TRANFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-TRANS-ID",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+     "layout": "CVTRA05Y:TRAN-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+     "open_modes": [
+      "INPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CEE3ABD"
+   ],
+   "uses_parm": false
+  },
+  "CBTRN02C": {
+   "path": "app/cbl/CBTRN02C.cbl",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "POSTTRAN",
+     "step": "STEP15",
+     "path": "app/jcl/POSTTRAN.jcl",
+     "parm": null
+    }
+   ],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [
+    {
+     "dd": "DALYTRAN",
+     "fd": "DALYTRAN-FILE",
+     "organization": "SEQUENTIAL",
+     "record_length": 350,
+     "fd_records": [
+      "CBTRN02C:FD-TRAN-RECORD"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.DALYTRAN.PS",
+     "layout": "CVTRA06Y:DALYTRAN-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "TRANFILE",
+     "fd": "TRANSACT-FILE",
+     "organization": "INDEXED",
+     "record_length": 350,
+     "fd_records": [
+      "CBTRN02C:FD-TRANFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-TRANS-ID",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+     "layout": "CVTRA05Y:TRAN-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+     "open_modes": [
+      "OUTPUT"
+     ]
+    },
+    {
+     "dd": "XREFFILE",
+     "fd": "XREF-FILE",
+     "organization": "INDEXED",
+     "record_length": 50,
+     "fd_records": [
+      "CBTRN02C:FD-XREFFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-XREF-CARD-NUM",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+     "layout": "CVACT03Y:CARD-XREF-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "DALYREJS",
+     "fd": "DALYREJS-FILE",
+     "organization": "SEQUENTIAL",
+     "record_length": 430,
+     "fd_records": [
+      "CBTRN02C:FD-REJS-RECORD"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.DALYREJS(+1)",
+     "layout": "text",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    },
+    {
+     "dd": "ACCTFILE",
+     "fd": "ACCOUNT-FILE",
+     "organization": "INDEXED",
+     "record_length": 300,
+     "fd_records": [
+      "CBTRN02C:FD-ACCTFILE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-ACCT-ID",
+       "offset": 0,
+       "length": 11,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+     "layout": "CVACT01Y:ACCOUNT-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+     "open_modes": [
+      "I-O"
+     ]
+    },
+    {
+     "dd": "TCATBALF",
+     "fd": "TCATBAL-FILE",
+     "organization": "INDEXED",
+     "record_length": 50,
+     "fd_records": [
+      "CBTRN02C:FD-TRAN-CAT-BAL-RECORD"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-TRAN-CAT-KEY",
+       "offset": 0,
+       "length": 17,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+     "layout": "CVTRA01Y:TRAN-CAT-BAL-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS",
+     "open_modes": [
+      "I-O"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CEE3ABD"
+   ],
+   "uses_parm": false
+  },
+  "CBTRN03C": {
+   "path": "app/cbl/CBTRN03C.cbl",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "TRANREPT",
+     "step": "STEP10R",
+     "path": "app/jcl/TRANREPT.jcl",
+     "parm": null
+    },
+    {
+     "job": "TRANREPT(proc)",
+     "step": "STEP10R",
+     "path": "app/proc/TRANREPT.prc",
+     "parm": null
+    }
+   ],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [
+    {
+     "dd": "TRANFILE",
+     "fd": "TRANSACT-FILE",
+     "organization": "SEQUENTIAL",
+     "record_length": 350,
+     "fd_records": [
+      "CBTRN03C:FD-TRANFILE-REC"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+     "layout": "CVTRA05Y:TRAN-RECORD",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "CARDXREF",
+     "fd": "XREF-FILE",
+     "organization": "INDEXED",
+     "record_length": 50,
+     "fd_records": [
+      "CBTRN03C:FD-CARDXREF-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-XREF-CARD-NUM",
+       "offset": 0,
+       "length": 16,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+     "layout": "CVACT03Y:CARD-XREF-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "TRANTYPE",
+     "fd": "TRANTYPE-FILE",
+     "organization": "INDEXED",
+     "record_length": 60,
+     "fd_records": [
+      "CBTRN03C:FD-TRANTYPE-REC"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-TRAN-TYPE",
+       "offset": 0,
+       "length": 2,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+     "layout": "CVTRA03Y:TRAN-TYPE-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "TRANCATG",
+     "fd": "TRANCATG-FILE",
+     "organization": "INDEXED",
+     "record_length": 60,
+     "fd_records": [
+      "CBTRN03C:FD-TRAN-CAT-RECORD"
+     ],
+     "keys": [
+      {
+       "kind": "primary",
+       "field": "FD-TRAN-CAT-KEY",
+       "offset": 0,
+       "length": 6,
+       "duplicates": false
+      }
+     ],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+     "layout": "CVTRA04Y:TRAN-CAT-RECORD",
+     "discriminator": null,
+     "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS",
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "TRANREPT",
+     "fd": "REPORT-FILE",
+     "organization": "SEQUENTIAL",
+     "record_length": 133,
+     "fd_records": [
+      "CBTRN03C:FD-REPTFILE-REC"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.TRANREPT(+1)",
+     "layout": "text",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    },
+    {
+     "dd": "DATEPARM",
+     "fd": "DATE-PARMS-FILE",
+     "organization": "SEQUENTIAL",
+     "record_length": 80,
+     "fd_records": [
+      "CBTRN03C:FD-DATEPARM-REC"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.DATEPARM",
+     "layout": "text",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "INPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CEE3ABD"
+   ],
+   "uses_parm": false
+  },
+  "COBSWAIT": {
+   "path": "app/cbl/COBSWAIT.cbl",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "WAITSTEP",
+     "step": "WAIT",
+     "path": "app/jcl/WAITSTEP.jcl",
+     "parm": null
+    }
+   ],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "MVSWAIT"
+   ],
+   "uses_parm": false
+  },
+  "COBTUPDT": {
+   "path": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "MNTTRDB2",
+     "step": "STEP1",
+     "path": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+     "parm": null
+    }
+   ],
+   "executable": false,
+   "not_executable_because": [
+    "EXEC SQL"
+   ],
+   "files": [
+    {
+     "dd": "INPFILE",
+     "fd": "TR-RECORD",
+     "organization": "SEQUENTIAL",
+     "record_length": 54,
+     "fd_records": [
+      "COBTUPDT:WS-INPUT-VARS"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "INPFILE",
+     "layout": "text",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "INPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [],
+   "uses_parm": false
+  },
+  "CSUTLDTC": {
+   "path": "app/cbl/CSUTLDTC.cbl",
+   "family": "subprogram",
+   "jobs": [],
+   "executable": true,
+   "not_executable_because": [],
+   "files": [],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CEEDAYS"
+   ],
+   "uses_parm": true
+  },
+  "DBUNLDGS": {
+   "path": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "UNLDGSAM",
+     "step": "STEP01",
+     "path": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL",
+     "parm": "DLI,DBUNLDGS,DLIGSAMP,,,,,,,,,,,N"
+    }
+   ],
+   "executable": false,
+   "not_executable_because": [
+    "call to a database or queue interface"
+   ],
+   "files": [],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CBLTDLI"
+   ],
+   "uses_parm": true
+  },
+  "PAUDBLOD": {
+   "path": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "LOADPADB",
+     "step": "STEP01",
+     "path": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL",
+     "parm": "BMP,PAUDBLOD,PSBPAUTB"
+    }
+   ],
+   "executable": false,
+   "not_executable_because": [
+    "call to a database or queue interface"
+   ],
+   "files": [
+    {
+     "dd": "INFILE1",
+     "fd": "INFILE1",
+     "organization": "SEQUENTIAL",
+     "record_length": 100,
+     "fd_records": [
+      "PAUDBLOD:INFIL1-REC"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+     "layout": "CIPAUSMY:CIPAUSMY",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "INPUT"
+     ]
+    },
+    {
+     "dd": "INFILE2",
+     "fd": "INFILE2",
+     "organization": "SEQUENTIAL",
+     "record_length": 206,
+     "fd_records": [
+      "PAUDBLOD:INFIL2-REC"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+     "layout": null,
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "INPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CBLTDLI"
+   ],
+   "uses_parm": true
+  },
+  "PAUDBUNL": {
+   "path": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+   "family": "batch",
+   "jobs": [
+    {
+     "job": "UNLDPADB",
+     "step": "STEP01",
+     "path": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL",
+     "parm": "DLI,PAUDBUNL,PAUTBUNL,,,,,,,,,,,N"
+    }
+   ],
+   "executable": false,
+   "not_executable_because": [
+    "call to a database or queue interface"
+   ],
+   "files": [
+    {
+     "dd": "OUTFIL1",
+     "fd": "OPFILE1",
+     "organization": "SEQUENTIAL",
+     "record_length": 100,
+     "fd_records": [
+      "PAUDBUNL:OPFIL1-REC"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+     "layout": "CIPAUSMY:CIPAUSMY",
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    },
+    {
+     "dd": "OUTFIL2",
+     "fd": "OPFILE2",
+     "organization": "SEQUENTIAL",
+     "record_length": 206,
+     "fd_records": [
+      "PAUDBUNL:OPFIL2-REC"
+     ],
+     "keys": [],
+     "problems": [],
+     "entity": "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+     "layout": null,
+     "discriminator": null,
+     "sample": null,
+     "open_modes": [
+      "OUTPUT"
+     ]
+    }
+   ],
+   "calls_in_tree": [],
+   "calls_needing_a_stub": [
+    "CBLTDLI"
+   ],
+   "uses_parm": true
+  }
+ }
+}

@@ -1,0 +1,549 @@
+<!doctype html><meta charset="utf-8"><title>Screens</title>
+<style>body{font-family:sans-serif;margin:2em}pre{background:#111;color:#9f9;padding:1em;display:inline-block;line-height:1.15}pre b{color:#fff;background:#355}pre i{color:#fc6;font-style:normal}h2{margin-top:2em}td,th{padding:0 .8em;text-align:left;font-size:.85em}</style>
+<h1>Screens of the legacy, drawn from the maps</h1><p>Constants as written in the map; <b style="background:#355;color:#fff">input fields</b>; <i style="color:#b70">output fields</i>. What the programs write at run time is not shown.</p>
+<h2 id='COPAU0A'>COPAU0A <small>(map set COPAU00, app/app-authorization-ims-db2-mq/bms/COPAU00.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                              View Authorizations                               
+                                                                                
+   Search Acct Id: <b>___________</b>                                                  
+   Name:  <i>.........................</i>         Customer Id:  <i>.........</i>             
+          <i>.........................</i>         Acct Status:  <i>.</i>                     
+          <i>.........................</i>                                             
+          PH:  <i>.............</i>                Approval # :  <i>...</i>   Decline #:  <i>...</i> 
+                                                                                
+      Credit Lim:  <i> ...........</i>    Cash Lim:  <i> ........</i>   Appr Amt:  <i> .........</i> 
+      Credit Bal:  <i> ...........</i>    Cash Bal:  <i> ........</i>   Decl Amt:  <i> .........</i> 
+                                                                                
+  Sel    Transaction ID      Date       Time     Type   A/D  STS      Amount    
+  ---   ----------------   --------  --------    ----   ---  ---   ------------ 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .......</i>   <i> ...</i>     <i> </i>    <i> </i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .......</i>   <i> ...</i>     <i> </i>    <i> </i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .......</i>   <i> ...</i>     <i> </i>    <i> </i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .......</i>   <i> ...</i>     <i> </i>    <i> </i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .......</i>   <i> ...</i>     <i> </i>    <i> </i>   <i> ...........</i> 
+                                                                                
+            Type &#x27;S&#x27; to View Authorization details from the list                
+ <i>..............................................................................</i> 
+ ENTER=Continue  F3=Back  F7=Backward  F8=Forward                               </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>ACCTID</td><td>5</td><td>20</td><td>11</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>CNAME</td><td>6</td><td>11</td><td>25</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CUSTID</td><td>6</td><td>59</td><td>9</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>ADDR001</td><td>7</td><td>11</td><td>25</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>ACCSTAT</td><td>7</td><td>59</td><td>1</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>ADDR002</td><td>8</td><td>11</td><td>25</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>PHONE1</td><td>9</td><td>16</td><td>13</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>APPRCNT</td><td>9</td><td>59</td><td>3</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>DECLCNT</td><td>9</td><td>77</td><td>3</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CREDLIM</td><td>11</td><td>20</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CASHLIM</td><td>11</td><td>47</td><td>9</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>APPRAMT</td><td>11</td><td>70</td><td>10</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CREDBAL</td><td>12</td><td>20</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CASHBAL</td><td>12</td><td>47</td><td>9</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>DECLAMT</td><td>12</td><td>70</td><td>10</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0001</td><td>16</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID01</td><td>16</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PDATE01</td><td>16</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PTIME01</td><td>16</td><td>39</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PTYPE01</td><td>16</td><td>50</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PAPRV01</td><td>16</td><td>59</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PSTAT01</td><td>16</td><td>64</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PAMT001</td><td>16</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0002</td><td>17</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID02</td><td>17</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PDATE02</td><td>17</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PTIME02</td><td>17</td><td>39</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PTYPE02</td><td>17</td><td>50</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PAPRV02</td><td>17</td><td>59</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PSTAT02</td><td>17</td><td>64</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PAMT002</td><td>17</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0003</td><td>18</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID03</td><td>18</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PDATE03</td><td>18</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PTIME03</td><td>18</td><td>39</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PTYPE03</td><td>18</td><td>50</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PAPRV03</td><td>18</td><td>59</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PSTAT03</td><td>18</td><td>64</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PAMT003</td><td>18</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0004</td><td>19</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID04</td><td>19</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PDATE04</td><td>19</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PTIME04</td><td>19</td><td>39</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PTYPE04</td><td>19</td><td>50</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PAPRV04</td><td>19</td><td>59</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PSTAT04</td><td>19</td><td>64</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PAMT004</td><td>19</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TRNID05</td><td>20</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PDATE05</td><td>20</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PTIME05</td><td>20</td><td>39</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PTYPE05</td><td>20</td><td>50</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PAPRV05</td><td>20</td><td>59</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PSTAT05</td><td>20</td><td>64</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PAMT005</td><td>20</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0005</td><td>20</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='COPAU1A'>COPAU1A <small>(map set COPAU01, app/app-authorization-ims-db2-mq/bms/COPAU01.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                           View Authorization Details                           
+                                                                                
+                                                                                
+  Card #:  <i>................</i>    Auth Date:  <i> .........</i>   Auth Time:  <i> .........</i>  
+                                                                                
+  Auth Resp:  <i> </i>   Resp Reason:  <i> ...................</i>    Auth Code:  <i> .....</i>      
+                                                                                
+  Amount:  <i> ...........</i>      POS Entry Mode:  <i> ...</i>      Source   :  <i> .........</i>  
+                                                                                
+  MCC Code:  <i> ...</i>        Card Exp. Date:  <i> ....</i>     Auth Type:  <i> .............</i>  
+                                                                                
+  Tran Id:  <i> ..............</i>    Match Status:  <i> </i>     Fraud Status:  <i> .........</i>   
+                                                                                
+  Merchant Details -----------------------------------------------------------  
+                                                                                
+  Name:  <i> ........................</i>       Merchant ID:  <i> ..............</i>          
+                                                                                
+  City:  <i> ........................</i>       State:  <i> .</i>    Zip:  <i> .........</i>         
+                                                                                
+ <i>..............................................................................</i> 
+  F3=Back  F5=Mark/Remove Fraud  F8=Next Auth                                   </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CARDNUM</td><td>7</td><td>12</td><td>16</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>AUTHDT</td><td>7</td><td>44</td><td>10</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>AUTHTM</td><td>7</td><td>69</td><td>10</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>AUTHRSP</td><td>9</td><td>15</td><td>1</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>AUTHRSN</td><td>9</td><td>33</td><td>20</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>AUTHCD</td><td>9</td><td>69</td><td>6</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>AUTHAMT</td><td>11</td><td>12</td><td>12</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>POSEMD</td><td>11</td><td>47</td><td>4</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>AUTHSRC</td><td>11</td><td>69</td><td>10</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>MCCCD</td><td>13</td><td>14</td><td>4</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CRDEXP</td><td>13</td><td>43</td><td>5</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>AUTHTYP</td><td>13</td><td>65</td><td>14</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TRNID</td><td>15</td><td>13</td><td>15</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>AUTHMTC</td><td>15</td><td>47</td><td>1</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>AUTHFRD</td><td>15</td><td>68</td><td>10</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>MERNAME</td><td>19</td><td>10</td><td>25</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>MERID</td><td>19</td><td>56</td><td>15</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>MERCITY</td><td>21</td><td>10</td><td>25</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>MERST</td><td>21</td><td>50</td><td>2</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>MERZIP</td><td>21</td><td>62</td><td>10</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='CTRTLIA'>CTRTLIA <small>(map set COTRTLI, app/app-transaction-type-db2/bms/COTRTLI.bms:25)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                            Maintain Transaction Type                 Page  <b>___</b> 
+                                                                                
+                              Type Filter:  <b>__</b>                                  
+                                                                                
+    Description Filter:  <b>__________________________________________________</b>     
+                                                                                
+    Select      Type                      Description                           
+    ------     -----     --------------------------------------------------     
+      <i>.</i>          <i>..</i>      <b>__________________________________________________</b>     
+      <i>.</i>          <i>..</i>      <b>__________________________________________________</b>     
+      <i>.</i>          <i>..</i>      <b>__________________________________________________</b>     
+      <i>.</i>          <i>..</i>      <b>__________________________________________________</b>     
+      <i>.</i>          <i>..</i>      <b>__________________________________________________</b>     
+      <i>.</i>          <i>..</i>      <b>__________________________________________________</b>     
+      <i>.</i>          <i>..</i>      <b>__________________________________________________</b>     
+      <i>.</i>          <i>..</i>      <i>..................................................</i>     
+                                                                                
+                   <i>.............................................</i>                
+                                                                                
+ <i>..............................................................................</i> 
+ <i>F2=Add.</i>  <i>F3=Exit</i>  <i>F7=Page Up</i>   <i>F8=Page Dn</i>  <i>F10=Save</i>                            </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>PAGENO</td><td>4</td><td>77</td><td>3</td><td>input</td><td></td></tr><tr><td>TRTYPE</td><td>6</td><td>45</td><td>2</td><td>input</td><td>FSET,IC,NORM,UNPROT</td></tr><tr><td>TRDESC</td><td>8</td><td>26</td><td>50</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRTSEL1</td><td>12</td><td>7</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTTYP1</td><td>12</td><td>18</td><td>2</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTYPD1</td><td>12</td><td>26</td><td>50</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRTSEL2</td><td>13</td><td>7</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTTYP2</td><td>13</td><td>18</td><td>2</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTYPD2</td><td>13</td><td>26</td><td>50</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRTSEL3</td><td>14</td><td>7</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTTYP3</td><td>14</td><td>18</td><td>2</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTYPD3</td><td>14</td><td>26</td><td>50</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRTSEL4</td><td>15</td><td>7</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTTYP4</td><td>15</td><td>18</td><td>2</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTYPD4</td><td>15</td><td>26</td><td>50</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRTSEL5</td><td>16</td><td>7</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTTYP5</td><td>16</td><td>18</td><td>2</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTYPD5</td><td>16</td><td>26</td><td>50</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRTSEL6</td><td>17</td><td>7</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTTYP6</td><td>17</td><td>18</td><td>2</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTYPD6</td><td>17</td><td>26</td><td>50</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRTSEL7</td><td>18</td><td>7</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTTYP7</td><td>18</td><td>18</td><td>2</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTYPD7</td><td>18</td><td>26</td><td>50</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRTSELA</td><td>19</td><td>7</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTTYPA</td><td>19</td><td>18</td><td>2</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TRTDSCA</td><td>19</td><td>26</td><td>50</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>INFOMSG</td><td>21</td><td>20</td><td>45</td><td>output</td><td>PROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr><tr><td>BUTNF02</td><td>24</td><td>2</td><td>7</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>BUTNF03</td><td>24</td><td>11</td><td>7</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>BUTNF07</td><td>24</td><td>20</td><td>10</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>BUTNF08</td><td>24</td><td>33</td><td>10</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>BUTNF10</td><td>24</td><td>45</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr></table>
+<h2 id='CTRTUPA'>CTRTUPA <small>(map set COTRTUP, app/app-transaction-type-db2/bms/COTRTUP.bms:25)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                            Maintain Transaction Type                           
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+    Transaction Type  :   <b>__</b>                                                    
+                                                                                
+    Description       :   <b>__________________________________________________</b>    
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                       <i>.............................................</i>            
+ <i>..............................................................................</i> 
+ <i>ENTER=Process F3=Exit</i> <i>F4=Delete</i> <i>F5=Save.</i>  <i>F6=Add</i>                    <i>F12=Cancel</i> </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TRTYPCD</td><td>12</td><td>27</td><td>2</td><td>input</td><td>IC,UNPROT</td></tr><tr><td>TRTYDSC</td><td>14</td><td>27</td><td>50</td><td>input</td><td>UNPROT</td></tr><tr><td>INFOMSG</td><td>22</td><td>24</td><td>45</td><td>output</td><td>ASKIP</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr><tr><td>FKEYS</td><td>24</td><td>2</td><td>21</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>FKEY04</td><td>24</td><td>24</td><td>9</td><td>output</td><td>ASKIP,DRK</td></tr><tr><td>FKEY05</td><td>24</td><td>34</td><td>8</td><td>output</td><td>ASKIP,DRK</td></tr><tr><td>FKEY06</td><td>24</td><td>44</td><td>6</td><td>output</td><td>ASKIP,DRK</td></tr><tr><td>FKEY12</td><td>24</td><td>70</td><td>10</td><td>output</td><td>ASKIP,DRK</td></tr></table>
+<h2 id='CACTUPA'>CACTUPA <small>(map set COACTUP, app/bms/COACTUP.bms:25)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                                 Update Account                                 
+                   Account Number :   <b>___________</b>        Active Y/N:  <b>_</b>         
+        Opened : <b>____</b> - <b>__</b> - <b>__</b>        Credit Limit        : <b>_______________</b>    
+        Expiry : <b>____</b> - <b>__</b> - <b>__</b>        Cash credit Limit   : <b>_______________</b>    
+        Reissue: <b>____</b> - <b>__</b> - <b>__</b>        Current Balance     : <b>_______________</b>    
+                                       Current Cycle Credit: <b>_______________</b>    
+        Account Group: <b>__________</b>      Current Cycle Debit : <b>_______________</b>    
+                                Customer Details                                
+        Customer id  : <b>_________</b>                 SSN:  <b>999</b> - <b>99</b> - <b>9999</b>          
+        Date of birth: <b>____</b> - <b>__</b> - <b>__</b>            FICO Score:  <b>___</b>               
+ First Name                 Middle Name:               Last Name :              
+ <b>_________________________</b>  <b>_________________________</b>  <b>_________________________</b>
+ Address: <b>__________________________________________________</b>   State     <b>__</b>     
+          <b>__________________________________________________</b>   Zip       <b>_____</b>  
+ City     <b>__________________________________________________</b>   Country   <b>___</b>    
+ Phone 1: <b>___</b> <b>___</b> <b>____</b>  Government Issued Id Ref    :     <b>____________________</b>  
+ Phone 2: <b>___</b> <b>___</b> <b>____</b>  EFT Account Id:  <b>__________</b>  Primary Card Holder Y/N: <b>_</b> 
+                                                                                
+                       <i>.............................................</i>            
+ <i>..............................................................................</i> 
+ <i>ENTER=Process F3=Exit</i> <i>F5=Save</i> <i>F12=Cancel</i>                                       </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>ACCTSID</td><td>5</td><td>39</td><td>11</td><td>input</td><td>IC,UNPROT</td></tr><tr><td>ACSTTUS</td><td>5</td><td>71</td><td>1</td><td>input</td><td>UNPROT</td></tr><tr><td>OPNYEAR</td><td>6</td><td>18</td><td>4</td><td>input</td><td>FSET,UNPROT</td></tr><tr><td>OPNMON</td><td>6</td><td>25</td><td>2</td><td>input</td><td>UNPROT</td></tr><tr><td>OPNDAY</td><td>6</td><td>30</td><td>2</td><td>input</td><td>UNPROT</td></tr><tr><td>ACRDLIM</td><td>6</td><td>62</td><td>15</td><td>input</td><td>FSET,UNPROT</td></tr><tr><td>EXPYEAR</td><td>7</td><td>18</td><td>4</td><td>input</td><td>UNPROT</td></tr><tr><td>EXPMON</td><td>7</td><td>25</td><td>2</td><td>input</td><td>UNPROT</td></tr><tr><td>EXPDAY</td><td>7</td><td>30</td><td>2</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSHLIM</td><td>7</td><td>62</td><td>15</td><td>input</td><td>FSET,UNPROT</td></tr><tr><td>RISYEAR</td><td>8</td><td>18</td><td>4</td><td>input</td><td>UNPROT</td></tr><tr><td>RISMON</td><td>8</td><td>25</td><td>2</td><td>input</td><td>UNPROT</td></tr><tr><td>RISDAY</td><td>8</td><td>30</td><td>2</td><td>input</td><td>UNPROT</td></tr><tr><td>ACURBAL</td><td>8</td><td>62</td><td>15</td><td>input</td><td>FSET,UNPROT</td></tr><tr><td>ACRCYCR</td><td>9</td><td>62</td><td>15</td><td>input</td><td>FSET,UNPROT</td></tr><tr><td>AADDGRP</td><td>10</td><td>24</td><td>10</td><td>input</td><td>UNPROT</td></tr><tr><td>ACRCYDB</td><td>10</td><td>62</td><td>15</td><td>input</td><td>FSET,UNPROT</td></tr><tr><td>ACSTNUM</td><td>12</td><td>24</td><td>9</td><td>input</td><td>UNPROT</td></tr><tr><td>ACTSSN1</td><td>12</td><td>56</td><td>3</td><td>input</td><td>UNPROT</td></tr><tr><td>ACTSSN2</td><td>12</td><td>62</td><td>2</td><td>input</td><td>UNPROT</td></tr><tr><td>ACTSSN3</td><td>12</td><td>67</td><td>4</td><td>input</td><td>UNPROT</td></tr><tr><td>DOBYEAR</td><td>13</td><td>24</td><td>4</td><td>input</td><td>UNPROT</td></tr><tr><td>DOBMON</td><td>13</td><td>31</td><td>2</td><td>input</td><td>UNPROT</td></tr><tr><td>DOBDAY</td><td>13</td><td>36</td><td>2</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSTFCO</td><td>13</td><td>63</td><td>3</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSFNAM</td><td>15</td><td>2</td><td>25</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSMNAM</td><td>15</td><td>29</td><td>25</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSLNAM</td><td>15</td><td>56</td><td>25</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSADL1</td><td>16</td><td>11</td><td>50</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSSTTE</td><td>16</td><td>74</td><td>2</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSADL2</td><td>17</td><td>11</td><td>50</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSZIPC</td><td>17</td><td>74</td><td>5</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSCITY</td><td>18</td><td>11</td><td>50</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSCTRY</td><td>18</td><td>74</td><td>3</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSPH1A</td><td>19</td><td>11</td><td>3</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSPH1B</td><td>19</td><td>15</td><td>3</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSPH1C</td><td>19</td><td>19</td><td>4</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSGOVT</td><td>19</td><td>59</td><td>20</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSPH2A</td><td>20</td><td>11</td><td>3</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSPH2B</td><td>20</td><td>15</td><td>3</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSPH2C</td><td>20</td><td>19</td><td>4</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSEFTC</td><td>20</td><td>42</td><td>10</td><td>input</td><td>UNPROT</td></tr><tr><td>ACSPFLG</td><td>20</td><td>79</td><td>1</td><td>input</td><td>UNPROT</td></tr><tr><td>INFOMSG</td><td>22</td><td>24</td><td>45</td><td>output</td><td>ASKIP</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr><tr><td>FKEYS</td><td>24</td><td>2</td><td>21</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>FKEY05</td><td>24</td><td>24</td><td>7</td><td>output</td><td>ASKIP,DRK</td></tr><tr><td>FKEY12</td><td>24</td><td>32</td><td>10</td><td>output</td><td>ASKIP,DRK</td></tr></table>
+<h2 id='CACTVWA'>CACTVWA <small>(map set COACTVW, app/bms/COACTVW.bms:25)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                                 View Account                                   
+                   Account Number :   <b>___________</b>        Active Y/N:  <i>.</i>         
+        Opened:  <b>__________</b>            Credit Limit        : <b>_______________</b>    
+        Expiry:  <b>__________</b>            Cash credit Limit   : <b>_______________</b>    
+        Reissue: <b>__________</b>            Current Balance     : <b>_______________</b>    
+                                       Current Cycle Credit: <b>_______________</b>    
+        Account Group: <b>__________</b>      Current Cycle Debit : <b>_______________</b>    
+                                Customer Details                                
+        Customer id  : <b>_________</b>                 SSN: <b>____________</b>              
+        Date of birth: <b>__________</b>                FICO Score: <b>___</b>                
+ First Name                 Middle Name:               Last Name :              
+ <b>_________________________</b>  <b>_________________________</b>  <b>_________________________</b>
+ Address: <b>__________________________________________________</b>   State     <b>__</b>     
+          <b>__________________________________________________</b>   Zip       <b>_____</b>  
+ City     <b>__________________________________________________</b>   Country   <b>___</b>    
+ Phone 1: <b>_____________</b> Government Issued Id Ref    :     <b>____________________</b>  
+ Phone 2: <b>_____________</b> EFT Account Id:  <b>__________</b>  Primary Card Holder Y/N: <b>_</b> 
+                                                                                
+                       <i>.............................................</i>            
+ <i>..............................................................................</i> 
+   F3=Exit                                                                      </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>ACCTSID</td><td>5</td><td>39</td><td>11</td><td>input</td><td>FSET,IC,NORM,UNPROT</td></tr><tr><td>ACSTTUS</td><td>5</td><td>71</td><td>1</td><td>output</td><td>ASKIP</td></tr><tr><td>ADTOPEN</td><td>6</td><td>18</td><td>10</td><td>input</td><td></td></tr><tr><td>ACRDLIM</td><td>6</td><td>62</td><td>15</td><td>input</td><td></td></tr><tr><td>AEXPDT</td><td>7</td><td>18</td><td>10</td><td>input</td><td></td></tr><tr><td>ACSHLIM</td><td>7</td><td>62</td><td>15</td><td>input</td><td></td></tr><tr><td>AREISDT</td><td>8</td><td>18</td><td>10</td><td>input</td><td></td></tr><tr><td>ACURBAL</td><td>8</td><td>62</td><td>15</td><td>input</td><td></td></tr><tr><td>ACRCYCR</td><td>9</td><td>62</td><td>15</td><td>input</td><td></td></tr><tr><td>AADDGRP</td><td>10</td><td>24</td><td>10</td><td>input</td><td></td></tr><tr><td>ACRCYDB</td><td>10</td><td>62</td><td>15</td><td>input</td><td></td></tr><tr><td>ACSTNUM</td><td>12</td><td>24</td><td>9</td><td>input</td><td></td></tr><tr><td>ACSTSSN</td><td>12</td><td>55</td><td>12</td><td>input</td><td></td></tr><tr><td>ACSTDOB</td><td>13</td><td>24</td><td>10</td><td>input</td><td></td></tr><tr><td>ACSTFCO</td><td>13</td><td>62</td><td>3</td><td>input</td><td></td></tr><tr><td>ACSFNAM</td><td>15</td><td>2</td><td>25</td><td>input</td><td></td></tr><tr><td>ACSMNAM</td><td>15</td><td>29</td><td>25</td><td>input</td><td></td></tr><tr><td>ACSLNAM</td><td>15</td><td>56</td><td>25</td><td>input</td><td></td></tr><tr><td>ACSADL1</td><td>16</td><td>11</td><td>50</td><td>input</td><td></td></tr><tr><td>ACSSTTE</td><td>16</td><td>74</td><td>2</td><td>input</td><td></td></tr><tr><td>ACSADL2</td><td>17</td><td>11</td><td>50</td><td>input</td><td></td></tr><tr><td>ACSZIPC</td><td>17</td><td>74</td><td>5</td><td>input</td><td></td></tr><tr><td>ACSCITY</td><td>18</td><td>11</td><td>50</td><td>input</td><td></td></tr><tr><td>ACSCTRY</td><td>18</td><td>74</td><td>3</td><td>input</td><td></td></tr><tr><td>ACSPHN1</td><td>19</td><td>11</td><td>13</td><td>input</td><td></td></tr><tr><td>ACSGOVT</td><td>19</td><td>59</td><td>20</td><td>input</td><td></td></tr><tr><td>ACSPHN2</td><td>20</td><td>11</td><td>13</td><td>input</td><td></td></tr><tr><td>ACSEFTC</td><td>20</td><td>42</td><td>10</td><td>input</td><td></td></tr><tr><td>ACSPFLG</td><td>20</td><td>79</td><td>1</td><td>input</td><td></td></tr><tr><td>INFOMSG</td><td>22</td><td>24</td><td>45</td><td>output</td><td>PROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='COADM1A'>COADM1A <small>(map set COADM01, app/bms/COADM01.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                                   Admin Menu                                   
+                                                                                
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                                                                                
+                                                                                
+               Please select an option : <b>__</b>                                     
+                                                                                
+                                                                                
+ <i>..............................................................................</i> 
+ ENTER=Continue  F3=Exit                                                        </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN001</td><td>6</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN002</td><td>7</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN003</td><td>8</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN004</td><td>9</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN005</td><td>10</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN006</td><td>11</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN007</td><td>12</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN008</td><td>13</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN009</td><td>14</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN010</td><td>15</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN011</td><td>16</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN012</td><td>17</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTION</td><td>20</td><td>42</td><td>2</td><td>input</td><td>FSET,IC,NORM,NUM,UNPROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='COBIL0A'>COBIL0A <small>(map set COBIL00, app/bms/COBIL00.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                                   Bill Payment                                 
+                                                                                
+      Enter Acct ID: <b>___________</b>                                                
+                                                                                
+      ----------------------------------------------------------------------    
+                                                                                
+                                                                                
+      Your current balance is:  <i>..............</i>                                  
+                                                                                
+                                                                                
+                                                                                
+      Do you want to pay your balance now. Please confirm:  <b>_</b>  (Y/N)            
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+ <i>..............................................................................</i> 
+ ENTER=Continue  F3=Back  F4=Clear                                              </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>ACTIDIN</td><td>6</td><td>22</td><td>11</td><td>input</td><td>FSET,IC,NORM,UNPROT</td></tr><tr><td>CURBAL</td><td>11</td><td>33</td><td>14</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CONFIRM</td><td>15</td><td>61</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='CCRDLIA'>CCRDLIA <small>(map set COCRDLI, app/bms/COCRDLI.bms:25)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                               List Credit Cards                      Page  <b>___</b> 
+                                                                                
+                      Account Number    :   <b>___________</b>                         
+                      Credit Card Number:   <b>________________</b>                    
+                                                                                
+          Select     Account Number           Card Number         Active        
+          ------    ---------------        ---------------       --------       
+            <i>.</i>         <i>...........</i>          <i>................</i>        <i>.</i>            
+            <i>.</i> <i>.</i>       <i>...........</i>          <i>................</i>        <i>.</i>            
+            <i>.</i> <i>.</i>       <i>...........</i>          <i>................</i>        <i>.</i>            
+            <i>.</i> <i>.</i>       <i>...........</i>          <i>................</i>        <i>.</i>            
+            <i>.</i> <i>.</i>       <i>...........</i>          <i>................</i>        <i>.</i>            
+            <i>.</i> <i>.</i>       <i>...........</i>          <i>................</i>        <i>.</i>            
+            <i>.</i> <i>.</i>       <i>...........</i>          <i>................</i>        <i>.</i>            
+                                                                                
+                                                                                
+                   <i>.............................................</i>                
+                                                                                
+                                                                                
+ <i>..............................................................................</i> 
+   F3=Exit F7=Backward  F8=Forward                                              </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>PAGENO</td><td>4</td><td>77</td><td>3</td><td>input</td><td></td></tr><tr><td>ACCTSID</td><td>6</td><td>45</td><td>11</td><td>input</td><td>FSET,IC,NORM,UNPROT</td></tr><tr><td>CARDSID</td><td>7</td><td>45</td><td>16</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>CRDSEL1</td><td>11</td><td>13</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>ACCTNO1</td><td>11</td><td>23</td><td>11</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDNUM1</td><td>11</td><td>44</td><td>16</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSTS1</td><td>11</td><td>68</td><td>1</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSEL2</td><td>12</td><td>13</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>CRDSTP2</td><td>12</td><td>15</td><td>1</td><td>output</td><td>ASKIP,DRK,FSET</td></tr><tr><td>ACCTNO2</td><td>12</td><td>23</td><td>11</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDNUM2</td><td>12</td><td>44</td><td>16</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSTS2</td><td>12</td><td>68</td><td>1</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSEL3</td><td>13</td><td>13</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>CRDSTP3</td><td>13</td><td>15</td><td>1</td><td>output</td><td>ASKIP,DRK,FSET</td></tr><tr><td>ACCTNO3</td><td>13</td><td>23</td><td>11</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDNUM3</td><td>13</td><td>44</td><td>16</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSTS3</td><td>13</td><td>68</td><td>1</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSEL4</td><td>14</td><td>13</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>CRDSTP4</td><td>14</td><td>15</td><td>1</td><td>output</td><td>ASKIP,DRK,FSET</td></tr><tr><td>ACCTNO4</td><td>14</td><td>23</td><td>11</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDNUM4</td><td>14</td><td>44</td><td>16</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSTS4</td><td>14</td><td>68</td><td>1</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSEL5</td><td>15</td><td>13</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>CRDSTP5</td><td>15</td><td>15</td><td>1</td><td>output</td><td>ASKIP,DRK,FSET</td></tr><tr><td>ACCTNO5</td><td>15</td><td>23</td><td>11</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDNUM5</td><td>15</td><td>44</td><td>16</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSTS5</td><td>15</td><td>68</td><td>1</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSEL6</td><td>16</td><td>13</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>CRDSTP6</td><td>16</td><td>15</td><td>1</td><td>output</td><td>ASKIP,DRK,FSET</td></tr><tr><td>ACCTNO6</td><td>16</td><td>23</td><td>11</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDNUM6</td><td>16</td><td>44</td><td>16</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSTS6</td><td>16</td><td>68</td><td>1</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSEL7</td><td>17</td><td>13</td><td>1</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>CRDSTP7</td><td>17</td><td>15</td><td>1</td><td>output</td><td>ASKIP,DRK,FSET</td></tr><tr><td>ACCTNO7</td><td>17</td><td>23</td><td>11</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDNUM7</td><td>17</td><td>44</td><td>16</td><td>output</td><td>NORM,PROT</td></tr><tr><td>CRDSTS7</td><td>17</td><td>68</td><td>1</td><td>output</td><td>NORM,PROT</td></tr><tr><td>INFOMSG</td><td>20</td><td>20</td><td>45</td><td>output</td><td>PROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='CCRDSLA'>CCRDSLA <small>(map set COCRDSL, app/bms/COCRDSL.bms:25)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                              View Credit Card Detail                           
+                                                                                
+                                                                                
+                       Account Number    :   <b>___________</b>                        
+                       Card Number       :   <b>________________</b>                   
+                                                                                
+                                                                                
+    Name on card      :  <b>__________________________________________________</b>     
+                                                                                
+    Card Active Y/N   :  <i>.</i>                                                      
+                                                                                
+    Expiry Date       :  <i>..</i> / <i>....</i>                                              
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                         <i>........................................</i>               
+                                                                                
+                                                                                
+ <i>...............................................................................</i>
+<i>.ENTER=Search Cards  F3=Exit................................................</i>    </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>ACCTSID</td><td>7</td><td>46</td><td>11</td><td>input</td><td>FSET,IC,NORM,UNPROT</td></tr><tr><td>CARDSID</td><td>8</td><td>46</td><td>16</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>CRDNAME</td><td>11</td><td>26</td><td>50</td><td>input</td><td></td></tr><tr><td>CRDSTCD</td><td>13</td><td>26</td><td>1</td><td>output</td><td>ASKIP</td></tr><tr><td>EXPMON</td><td>15</td><td>26</td><td>2</td><td>output</td><td>ASKIP</td></tr><tr><td>EXPYEAR</td><td>15</td><td>31</td><td>4</td><td>output</td><td>ASKIP</td></tr><tr><td>INFOMSG</td><td>20</td><td>26</td><td>40</td><td>output</td><td>PROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>80</td><td>output</td><td>ASKIP,BRT,FSET</td></tr><tr><td>FKEYS</td><td>24</td><td>2</td><td>75</td><td>output</td><td>ASKIP,NORM</td></tr></table>
+<h2 id='CCRDUPA'>CCRDUPA <small>(map set COCRDUP, app/bms/COCRDUP.bms:25)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                              Update Credit Card Details                        
+                                                                                
+                                                                                
+                       Account Number    :   <i>...........</i>                        
+                       Card Number       :   <b>________________</b>                   
+                                                                                
+                                                                                
+    Name on card      :  <b>__________________________________________________</b>     
+                                                                                
+    Card Active Y/N   :  <b>_</b>                                                      
+                                                                                
+    Expiry Date       :  <b>__</b> / <b>____</b>  <i>..</i>                                          
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                         <i>........................................</i>               
+                                                                                
+                                                                                
+ <i>...............................................................................</i>
+<i>.ENTER=Process F3=Exit</i> <i>F5=Save F12=Cancel</i>                                       </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>ACCTSID</td><td>7</td><td>46</td><td>11</td><td>output</td><td>FSET,IC,NORM,PROT</td></tr><tr><td>CARDSID</td><td>8</td><td>46</td><td>16</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>CRDNAME</td><td>11</td><td>26</td><td>50</td><td>input</td><td>UNPROT</td></tr><tr><td>CRDSTCD</td><td>13</td><td>26</td><td>1</td><td>input</td><td>UNPROT</td></tr><tr><td>EXPMON</td><td>15</td><td>26</td><td>2</td><td>input</td><td>UNPROT</td></tr><tr><td>EXPYEAR</td><td>15</td><td>31</td><td>4</td><td>input</td><td>UNPROT</td></tr><tr><td>EXPDAY</td><td>15</td><td>37</td><td>2</td><td>output</td><td>DRK,FSET,PROT</td></tr><tr><td>INFOMSG</td><td>20</td><td>26</td><td>40</td><td>output</td><td>PROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>80</td><td>output</td><td>ASKIP,BRT,FSET</td></tr><tr><td>FKEYS</td><td>24</td><td>2</td><td>21</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>FKEYSC</td><td>24</td><td>24</td><td>18</td><td>output</td><td>ASKIP,DRK</td></tr></table>
+<h2 id='COMEN1A'>COMEN1A <small>(map set COMEN01, app/bms/COMEN01.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                                   Main Menu                                    
+                                                                                
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                    <i> .......................................</i>                    
+                                                                                
+                                                                                
+               Please select an option : <b>__</b>                                     
+                                                                                
+                                                                                
+ <i>..............................................................................</i> 
+ ENTER=Continue  F3=Exit                                                        </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN001</td><td>6</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN002</td><td>7</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN003</td><td>8</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN004</td><td>9</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN005</td><td>10</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN006</td><td>11</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN007</td><td>12</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN008</td><td>13</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN009</td><td>14</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN010</td><td>15</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN011</td><td>16</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTN012</td><td>17</td><td>21</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>OPTION</td><td>20</td><td>42</td><td>2</td><td>input</td><td>FSET,IC,NORM,NUM,UNPROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='CORPT0A'>CORPT0A <small>(map set CORPT00, app/bms/CORPT00.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                              Transaction Reports                               
+                                                                                
+                                                                                
+          <b> </b>    Monthly (Current Month)                                          
+                                                                                
+          <b> </b>    Yearly (Current Year)                                            
+                                                                                
+          <b> </b>    Custom (Date Range)                                              
+                                                                                
+               Start Date :  <b>  </b> / <b>  </b> / <b>    </b>   (MM/DD/YYYY)                      
+                 End Date :  <b>  </b> / <b>  </b> / <b>    </b>   (MM/DD/YYYY)                      
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+      The Report will be submitted for printing. Please confirm:  <b>_</b>  (Y/N)      
+                                                                                
+                                                                                
+                                                                                
+ <i>..............................................................................</i> 
+ ENTER=Continue  F3=Back                                                        </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>MONTHLY</td><td>7</td><td>11</td><td>1</td><td>input</td><td>FSET,IC,NORM,UNPROT</td></tr><tr><td>YEARLY</td><td>9</td><td>11</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>CUSTOM</td><td>11</td><td>11</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>SDTMM</td><td>13</td><td>30</td><td>2</td><td>input</td><td>FSET,NORM,NUM,UNPROT</td></tr><tr><td>SDTDD</td><td>13</td><td>35</td><td>2</td><td>input</td><td>FSET,NORM,NUM,UNPROT</td></tr><tr><td>SDTYYYY</td><td>13</td><td>40</td><td>4</td><td>input</td><td>FSET,NORM,NUM,UNPROT</td></tr><tr><td>EDTMM</td><td>14</td><td>30</td><td>2</td><td>input</td><td>FSET,NORM,NUM,UNPROT</td></tr><tr><td>EDTDD</td><td>14</td><td>35</td><td>2</td><td>input</td><td>FSET,NORM,NUM,UNPROT</td></tr><tr><td>EDTYYYY</td><td>14</td><td>40</td><td>4</td><td>input</td><td>FSET,NORM,NUM,UNPROT</td></tr><tr><td>CONFIRM</td><td>19</td><td>67</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='COSGN0A'>COSGN0A <small>(map set COSGN00, app/bms/COSGN00.bms:26)</small></h2>
+<pre> Tran : <i>....</i>         <i>........................................</i>   Date : <i>mm/dd/yy</i> 
+ Prog : <i>........</i>     <i>........................................</i>   Time : <i>Ahh:mm:ss</i>
+ AppID: <i>........</i>                                                SysID: <i>        </i> 
+                                                                                
+      This is a Credit Card Demo Application for Mainframe Modernization        
+                                                                                
+                     +========================================+                 
+                     |%%%%%%%  NATIONAL RESERVE NOTE  %%%%%%%%|                 
+                     |%(1)  THE UNITED STATES OF KICSLAND (1)%|                 
+                     |%$$              ___       ********  $$%|                 
+                     |%$    {x}       (o o)                 $%|                 
+                     |%$     ******  (  V  )      O N E     $%|                 
+                     |%(1)          ---m-m---             (1)%|                 
+                     |%%~~~~~~~~~~~ ONE DOLLAR ~~~~~~~~~~~~~%%|                 
+                     +========================================+                 
+                                                                                
+                Type your User ID and Password, then press ENTER:               
+                                                                                
+                             User ID     : <b>________</b> (8 Char)                    
+                             Password    : <b>________</b> (8 Char)                    
+                                                                                
+                                                                                
+ <i>..............................................................................</i> 
+ ENTER=Sign-on  F3=Exit                                                         </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>9</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>9</td><td>8</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>9</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>APPLID</td><td>3</td><td>9</td><td>8</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>SYSID</td><td>3</td><td>72</td><td>8</td><td>output</td><td>FSET,NORM,PROT</td></tr><tr><td>USERID</td><td>19</td><td>44</td><td>8</td><td>input</td><td>FSET,IC,NORM,UNPROT</td></tr><tr><td>PASSWD</td><td>20</td><td>44</td><td>8</td><td>input</td><td>DRK,FSET,UNPROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='COTRN0A'>COTRN0A <small>(map set COTRN00, app/bms/COTRN00.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                              List Transactions                  Page: <i> .......</i> 
+                                                                                
+     Search Tran ID: <b>________________</b>                                           
+                                                                                
+  Sel    Transaction ID      Date          Description                Amount    
+  ---   ----------------   --------   --------------------------   ------------ 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .........................</i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .........................</i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .........................</i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .........................</i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .........................</i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .........................</i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .........................</i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .........................</i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .........................</i>   <i> ...........</i> 
+   <b> </b>    <i> ...............</i>   <i> .......</i>   <i> .........................</i>   <i> ...........</i> 
+                                                                                
+            Type &#x27;S&#x27; to View Transaction details from thelist                   
+                                                                                
+ <i>..............................................................................</i> 
+ ENTER=Continue  F3=Back  F7=Backward  F8=Forward                               </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PAGENUM</td><td>4</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TRNIDIN</td><td>6</td><td>22</td><td>16</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>SEL0001</td><td>10</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID01</td><td>10</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDATE01</td><td>10</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDESC01</td><td>10</td><td>39</td><td>26</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TAMT001</td><td>10</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0002</td><td>11</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID02</td><td>11</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDATE02</td><td>11</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDESC02</td><td>11</td><td>39</td><td>26</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TAMT002</td><td>11</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0003</td><td>12</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID03</td><td>12</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDATE03</td><td>12</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDESC03</td><td>12</td><td>39</td><td>26</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TAMT003</td><td>12</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0004</td><td>13</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID04</td><td>13</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDATE04</td><td>13</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDESC04</td><td>13</td><td>39</td><td>26</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TAMT004</td><td>13</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0005</td><td>14</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID05</td><td>14</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDATE05</td><td>14</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDESC05</td><td>14</td><td>39</td><td>26</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TAMT005</td><td>14</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0006</td><td>15</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID06</td><td>15</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDATE06</td><td>15</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDESC06</td><td>15</td><td>39</td><td>26</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TAMT006</td><td>15</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0007</td><td>16</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID07</td><td>16</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDATE07</td><td>16</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDESC07</td><td>16</td><td>39</td><td>26</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TAMT007</td><td>16</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0008</td><td>17</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID08</td><td>17</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDATE08</td><td>17</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDESC08</td><td>17</td><td>39</td><td>26</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TAMT008</td><td>17</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0009</td><td>18</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID09</td><td>18</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDATE09</td><td>18</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDESC09</td><td>18</td><td>39</td><td>26</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TAMT009</td><td>18</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0010</td><td>19</td><td>4</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNID10</td><td>19</td><td>9</td><td>16</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDATE10</td><td>19</td><td>28</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TDESC10</td><td>19</td><td>39</td><td>26</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TAMT010</td><td>19</td><td>68</td><td>12</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='COTRN1A'>COTRN1A <small>(map set COTRN01, app/bms/COTRN01.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                              View Transaction                                  
+                                                                                
+      Enter Tran ID: <b> _______________</b>                                           
+                                                                                
+      ----------------------------------------------------------------------    
+                                                                                
+      Transaction ID: <i> ...............</i>       Card Number: <i> ...............</i>      
+                                                                                
+      Type CD: <i> .</i>      Category CD: <i> ...</i>      Source: <i> .........</i>                
+                                                                                
+      Description: <i> ...........................................................</i> 
+                                                                                
+      Amount: <i> ...........</i>     Orig Date: <i> .........</i>     Proc Date: <i> .........</i>  
+                                                                                
+      Merchant ID: <i> ........</i>     Merchant Name: <i> .............................</i>  
+                                                                                
+      Merchant City: <i> ........................</i>       Merchant Zip: <i> .........</i>   
+                                                                                
+                                                                                
+ <i>..............................................................................</i> 
+ ENTER=Fetch  F3=Back  F4=Clear  F5=Browse Tran.                                </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TRNIDIN</td><td>6</td><td>22</td><td>16</td><td>input</td><td>FSET,IC,NORM,UNPROT</td></tr><tr><td>TRNID</td><td>10</td><td>23</td><td>16</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>CARDNUM</td><td>10</td><td>59</td><td>16</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TTYPCD</td><td>12</td><td>16</td><td>2</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TCATCD</td><td>12</td><td>37</td><td>4</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TRNSRC</td><td>12</td><td>55</td><td>10</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TDESC</td><td>14</td><td>20</td><td>60</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TRNAMT</td><td>16</td><td>15</td><td>12</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TORIGDT</td><td>16</td><td>43</td><td>10</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>TPROCDT</td><td>16</td><td>69</td><td>10</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>MID</td><td>18</td><td>20</td><td>9</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>MNAME</td><td>18</td><td>49</td><td>30</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>MCITY</td><td>20</td><td>22</td><td>25</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>MZIP</td><td>20</td><td>68</td><td>10</td><td>output</td><td>ASKIP,NORM</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='COTRN2A'>COTRN2A <small>(map set COTRN02, app/bms/COTRN02.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                              Add Transaction                                   
+                                                                                
+      Enter Acct #:  <b> __________</b>     (or)     Card #:  <b>________________</b>         
+                                                                                
+      ----------------------------------------------------------------------    
+                                                                                
+      Type CD: <b> _</b>      Category CD: <b> ___</b>      Source: <b> _________</b>                
+                                                                                
+      Description: <b> ___________________________________________________________</b> 
+                                                                                
+      Amount: <b> ___________</b>     Orig Date: <b> _________</b>     Proc Date: <b> _________</b>  
+             (-99999999.99)              (YYYY-MM-DD)              (YYYY-MM-DD) 
+      Merchant ID: <b> ________</b>     Merchant Name: <b> _____________________________</b>  
+                                                                                
+      Merchant City: <b> ________________________</b>       Merchant Zip: <b> _________</b>   
+                                                                                
+                                                                                
+      You are about to add this transaction. Please confirm :  <b>_</b>  (Y/N)         
+                                                                                
+ <i>..............................................................................</i> 
+ ENTER=Continue  F3=Back  F4=Clear  F5=Copy LastTran.                           </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>ACTIDIN</td><td>6</td><td>22</td><td>11</td><td>input</td><td>FSET,IC,NORM,UNPROT</td></tr><tr><td>CARDNIN</td><td>6</td><td>56</td><td>16</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TTYPCD</td><td>10</td><td>16</td><td>2</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TCATCD</td><td>10</td><td>37</td><td>4</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNSRC</td><td>10</td><td>55</td><td>10</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TDESC</td><td>12</td><td>20</td><td>60</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TRNAMT</td><td>14</td><td>15</td><td>12</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TORIGDT</td><td>14</td><td>43</td><td>10</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>TPROCDT</td><td>14</td><td>69</td><td>10</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>MID</td><td>16</td><td>20</td><td>9</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>MNAME</td><td>16</td><td>49</td><td>30</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>MCITY</td><td>18</td><td>22</td><td>25</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>MZIP</td><td>18</td><td>68</td><td>10</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>CONFIRM</td><td>21</td><td>64</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='COUSR0A'>COUSR0A <small>(map set COUSR00, app/bms/COUSR00.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                                   List Users                    Page: <i> .......</i> 
+                                                                                
+     Search User ID: <b>________</b>                                                   
+                                                                                
+     Sel    User ID          First Name              Last Name          Type    
+     ---    --------    --------------------    --------------------    ----    
+      <b> </b>     <i> .......</i>    <i> ...................</i>    <i> ...................</i>     <i> </i>      
+      <b> </b>     <i> .......</i>    <i> ...................</i>    <i> ...................</i>     <i> </i>      
+      <b> </b>     <i> .......</i>    <i> ...................</i>    <i> ...................</i>     <i> </i>      
+      <b> </b>     <i> .......</i>    <i> ...................</i>    <i> ...................</i>     <i> </i>      
+      <b> </b>     <i> .......</i>    <i> ...................</i>    <i> ...................</i>     <i> </i>      
+      <b> </b>     <i> .......</i>    <i> ...................</i>    <i> ...................</i>     <i> </i>      
+      <b> </b>     <i> .......</i>    <i> ...................</i>    <i> ...................</i>     <i> </i>      
+      <b> </b>     <i> .......</i>    <i> ...................</i>    <i> ...................</i>     <i> </i>      
+      <b> </b>     <i> .......</i>    <i> ...................</i>    <i> ...................</i>     <i> </i>      
+      <b> </b>     <i> .......</i>    <i> ...................</i>    <i> ...................</i>     <i> </i>      
+                                                                                
+            Type &#x27;U&#x27; to Update or &#x27;D&#x27; to Delete a Userfrom the list             
+                                                                                
+ <i>..............................................................................</i> 
+ ENTER=Continue  F3=Back  F7=Backward  F8=Forward                               </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PAGENUM</td><td>4</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>USRIDIN</td><td>6</td><td>22</td><td>8</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>SEL0001</td><td>10</td><td>7</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>USRID01</td><td>10</td><td>13</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>FNAME01</td><td>10</td><td>25</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>LNAME01</td><td>10</td><td>49</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>UTYPE01</td><td>10</td><td>74</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0002</td><td>11</td><td>7</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>USRID02</td><td>11</td><td>13</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>FNAME02</td><td>11</td><td>25</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>LNAME02</td><td>11</td><td>49</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>UTYPE02</td><td>11</td><td>74</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0003</td><td>12</td><td>7</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>USRID03</td><td>12</td><td>13</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>FNAME03</td><td>12</td><td>25</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>LNAME03</td><td>12</td><td>49</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>UTYPE03</td><td>12</td><td>74</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0004</td><td>13</td><td>7</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>USRID04</td><td>13</td><td>13</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>FNAME04</td><td>13</td><td>25</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>LNAME04</td><td>13</td><td>49</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>UTYPE04</td><td>13</td><td>74</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0005</td><td>14</td><td>7</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>USRID05</td><td>14</td><td>13</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>FNAME05</td><td>14</td><td>25</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>LNAME05</td><td>14</td><td>49</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>UTYPE05</td><td>14</td><td>74</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0006</td><td>15</td><td>7</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>USRID06</td><td>15</td><td>13</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>FNAME06</td><td>15</td><td>25</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>LNAME06</td><td>15</td><td>49</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>UTYPE06</td><td>15</td><td>74</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0007</td><td>16</td><td>7</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>USRID07</td><td>16</td><td>13</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>FNAME07</td><td>16</td><td>25</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>LNAME07</td><td>16</td><td>49</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>UTYPE07</td><td>16</td><td>74</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0008</td><td>17</td><td>7</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>USRID08</td><td>17</td><td>13</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>FNAME08</td><td>17</td><td>25</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>LNAME08</td><td>17</td><td>49</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>UTYPE08</td><td>17</td><td>74</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0009</td><td>18</td><td>7</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>USRID09</td><td>18</td><td>13</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>FNAME09</td><td>18</td><td>25</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>LNAME09</td><td>18</td><td>49</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>UTYPE09</td><td>18</td><td>74</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>SEL0010</td><td>19</td><td>7</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>USRID10</td><td>19</td><td>13</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>FNAME10</td><td>19</td><td>25</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>LNAME10</td><td>19</td><td>49</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>UTYPE10</td><td>19</td><td>74</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='COUSR1A'>COUSR1A <small>(map set COUSR01, app/bms/COUSR01.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                                   Add User                                     
+                                                                                
+                                                                                
+                                                                                
+      First Name: <b>____________________</b>       Last Name: <b>____________________</b>    
+                                                                                
+                                                                                
+      User ID: <b>________</b> (8 Char)             Password: <b>________</b> (8 Char)        
+                                                                                
+                                                                                
+      User Type: <b>_</b> (A=Admin, U=User)                                            
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+ <i>..............................................................................</i> 
+ ENTER=Add User  F3=Back  F4=Clear  F12=Exit                                    </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>FNAME</td><td>8</td><td>19</td><td>20</td><td>input</td><td>FSET,IC,NORM,UNPROT</td></tr><tr><td>LNAME</td><td>8</td><td>57</td><td>20</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>USERID</td><td>11</td><td>16</td><td>8</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>PASSWD</td><td>11</td><td>56</td><td>8</td><td>input</td><td>DRK,FSET,UNPROT</td></tr><tr><td>USRTYPE</td><td>14</td><td>18</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='COUSR2A'>COUSR2A <small>(map set COUSR02, app/bms/COUSR02.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                                   Update User                                  
+                                                                                
+      Enter User ID: <b>________</b>                                                   
+                                                                                
+      **********************************************************************    
+                                                                                
+                                                                                
+      First Name: <b>____________________</b>       Last Name: <b>____________________</b>    
+                                                                                
+      Password: <b>________</b> (8 Char)                                               
+                                                                                
+      User Type: <b>_</b> (A=Admin, U=User)                                            
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+ <i>..............................................................................</i> 
+ ENTER=Fetch  F3=Save&amp;&amp;Exit  F4=Clear  F5=SaveF12=Cancel                        </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>USRIDIN</td><td>6</td><td>22</td><td>8</td><td>input</td><td>FSET,IC,NORM,UNPROT</td></tr><tr><td>FNAME</td><td>11</td><td>19</td><td>20</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>LNAME</td><td>11</td><td>57</td><td>20</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>PASSWD</td><td>13</td><td>17</td><td>8</td><td>input</td><td>DRK,FSET,UNPROT</td></tr><tr><td>USRTYPE</td><td>15</td><td>18</td><td>1</td><td>input</td><td>FSET,NORM,UNPROT</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>
+<h2 id='COUSR3A'>COUSR3A <small>(map set COUSR03, app/bms/COUSR03.bms:26)</small></h2>
+<pre> Tran: <i>....</i>          <i>........................................</i>    Date: <i>mm/dd/yy</i> 
+ Prog: <i>........</i>      <i>........................................</i>    Time: <i>hh:mm:ss</i> 
+                                                                                
+                                   Delete User                                  
+                                                                                
+      Enter User ID: <b>________</b>                                                   
+                                                                                
+      **********************************************************************    
+                                                                                
+                                                                                
+      First Name: <i>....................</i>                                          
+                                                                                
+      Last Name:  <i>....................</i>                                          
+                                                                                
+      User Type: <i>.</i> (A=Admin, U=User)                                            
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+                                                                                
+ <i>..............................................................................</i> 
+ ENTER=Fetch  F3=Back  F4=Clear  F5=Delete                                      </pre>
+<table><tr><th>Field</th><th>Row</th><th>Col</th><th>Len</th><th>Kind</th><th>Attributes</th></tr><tr><td>TRNNAME</td><td>1</td><td>8</td><td>4</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE01</td><td>1</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURDATE</td><td>1</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>PGMNAME</td><td>2</td><td>8</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>TITLE02</td><td>2</td><td>22</td><td>40</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>CURTIME</td><td>2</td><td>72</td><td>8</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>USRIDIN</td><td>6</td><td>22</td><td>8</td><td>input</td><td>FSET,IC,NORM,UNPROT</td></tr><tr><td>FNAME</td><td>11</td><td>19</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>LNAME</td><td>13</td><td>19</td><td>20</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>USRTYPE</td><td>15</td><td>18</td><td>1</td><td>output</td><td>ASKIP,FSET,NORM</td></tr><tr><td>ERRMSG</td><td>23</td><td>2</td><td>78</td><td>output</td><td>ASKIP,BRT,FSET</td></tr></table>

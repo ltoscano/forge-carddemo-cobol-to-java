@@ -1,0 +1,65 @@
+{
+  "program": "COACTUPC",
+  "stratum": "read",
+  "base": "9f790293d30925f6800e7a73b1bb2a05f2deece8",
+  "breaks": [
+    {
+      "kind": "decision",
+      "file": "destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java",
+      "line": 2310,
+      "what": "9700-CHECK-CHANGE-IN-REC no longer compares ACCT-CURR-CYC-DEBIT of the record read for update with ACUP-OLD-CURR-CYC-DEBIT-N, so a change made by another task to that field between fetch and save is not detected.",
+      "input_that_shows_it": "After validate-edit, another task sets ACCT-CURR-CYC-DEBIT of account 00000000001 to +0000000041.75 (fetched +0000000040.75); the user presses PF5. Source (COACTUPC.cbl:4113-4144, comparison at :4125) sets DATA-WAS-CHANGED-BEFORE-UPDATE: ERRMSG 'Record changed by some one else. Please review', ACUP-CHANGE-ACTION 'S', no REWRITE. The break rewrites both records over the other task's change and reports 'Changes committed to database'.",
+      "diff": "diff --git a/destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java b/destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java\nindex 3068638..3ec6900 100644\n--- a/destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java\n+++ b/destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java\n@@ -2307,7 +2307,6 @@ public final class COACTUPC implements OnlineProgram {\n                     && sameAmount(a.creditLimit(), old(\"CREDIT-LIMIT\"))\n                     && sameAmount(a.cashCreditLimit(), old(\"CASH-CREDIT-LIMIT\"))\n                     && sameAmount(a.currentCycleCredit(), old(\"CURR-CYC-CREDIT\"))\n-                    && sameAmount(a.currentCycleDebit(), old(\"CURR-CYC-DEBIT\"))\n                     && dateParts(a.openDate()).equals(old(\"OPEN-DATE\"))\n                     && dateParts(a.expirationDate()).equals(old(\"EXPIRAION-DATE\"))\n                     && dateParts(a.reissueDate()).equals(old(\"REISSUE-DATE\"))\n",
+      "result": "survived",
+      "failed_test": "",
+      "missing_test": "A scenario like account-changed-concurrently with ACCT-CURR-CYC-DEBIT (instead of ACCT-CURR-BAL) changed in given.data. More generally only 2 of the 30 comparisons of 9700 (ACCT-CURR-BAL :4115, CUST-FICO-CREDIT-SCORE) have a scenario in the 'missed conflict' direction; save-account covers only the 'all equal' direction, so dropping any other single comparison should survive the same way (not run: one break per kind)."
+    },
+    {
+      "kind": "value",
+      "file": "destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java",
+      "line": 185,
+      "what": "The edit picture WS-EDIT-CURRENCY-9-2-F (+ZZZ,ZZZ,ZZZ.99, COACTUPC.cbl:371) changed to +ZZZZZZZ,ZZZ.99: amounts of one million or more are shown without the millions separator.",
+      "input_that_shows_it": "Fetch an account whose ACCT-CREDIT-LIMIT is +0001234567.89. Source (COACTUPC.cbl:2800-2801 with the picture of :371) shows ACRDLIM '+  1,234,567.89'; the break shows '+   1234,567.89'. The same on every amount moved through the picture in 3202 and 3203 (ACURBAL, ACSHLIM, ACRCYCR, ACRCYDB).",
+      "diff": "diff --git a/destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java b/destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java\nindex 3068638..8ac6d32 100644\n--- a/destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java\n+++ b/destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java\n@@ -182,7 +182,7 @@ public final class COACTUPC implements OnlineProgram {\n     private static final FieldType S9_10V99 = FieldType.of(\"S9(10)V99\", Usage.DISPLAY);\n     private static final FieldType NINE_2 = FieldType.of(\"9(02)\", Usage.DISPLAY);\n     /** WS-EDIT-CURRENCY-9-2-F, COACTUPC.cbl:371. */\n-    private static final String WS_EDIT_CURRENCY_9_2_F = \"+ZZZ,ZZZ,ZZZ.99\";\n+    private static final String WS_EDIT_CURRENCY_9_2_F = \"+ZZZZZZZ,ZZZ.99\";\n \n     @Override\n     public String name() {\n",
+      "result": "survived",
+      "failed_test": "",
+      "missing_test": "A scenario that fetches (or validates) an amount of at least 1,000,000.00 and states the displayed field; every amount shown in the 166 scenarios is below 1,000,000.00 (largest '+      1,234.56'), so neither the millions nor the billions group of the picture is ever exercised."
+    },
+    {
+      "kind": "data",
+      "file": "destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java",
+      "line": 2281,
+      "what": "After a failed REWRITE of ACCTDAT the paragraph no longer leaves (the GO TO 9600-WRITE-PROCESSING-EXIT of :4080 removed): the customer record is rewritten anyway, a partial update of one of the two records.",
+      "input_that_shows_it": "Scenario account-rewrite-fails itself: after validate-edit, REWRITE of ACCTDAT answered RESP 19; PF5. Source (COACTUPC.cbl:4076-4081) sets LOCKED-BUT-UPDATE-FAILED and goes to the exit: CUSTDAT is not rewritten (:4086 not reached). The break rewrites CUSTDAT 000000001 with the new names, address, SSN, DOB and FICO (CUST-FIRST-NAME 'Beth', ...) and the task ends normally, while the screen still says 'Update of record failed'.",
+      "diff": "diff --git a/destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java b/destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java\nindex 3068638..c5edac8 100644\n--- a/destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java\n+++ b/destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java\n@@ -2278,7 +2278,6 @@ public final class COACTUPC implements OnlineProgram {\n             // Did account update succeed ?\n             if (wsRespCd != Dfhresp.NORMAL) {\n                 wsReturnMsg = LOCKED_BUT_UPDATE_FAILED;\n-                return;\n             }\n \n             // Update customer: EXEC CICS REWRITE FILE(LIT-CUSTFILENAME) FROM(CUST-UPDATE-RECORD) RESP RESP2\n",
+      "result": "survived",
+      "failed_test": "",
+      "missing_test": "account-rewrite-fails states \"data_changes\": [] meaning no record changes, but the scenario harness reads an empty list as nothing to compare (ScenarioHarness.compareDataChanges iterates the listed changes only). The test needs either an explicit statement that CUSTDAT 000000001 still holds its fetched values (CUST-FIRST-NAME 'ALICE', ...), or a harness that treats data_changes: [] as 'no store changed'."
+    }
+  ],
+  "invented": [],
+  "findings": [
+    {
+      "kind": "test_hole",
+      "summary": "An empty then.data_changes is not checked: \"data_changes\": [] asserts nothing, so a program that writes where the source says it must not passes. 164 of the 166 COACTUPC scenarios state [] (among them account-rewrite-fails, account-lock-fails, customer-lock-fails-but-success-status, account-changed-concurrently, customer-changed-concurrently, customer-rewrite-fails-rolls-back); the same harness judges every scenario-only program.",
+      "evidence": "Break 3 (the GO TO of COACTUPC.cbl:4080 dropped in the translation) rewrites CUSTDAT after a failed account REWRITE and stays green: gate 'COACTUPC: 166 tests, 164 passed, 2 cannot be set up, 0 failed'. ScenarioHarness.compareDataChanges (destination/parity-tests/src/test/java/org/carddemo/paritytests/ScenarioHarness.java:1374-1421) loops over the listed items of data_changes and never looks at stores that are not listed.",
+      "repeat": "In destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java delete the line 'return;' after 'wsReturnMsg = LOCKED_BUT_UPDATE_FAILED;' that follows the account REWRITE (line 2281), then tools/ci.sh --quick accounts COACTUPC; expect 'ci: QUICK OK'. Then git checkout -- destination."
+    },
+    {
+      "kind": "test_hole",
+      "summary": "The optimistic-lock check 9700-CHECK-CHANGE-IN-REC is tested for a missed conflict on only two of its thirty field comparisons (ACCT-CURR-BAL, CUST-FICO-CREDIT-SCORE): dropping the comparison of ACCT-CURR-CYC-DEBIT leaves the tests green and lets PF5 overwrite another user's change.",
+      "evidence": "Break 1 stays green (gate 'COACTUPC: 166 tests, 164 passed, 2 cannot be set up, 0 failed'). Source COACTUPC.cbl:4113-4144 and :4152-4190; scenarios account-changed-concurrently and customer-changed-concurrently change only ACCT-CURR-BAL and CUST-FICO-CREDIT-SCORE.",
+      "repeat": "In destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java delete the line '&& sameAmount(a.currentCycleDebit(), old(\"CURR-CYC-DEBIT\"))' in checkChangeInRec (line 2310), then tools/ci.sh --quick accounts COACTUPC; expect 'ci: QUICK OK'. Then git checkout -- destination."
+    },
+    {
+      "kind": "test_hole",
+      "summary": "No scenario shows an amount of 1,000,000.00 or more, so the millions and billions groups of the edit picture +ZZZ,ZZZ,ZZZ.99 (COACTUPC.cbl:371) are never checked: a wrong picture in the translation stays green.",
+      "evidence": "Break 2 (picture +ZZZZZZZ,ZZZ.99) stays green (gate 'COACTUPC: 166 tests, 164 passed, 2 cannot be set up, 0 failed'). The largest amount shown in tests/scenarios/COACTUPC/scenarios.json is '+      1,234.56'.",
+      "repeat": "In destination/accounts/src/main/java/org/carddemo/accounts/online/COACTUPC.java change WS_EDIT_CURRENCY_9_2_F to \"+ZZZZZZZ,ZZZ.99\" (line 185), then tools/ci.sh --quick accounts COACTUPC; expect 'ci: QUICK OK'. Then git checkout -- destination."
+    }
+  ],
+  "not_done": [
+    "Step 3, invented inputs: skipped, the legacy cannot be run (stratum read: CICS online program, judged by scenarios only).",
+    "Each break was judged by tools/ci.sh --quick accounts COACTUPC (tests of module accounts and its dependencies, then every parity test and the gate); the full run without --quick was not run for the breaks."
+  ]
+}

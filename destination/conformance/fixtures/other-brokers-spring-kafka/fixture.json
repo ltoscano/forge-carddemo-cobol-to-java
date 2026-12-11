@@ -1,0 +1,6 @@
+{
+ "rule": "other-brokers",
+ "what": "module online depends on spring-kafka",
+ "command": "./conformance/check.sh other-brokers",
+ "expect_in_output": "conformance: FAIL other-brokers"
+}

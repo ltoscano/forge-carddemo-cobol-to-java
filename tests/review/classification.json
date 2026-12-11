@@ -1,0 +1,260 @@
+{
+ "COACTUPC/account-changed-concurrently": {
+  "verdict": "not decided by the reader",
+  "settled": "not compared",
+  "lines": "",
+  "why": "the reading names the source of the value (a record area the blind given does not show) instead of a literal"
+ },
+ "COACTUPC/account-not-found-continues": {
+  "verdict": "not decided by the reader",
+  "settled": "not compared",
+  "lines": "",
+  "why": "the reading names the source of the value (a record area the blind given does not show) instead of a literal"
+ },
+ "COACTUPC/acrcycr-invalid": {
+  "verdict": "disagrees",
+  "settled": "by the source, for the scenario: the reader is wrong",
+  "lines": "app/cbl/COACTUPC.cbl:53 (WS-EDIT-VARIABLE-NAME PIC X(25)), :1515 (the 26-character literal), the message STRING",
+  "why": "'Current Cycle Credit Limit' is 26 characters moved into X(25): 'Current Cycle Credit Limi'. The scenario's ERRMSG is what the source gives; the reading forgot the truncation."
+ },
+ "COACTUPC/acrcycr-missing": {
+  "verdict": "disagrees",
+  "settled": "by the source, for the scenario: the reader is wrong",
+  "lines": "app/cbl/COACTUPC.cbl:53 (WS-EDIT-VARIABLE-NAME PIC X(25)), :1515 (the 26-character literal), the message STRING",
+  "why": "'Current Cycle Credit Limit' is 26 characters moved into X(25): 'Current Cycle Credit Limi'. The scenario's ERRMSG is what the source gives; the reading forgot the truncation."
+ },
+ "COTRTLIC/pf10-action-change-on-same-row-is-not-detected": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "LOW-VALUES written as a word by the reading and as U+0000 by the scenario; a field left at LOW-VALUES is shown blank (P9)"
+ },
+ "COTRTLIC/update-despite-no-change-message": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "LOW-VALUES written as a word by the reading and as U+0000 by the scenario; a field left at LOW-VALUES is shown blank (P9)"
+ },
+ "COTRTLIC/update-trims-and-writes-fifty-characters": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "LOW-VALUES written as a word by the reading and as U+0000 by the scenario; a field left at LOW-VALUES is shown blank (P9)"
+ },
+ "COTRTUPC/admin-entry": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "LOW-VALUES written as a word by the reading and as U+0000 by the scenario; a field left at LOW-VALUES is shown blank (P9)"
+ },
+ "COTRTUPC/asterisk-key": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "LOW-VALUES written as a word by the reading and as U+0000 by the scenario; a field left at LOW-VALUES is shown blank (P9)"
+ },
+ "COTRTUPC/blank-description": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "LOW-VALUES written as a word by the reading and as U+0000 by the scenario; a field left at LOW-VALUES is shown blank (P9)"
+ },
+ "COCRDSLC/both-nonnumeric-account-message-wins": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "LOW-VALUES written as a word by the reading and as U+0000 by the scenario; a field left at LOW-VALUES is shown blank (P9)"
+ },
+ "COCRDLIC/account-filter-skips-other-accounts": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "LOW-VALUES written as a word by the reading and as U+0000 by the scenario; a field left at LOW-VALUES is shown blank (P9)"
+ },
+ "COCRDLIC/both-filters-match-one-card": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "LOW-VALUES written as a word by the reading and as U+0000 by the scenario; a field left at LOW-VALUES is shown blank (P9)"
+ },
+ "COADM01C/blank-option-becomes-zero-and-is-rejected": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "same value, described in words by the reading"
+ },
+ "CBSTM03A/accept-04-on-opens-first-read-and-closes": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the reading lists files opened and left empty, or a rejected write, as data changes; the written records agree"
+ },
+ "CBSTM03A/account-close-fails": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the reading lists files opened and left empty, or a rejected write, as data changes; the written records agree"
+ },
+ "CBSTM03B/acctfile-keyed-read-found": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "same value, described in words by the reading"
+ },
+ "CBEXPORT/export-all-types-in-file-and-key-order": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the reading lists files opened and left empty, or a rejected write, as data changes; the written records agree"
+ },
+ "CBEXPORT/second-xref-write-fails-after-one-success": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the reading lists files opened and left empty, or a rejected write, as data changes; the written records agree"
+ },
+ "CBIMPORT/unknown-types-write-padded-errors-and-truncate-sequence": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the reading lists files opened and left empty, or a rejected write, as data changes; the written records agree"
+ },
+ "CBIMPORT/duplicate-business-key-appends-in-export-key-order": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the reading lists files opened and left empty, or a rejected write, as data changes; the written records agree"
+ },
+ "CBIMPORT/error-write-failure-counts-and-continues": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the reading lists files opened and left empty, or a rejected write, as data changes; the written records agree"
+ },
+ "COPAUS2C/duplicate-insert-updates-fraud-and-date-only": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the reading lists files opened and left empty, or a rejected write, as data changes; the written records agree"
+ },
+ "COPAUS2C/duplicate-remove-updates-exact-composite-key": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the reading lists files opened and left empty, or a rejected write, as data changes; the written records agree"
+ },
+ "PAUDBUNL/copy-roots-and-all-children": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the same records (same bytes); one change per file in the reading, one per record in the scenario; the exit is RETURN-CODE 16 by GOBACK in both"
+ },
+ "PAUDBUNL/child-gb-fails-after-one-child": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the reading lists files opened and left empty, or a rejected write, as data changes; the written records agree"
+ },
+ "CSUTLDTC/bad-date-value": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "app/cbl/CSUTLDTC.cbl:24-25, :122",
+  "why": "both put the halfword X'000A' (Vstring-length 10) at the start of TstDate: the scenario as the cp037 character of X'0A' (U+008E), the reading as an escape"
+ },
+ "CSUTLDTC/bad-picture-string": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "app/cbl/CSUTLDTC.cbl:24-25, :122",
+  "why": "both put the halfword X'000A' (Vstring-length 10) at the start of TstDate: the scenario as the cp037 character of X'0A' (U+008E), the reading as an escape"
+ },
+ "CORPT00C/custom-confirmation-after-normalization": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "app/cbl/CORPT00C.cbl (WRITEQ TD JOBS, DISPLAY)",
+  "why": "the JCL records written to the queue JOBS are the same; the reading puts them under data changes, the scenario under messages; the reading also lists a DISPLAY to the region log, which the scenario leaves out"
+ },
+ "CORPT00C/custom-ignores-helper-message-2513": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "app/cbl/CORPT00C.cbl (WRITEQ TD JOBS, DISPLAY)",
+  "why": "the JCL records written to the queue JOBS are the same; the reading puts them under data changes, the scenario under messages; the reading also lists a DISPLAY to the region log, which the scenario leaves out"
+ },
+ "CORPT00C/custom-normalized-reversed-range": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "app/cbl/CORPT00C.cbl (WRITEQ TD JOBS, DISPLAY)",
+  "why": "the JCL records written to the queue JOBS are the same; the reading puts them under data changes, the scenario under messages; the reading also lists a DISPLAY to the region log, which the scenario leaves out"
+ },
+ "CORPT00C/decline-clears-entire-form": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "app/cbl/CORPT00C.cbl (WRITEQ TD JOBS, DISPLAY)",
+  "why": "the JCL records written to the queue JOBS are the same; the reading puts them under data changes, the scenario under messages; the reading also lists a DISPLAY to the region log, which the scenario leaves out"
+ },
+ "COPAUS0C/account-not-found-continues": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:195, :769-776",
+  "why": "STRING into a field set to LOW-VALUES leaves U+0000 after the text: the reading gives the bytes, the scenario what the terminal shows (nulls are shown blank); the harness compares shown values with U+0000 as a space (P9)"
+ },
+ "COPAUS0C/account-system-error": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:195, :769-776",
+  "why": "STRING into a field set to LOW-VALUES leaves U+0000 after the text: the reading gives the bytes, the scenario what the terminal shows (nulls are shown blank); the harness compares shown values with U+0000 as a space (P9)"
+ },
+ "COPAUS0C/customer-not-found-continues": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:195, :769-776",
+  "why": "STRING into a field set to LOW-VALUES leaves U+0000 after the text: the reading gives the bytes, the scenario what the terminal shows (nulls are shown blank); the harness compares shown values with U+0000 as a space (P9)"
+ },
+ "CBPAUP0C/debug-processing-across-two-summaries": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the same deletions (DLET written DELETE by the scenario); the reading also lists the checkpoint call as a data change"
+ },
+ "CBPAUP0C/delete-nonapproved-detail-and-zero-approved-summary": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the same deletions (DLET written DELETE by the scenario); the reading also lists the checkpoint call as a data change"
+ },
+ "CBPAUP0C/clear-delete-qualification-for-next-detail": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the same deletions (DLET written DELETE by the scenario); the reading also lists the checkpoint call as a data change"
+ },
+ "DBUNLDGS/copy-roots-and-children-verbatim": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "the same records inserted in the two output files (named by PCB in the reading, by file in the scenario); one change per file against one per record"
+ },
+ "PAUDBLOD/child-insert-error-returns-sixteen": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "RETURN-CODE 16 by GOBACK in both; the comparison script took the paragraph name 9999-ABEND in the reading for an abend"
+ },
+ "COMEN01C/blank-option-normalizes-to-zero": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "same cursor field, described in words by the reading"
+ },
+ "COTRN01C/clear-key-is-unsupported-even-after-mapfail": {
+  "verdict": "not decided by the reader",
+  "settled": "not compared",
+  "lines": "",
+  "why": "the reading marks the cursor undecidable (no length set to -1 on this path); the other items agree"
+ },
+ "COTRTUPC/blank-key": {
+  "verdict": "agrees",
+  "settled": "representation",
+  "lines": "",
+  "why": "LOW-VALUES written as a word by the reading and as U+0000 by the scenario; a field left at LOW-VALUES is shown blank (P9)"
+ }
+}

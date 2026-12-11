@@ -1,0 +1,29 @@
+{
+ "program": "CBTRN01C",
+ "origin": "constructed",
+ "purpose": "The legacy-data case `CBTRN01C/s6-contract` without the dataset of XREFFILE: OPEN INPUT of a file that does not exist, error display and abend",
+ "targets": [
+  "app/cbl/CBTRN01C.cbl: the OPEN error branch for XREFFILE, the I/O status display and the abend paragraph"
+ ],
+ "inputs": {
+  "DALYTRAN": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS"
+  },
+  "CUSTFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS"
+  },
+  "CARDFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS"
+  },
+  "ACCTFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS"
+  },
+  "TRANFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT"
+  }
+ },
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "expect_exit": 99
+}

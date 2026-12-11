@@ -1,0 +1,275 @@
+{
+ "groups": {
+  "pre-analysis": {
+   "files": 1,
+   "without_tokens": 0,
+   "cost_incomplete": 1,
+   "seconds": 2260.0,
+   "cost_usd": 8.333,
+   "tokens": {
+    "requests": 106,
+    "input": 220,
+    "output": 134115,
+    "cache_read": 16276633,
+    "cache_write_5m": 99852,
+    "cache_write_1h": 236901
+   },
+   "external": {
+    "codex (gpt-6.1-sol)": {
+     "tokens": 261533,
+     "seconds": 696.0
+    }
+   },
+   "first": "2026-11-28T17:02:35+00:00"
+  },
+  "program-cards": {
+   "files": 1,
+   "without_tokens": 0,
+   "cost_incomplete": 0,
+   "seconds": 562.7,
+   "cost_usd": 4.3428,
+   "tokens": {
+    "requests": 54,
+    "input": 108,
+    "output": 57442,
+    "cache_read": 10376354,
+    "cache_write_5m": 0,
+    "cache_write_1h": 139787
+   },
+   "external": {},
+   "first": "2026-11-28T18:10:55+00:00"
+  },
+  "bounded-contexts": {
+   "files": 1,
+   "without_tokens": 0,
+   "cost_incomplete": 0,
+   "seconds": 184.1,
+   "cost_usd": 1.0868,
+   "tokens": {
+    "requests": 18,
+    "input": 36,
+    "output": 18708,
+    "cache_read": 1611111,
+    "cache_write_5m": 0,
+    "cache_write_1h": 48789
+   },
+   "external": {},
+   "first": "2026-11-28T21:56:36+00:00"
+  },
+  "foundation": {
+   "files": 1,
+   "without_tokens": 0,
+   "cost_incomplete": 0,
+   "seconds": 3218.9,
+   "cost_usd": 13.9058,
+   "tokens": {
+    "requests": 109,
+    "input": 220,
+    "output": 257781,
+    "cache_read": 28968908,
+    "cache_write_5m": 0,
+    "cache_write_1h": 369436
+   },
+   "external": {},
+   "first": "2026-11-28T22:45:45+00:00"
+  },
+  "data": {
+   "files": 1,
+   "without_tokens": 0,
+   "cost_incomplete": 0,
+   "seconds": 1017.8,
+   "cost_usd": 6.5563,
+   "tokens": {
+    "requests": 77,
+    "input": 158,
+    "output": 90049,
+    "cache_read": 14796096,
+    "cache_write_5m": 0,
+    "cache_write_1h": 224437
+   },
+   "external": {},
+   "first": "2026-11-29T15:08:08+00:00"
+  },
+  "references": {
+   "files": 1,
+   "without_tokens": 0,
+   "cost_incomplete": 0,
+   "seconds": 909.9,
+   "cost_usd": 5.5964,
+   "tokens": {
+    "requests": 69,
+    "input": 138,
+    "output": 79246,
+    "cache_read": 12141732,
+    "cache_write_5m": 0,
+    "cache_write_1h": 197817
+   },
+   "external": {},
+   "first": "2026-11-29T15:43:56+00:00"
+  },
+  "tests": {
+   "files": 4,
+   "without_tokens": 0,
+   "cost_incomplete": 4,
+   "seconds": 11191.2,
+   "cost_usd": 51.506600000000006,
+   "tokens": {
+    "requests": 534,
+    "input": 1120,
+    "output": 726639,
+    "cache_read": 108259338,
+    "cache_write_5m": 1826412,
+    "cache_write_1h": 768887
+   },
+   "external": {
+    "codex (gpt-6.1-sol)": {
+     "tokens": 8516232,
+     "seconds": 52003.0
+    }
+   },
+   "first": "2026-11-29T16:37:42+00:00"
+  },
+  "issues": {
+   "files": 1,
+   "without_tokens": 0,
+   "cost_incomplete": 1,
+   "seconds": 2338.1,
+   "cost_usd": 7.3567,
+   "tokens": {
+    "requests": 80,
+    "input": 164,
+    "output": 113602,
+    "cache_read": 16258243,
+    "cache_write_5m": 0,
+    "cache_write_1h": 229045
+   },
+   "external": {
+    "codex-council (gpt-6.1-sol)": {
+     "tokens": 162484,
+     "seconds": 280.0
+    }
+   },
+   "first": "2026-11-30T09:57:52+00:00"
+  },
+  "implementation: units": {
+   "files": 111,
+   "without_tokens": 5,
+   "cost_incomplete": 1,
+   "seconds": 101036.39999999997,
+   "cost_usd": 491.17710000000005,
+   "tokens": {
+    "requests": 5834,
+    "input": 12062,
+    "output": 5208020,
+    "cache_read": 906646326,
+    "cache_write_5m": 34327815,
+    "cache_write_1h": 4347187
+   },
+   "external": {},
+   "first": "2026-11-30T11:06:57+00:00"
+  },
+  "implementation: reviews": {
+   "files": 87,
+   "without_tokens": 1,
+   "cost_incomplete": 0,
+   "seconds": 12748.3,
+   "cost_usd": 90.72850000000007,
+   "tokens": {
+    "requests": 1833,
+    "input": 3780,
+    "output": 968516,
+    "cache_read": 154928802,
+    "cache_write_5m": 7453723,
+    "cache_write_1h": 386011
+   },
+   "external": {},
+   "first": "2026-11-30T21:25:35+00:00"
+  },
+  "implementation: opening the waves": {
+   "files": 28,
+   "without_tokens": 2,
+   "cost_incomplete": 0,
+   "seconds": 15714.400000000001,
+   "cost_usd": 47.4401,
+   "tokens": {
+    "requests": 914,
+    "input": 1874,
+    "output": 493960,
+    "cache_read": 85858447,
+    "cache_write_5m": 3854050,
+    "cache_write_1h": 138919
+   },
+   "external": {},
+   "first": "2026-11-30T22:01:41+00:00"
+  },
+  "implementation: corrections of the method": {
+   "files": 7,
+   "without_tokens": 1,
+   "cost_incomplete": 0,
+   "seconds": 12803.8,
+   "cost_usd": 45.123799999999996,
+   "tokens": {
+    "requests": 550,
+    "input": 1154,
+    "output": 370351,
+    "cache_read": 109309049,
+    "cache_write_5m": 3164963,
+    "cache_write_1h": 684
+   },
+   "external": {
+    "codex (gpt-6.1-sol)": {
+     "tokens": 207666,
+     "seconds": 828.0
+    },
+    "codex-council (gpt-6.1-sol)": {
+     "tokens": 63882,
+     "seconds": 259.0
+    }
+   },
+   "first": "2026-12-01T23:37:01+00:00"
+  },
+  "adversarial-review": {
+   "files": 11,
+   "without_tokens": 0,
+   "cost_incomplete": 0,
+   "seconds": 16997.5,
+   "cost_usd": 41.9208,
+   "tokens": {
+    "requests": 553,
+    "input": 1160,
+    "output": 353766,
+    "cache_read": 63819793,
+    "cache_write_5m": 3774671,
+    "cache_write_1h": 164781
+   },
+   "external": {},
+   "first": "2026-12-03T10:27:09+00:00"
+  }
+ },
+ "all_files": {
+  "files": 255,
+  "without_tokens": 9,
+  "seconds": 180983.1,
+  "cost_usd": 815.0747
+ },
+ "extra": {
+  "agents of the session with no metrics file": {
+   "agents": 79,
+   "seconds": 33310.2,
+   "cost_usd": 99.7568
+  },
+  "conversation of the orchestration session, outside the measured steps": {
+   "since": "2026-11-28T16:22:19+00:00",
+   "requests": 1415,
+   "cost_usd": 297.0492,
+   "already_in_steps_usd": 5.1555,
+   "not_priced": []
+  }
+ },
+ "everything_measured_usd": 1211.8807,
+ "calendar": {
+  "first": "2026-11-28T17:02:35+00:00",
+  "last": "2026-12-03T20:15:44+00:00",
+  "seconds": 443589.0
+ }
+}

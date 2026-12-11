@@ -1,0 +1,191 @@
+{
+ "program": "COUSR03C",
+ "path": "app/cbl/COUSR03C.cbl",
+ "module": "base",
+ "lines": 359,
+ "code_lines": 252,
+ "family": "online",
+ "starts": {
+  "transactions": [
+   "CU03"
+  ],
+  "jobs": [],
+  "called_by": [],
+  "control_from": [
+   {
+    "program": "COADM01C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COUSR00C",
+    "kind": "XCTL"
+   }
+  ]
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [
+   {
+    "map": "COUSR3A",
+    "mapset": "COUSR03",
+    "evidence": {
+     "at": "app/cbl/COUSR03C.cbl:232",
+     "expect": "RECEIVE"
+    }
+   }
+  ],
+  "data": [
+   {
+    "store": "USRSEC",
+    "dataset": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+    "access": "cics",
+    "operations": [
+     "READ",
+     "DELETE"
+    ],
+    "records": [
+     "SEC-USER-DATA"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/COUSR03C.cbl:269",
+      "expect": "READ"
+     },
+     {
+      "at": "app/cbl/COUSR03C.cbl:307",
+      "expect": "DELETE"
+     }
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [
+   {
+    "map": "COUSR3A",
+    "mapset": "COUSR03",
+    "evidence": {
+     "at": "app/cbl/COUSR03C.cbl:219",
+     "expect": "SEND"
+    }
+   }
+  ],
+  "data": [
+   {
+    "store": "USRSEC",
+    "dataset": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+    "access": "cics",
+    "operations": [
+     "READ",
+     "DELETE"
+    ],
+    "records": [
+     "SEC-USER-DATA"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/COUSR03C.cbl:269",
+      "expect": "READ"
+     },
+     {
+      "at": "app/cbl/COUSR03C.cbl:307",
+      "expect": "DELETE"
+     }
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [],
+  "calls_dynamic": [],
+  "xctl": [
+   "COADM01C",
+   "COSGN00C"
+  ],
+  "link": [],
+  "start": [],
+  "return_transid": [
+   "CU03"
+  ],
+  "other_cics_commands": {
+   "RETURN": 1,
+   "XCTL": 1
+  }
+ },
+ "copybooks": [
+  {
+   "name": "COCOM01Y",
+   "path": "app/cpy/COCOM01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COUSR03C.cbl:49",
+    "expect": "COCOM01Y"
+   }
+  },
+  {
+   "name": "COTTL01Y",
+   "path": "app/cpy/COTTL01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COUSR03C.cbl:62",
+    "expect": "COTTL01Y"
+   }
+  },
+  {
+   "name": "COUSR03",
+   "path": "app/cpy-bms/COUSR03.CPY",
+   "evidence": {
+    "at": "app/cbl/COUSR03C.cbl:60",
+    "expect": "COUSR03"
+   }
+  },
+  {
+   "name": "CSDAT01Y",
+   "path": "app/cpy/CSDAT01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COUSR03C.cbl:63",
+    "expect": "CSDAT01Y"
+   }
+  },
+  {
+   "name": "CSMSG01Y",
+   "path": "app/cpy/CSMSG01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COUSR03C.cbl:64",
+    "expect": "CSMSG01Y"
+   }
+  },
+  {
+   "name": "CSUSR01Y",
+   "path": "app/cpy/CSUSR01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COUSR03C.cbl:65",
+    "expect": "CSUSR01Y"
+   }
+  },
+  {
+   "name": "DFHAID",
+   "path": null,
+   "evidence": {
+    "at": "app/cbl/COUSR03C.cbl:67",
+    "expect": "DFHAID"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "DFHBMSCA",
+   "path": null,
+   "evidence": {
+    "at": "app/cbl/COUSR03C.cbl:68",
+    "expect": "DFHBMSCA"
+   },
+   "in_tree": false
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

@@ -1,0 +1,140 @@
+{
+ "program": "CORPT00C",
+ "scenarios": [
+  {
+   "id": "custom-confirmation-after-normalization",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "responses": {
+     "CSUTLDTC": [
+      {
+       "CSUTLDTC-DATE": "2022-06-01",
+       "CSUTLDTC-RESULT-SEV-CD": "0000",
+       "CSUTLDTC-RESULT-MSG-NUM": "0000"
+      },
+      {
+       "CSUTLDTC-DATE": "2022-06-09",
+       "CSUTLDTC-RESULT-SEV-CD": "0000",
+       "CSUTLDTC-RESULT-MSG-NUM": "0000"
+      }
+     ]
+    }
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CORPT0A",
+    "fields": {
+     "CUSTOM": "X",
+     "SDTMM": "6 ",
+     "SDTDD": "1 ",
+     "SDTYYYY": "2022",
+     "EDTMM": "6 ",
+     "EDTDD": "9 ",
+     "EDTYYYY": "2022"
+    }
+   }
+  },
+  {
+   "id": "custom-ignores-helper-message-2513",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "responses": {
+     "CSUTLDTC": [
+      {
+       "CSUTLDTC-DATE": "1400-01-01",
+       "CSUTLDTC-RESULT-SEV-CD": "0003",
+       "CSUTLDTC-RESULT-MSG-NUM": "2513"
+      },
+      {
+       "CSUTLDTC-DATE": "1400-12-31",
+       "CSUTLDTC-RESULT-SEV-CD": "0003",
+       "CSUTLDTC-RESULT-MSG-NUM": "2513"
+      }
+     ]
+    }
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CORPT0A",
+    "fields": {
+     "CUSTOM": "X",
+     "SDTMM": "01",
+     "SDTDD": "01",
+     "SDTYYYY": "1400",
+     "EDTMM": "12",
+     "EDTDD": "31",
+     "EDTYYYY": "1400",
+     "CONFIRM": "Y"
+    }
+   }
+  },
+  {
+   "id": "custom-normalized-reversed-range",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "responses": {
+     "CSUTLDTC": [
+      {
+       "CSUTLDTC-DATE": "2022-06-09",
+       "CSUTLDTC-RESULT-SEV-CD": "0000",
+       "CSUTLDTC-RESULT-MSG-NUM": "0000"
+      },
+      {
+       "CSUTLDTC-DATE": "2022-06-01",
+       "CSUTLDTC-RESULT-SEV-CD": "0000",
+       "CSUTLDTC-RESULT-MSG-NUM": "0000"
+      }
+     ]
+    }
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CORPT0A",
+    "fields": {
+     "CUSTOM": "?",
+     "SDTMM": "6 ",
+     "SDTDD": "9 ",
+     "SDTYYYY": "2022",
+     "EDTMM": "6 ",
+     "EDTDD": "1 ",
+     "EDTYYYY": "2022",
+     "CONFIRM": "Y"
+    }
+   }
+  },
+  {
+   "id": "decline-clears-entire-form",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CORPT0A",
+    "fields": {
+     "MONTHLY": "X",
+     "YEARLY": "X",
+     "CUSTOM": "X",
+     "SDTMM": "99",
+     "SDTDD": "99",
+     "SDTYYYY": "9999",
+     "EDTMM": "99",
+     "EDTDD": "99",
+     "EDTYYYY": "9999",
+     "CONFIRM": "n"
+    }
+   }
+  }
+ ]
+}

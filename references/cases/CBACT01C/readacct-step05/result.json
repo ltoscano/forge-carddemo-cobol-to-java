@@ -1,0 +1,51 @@
+{
+ "case": "CBACT01C/readacct-step05",
+ "program": "CBACT01C",
+ "origin": "legacy-data",
+ "parm": null,
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "ACCTFILE": {
+   "sha256": "23167cdff65ca6dfa2e5bccee89112e3e83a80247a38e251f3981377ab098ec9",
+   "bytes": 15000,
+   "records": 50,
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "written_by_the_program": false
+  },
+  "ARRYFILE": {
+   "sha256": "003ba935fe6b367918a06098cff3e570d30e638422c228dfce91fc5b01247b81",
+   "bytes": 5500,
+   "records": 50,
+   "layout": "CBACT01C:ARR-ARRAY-REC",
+   "written_by_the_program": true
+  },
+  "OUTFILE": {
+   "sha256": "cce9c6835ccaa5769c73699a9716e5e24fbd0fae46ba5ef1c056aabc3230b8d6",
+   "bytes": 5350,
+   "records": 50,
+   "layout": "CBACT01C:OUT-ACCT-REC",
+   "written_by_the_program": true
+  },
+  "VBRCFILE": {
+   "sha256": "5031a2ba5fe40319c386bd9f62f3259d45f568cadae39e5528fd01353f860c71",
+   "bytes": 2950,
+   "as_written_by_the_reference_runtime": "variable-length records (CBACT01C.cbl:80-85): kept as the reference runtime writes them, a 4-byte prefix (length, 2 bytes big-endian, then 2 zero bytes) before each record, in the code page of the run; z/OS writes an RDW and EBCDIC. Compare the records, also displayed in sysout.txt. Decisions R6 and M27.",
+   "written_by_the_program": true
+  }
+ },
+ "sysout_sha256": "90afdb29ba681291c18b2c054b1aff4b7bd732cf83bbd7dae2ceaa8a5c8f4f12",
+ "sysout_lines": 752,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\nlibcob: /w/src/CBACT01C.cbl:160: warning: implicit CLOSE of VBRC-FILE ('VBRCFILE')\nlibcob: /w/src/CBACT01C.cbl:160: warning: implicit CLOSE of ARRY-FILE ('ARRYFILE')\nlibcob: /w/src/CBACT01C.cbl:160: warning: implicit CLOSE of OUT-FILE ('OUTFILE')\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBACT01C.cbl": "f8eb6e3a561ff96a1889a8f777a8998850a11dddae221da2c5018067d7b95551"
+ },
+ "compile_warnings": 0
+}

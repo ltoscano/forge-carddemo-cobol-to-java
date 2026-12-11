@@ -1,0 +1,87 @@
+{
+ "step": "implement-issue-119",
+ "output": ".agents/shared-batch-api-input/issues/metrics/shared-batch-api-input.md",
+ "duration": {
+  "started_at": "2026-12-01T22:22:51+00:00",
+  "finished_at": "2026-12-01T22:40:43+00:00",
+  "seconds": 1072.2
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that I can start",
+   "started_at": "2026-12-01T22:23:05+00:00",
+   "seconds": 10.0
+  },
+  {
+   "phase": "2/6 read before writing",
+   "started_at": "2026-12-01T22:23:15+00:00",
+   "seconds": 42.0
+  },
+  {
+   "phase": "3/6 write the input factories of IndexedFile and their tests",
+   "started_at": "2026-12-01T22:23:57+00:00",
+   "seconds": 249.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state: acceptance command in full",
+   "started_at": "2026-12-01T22:28:06+00:00",
+   "seconds": 757.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-01T22:40:43+00:00",
+   "seconds": 0.2,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 44,
+    "input": 92,
+    "output": 34765,
+    "cache_read": 4692371,
+    "cache_write_5m": 414197,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 44,
+     "input": 92,
+     "output": 34765,
+     "cache_read": 4692371,
+     "cache_write_5m": 414197,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 3.7051,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 3.7051,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a388138f96723d1a5.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T22:22:46+00:00",
+  "last_at": "2026-12-01T22:53:52+00:00",
+  "seconds": 1866.0
+ }
+}

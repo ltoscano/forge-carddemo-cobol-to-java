@@ -1,0 +1,1570 @@
+{
+ "reader": "H",
+ "readings": [
+  {
+   "program": "COPAUS0C",
+   "id": "account-not-found-continues",
+   "then": {
+    "screen": {
+     "map": "COPAU0A",
+     "mapset": "COPAU00",
+     "send": "ERASE CURSOR (final SEND)",
+     "earlier_sends": "A first SEND MAP ERASE CURSOR is issued inside GETACCTDATA-BYACCT with ERRMSG = \"Account:00000000001 not found in ACCT file. Resp:000000013 Reas:000000080\", header, ACCTID 00000000001 and the other fields as received (X'00'); processing then continues.",
+     "fields": {
+      "TRNNAME": "CPVS",
+      "PGMNAME": "COPAUS0C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTID": "00000000001",
+      "CUSTID": "000000001",
+      "CNAME": "   \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "ADDR001": ",\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "ADDR002": ",  ,     \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "PHONE1": "             ",
+      "CREDLIM": "       25.00",
+      "CASHLIM": "-    5.25",
+      "APPRCNT": "000",
+      "DECLCNT": "000",
+      "CREDBAL": "        0.00",
+      "CASHBAL": "     0.00",
+      "APPRAMT": "     0.00 ",
+      "DECLAMT": "     0.00 ",
+      "ERRMSG": "Account:00000000001 not found in ACCT file. Resp:000000013 Reas:000000080     ",
+      "TRNID01": "                ",
+      "PDATE01": "06/10/22",
+      "PTIME01": "10:00:00",
+      "PTYPE01": "    ",
+      "PAPRV01": "A",
+      "PSTAT01": " ",
+      "PAMT001": "        0.00",
+      "SEL0001 attribute": "DFHBMUNP (unprotected)",
+      "SEL0002 attribute": "DFHBMPRO (protected)",
+      "TRNID02": "                ",
+      "PDATE02": "        ",
+      "PTIME02": "        ",
+      "PTYPE02": "    ",
+      "PAPRV02": " ",
+      "PSTAT02": " ",
+      "PAMT002": "            ",
+      "SEL0003 attribute": "DFHBMPRO (protected)",
+      "TRNID03": "                ",
+      "PDATE03": "        ",
+      "PTIME03": "        ",
+      "PTYPE03": "    ",
+      "PAPRV03": " ",
+      "PSTAT03": " ",
+      "PAMT003": "            ",
+      "SEL0004 attribute": "DFHBMPRO (protected)",
+      "TRNID04": "                ",
+      "PDATE04": "        ",
+      "PTIME04": "        ",
+      "PTYPE04": "    ",
+      "PAPRV04": " ",
+      "PSTAT04": " ",
+      "PAMT004": "            ",
+      "SEL0005 attribute": "DFHBMPRO (protected)",
+      "TRNID05": "                ",
+      "PDATE05": "        ",
+      "PTIME05": "        ",
+      "PTYPE05": "    ",
+      "PAPRV05": " ",
+      "PSTAT05": " ",
+      "PAMT005": "            "
+     },
+     "cursor": "ACCTID",
+     "not_set": "ACCSTAT is never moved by the program (stays X'00')."
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CPVS"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 1,
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000001",
+     "CDEMO-CARD-NUM": "4111111111111111",
+     "CDEMO-CPVS-PAU-SEL-FLG": " ",
+     "CDEMO-CPVS-PAU-SELECTED": "        ",
+     "CDEMO-CPVS-PAGE-NUM": 1,
+     "CDEMO-CPVS-PAUKEY-PREV-PG(1)": {
+      "hex": "00001C000000001C"
+     },
+     "CDEMO-CPVS-PAUKEY-LAST": {
+      "hex": "00001C000000001C"
+     },
+     "CDEMO-CPVS-AUTH-KEYS(1)": {
+      "hex": "00001C000000001C"
+     },
+     "CDEMO-CPVS-NEXT-PAGE-FLG": "N"
+    },
+    "data_changes": [],
+    "other": "EXEC CICS SYNCPOINT before the final SEND (PSB was scheduled); none before the first SEND.",
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:178-257",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:261-338",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:342-358",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:750-808",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:865-912",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:966-997",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:1001-1031",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:415-454",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:522-605",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:681-709"
+   ],
+   "notes": "ACCT NOTFND does not set the error flag: the screen is sent twice and the stale ACCOUNT-RECORD buffer (25.00 / -5.25) is shown as limits. X'00' (\\u0000) bytes in CNAME/ADDR001/ADDR002 are left from RECEIVE MAP (STRING does not pad) and are not transmitted. Fields of records/segments not listed in the given are taken as spaces (alphanumeric) and zero (numeric); the source has no VALUE clauses for them."
+  },
+  {
+   "program": "COPAUS0C",
+   "id": "account-system-error",
+   "then": {
+    "screen": {
+     "map": "COPAU0A",
+     "send": "ERASE CURSOR (final SEND)",
+     "earlier_sends": "A first SEND MAP ERASE CURSOR inside GETACCTDATA-BYACCT with the same ERRMSG and the fields as received.",
+     "fields": {
+      "TRNNAME": "CPVS",
+      "PGMNAME": "COPAUS0C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTID": "00000000001",
+      "CUSTID": "000000001",
+      "CNAME": "   \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "ADDR001": ",\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "ADDR002": ",  ,     \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "PHONE1": "             ",
+      "CREDLIM": "        0.00",
+      "CASHLIM": "     0.00",
+      "APPRCNT": "000",
+      "DECLCNT": "000",
+      "CREDBAL": "000000000000",
+      "CASHBAL": "000000000",
+      "APPRAMT": "0000000000",
+      "DECLAMT": "0000000000",
+      "ERRMSG": "Account:00000000001 System error while reading ACCT file. Resp:000000019 Reas:",
+      "SEL0001 attribute": "DFHBMPRO (protected)",
+      "TRNID01": "                ",
+      "PDATE01": "        ",
+      "PTIME01": "        ",
+      "PTYPE01": "    ",
+      "PAPRV01": " ",
+      "PSTAT01": " ",
+      "PAMT001": "            ",
+      "SEL0002 attribute": "DFHBMPRO (protected)",
+      "TRNID02": "                ",
+      "PDATE02": "        ",
+      "PTIME02": "        ",
+      "PTYPE02": "    ",
+      "PAPRV02": " ",
+      "PSTAT02": " ",
+      "PAMT002": "            ",
+      "SEL0003 attribute": "DFHBMPRO (protected)",
+      "TRNID03": "                ",
+      "PDATE03": "        ",
+      "PTIME03": "        ",
+      "PTYPE03": "    ",
+      "PAPRV03": " ",
+      "PSTAT03": " ",
+      "PAMT003": "            ",
+      "SEL0004 attribute": "DFHBMPRO (protected)",
+      "TRNID04": "                ",
+      "PDATE04": "        ",
+      "PTIME04": "        ",
+      "PTYPE04": "    ",
+      "PAPRV04": " ",
+      "PSTAT04": " ",
+      "PAMT004": "            ",
+      "SEL0005 attribute": "DFHBMPRO (protected)",
+      "TRNID05": "                ",
+      "PDATE05": "        ",
+      "PTIME05": "        ",
+      "PTYPE05": "    ",
+      "PAPRV05": " ",
+      "PSTAT05": " ",
+      "PAMT005": "            "
+     },
+     "cursor": "ACCTID"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CPVS"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 1,
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000001",
+     "CDEMO-CARD-NUM": "4111111111111111",
+     "CDEMO-CPVS-PAU-SEL-FLG": " ",
+     "CDEMO-CPVS-PAU-SELECTED": "        ",
+     "CDEMO-CPVS-PAGE-NUM": 0,
+     "CDEMO-CPVS-NEXT-PAGE-FLG": "N"
+    },
+    "data_changes": [],
+    "other": "SYNCPOINT before the final SEND. WS-MESSAGE holds 80 chars of an 87-char STRING (overflow, truncated); ERRMSG shows its first 78.",
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:896-911",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:915-963",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:966-997",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:779-807",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:342-358",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:681-709"
+   ],
+   "notes": "The error flag set by the system error does not stop the customer read or the summary read. MOVE ZERO to the alphanumeric count/amount fields fills them with \"0\". CREDLIM/CASHLIM come from the unread ACCOUNT-RECORD buffer (given {} taken as zero)."
+  },
+  {
+   "program": "COPAUS0C",
+   "id": "caller-entry-with-five-rows-and-lookahead",
+   "then": {
+    "screen": {
+     "map": "COPAU0A",
+     "send": "ERASE CURSOR",
+     "fields": {
+      "TRNNAME": "CPVS",
+      "PGMNAME": "COPAUS0C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTID": "00000000001",
+      "CUSTID": "000000001",
+      "CNAME": "ANN B ABCDEFGHIJKLMNOPQRS",
+      "ADDR001": "123456789012,ABCDEFGHIJKL",
+      "ADDR002": "ABCDEFGHIJKLMNOP,RM,00100",
+      "PHONE1": "1234567890123",
+      "CREDLIM": "     5000.00",
+      "CASHLIM": "  1000.00",
+      "APPRCNT": "012",
+      "DECLCNT": "003",
+      "CREDBAL": "-      12.34",
+      "CASHBAL": "     0.00",
+      "APPRAMT": "    25.50 ",
+      "DECLAMT": "     0.00 ",
+      "ERRMSG": "                                                                              ",
+      "TRNID01": "TXN000000000001 ",
+      "PDATE01": "06/10/22",
+      "PTIME01": "10:00:01",
+      "PTYPE01": "PURC",
+      "PAPRV01": "A",
+      "PSTAT01": "P",
+      "PAMT001": "       25.50",
+      "SEL0001 attribute": "DFHBMUNP (unprotected)",
+      "TRNID02": "TXN000000000002 ",
+      "PDATE02": "12/31/99",
+      "PTIME02": "23:59:59",
+      "PTYPE02": "CASH",
+      "PAPRV02": "D",
+      "PSTAT02": "D",
+      "PAMT002": "        0.00",
+      "SEL0002 attribute": "DFHBMUNP (unprotected)",
+      "TRNID03": "TXN000000000003 ",
+      "PDATE03": "00/00/00",
+      "PTIME03": "24:61:99",
+      "PTYPE03": "TEST",
+      "PAPRV03": "A",
+      "PSTAT03": "E",
+      "PAMT003": "-       1.25",
+      "SEL0003 attribute": "DFHBMUNP (unprotected)",
+      "TRNID04": "TXN000000000004 ",
+      "PDATE04": "06/10/22",
+      "PTIME04": "10:00:04",
+      "PTYPE04": "ABCD",
+      "PAPRV04": "D",
+      "PSTAT04": "M",
+      "PAMT004": " 12345678.90",
+      "SEL0004 attribute": "DFHBMUNP (unprotected)",
+      "TRNID05": "TXN000000000005 ",
+      "PDATE05": "06/10/22",
+      "PTIME05": "10:00:05",
+      "PTYPE05": "    ",
+      "PAPRV05": "A",
+      "PSTAT05": "X",
+      "PAMT005": "        7.00",
+      "SEL0005 attribute": "DFHBMUNP (unprotected)"
+     },
+     "cursor": "ACCTID",
+     "not_set": "ACCSTAT not moved (LOW-VALUES)."
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CPVS"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 1,
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000001",
+     "CDEMO-CARD-NUM": "4111111111111111",
+     "CDEMO-CPVS-PAGE-NUM": 1,
+     "CDEMO-CPVS-PAUKEY-PREV-PG(1)": {
+      "hex": "00001C000000001C"
+     },
+     "CDEMO-CPVS-PAUKEY-LAST": {
+      "hex": "00001C000000005C"
+     },
+     "CDEMO-CPVS-AUTH-KEYS": [
+      {
+       "hex": "00001C000000001C"
+      },
+      {
+       "hex": "00001C000000002C"
+      },
+      {
+       "hex": "00001C000000003C"
+      },
+      {
+       "hex": "00001C000000004C"
+      },
+      {
+       "hex": "00001C000000005C"
+      }
+     ],
+     "CDEMO-CPVS-NEXT-PAGE-FLG": "Y"
+    },
+    "data_changes": [],
+    "other": "Six GNP calls (5 rows + 1 look-ahead that sets NEXT-PAGE-YES); FW counts as OK. SYNCPOINT before SEND.",
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:190-219",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:342-358",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:750-808",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:966-997",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:415-454",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:458-486",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:522-605",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:681-747"
+   ],
+   "notes": "Dates/times are reformatted without validation (00/00/00, 24:61:99). Summary credit/cash limits are ignored; limits come from ACCTDAT. Assumes EIBAID is not PF7 on entry and entry at top level (XCTL); a true LINK would make RETURN TRANSID fail with INVREQ."
+  },
+  {
+   "program": "COPAUS0C",
+   "id": "caller-entry-with-nonnumeric-account",
+   "then": {
+    "screen": {
+     "map": "COPAU0A",
+     "send": "ERASE CURSOR",
+     "fields": {
+      "TRNNAME": "CPVS",
+      "PGMNAME": "COPAUS0C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTID": "           ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTID",
+     "not_set": "All other fields LOW-VALUES (not transmitted)."
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CPVS"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 1,
+     "CDEMO-ACCT-ID": "ABCDEFGHIJK",
+     "CDEMO-CPVS-PAGE-NUM": 0,
+     "CDEMO-CPVS-NEXT-PAGE-FLG": "Y",
+     "CDEMO-CPVS-PAUKEY-LAST": "OLDLAST1"
+    },
+    "data_changes": [],
+    "other": "No file or IMS call, no SYNCPOINT.",
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:181-183",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:200-219",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:342-358",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:681-709"
+   ],
+   "notes": "SET NEXT-PAGE-NO (line 183) runs before the commarea is copied in, so the incoming Y survives; PAGE-NUM is reset to 0 while PAUKEY-LAST stays OLDLAST1."
+  },
+  {
+   "program": "COPAUS0C",
+   "id": "customer-not-found-continues",
+   "then": {
+    "screen": {
+     "map": "COPAU0A",
+     "send": "ERASE CURSOR (final SEND)",
+     "earlier_sends": "A first SEND MAP ERASE CURSOR inside GETCUSTDATA-BYCUST with ERRMSG = \"Customer:000000001 not found in CUST file. Resp:000000013 Reas:000000080\", header and ACCTID as received.",
+     "fields": {
+      "TRNNAME": "CPVS",
+      "PGMNAME": "COPAUS0C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTID": "00000000001",
+      "CUSTID": "000000002",
+      "CNAME": "   \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "ADDR001": ",\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "ADDR002": ",  ,     \u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+      "PHONE1": "             ",
+      "CREDLIM": "        0.00",
+      "CASHLIM": "     0.00",
+      "APPRCNT": "000",
+      "DECLCNT": "000",
+      "CREDBAL": "        0.00",
+      "CASHBAL": "     0.00",
+      "APPRAMT": "     0.00 ",
+      "DECLAMT": "     0.00 ",
+      "ERRMSG": "Customer:000000001 not found in CUST file. Resp:000000013 Reas:000000080      ",
+      "TRNID01": "                ",
+      "PDATE01": "06/10/22",
+      "PTIME01": "10:00:00",
+      "PTYPE01": "    ",
+      "PAPRV01": "A",
+      "PSTAT01": " ",
+      "PAMT001": "        0.00",
+      "SEL0001 attribute": "DFHBMUNP (unprotected)",
+      "SEL0002 attribute": "DFHBMPRO (protected)",
+      "TRNID02": "                ",
+      "PDATE02": "        ",
+      "PTIME02": "        ",
+      "PTYPE02": "    ",
+      "PAPRV02": " ",
+      "PSTAT02": " ",
+      "PAMT002": "            ",
+      "SEL0003 attribute": "DFHBMPRO (protected)",
+      "TRNID03": "                ",
+      "PDATE03": "        ",
+      "PTIME03": "        ",
+      "PTYPE03": "    ",
+      "PAPRV03": " ",
+      "PSTAT03": " ",
+      "PAMT003": "            ",
+      "SEL0004 attribute": "DFHBMPRO (protected)",
+      "TRNID04": "                ",
+      "PDATE04": "        ",
+      "PTIME04": "        ",
+      "PTYPE04": "    ",
+      "PAPRV04": " ",
+      "PSTAT04": " ",
+      "PAMT004": "            ",
+      "SEL0005 attribute": "DFHBMPRO (protected)",
+      "TRNID05": "                ",
+      "PDATE05": "        ",
+      "PTIME05": "        ",
+      "PTYPE05": "    ",
+      "PAPRV05": " ",
+      "PSTAT05": " ",
+      "PAMT005": "            "
+     },
+     "cursor": "ACCTID"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CPVS"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 1,
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000001",
+     "CDEMO-CARD-NUM": "4111111111111111",
+     "CDEMO-CPVS-PAU-SEL-FLG": " ",
+     "CDEMO-CPVS-PAU-SELECTED": "        ",
+     "CDEMO-CPVS-PAGE-NUM": 1,
+     "CDEMO-CPVS-PAUKEY-PREV-PG(1)": {
+      "hex": "00001C000000001C"
+     },
+     "CDEMO-CPVS-PAUKEY-LAST": {
+      "hex": "00001C000000001C"
+     },
+     "CDEMO-CPVS-AUTH-KEYS(1)": {
+      "hex": "00001C000000001C"
+     },
+     "CDEMO-CPVS-NEXT-PAGE-FLG": "N"
+    },
+    "data_changes": [],
+    "other": "SYNCPOINT before the final SEND only.",
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:261-338",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:750-808",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:915-946",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:966-997",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:415-454",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:522-605",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:681-709"
+   ],
+   "notes": "CUSTID shows 000000002 from the stale CUSTOMER-RECORD buffer while the commarea gets CUST-ID 000000001 from XREF. X'00' (\\u0000) bytes in CNAME/ADDR001/ADDR002 are left from RECEIVE MAP (STRING does not pad) and are not transmitted. Fields of records/segments not listed in the given are taken as spaces (alphanumeric) and zero (numeric); the source has no VALUE clauses for them."
+  },
+  {
+   "program": "COPAUS1C",
+   "id": "pf5-remove-confirmed-fraud",
+   "then": {
+    "screen": {
+     "map": "COPAU1A",
+     "mapset": "COPAU01",
+     "send": "ERASE CURSOR",
+     "fields": {
+      "TRNNAME": "CPVD",
+      "PGMNAME": "COPAUS1C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "CARDNUM": "4111111111111111",
+      "AUTHDT": "06/09/22  ",
+      "AUTHTM": "12:34:56  ",
+      "AUTHAMT": "        0.00",
+      "AUTHRSP": "D",
+      "AUTHRSP color": "DFHRED",
+      "AUTHRSN": "4400-EXCED DAILY LMT",
+      "AUTHCD": "000000",
+      "POSEMD": "00  ",
+      "AUTHSRC": "          ",
+      "MCCCD": "    ",
+      "CRDEXP": "  /  ",
+      "AUTHTYP": "              ",
+      "TRNID": "               ",
+      "AUTHMTC": " ",
+      "AUTHFRD": "R-20220610",
+      "MERNAME": "                         ",
+      "MERID": "               ",
+      "MERCITY": "                         ",
+      "MERST": "  ",
+      "MERZIP": "          ",
+      "ERRMSG": "AUTH FRAUD REMOVED...                                                         "
+     },
+     "cursor": "CARDNUM"
+    },
+    "transfer": [
+     {
+      "type": "LINK",
+      "program": "COPAUS2C",
+      "commarea": {
+       "WS-FRD-ACCT-ID": "00000000001",
+       "WS-FRD-CUST-ID": "000000123",
+       "WS-FRAUD-AUTH-RECORD": "detail segment as read with PA-AUTH-FRAUD changed F -> R (PA-FRAUD-RPT-DATE still 20220601)",
+       "WS-FRD-ACTION": "R"
+      }
+     },
+     {
+      "type": "RETURN",
+      "transid": "CPVD"
+     }
+    ],
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 1,
+     "CDEMO-CPVD-PAU-SELECTED": {
+      "hex": "07766C000123456C"
+     },
+     "CDEMO-CPVD-FRAUD-DATA": "                                                                                                    "
+    },
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "REPL",
+      "key": {
+       "ACCNTID": "00000000001",
+       "PAUT9CTS": {
+        "hex": "07766C000123456C"
+       }
+      },
+      "fields": {
+       "PA-AUTH-FRAUD": "R",
+       "PA-FRAUD-RPT-DATE": "20220610",
+       "rest": "the 200-byte record returned by COPAUS2C"
+      },
+      "commit": "EXEC CICS SYNCPOINT"
+     }
+    ],
+    "messages": [
+     "RPT DT: 20220610"
+    ],
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:157-205",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:230-266",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:431-491",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:520-552",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:291-358",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:373-396"
+   ],
+   "notes": "The segment written is the one COPAUS2C hands back, not the one built here. X'00' (\\u0000) bytes in CNAME/ADDR001/ADDR002 are left from RECEIVE MAP (STRING does not pad) and are not transmitted. Fields of records/segments not listed in the given are taken as spaces (alphanumeric) and zero (numeric); the source has no VALUE clauses for them."
+  },
+  {
+   "program": "COPAUS1C",
+   "id": "pf5-report-fraud-commits-returned-record",
+   "then": {
+    "screen": {
+     "map": "COPAU1A",
+     "send": "ERASE CURSOR",
+     "fields": {
+      "TRNNAME": "CPVD",
+      "PGMNAME": "COPAUS1C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "CARDNUM": "4111111111111111",
+      "AUTHDT": "06/09/22  ",
+      "AUTHTM": "12:34:56  ",
+      "AUTHAMT": "       42.75",
+      "AUTHRSP": "D",
+      "AUTHRSP color": "DFHRED",
+      "AUTHRSN": "4300-ACCOUNT CLOSED ",
+      "AUTHCD": "000000",
+      "POSEMD": "00  ",
+      "AUTHSRC": "          ",
+      "MCCCD": "    ",
+      "CRDEXP": "  /  ",
+      "AUTHTYP": "              ",
+      "TRNID": "               ",
+      "AUTHMTC": " ",
+      "AUTHFRD": "F-20220610",
+      "MERNAME": "ABCDEFGHIJKLMNOPQRSTUV   ",
+      "MERID": "               ",
+      "MERCITY": "                         ",
+      "MERST": "  ",
+      "MERZIP": "          ",
+      "ERRMSG": "AUTH MARKED FRAUD...                                                          "
+     },
+     "cursor": "CARDNUM"
+    },
+    "transfer": [
+     {
+      "type": "LINK",
+      "program": "COPAUS2C",
+      "commarea": {
+       "WS-FRD-ACCT-ID": "00000000001",
+       "WS-FRD-CUST-ID": "000000123",
+       "WS-FRAUD-AUTH-RECORD": "detail as read with PA-AUTH-FRAUD set to F (PA-FRAUD-RPT-DATE 20220101)",
+       "WS-FRD-ACTION": "F"
+      }
+     },
+     {
+      "type": "RETURN",
+      "transid": "CPVD"
+     }
+    ],
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 1,
+     "CDEMO-CPVD-PAU-SELECTED": {
+      "hex": "07766C000123456C"
+     },
+     "CDEMO-CPVD-FRAUD-DATA": "                                                                                                    "
+    },
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "REPL",
+      "key": {
+       "ACCNTID": "00000000001",
+       "PAUT9CTS": {
+        "hex": "07766C000123456C"
+       }
+      },
+      "fields": {
+       "PA-APPROVED-AMT": "+0000000042.75",
+       "PA-MERCHANT-NAME": "ABCDEFGHIJKLMNOPQRSTUV",
+       "PA-AUTH-FRAUD": "F",
+       "PA-FRAUD-RPT-DATE": "20220610",
+       "FILLER": "ABCDEFGHIJKLMNOPQ",
+       "rest": "as returned by COPAUS2C"
+      },
+      "commit": "EXEC CICS SYNCPOINT"
+     }
+    ],
+    "messages": [
+     "RPT DT: 20220610"
+    ],
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:230-266",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:431-491",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:520-552",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:291-358"
+   ],
+   "notes": "Every byte returned by COPAUS2C (amount, merchant name, FILLER) is written back and displayed. WS-FRD-CUST-ID comes from the commarea (000000123), not from the summary (999999999)."
+  },
+  {
+   "program": "COPAUS1C",
+   "id": "pf5-rereports-removed-fraud-and-accepts-fw",
+   "then": {
+    "screen": {
+     "map": "COPAU1A",
+     "send": "ERASE CURSOR",
+     "fields": {
+      "TRNNAME": "CPVD",
+      "PGMNAME": "COPAUS1C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "CARDNUM": "4111111111111111",
+      "AUTHDT": "06/09/22  ",
+      "AUTHTM": "12:34:56  ",
+      "AUTHAMT": "        0.00",
+      "AUTHRSP": "D",
+      "AUTHRSP color": "DFHRED",
+      "AUTHRSN": "5100-CARD FRAUD     ",
+      "AUTHCD": "000000",
+      "POSEMD": "00  ",
+      "AUTHSRC": "          ",
+      "MCCCD": "    ",
+      "CRDEXP": "  /  ",
+      "AUTHTYP": "              ",
+      "TRNID": "               ",
+      "AUTHMTC": " ",
+      "AUTHFRD": "F-20220610",
+      "MERNAME": "                         ",
+      "MERID": "               ",
+      "MERCITY": "                         ",
+      "MERST": "  ",
+      "MERZIP": "          ",
+      "ERRMSG": "AUTH MARKED FRAUD...                                                          "
+     },
+     "cursor": "CARDNUM"
+    },
+    "transfer": [
+     {
+      "type": "LINK",
+      "program": "COPAUS2C",
+      "commarea": {
+       "WS-FRD-ACCT-ID": "00000000001",
+       "WS-FRD-CUST-ID": "000000123",
+       "WS-FRAUD-AUTH-RECORD": "detail as read with PA-AUTH-FRAUD changed R -> F",
+       "WS-FRD-ACTION": "F"
+      }
+     },
+     {
+      "type": "RETURN",
+      "transid": "CPVD"
+     }
+    ],
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 1,
+     "CDEMO-CPVD-PAU-SELECTED": {
+      "hex": "07766C000123456C"
+     },
+     "CDEMO-CPVD-FRAUD-DATA": "                                                                                                    "
+    },
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "REPL",
+      "key": {
+       "ACCNTID": "00000000001",
+       "PAUT9CTS": {
+        "hex": "07766C000123456C"
+       }
+      },
+      "fields": {
+       "PA-AUTH-FRAUD": "F",
+       "PA-FRAUD-RPT-DATE": "20220610",
+       "PA-AUTH-RESP-REASON": "5100"
+      },
+      "commit": "EXEC CICS SYNCPOINT"
+     }
+    ],
+    "messages": [
+     "RPT DT: 20220610"
+    ],
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:80",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:236-242",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:431-491",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:520-552",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:574-603"
+   ],
+   "notes": "FW is in STATUS-OK for SCHD, GU, GNP and REPL, so every step succeeds. Only F toggles to R; R (removed) is treated like \"not fraud\" and re-marked F."
+  },
+  {
+   "program": "COPAUS1C",
+   "id": "enter-declined-negative-amount-confirmed-fraud",
+   "then": {
+    "screen": {
+     "map": "COPAU1A",
+     "send": "ERASE CURSOR",
+     "fields": {
+      "TRNNAME": "CPVD",
+      "PGMNAME": "COPAUS1C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "CARDNUM": "4111111111111111",
+      "AUTHDT": "06/09/22  ",
+      "AUTHTM": "12:34:56  ",
+      "AUTHAMT": "-     123.45",
+      "AUTHRSP": "D",
+      "AUTHRSP color": "DFHRED",
+      "AUTHRSN": "3100-INVALID CARD   ",
+      "AUTHCD": "000000",
+      "POSEMD": "00  ",
+      "AUTHSRC": "          ",
+      "MCCCD": "    ",
+      "CRDEXP": "  /  ",
+      "AUTHTYP": "              ",
+      "TRNID": "               ",
+      "AUTHMTC": " ",
+      "AUTHFRD": "F-20220601",
+      "MERNAME": "                         ",
+      "MERID": "               ",
+      "MERCITY": "                         ",
+      "MERST": "  ",
+      "MERZIP": "          ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "CARDNUM"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CPVD"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 1,
+     "CDEMO-CPVD-PAU-SELECTED": {
+      "hex": "07766C000123456C"
+     },
+     "CDEMO-CPVD-FRAUD-DATA": "                                                                                                    "
+    },
+    "data_changes": [],
+    "other": "SCHD, GU PAUTSUM0, GNP PAUTDTL1 WHERE PAUT9CTS, then EXEC CICS SYNCPOINT (nothing to commit).",
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:179-183",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:208-228",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:291-358",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:431-491"
+   ],
+   "notes": "The typed CARDNUM is discarded: PROCESS-ENTER-KEY moves LOW-VALUES to the map and refills it from the segment. X'00' (\\u0000) bytes in CNAME/ADDR001/ADDR002 are left from RECEIVE MAP (STRING does not pad) and are not transmitted. Fields of records/segments not listed in the given are taken as spaces (alphanumeric) and zero (numeric); the source has no VALUE clauses for them."
+  },
+  {
+   "program": "COPAUA0C",
+   "id": "account-insufficient-inserts-declined-summary",
+   "then": {
+    "messages": [
+     {
+      "queue": "REPLY.Q",
+      "call": "MQPUT1",
+      "length": 127,
+      "body": "4000000000000001,TX0000000000000,090000,00,0000,         25.00,<byte 64, see undecidable>4000000000000001,TX0000000000001,100000,05,4100,          0.00,<byte 127>",
+      "body_note": "bytes 1-63 are the previous reply still in W02-PUT-BUFFER; bytes 64-126 = \"4000000000000001,TX0000000000001,100000,05,4100,          0.00,\"",
+      "mqmd": {
+       "MQMD-MSGTYPE": "MQMT-REPLY",
+       "MQMD-MSGID": "MQMI-NONE",
+       "MQMD-REPLYTOQ": "                                                ",
+       "MQMD-PERSISTENCE": "MQPER-NOT-PERSISTENT",
+       "MQMD-EXPIRY": 50,
+       "MQMD-FORMAT": "MQSTR",
+       "MQMD-CORRELID": {
+        "undecidable": "incoming CORRELID not given"
+       }
+      },
+      "undecidable": "bytes 64 and 127 of the buffer were never written by STRING; their content depends on storage initialisation"
+     }
+    ],
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "operation": "ISRT",
+      "key": "00000000001",
+      "fields": {
+       "PA-ACCT-ID": 1,
+       "PA-CUST-ID": "000000001",
+       "PA-CREDIT-LIMIT": "+1000.00",
+       "PA-CASH-LIMIT": "+200.00",
+       "PA-CREDIT-BALANCE": "0.00",
+       "PA-CASH-BALANCE": "0.00",
+       "PA-APPROVED-AUTH-CNT": 0,
+       "PA-DECLINED-AUTH-CNT": 1,
+       "PA-APPROVED-AUTH-AMT": "0.00",
+       "PA-DECLINED-AUTH-AMT": "+25.00",
+       "PA-AUTH-STATUS / PA-ACCOUNT-STATUS / FILLER": {
+        "undecidable": "INITIALIZE ... REPLACING NUMERIC leaves alphanumeric fields as they were in the buffer"
+       }
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "ISRT",
+      "key": {
+       "ACCNTID": "00000000001",
+       "PAUT9CTS": {
+        "hex": "77838C899999999C"
+       }
+      },
+      "fields": {
+       "PA-AUTH-DATE-9C": 77838,
+       "PA-AUTH-TIME-9C": 899999999,
+       "PA-AUTH-ORIG-DATE": "220610",
+       "PA-AUTH-ORIG-TIME": "100000",
+       "PA-CARD-NUM": "4000000000000001",
+       "PA-AUTH-TYPE": "AUTH",
+       "PA-CARD-EXPIRY-DATE": "1228",
+       "PA-MESSAGE-TYPE": "010000",
+       "PA-MESSAGE-SOURCE": "WEB   ",
+       "PA-AUTH-ID-CODE": "100000",
+       "PA-AUTH-RESP-CODE": "05",
+       "PA-AUTH-RESP-REASON": "4100",
+       "PA-PROCESSING-CODE": "000000",
+       "PA-TRANSACTION-AMT": "+0000000100.00",
+       "PA-APPROVED-AMT": "+0000000000.00",
+       "PA-MERCHANT-CATAGORY-CODE": "5411",
+       "PA-ACQR-COUNTRY-CODE": "840",
+       "PA-POS-ENTRY-MODE": "01",
+       "PA-MERCHANT-ID": "M1             ",
+       "PA-MERCHANT-NAME": "SHOP                  ",
+       "PA-MERCHANT-CITY": "ROME         ",
+       "PA-MERCHANT-STATE": "RM",
+       "PA-MERCHANT-ZIP": "00100    ",
+       "PA-TRANSACTION-ID": "TX0000000000001",
+       "PA-MATCH-STATUS": "D",
+       "PA-AUTH-FRAUD": " ",
+       "PA-FRAUD-RPT-DATE": "        ",
+       "FILLER": {
+        "undecidable": "not set by the program; left from earlier content of PENDING-AUTH-DETAILS"
+       }
+      }
+     }
+    ],
+    "other": "WS-MSG-PROCESSED 1 -> 2; EXEC CICS SYNCPOINT; next MQGET 2033 ends the loop; no DLI TERM (flag reset after SYNCPOINT); MQCLOSE of REQUEST.Q; EXEC CICS RETURN.",
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:46",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:326-344",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:354-379",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:657-731",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:738-779",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:798-847",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:857-918",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:940-977"
+   ],
+   "notes": "Declined amount added to the summary is the previous message's PA-TRANSACTION-AMT (25.00), because 8500 moves the new amount only after 8400. WS-RESP-LENGTH is never reset, so the reply is appended after the previous one and its length grows to 127."
+  },
+  {
+   "program": "COPAUA0C",
+   "id": "approve-account-boundary-and-insert-new-summary",
+   "then": {
+    "messages": [
+     {
+      "queue": "REPLY.Q",
+      "call": "MQPUT1",
+      "length": 64,
+      "body": "4000000000000001,TX0000000000001,100000,00,0000,        100.00,<byte 64>",
+      "mqmd": {
+       "MQMD-MSGTYPE": "MQMT-REPLY",
+       "MQMD-MSGID": "MQMI-NONE",
+       "MQMD-REPLYTOQ": "                                                ",
+       "MQMD-PERSISTENCE": "MQPER-NOT-PERSISTENT",
+       "MQMD-EXPIRY": 50,
+       "MQMD-FORMAT": "MQSTR",
+       "MQMD-CORRELID": "CORRELATION0000000000000 (first 24 bytes of the given 25-char value)"
+      },
+      "undecidable": "byte 64 of W02-PUT-BUFFER is never written (BUFFLEN = pointer = 64)"
+     }
+    ],
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "operation": "ISRT",
+      "key": "00000000001",
+      "fields": {
+       "PA-ACCT-ID": 1,
+       "PA-CUST-ID": "000000001",
+       "PA-CREDIT-LIMIT": "+1000.00",
+       "PA-CASH-LIMIT": "+200.00",
+       "PA-CREDIT-BALANCE": "+100.00",
+       "PA-CASH-BALANCE": "0.00",
+       "PA-APPROVED-AUTH-CNT": 1,
+       "PA-DECLINED-AUTH-CNT": 0,
+       "PA-APPROVED-AUTH-AMT": "+100.00",
+       "PA-DECLINED-AUTH-AMT": "0.00",
+       "PA-AUTH-STATUS / PA-ACCOUNT-STATUS / FILLER": {
+        "undecidable": "not touched by INITIALIZE REPLACING NUMERIC; working storage without VALUE"
+       }
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "ISRT",
+      "key": {
+       "ACCNTID": "00000000001",
+       "PAUT9CTS": {
+        "hex": "77838C899999999C"
+       }
+      },
+      "fields": {
+       "PA-AUTH-DATE-9C": 77838,
+       "PA-AUTH-TIME-9C": 899999999,
+       "PA-AUTH-ORIG-DATE": "220610",
+       "PA-AUTH-ORIG-TIME": "100000",
+       "PA-CARD-NUM": "4000000000000001",
+       "PA-AUTH-TYPE": "AUTH",
+       "PA-CARD-EXPIRY-DATE": "1220",
+       "PA-MESSAGE-TYPE": "010000",
+       "PA-MESSAGE-SOURCE": "WEB   ",
+       "PA-AUTH-ID-CODE": "100000",
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-AUTH-RESP-REASON": "0000",
+       "PA-PROCESSING-CODE": "000000",
+       "PA-TRANSACTION-AMT": "+0000000100.00",
+       "PA-APPROVED-AMT": "+0000000100.00",
+       "PA-MERCHANT-CATAGORY-CODE": "5411",
+       "PA-ACQR-COUNTRY-CODE": "840",
+       "PA-POS-ENTRY-MODE": "01",
+       "PA-MERCHANT-ID": "M1             ",
+       "PA-MERCHANT-NAME": "SHOP                  ",
+       "PA-MERCHANT-CITY": "ROME         ",
+       "PA-MERCHANT-STATE": "RM",
+       "PA-MERCHANT-ZIP": "00100    ",
+       "PA-TRANSACTION-ID": "TX0000000000001",
+       "PA-MATCH-STATUS": "P",
+       "PA-AUTH-FRAUD": " ",
+       "PA-FRAUD-RPT-DATE": "        ",
+       "FILLER": {
+        "undecidable": "not set by the program; left from earlier content of PENDING-AUTH-DETAILS"
+       }
+      }
+     }
+    ],
+    "other": "RETRIEVE, MQOPEN REQUEST.Q (input shared), MQGET, process, SYNCPOINT, MQGET 2033, MQCLOSE, RETURN.",
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:230-247",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:255-284",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:386-432",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:438-466",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:657-731",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:798-847",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:857-918"
+   ],
+   "notes": "Approval when amount equals available credit (100 > 100 is false). ACCT-ACTIVE-STATUS N and the expired account/card dates are never checked."
+  },
+  {
+   "program": "COPAUA0C",
+   "id": "existing-summary-wins-and-tc-is-rescheduled",
+   "then": {
+    "messages": [
+     {
+      "queue": "REPLY.Q",
+      "call": "MQPUT1",
+      "length": 64,
+      "body": "4000000000000001,TX0000000000001,100000,00,0000,        100.00,<byte 64>",
+      "mqmd": {
+       "MQMD-MSGTYPE": "MQMT-REPLY",
+       "MQMD-MSGID": "MQMI-NONE",
+       "MQMD-REPLYTOQ": "                                                ",
+       "MQMD-PERSISTENCE": "MQPER-NOT-PERSISTENT",
+       "MQMD-EXPIRY": 50,
+       "MQMD-FORMAT": "MQSTR",
+       "MQMD-CORRELID": "CORRELATION0000000000000 (first 24 bytes)"
+      },
+      "undecidable": "byte 64 of W02-PUT-BUFFER never written"
+     }
+    ],
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "operation": "REPL",
+      "key": "00000000001",
+      "fields": {
+       "PA-ACCT-ID": 1,
+       "PA-CUST-ID": "000000099",
+       "PA-AUTH-STATUS": "S",
+       "PA-ACCOUNT-STATUS": [
+        "AA",
+        "BB",
+        "CC",
+        "DD",
+        "EE"
+       ],
+       "PA-CREDIT-LIMIT": "+20.00",
+       "PA-CASH-LIMIT": "+5.00",
+       "PA-CREDIT-BALANCE": "+1000.00",
+       "PA-CASH-BALANCE": "0.00",
+       "PA-APPROVED-AUTH-CNT": 3,
+       "PA-DECLINED-AUTH-CNT": 3,
+       "PA-APPROVED-AUTH-AMT": "+300.00",
+       "PA-DECLINED-AUTH-AMT": "+75.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "ISRT",
+      "key": {
+       "ACCNTID": "00000000001",
+       "PAUT9CTS": {
+        "hex": "77838C899999876C"
+       }
+      },
+      "fields": {
+       "PA-AUTH-DATE-9C": 77838,
+       "PA-AUTH-TIME-9C": 899999876,
+       "PA-AUTH-ORIG-DATE": "220610",
+       "PA-AUTH-ORIG-TIME": "100000",
+       "PA-CARD-NUM": "4000000000000001",
+       "PA-AUTH-TYPE": "AUTH",
+       "PA-CARD-EXPIRY-DATE": "1228",
+       "PA-MESSAGE-TYPE": "010000",
+       "PA-MESSAGE-SOURCE": "WEB   ",
+       "PA-AUTH-ID-CODE": "100000",
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-AUTH-RESP-REASON": "0000",
+       "PA-PROCESSING-CODE": "000000",
+       "PA-TRANSACTION-AMT": "+0000000100.00",
+       "PA-APPROVED-AMT": "+0000000100.00",
+       "PA-MERCHANT-CATAGORY-CODE": "5411",
+       "PA-ACQR-COUNTRY-CODE": "840",
+       "PA-POS-ENTRY-MODE": "01",
+       "PA-MERCHANT-ID": "M1             ",
+       "PA-MERCHANT-NAME": "SHOP                  ",
+       "PA-MERCHANT-CITY": "ROME         ",
+       "PA-MERCHANT-STATE": "RM",
+       "PA-MERCHANT-ZIP": "00100    ",
+       "PA-TRANSACTION-ID": "TX0000000000001",
+       "PA-MATCH-STATUS": "P",
+       "PA-AUTH-FRAUD": " ",
+       "PA-FRAUD-RPT-DATE": "        ",
+       "FILLER": {
+        "undecidable": "not set by the program; left from earlier content of PENDING-AUTH-DETAILS"
+       }
+      }
+     }
+    ],
+    "other": "SCHD TC -> DLI TERM -> SCHD FW (accepted). Decision uses summary: 1000.00 - 900.00 = 100.00, approved. SYNCPOINT, MQGET 2033, MQCLOSE, RETURN.",
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:292-318",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-641",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:665-671",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:798-834",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:857-875"
+   ],
+   "notes": "After approval the summary credit limit is overwritten with ACCT-CREDIT-LIMIT (20.00) and the cash balance reset to 0. Milliseconds 123 give PA-AUTH-TIME-9C 899999876."
+  },
+  {
+   "program": "COPAUA0C",
+   "id": "missing-account-with-summary-can-approve",
+   "then": {
+    "messages": [
+     {
+      "queue": "CSSL (TD)",
+      "call": "WRITEQ TD",
+      "record": {
+       "ERR-DATE": "220610",
+       "ERR-TIME": "100000",
+       "ERR-APPLICATION": "CP00    ",
+       "ERR-PROGRAM": "COPAUA0C",
+       "ERR-LOCATION": "A002",
+       "ERR-LEVEL": "W",
+       "ERR-SUBSYSTEM": "A",
+       "ERR-CODE-1": {
+        "undecidable": "not set on this path; previous content"
+       },
+       "ERR-CODE-2": {
+        "undecidable": "not set on this path; previous content"
+       },
+       "ERR-MESSAGE": "ACCT NOT FOUND IN XREF                            ",
+       "ERR-EVENT-KEY": "00000000001         "
+      }
+     },
+     {
+      "queue": "REPLY.Q",
+      "call": "MQPUT1",
+      "length": 127,
+      "body": "4000000000000001,TX0000000000000,090000,00,0000,         25.00,<byte 64>4000000000000001,TX0000000000001,100000,00,0000,        100.00,<byte 127>",
+      "mqmd": {
+       "MQMD-MSGTYPE": "MQMT-REPLY",
+       "MQMD-MSGID": "MQMI-NONE",
+       "MQMD-REPLYTOQ": "                                                ",
+       "MQMD-PERSISTENCE": "MQPER-NOT-PERSISTENT",
+       "MQMD-EXPIRY": 50,
+       "MQMD-FORMAT": "MQSTR",
+       "MQMD-CORRELID": {
+        "undecidable": "incoming CORRELID not given"
+       }
+      },
+      "undecidable": "bytes 64 and 127 never written by STRING"
+     }
+    ],
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "operation": "REPL",
+      "key": "00000000001",
+      "fields": {
+       "PA-CREDIT-LIMIT": "+1500.00",
+       "PA-CASH-LIMIT": "+300.00",
+       "PA-CREDIT-BALANCE": "+200.00",
+       "PA-CASH-BALANCE": "0.00",
+       "PA-APPROVED-AUTH-CNT": 2,
+       "PA-APPROVED-AUTH-AMT": "+125.00",
+       "rest": "as read"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "ISRT",
+      "key": {
+       "ACCNTID": "00000000001",
+       "PAUT9CTS": {
+        "hex": "77838C899999999C"
+       }
+      },
+      "fields": {
+       "PA-AUTH-DATE-9C": 77838,
+       "PA-AUTH-TIME-9C": 899999999,
+       "PA-AUTH-ORIG-DATE": "220610",
+       "PA-AUTH-ORIG-TIME": "100000",
+       "PA-CARD-NUM": "4000000000000001",
+       "PA-AUTH-TYPE": "AUTH",
+       "PA-CARD-EXPIRY-DATE": "1228",
+       "PA-MESSAGE-TYPE": "010000",
+       "PA-MESSAGE-SOURCE": "WEB   ",
+       "PA-AUTH-ID-CODE": "100000",
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-AUTH-RESP-REASON": "0000",
+       "PA-PROCESSING-CODE": "000000",
+       "PA-TRANSACTION-AMT": "+0000000100.00",
+       "PA-APPROVED-AMT": "+0000000100.00",
+       "PA-MERCHANT-CATAGORY-CODE": "5411",
+       "PA-ACQR-COUNTRY-CODE": "840",
+       "PA-POS-ENTRY-MODE": "01",
+       "PA-MERCHANT-ID": "M1             ",
+       "PA-MERCHANT-NAME": "SHOP                  ",
+       "PA-MERCHANT-CITY": "ROME         ",
+       "PA-MERCHANT-STATE": "RM",
+       "PA-MERCHANT-ZIP": "00100    ",
+       "PA-TRANSACTION-ID": "TX0000000000001",
+       "PA-MATCH-STATUS": "P",
+       "PA-AUTH-FRAUD": " ",
+       "PA-FRAUD-RPT-DATE": "        ",
+       "FILLER": {
+        "undecidable": "not set by the program; left from earlier content of PENDING-AUTH-DETAILS"
+       }
+      }
+     }
+    ],
+    "other": "Warning is logged and processing continues (not critical). WS-MSG-PROCESSED 2, SYNCPOINT, MQGET 2033, MQCLOSE, RETURN.",
+    "exit": "normal (CICS RETURN)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:535-561",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:665-671",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:685-718",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:810-811",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:983-1011"
+   ],
+   "notes": "With a summary present the missing account does not decline (reason 3100 is only chosen when already declined). The summary limits are overwritten from the stale ACCOUNT-RECORD buffer (1500.00 / 300.00)."
+  },
+  {
+   "program": "CBPAUP0C",
+   "id": "debug-processing-across-two-summaries",
+   "then": {
+    "messages": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|Y|",
+     "TODAYS DATE            :22161",
+     " ",
+     "DEBUG: AUTH SMRY READ : 0000000{",
+     "DEBUG: AUTH DTL READ : 0000000{",
+     "DEBUG: AUTH DTL DLET : 0000000000A",
+     "DEBUG: AUTH DTL READ : 0000000A",
+     "DEBUG: AUTH SMRY DLET : 0000000000A",
+     "DEBUG: AUTH SMRY READ : 0000000A",
+     "DEBUG: AUTH DTL READ : 0000000A",
+     "DEBUG: AUTH DTL READ : 0000000B",
+     "DEBUG: AUTH SMRY READ : 0000000B",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :0000000B",
+     "# SUMMARY REC DELETED :0000000A",
+     "# TOTAL DETAILS READ  :0000000B",
+     "# DETAILS REC DELETED :0000000A",
+     "*-------------------------------------*",
+     " "
+    ],
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "DLET",
+      "key": {
+       "PA-ACCT-ID": 1,
+       "PA-AUTH-DATE-9C": 77843,
+       "PA-AUTH-TIME-9C": 1
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "operation": "DLET",
+      "key": {
+       "PA-ACCT-ID": 1
+      }
+     },
+     {
+      "store": "IMS",
+      "operation": "CHKP",
+      "id": "RMAD0000",
+      "note": "one checkpoint at the end only"
+     }
+    ],
+    "exit": "RETURN-CODE 0",
+    "undecidable": "sign rendering of the counters in DISPLAY is platform-dependent (see notes)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:136-180",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:183-210",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:216-242",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:248-272",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:277-298",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:303-347",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:352-372"
+   ],
+   "notes": "Detail of account 1: 22161-(99999-77843)=5 >= 5, deleted; account 2 detail is -1 days old, kept. Line 156 tests PA-APPROVED-AUTH-CNT twice (declined count never checked). Counter 1/2 vs P-CHKP-FREQ \"99999\" is an alphanumeric compare, never greater, so no intermediate checkpoint. S9(8) COMP and S9(11) COMP-3 counters are shown as z/OS DISPLAY renders them, with the sign overpunched on the last digit ({=+0, A=+1, B=+2); GnuCOBOL would print e.g. +00000001 instead."
+  },
+  {
+   "program": "CBPAUP0C",
+   "id": "delete-nonapproved-detail-and-zero-approved-summary",
+   "then": {
+    "messages": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :0000000A",
+     "# SUMMARY REC DELETED :0000000A",
+     "# TOTAL DETAILS READ  :0000000A",
+     "# DETAILS REC DELETED :0000000A",
+     "*-------------------------------------*",
+     " "
+    ],
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "DLET",
+      "key": {
+       "PA-ACCT-ID": 1,
+       "PA-AUTH-DATE-9C": 77843,
+       "PA-AUTH-TIME-9C": 1
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "operation": "DLET",
+      "key": {
+       "PA-ACCT-ID": 1
+      }
+     },
+     {
+      "store": "IMS",
+      "operation": "CHKP",
+      "id": "RMAD0000"
+     }
+    ],
+    "exit": "RETURN-CODE 0",
+    "undecidable": "sign rendering of the counters in DISPLAY is platform-dependent"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:156-158",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:277-298",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:303-347"
+   ],
+   "notes": "Resp code spaces is \"not 00\": declined count/amount decremented in memory only (80.00-20.25), never written back; the summary is deleted because the approved count is 0 although it still had declined history. S9(8) COMP and S9(11) COMP-3 counters are shown as z/OS DISPLAY renders them, with the sign overpunched on the last digit ({=+0, A=+1, B=+2); GnuCOBOL would print e.g. +00000001 instead."
+  },
+  {
+   "program": "CBPAUP0C",
+   "id": "clear-delete-qualification-for-next-detail",
+   "then": {
+    "messages": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :0000000A",
+     "# SUMMARY REC DELETED :0000000{",
+     "# TOTAL DETAILS READ  :0000000B",
+     "# DETAILS REC DELETED :0000000A",
+     "*-------------------------------------*",
+     " "
+    ],
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "DLET",
+      "key": {
+       "PA-ACCT-ID": 1,
+       "PA-AUTH-DATE-9C": 77843,
+       "PA-AUTH-TIME-9C": 1
+      }
+     },
+     {
+      "store": "IMS",
+      "operation": "CHKP",
+      "id": "RMAD0000"
+     }
+    ],
+    "exit": "RETURN-CODE 0",
+    "undecidable": "sign rendering of the counters in DISPLAY is platform-dependent"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:142-158",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:277-298"
+   ],
+   "notes": "Second detail is 4 days old (99999-77842=22157): NOT-QUALIFIED resets the flag, so it is kept; approved count ends at 1 in memory, summary kept and not rewritten. S9(8) COMP and S9(11) COMP-3 counters are shown as z/OS DISPLAY renders them, with the sign overpunched on the last digit ({=+0, A=+1, B=+2); GnuCOBOL would print e.g. +00000001 instead."
+  },
+  {
+   "program": "DBUNLDGS",
+   "id": "copy-roots-and-children-verbatim",
+   "then": {
+    "messages": [
+     "STARTING PROGRAM DBUNLDGS::",
+     "*-------------------------------------*",
+     "TODAYS DATE            :220610",
+     " ",
+     "CHILD SEG FLAG GE : Y",
+     "CHILD SEG FLAG GE : Y",
+     "CLOSING THE FILE"
+    ],
+    "data_changes": [
+     {
+      "store": "GSAM via PASFLPCB (root file)",
+      "operation": "ISRT",
+      "records": [
+       "record_index 0: the 100-byte PENDING-AUTH-SUMMARY of key -12345678901, byte for byte",
+       "record_index 3: the 100-byte PENDING-AUTH-SUMMARY of key +00000000000, byte for byte"
+      ]
+     },
+     {
+      "store": "GSAM via PADFLPCB (child file)",
+      "operation": "ISRT",
+      "records": [
+       "record_index 1: the 200-byte PENDING-AUTH-DETAILS (occurrence 1), byte for byte",
+       "record_index 2: the 200-byte PENDING-AUTH-DETAILS (occurrence 2), byte for byte"
+      ]
+     }
+    ],
+    "exit": "RETURN-CODE 0"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:164-179",
+    "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:182-194",
+    "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:216-257",
+    "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:263-296",
+    "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:300-336",
+    "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:338-339"
+   ],
+   "notes": "Child records are written without their parent key: OPFIL2-REC (ROOT-SEG-KEY + child) is built but never written. Both roots pass IS NUMERIC (packed sign D and C are valid). INITIALIZE PAUT-PCB-STATUS after the GE keeps 2000 from abending."
+  },
+  {
+   "program": "PAUDBLOD",
+   "id": "load-root-then-child-verbatim",
+   "then": {
+    "messages": [
+     "STARTING PAUDBLOD",
+     "*-------------------------------------*",
+     "TODAYS DATE            :220610",
+     " ",
+     " *******************************",
+     " *******************************",
+     "ROOT INSERT SUCCESS    ",
+     "***************************",
+     "***************************",
+     "GU CALL TO ROOT SEG SUCCESS",
+     "CHILD SEGMENT INSERTED SUCCESS",
+     "CLOSING THE FILE"
+    ],
+    "data_changes": [
+     {
+      "store": "DDPAUTP0",
+      "segment": "PAUTSUM0",
+      "operation": "ISRT",
+      "key": {
+       "PA-ACCT-ID": "+12345678901"
+      },
+      "fields": "the 100-byte INFILE1 record verbatim (all given fields incl. FILLER RRRR...)"
+     },
+     {
+      "store": "DDPAUTP0",
+      "segment": "PAUTDTL1",
+      "operation": "ISRT",
+      "key": {
+       "PA-ACCT-ID": "+12345678901",
+       "PA-AUTH-DATE-9C": "+22161",
+       "PA-AUTH-TIME-9C": "+123456789"
+      },
+      "fields": "the 200-byte CHILD-SEG-REC verbatim (incl. FILLER DDDD...), inserted after GU PAUTSUM0(ACCNTID EQ +12345678901)"
+     }
+    ],
+    "exit": "RETURN-CODE 0"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:169-187",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:190-215",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:222-263",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:269-339",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:341-356"
+   ],
+   "notes": "All roots are loaded first, then all children, each child positioned by a qualified GU on its ROOT-SEG-KEY. The OPENs sit after a lone period in 1000-INITIALIZE but are still part of that paragraph."
+  },
+  {
+   "program": "PAUDBLOD",
+   "id": "child-insert-error-returns-sixteen",
+   "then": {
+    "messages": [
+     "STARTING PAUDBLOD",
+     "*-------------------------------------*",
+     "TODAYS DATE            :220610",
+     " ",
+     "***************************",
+     "***************************",
+     "GU CALL TO ROOT SEG SUCCESS",
+     "INSERT CALL FAIL FOR CHILD:GP",
+     "KFB AREA IN CHILD:0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789ABCDE",
+     "IMS LOAD ABENDING ..."
+    ],
+    "data_changes": [],
+    "exit": "RETURN-CODE 16 (GOBACK from 9999-ABEND; files not closed, no CLOSING THE FILE)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:222-237",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:269-289",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:292-314",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:318-336",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:360-366"
+   ],
+   "notes": "Empty INFILE1 is fine (status 10 ends the root loop). The \"ROOT GU CALL FAIL\" test is nested inside the GU-success IF (no END-IF), so it would only run after 3200 returns; here 3200 ends the program first."
+  }
+ ]
+}

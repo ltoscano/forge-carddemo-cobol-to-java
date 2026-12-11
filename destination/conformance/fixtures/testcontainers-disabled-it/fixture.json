@@ -1,0 +1,6 @@
+{
+ "rule": "testcontainers",
+ "what": "the integration test of online is annotated @Disabled",
+ "command": "./conformance/check.sh testcontainers",
+ "expect_in_output": "conformance: FAIL testcontainers"
+}

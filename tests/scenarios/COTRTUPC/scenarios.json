@@ -1,0 +1,4139 @@
+{
+ "program": "COTRTUPC",
+ "scenarios": [
+  {
+   "id": "first-entry",
+   "purpose": "Initialize a CTTU session without receiving the supplied input.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "01",
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              ",
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "FKEYS": "ENTER=Process F3=Exit",
+      "FKEY04": "F4=Delete",
+      "FKEY05": "F5=Save ",
+      "FKEY06": "F6=Add",
+      "FKEY12": "F12=Cancel"
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-FROM-TRANID": "    ",
+     "CDEMO-FROM-PROGRAM": "        ",
+     "CDEMO-TO-TRANID": "    ",
+     "CDEMO-TO-PROGRAM": "        ",
+     "CDEMO-USER-ID": "        ",
+     "CDEMO-USER-TYPE": " ",
+     "CDEMO-CUST-ID": "000000000",
+     "CDEMO-CUST-FNAME": "                         ",
+     "CDEMO-CUST-MNAME": "                         ",
+     "CDEMO-CUST-LNAME": "                         ",
+     "CDEMO-ACCT-ID": "00000000000",
+     "CDEMO-ACCT-STATUS": " ",
+     "CDEMO-CARD-NUM": "0000000000000000",
+     "CDEMO-LAST-MAP": "       ",
+     "CDEMO-LAST-MAPSET": "       ",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-380",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:559-571",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1110-1132",
+    "app/cpy/COCOM01Y.cpy:19-44",
+    "app/cpy/COTTL01Y.cpy:17-22",
+    "app/cpy/CSDAT01Y.cpy:17-41",
+    "app/app-transaction-type-db2/bms/COTRTUP.bms:111-135"
+   ]
+  },
+  {
+   "id": "admin-entry",
+   "purpose": "A non-reentry from COADM01C clears program details and account ID but preserves the caller's common fields.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "0",
+     "CDEMO-FROM-PROGRAM": "COADM01C",
+     "CDEMO-FROM-TRANID": "CA00",
+     "CDEMO-USER-ID": "ADMIN001",
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-ACCT-ID": "12345678901",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-380",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478"
+   ]
+  },
+  {
+   "id": "list-entry",
+   "purpose": "A non-reentry from COTRTLIC discards preselected transaction details, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "0",
+     "CDEMO-FROM-PROGRAM": "COTRTLIC",
+     "CDEMO-FROM-TRANID": "CTLI",
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-380",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478"
+   ]
+  },
+  {
+   "id": "unsupported-pf6",
+   "purpose": "Reject PF6 even though the physical map contains an F6=Add legend; do not receive edits.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF6",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "99",
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old                                               ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "Invalid key pressed                                                           "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY04",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1149-1156",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1221-1225",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1397-1422"
+   ]
+  },
+  {
+   "id": "clear-is-invalid",
+   "purpose": "CLEAR follows the invalid-key path rather than clearing the saved state, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "CLEAR",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "New 2                                             ",
+      "INFOMSG": "   Changes validated.Press F5 to save        ",
+      "ERRMSG": "Invalid key pressed                                                           "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "N"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
+    "app/cpy/CSSTRPFY.cpy:21-29"
+   ]
+  },
+  {
+   "id": "blank-key",
+   "purpose": "The required-key message takes precedence over the unused No input received message.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "  ",
+     "TRTYDSC": "Unused"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "* ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "Tran Type code must be supplied.                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ],
+     "colors": {
+      "TRTYPCD": "RED"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-NEW-TTYP-TYPE": "\u0000\u0000",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Unused                                            "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:667-673",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:719-725",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:912-929",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-1008",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1336-1339"
+   ]
+  },
+  {
+   "id": "asterisk-key",
+   "purpose": "A single asterisk is treated as a missing key.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "* ",
+     "TRTYDSC": "Unused"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "* ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "Tran Type code must be supplied.                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ],
+     "colors": {
+      "TRTYPCD": "RED"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-NEW-TTYP-TYPE": "\u0000\u0000",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Unused                                            "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:667-673",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:912-929",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1336-1339"
+   ]
+  },
+  {
+   "id": "nonnumeric-key",
+   "purpose": "Reject a nonnumeric key; the initial-value screen blanks the entered key, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "A1",
+     "TRTYDSC": "Unused"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "Tran Type code must be numeric.                                               "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ],
+     "colors": {
+      "TRTYPCD": "RED"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-NEW-TTYP-TYPE": "A1",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Unused                                            "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:728-735",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:934-948",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1176-1178",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1333"
+   ]
+  },
+  {
+   "id": "zero-key",
+   "purpose": "Reject numeric zero before any SELECT.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "00",
+     "TRTYDSC": "Unused"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "Tran Type code must not be zero.                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ],
+     "colors": {
+      "TRTYPCD": "RED"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-NEW-TTYP-TYPE": "00",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Unused                                            "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:954-966",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:728-731",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1176-1178"
+   ]
+  },
+  {
+   "id": "find-and-normalize",
+   "purpose": "Normalize a one-digit key to two digits and display fetched data; ignore the supplied description.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "09",
+      "fields": {
+       "TR_TYPE": "09",
+       "TR_DESCRIPTION": "Purchase 9"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": " 9",
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "09",
+      "TRTYDSC": "Purchase 9                                        ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY04",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "09",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Purchase 9                                        ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:667-683",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:834-841",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-997",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1473-1493",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1517-1525",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1149-1156",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1221-1225"
+   ]
+  },
+  {
+   "id": "not-found",
+   "purpose": "SQLCODE +100 offers creation, preserving the description supplied with the search.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "99",
+      "absent": true
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "99",
+     "TRTYDSC": "Draft"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "99",
+      "TRTYDSC": "Draft                                             ",
+      "INFOMSG": "    Press F05 to add. F12 to cancel          ",
+      "ERRMSG": "No record found for this key in database                                      "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY05",
+      "FKEY12"
+     ],
+     "colors": {
+      "TRTYPCD": "RED"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "X",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft                                             "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-997",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1449-1457",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1489-1494",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1219-1220"
+   ]
+  },
+  {
+   "id": "select-error-offers-add",
+   "purpose": "A negative SELECT result also offers creation, as the source does; omit ERRMSG because its SQLERRM suffix is platform supplied.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "responses": [
+     {
+      "command": "SELECT",
+      "resource": "CARDDEMO.TRANSACTION_TYPE",
+      "occurrence": 1,
+      "response": -904
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "01",
+     "TRTYDSC": "Draft"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Draft                                             ",
+      "INFOMSG": "    Press F05 to add. F12 to cancel          "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY05",
+      "FKEY12"
+     ],
+     "colors": {
+      "TRTYPCD": "RED"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "X",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft                                             "
+    },
+    "data_changes": [],
+    "output_contains": [
+     "Error accessing: TRANSACTION_TYPE table. SQLCODE: -904:"
+    ]
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-997",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1495-1507"
+   ]
+  },
+  {
+   "id": "select-positive-warning",
+   "purpose": "An unhandled positive SELECT result stores host data yet still offers creation, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "responses": [
+     {
+      "command": "SELECT",
+      "resource": "CARDDEMO.TRANSACTION_TYPE",
+      "occurrence": 1,
+      "response": 1,
+      "detail": {
+       "host_fields": {
+        "DCL-TR-TYPE": "01",
+        "DCL-TR-DESCRIPTION-LEN": 3,
+        "DCL-TR-DESCRIPTION-TEXT": "Old                                               "
+       }
+      }
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "01",
+     "TRTYDSC": "Draft"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Draft                                             ",
+      "INFOMSG": "    Press F05 to add. F12 to cancel          ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "X",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft                                             ",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1486-1509",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1461-1462",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1517-1525",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:993-997"
+   ]
+  },
+  {
+   "id": "repeat-missing-search",
+   "purpose": "ENTER on an unchanged missing key repeats SELECT but ignores a newly typed description.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "X",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft                                             "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "99",
+      "absent": true
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "99",
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "99",
+      "TRTYDSC": "Draft                                             ",
+      "INFOMSG": "    Press F05 to add. F12 to cancel          ",
+      "ERRMSG": "No record found for this key in database                                      "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY05",
+      "FKEY12"
+     ],
+     "colors": {
+      "TRTYPCD": "RED"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "X",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft                                             "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:654-658",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:698-707",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-997",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1489-1494"
+   ]
+  },
+  {
+   "id": "changed-missing-key-skips-validation",
+   "purpose": "Changing a missing key bypasses numeric validation and normalization, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "X",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft                                             "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "A!",
+      "fields": {
+       "TR_TYPE": "A!",
+       "TR_DESCRIPTION": "Unusual"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "A!",
+     "TRTYDSC": "Other"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "A!",
+      "TRTYDSC": "Unusual                                           ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY04",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "A!",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Unusual                                           ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:654-683",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:698-707",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-997",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1473-1482",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1149-1156"
+   ]
+  },
+  {
+   "id": "start-creation",
+   "purpose": "PF5 on a missing record opens description entry without receiving the new edits.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "X",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "99",
+      "TRTYDSC": "Draft                                             ",
+      "INFOMSG": "  Enter new transaction type details.        ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "R"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:503-508",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1161-1164",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1235-1236",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1285-1290"
+   ]
+  },
+  {
+   "id": "blank-description",
+   "purpose": "Require a description while creating a record; show a red asterisk.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "R",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "99",
+     "TRTYDSC": "*"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "99",
+      "TRTYDSC": "*                                                 ",
+      "INFOMSG": " Update transaction type details shown.      ",
+      "ERRMSG": "Transaction Desc must be supplied.                                            "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ],
+     "colors": {
+      "TRTYDSC": "RED"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "E",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:678-683",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:712-714",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:753-775",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:854-872",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1358-1361",
+    "app/cpy/CSSETATY.cpy:18-27"
+   ]
+  },
+  {
+   "id": "punctuation-description",
+   "purpose": "Reject punctuation in a changed description.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "01",
+     "TRTYDSC": "New-2"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "New-2                                             ",
+      "INFOMSG": " Update transaction type details shown.      ",
+      "ERRMSG": "Transaction Desc can have numbers or alphabets only.                          "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ],
+     "colors": {
+      "TRTYDSC": "RED"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "E",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New-2                                             "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:743-775",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:875-901",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1358-1361",
+    "app/cpy/CSSETATY.cpy:18-27"
+   ]
+  },
+  {
+   "id": "validate-new-record",
+   "purpose": "Trim a new description, accept embedded spaces and digits, and request save confirmation.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "R",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "99",
+     "TRTYDSC": "  New 2  "
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "99",
+      "TRTYDSC": "New 2                                             ",
+      "INFOMSG": "   Changes validated.Press F5 to save        ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:678-683",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:712-714",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:743-775",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:875-901",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1237-1238",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1291-1295"
+   ]
+  },
+  {
+   "id": "unchanged-case-and-spacing",
+   "purpose": "Case and outer-space edits count as no change even when the existing description contains punctuation, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old!                                              "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "01",
+     "TRTYDSC": "  oLD!  "
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old!                                              ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "No change detected with respect to values fetched.                            "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY04",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:783-811",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:746-750",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1023-1030",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1149-1156"
+   ]
+  },
+  {
+   "id": "validate-existing-update",
+   "purpose": "Validate a changed description and protect it pending PF5.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "01",
+     "TRTYDSC": "New 2"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "New 2                                             ",
+      "INFOMSG": "   Changes validated.Press F5 to save        ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:743-775",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1237-1238",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1291-1295"
+   ]
+  },
+  {
+   "id": "confirmation-enter-skips-validation",
+   "purpose": "A supplied RECEIVE buffer in state N replaces saved input without validating its punctuation, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "01",
+     "TRTYDSC": "Bad!"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Bad!                                              ",
+      "INFOMSG": "   Changes validated.Press F5 to save        ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Bad!                                              "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:628-631",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:712-714",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:743-750",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1060-1061"
+   ]
+  },
+  {
+   "id": "error-state-revert-does-not-clear-state",
+   "purpose": "Reverting to the original value after validation failure retains state E, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "E",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Bad!                                              "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "01",
+     "TRTYDSC": "Old"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old                                               ",
+      "INFOMSG": " Update transaction type details shown.      ",
+      "ERRMSG": "No change detected with respect to values fetched.                            "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "E",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:743-750",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:783-803",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1035-1036"
+   ]
+  },
+  {
+   "id": "update-existing",
+   "purpose": "PF5 overwrites a concurrently changed row with the saved description at VARCHAR length 50; it ignores newly supplied screen edits.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Other writer"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "99",
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "New 2                                             ",
+      "INFOMSG": "     Changes committed to database           ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "C"
+    },
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "UPDATE",
+      "key": "01",
+      "fields": {
+       "TR_DESCRIPTION": "New 2                                             "
+      }
+     }
+    ]
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:514-520",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1538-1557",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1588",
+    "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl:28-46"
+   ]
+  },
+  {
+   "id": "insert-after-update-not-found",
+   "purpose": "PF17 aliases PF5; UPDATE +100 inserts the saved key and a 50-character description.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "99",
+      "absent": true
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF17",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "99",
+      "TRTYDSC": "New 2                                             ",
+      "INFOMSG": "     Changes committed to database           ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "C"
+    },
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "INSERT",
+      "key": "99",
+      "fields": {
+       "TR_TYPE": "99",
+       "TR_DESCRIPTION": "New 2                                             "
+      }
+     }
+    ]
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:514-520",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1538-1560",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1596-1606",
+    "app/cpy/CSSTRPFY.cpy:62-63"
+   ]
+  },
+  {
+   "id": "update-lock-failure",
+   "purpose": "SQLCODE -911 yields state L and the lock message.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Old"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "command": "UPDATE",
+      "resource": "CARDDEMO.TRANSACTION_TYPE",
+      "occurrence": 1,
+      "response": -911
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "New 2                                             ",
+      "INFOMSG": "          Changes unsuccessful               ",
+      "ERRMSG": "Could not lock record for update                                              "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "L"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1561-1566",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1588",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1241-1242",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1296-1297"
+   ]
+  },
+  {
+   "id": "update-other-error-shows-success",
+   "purpose": "Other negative UPDATE results incorrectly yield state C, as the source does; omit ERRMSG because SQLERRM is platform supplied.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Old"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "command": "UPDATE",
+      "resource": "CARDDEMO.TRANSACTION_TYPE",
+      "occurrence": 1,
+      "response": -904
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "New 2                                             ",
+      "INFOMSG": "     Changes committed to database           "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "C"
+    },
+    "data_changes": [],
+    "output_contains": [
+     "Error updating: TRANSACTION_TYPE Table. SQLCODE: -904:"
+    ]
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1567-1588",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1239-1240"
+   ]
+  },
+  {
+   "id": "insert-error-shows-success",
+   "purpose": "INSERT failure incorrectly yields C and reports the prior UPDATE code +100, as the source does; omit ERRMSG because SQLERRM is platform supplied.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "99",
+      "absent": true
+     }
+    ],
+    "responses": [
+     {
+      "command": "UPDATE",
+      "resource": "CARDDEMO.TRANSACTION_TYPE",
+      "occurrence": 1,
+      "response": 100
+     },
+     {
+      "command": "INSERT",
+      "resource": "CARDDEMO.TRANSACTION_TYPE",
+      "occurrence": 1,
+      "response": -803
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "99",
+      "TRTYDSC": "New 2                                             ",
+      "INFOMSG": "     Changes committed to database           "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "C"
+    },
+    "data_changes": [],
+    "output_contains": [
+     "Error inserting record into: TRANSACTION_TYPE Table. SQLCODE:  100:"
+    ]
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1553-1560",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1580-1588",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1604-1618"
+   ]
+  },
+  {
+   "id": "update-positive-warning",
+   "purpose": "An unhandled positive UPDATE result yields C without an explicit SYNCPOINT; the response fixture makes no data change.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Old"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "command": "UPDATE",
+      "resource": "CARDDEMO.TRANSACTION_TYPE",
+      "occurrence": 1,
+      "response": 1,
+      "detail": {
+       "data_changed": false
+      }
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "New 2                                             ",
+      "INFOMSG": "     Changes committed to database           ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "C"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1555-1588"
+   ]
+  },
+  {
+   "id": "request-delete",
+   "purpose": "PF4 requests confirmation using original data and ignores unsaved edits.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Old"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF4",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old                                               ",
+      "INFOMSG": "Delete this record ? Press F4 to confirm     ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [],
+     "visible_legends": [
+      "FKEY04",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "9",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:493-498",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1149-1156",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1229-1230",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1400-1421"
+   ]
+  },
+  {
+   "id": "confirm-delete-with-pf16",
+   "purpose": "PF16 aliases PF4 and deletes by the old key, then still displays the deleted original values.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "9",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Old"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF16",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "99"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old                                               ",
+      "INFOMSG": "           Delete successful.                ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "7",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "DELETE",
+      "key": "01"
+     }
+    ]
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:482-489",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1624-1637",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1149-1156",
+    "app/cpy/CSSTRPFY.cpy:60-61"
+   ]
+  },
+  {
+   "id": "delete-child-record-error",
+   "purpose": "DELETE -532 leaves state 8 with the search prompt, as the source does; omit ERRMSG because SQLERRM is platform supplied and the source attempts to append it twice.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "9",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Old"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "command": "DELETE",
+      "resource": "CARDDEMO.TRANSACTION_TYPE",
+      "occurrence": 1,
+      "response": -532
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF4",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old                                               ",
+      "INFOMSG": "Enter transaction type to be maintained      "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "8",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": [],
+    "output_contains": [
+     "Please delete associated child records first:SQLCODE : -532:"
+    ]
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:484-486",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1638-1649",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1165-1168",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1245-1246"
+   ]
+  },
+  {
+   "id": "delete-other-error",
+   "purpose": "Other DELETE errors set state 6 and color the original key red; omit ERRMSG because SQLERRM is platform supplied.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "9",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Old"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "command": "DELETE",
+      "resource": "CARDDEMO.TRANSACTION_TYPE",
+      "occurrence": 1,
+      "response": -911
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF4",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old                                               ",
+      "INFOMSG": "          Changes unsuccessful               "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS"
+     ],
+     "colors": {
+      "TRTYPCD": "RED"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "6",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": [],
+    "output_contains": [
+     "Delete failed with message:SQLCODE : -911:"
+    ]
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1650-1661",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1231-1232",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1331-1333"
+   ]
+  },
+  {
+   "id": "delete-already-absent",
+   "purpose": "DELETE +100 is a failure rather than a successful no-op; omit ERRMSG because SQLERRM is platform supplied.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "9",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "absent": true
+     }
+    ],
+    "responses": [
+     {
+      "command": "DELETE",
+      "resource": "CARDDEMO.TRANSACTION_TYPE",
+      "occurrence": 1,
+      "response": 100
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF4",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old                                               ",
+      "INFOMSG": "          Changes unsuccessful               "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS"
+     ],
+     "colors": {
+      "TRTYPCD": "RED"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "6",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": [],
+    "output_contains": [
+     "Delete failed with message:SQLCODE :  100:"
+    ]
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1634-1661"
+   ]
+  },
+  {
+   "id": "cancel-pending-update",
+   "purpose": "PF12 restores old data without rereading the table, enters B, and displays Update was cancelled.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Changed elsewhere"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF12",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old                                               ",
+      "INFOMSG": " Update transaction type details shown.      ",
+      "ERRMSG": "Update was cancelled                                                          "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "B",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:988-1008",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1149-1156",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1226-1228"
+   ]
+  },
+  {
+   "id": "cancel-delete-with-pf24",
+   "purpose": "PF24 aliases PF12; canceling deletion clears visible details while retaining old data and enters not-fetched state.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "9",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF24",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "Delete was cancelled                                                          "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:988-1008",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1176-1178",
+    "app/cpy/CSSTRPFY.cpy:76-77"
+   ]
+  },
+  {
+   "id": "cancel-display-resets",
+   "purpose": "PF12 from S resets both saved detail groups, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF12",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:469-478"
+   ]
+  },
+  {
+   "id": "cancel-creation-resets",
+   "purpose": "PF12 from R resets both saved detail groups without a cancellation message.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "R",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF12",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:469-478"
+   ]
+  },
+  {
+   "id": "cancel-missing-resets",
+   "purpose": "PF12 from X resets the search without a cancellation message.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "X",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF12",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:405-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:469-478"
+   ]
+  },
+  {
+   "id": "enter-after-save-resets",
+   "purpose": "The next ENTER after C clears context and ignores supplied search input.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "C",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "09"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:410-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:469-478"
+   ]
+  },
+  {
+   "id": "enter-after-lock-failure-resets",
+   "purpose": "The next ENTER after L discards failed changes and clears the lock message.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "L",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:411-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:469-478"
+   ]
+  },
+  {
+   "id": "enter-after-delete-resets",
+   "purpose": "The next ENTER after deletion clears the saved deleted record.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "7",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:415-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:469-478"
+   ]
+  },
+  {
+   "id": "pf12-rejected-during-edit-error",
+   "purpose": "PF12 in state E is invalid and does not cancel, as the source does; the previous red description color is not reapplied.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "E",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Bad!                                              "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF12",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Bad!                                              ",
+      "INFOMSG": " Update transaction type details shown.      ",
+      "ERRMSG": "Invalid key pressed                                                           "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:594-608",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1110-1111",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1330-1361"
+   ]
+  },
+  {
+   "id": "enter-rejected-at-delete-confirmation",
+   "purpose": "ENTER in state 9 is invalid and the ENTER/F3 legend is hidden even though PF3 remains valid.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "9",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old                                               ",
+      "INFOMSG": "Delete this record ? Press F4 to confirm     ",
+      "ERRMSG": "Invalid key pressed                                                           "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [],
+     "visible_legends": [
+      "FKEY04",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "9",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-608",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1400-1404"
+   ]
+  },
+  {
+   "id": "pf5-can-change-delete-to-update",
+   "purpose": "PF5 is accepted in state 9 despite its hidden legend and can turn deletion into update validation, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "9",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "01",
+     "TRTYDSC": "New 2"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "New 2                                             ",
+      "INFOMSG": "   Changes validated.Press F5 to save        ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:588-593",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:743-775",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1411-1414"
+   ]
+  },
+  {
+   "id": "pf5-delete-with-no-changes-abends",
+   "purpose": "PF5 with unchanged deletion details reaches the unexpected-scenario abend, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "9",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "01",
+     "TRTYDSC": "Old"
+    }
+   },
+   "then": {
+    "data_changes": [],
+    "exit": {
+     "kind": "ABEND",
+     "ABCODE": "9999"
+    },
+    "messages": [
+     {
+      "kind": "CICS SEND",
+      "erase": true,
+      "length": 134,
+      "fields": {
+       "ABEND-CODE": "9999",
+       "ABEND-CULPRIT": "COTRTUPC",
+       "ABEND-REASON": "                                                  ",
+       "ABEND-MSG": "UNEXPECTED DATA SCENARIO                                                "
+      }
+     }
+    ]
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:588-593",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:743-750",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:783-803",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1073-1080",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1675-1697"
+   ]
+  },
+  {
+   "id": "pf3-default-admin",
+   "purpose": "PF3 commits the unit of work and transfers only the common commarea to the default admin destination.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF3",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "transfer": {
+     "kind": "XCTL",
+     "program": "COADM01C",
+     "commarea": "CARDDEMO-COMMAREA",
+     "length": 160
+    },
+    "commarea": {
+     "CDEMO-TO-TRANID": "CA00",
+     "CDEMO-TO-PROGRAM": "COADM01C",
+     "CDEMO-FROM-TRANID": "CTTU",
+     "CDEMO-FROM-PROGRAM": "COTRTUPC",
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-PGM-CONTEXT": "0",
+     "CDEMO-LAST-MAPSET": "COTRTUP",
+     "CDEMO-LAST-MAP": "CTRTUPA"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:429-460",
+    "app/cpy/COCOM01Y.cpy:19-44"
+   ]
+  },
+  {
+   "id": "pf15-return-to-list",
+   "purpose": "PF15 aliases PF3 and returns to the saved caller instead of always going to the admin menu.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "9",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "CDEMO-FROM-TRANID": "CTLI",
+     "CDEMO-FROM-PROGRAM": "COTRTLIC",
+     "CDEMO-USER-TYPE": "U",
+     "CDEMO-USER-ID": "USER0001"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF15",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "transfer": {
+     "kind": "XCTL",
+     "program": "COTRTLIC",
+     "commarea": "CARDDEMO-COMMAREA",
+     "length": 160
+    },
+    "commarea": {
+     "CDEMO-TO-TRANID": "CTLI",
+     "CDEMO-TO-PROGRAM": "COTRTLIC",
+     "CDEMO-FROM-TRANID": "CTTU",
+     "CDEMO-FROM-PROGRAM": "COTRTUPC",
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-PGM-CONTEXT": "0",
+     "CDEMO-LAST-MAPSET": "COTRTUP",
+     "CDEMO-LAST-MAP": "CTRTUPA",
+     "CDEMO-USER-ID": "USER0001"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:429-460",
+    "app/cpy/CSSTRPFY.cpy:58-59"
+   ]
+  },
+  {
+   "id": "signed-numeric-key",
+   "purpose": "TEST-NUMVAL accepts a plus sign and the key is normalized to 01, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Old"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "+1",
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old                                               ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY04",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:934-972",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:834-841",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-997"
+   ]
+  },
+  {
+   "id": "pa1-after-save-resets",
+   "purpose": "An invalid PA1 after completion is silently cleared by the reset, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "C",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PA1",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "09"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:410-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:469-478",
+    "app/cpy/CSSTRPFY.cpy:26-27"
+   ]
+  },
+  {
+   "id": "pa2-after-delete-error-resets",
+   "purpose": "An invalid PA2 after delete failure is silently cleared by the reset, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "6",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PA2",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:577-608",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:415-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:469-478",
+    "app/cpy/CSSTRPFY.cpy:28-29"
+   ]
+  },
+  {
+   "id": "cancel-pending-insert",
+   "purpose": "Canceling a validated new record produces B with blank details, an editable search key, and the cancellation message.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF12",
+    "map": "CTRTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "Update was cancelled                                                          "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "B",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:524-533",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:988-1008",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1149-1156",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1222-1228",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1280-1284",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1310-1313"
+   ]
+  },
+  {
+   "id": "enter-after-cancelled-insert-resets",
+   "purpose": "ENTER after a backed-out new record resets context and ignores the new search input, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "B"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "09"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:412-419",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:469-478"
+   ]
+  },
+  {
+   "id": "receive-response-ignored",
+   "purpose": "A nonnormal RECEIVE result is ignored and its fixture-supplied buffer is validated normally, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "responses": [
+     {
+      "command": "RECEIVE",
+      "resource": "CTRTUPA",
+      "occurrence": 1,
+      "response": "MAPFAIL",
+      "detail": {
+       "buffer": {
+        "TRTYPCD": "  ",
+        "TRTYDSC": "Unused                                            "
+       }
+      }
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "  ",
+     "TRTYDSC": "Unused"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "* ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "Tran Type code must be supplied.                                              "
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ],
+     "colors": {
+      "TRTYPCD": "RED"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-NEW-TTYP-TYPE": "\u0000\u0000",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Unused                                            "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:667-673",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:719-725",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:912-929",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-1008",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1336-1339",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:641-647"
+   ]
+  },
+  {
+   "id": "platform-abend-handler",
+   "purpose": "Handle a platform abend with code 9999; the blank initialized ABEND-MSG remains blank, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "responses": [
+     {
+      "command": "RECEIVE",
+      "resource": "CTRTUPA",
+      "occurrence": 1,
+      "response": "ABEND",
+      "detail": {
+       "abend": true
+      }
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "01",
+     "TRTYDSC": "Old"
+    }
+   },
+   "then": {
+    "data_changes": [],
+    "exit": {
+     "kind": "ABEND",
+     "ABCODE": "9999"
+    },
+    "messages": [
+     {
+      "kind": "CICS SEND",
+      "erase": true,
+      "length": 134,
+      "fields": {
+       "ABEND-CODE": "9999",
+       "ABEND-CULPRIT": "COTRTUPC",
+       "ABEND-REASON": "                                                  ",
+       "ABEND-MSG": "                                                                        "
+      }
+     }
+    ]
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:348-350",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:641-647",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1675-1697",
+    "app/cpy/CSMSG02Y.cpy:21-29"
+   ]
+  },
+  {
+   "id": "enter-after-backed-out-update",
+   "purpose": "ENTER after backing out an existing-record update changes B to E even when the original value is unchanged, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "B",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "01",
+     "TRTYDSC": "Old"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old                                               ",
+      "INFOMSG": " Update transaction type details shown.      ",
+      "ERRMSG": "No change detected with respect to values fetched.                            "
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "TTUP-CHANGE-ACTION": "E",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:743-750",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:783-803",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1041-1042"
+   ]
+  },
+  {
+   "id": "initial-pf2-renders-complete-search-screen",
+   "purpose": "Run the complete send sequence on first entry; initialization clears the invalid PF2 message, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "clock": "2024-02-29 23:59:58"
+   },
+   "when": {
+    "aid": "PF2",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "77",
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP",
+     "erase": true,
+     "freekb": true,
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "02/29/24",
+      "CURTIME": "23:59:58",
+      "TRTYPCD": "  ",
+      "TRTYDSC": "                                                  ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "                                                                              ",
+      "FKEYS": "ENTER=Process F3=Exit",
+      "FKEY04": "F4=Delete",
+      "FKEY05": "F5=Save ",
+      "FKEY06": "F6=Add",
+      "FKEY12": "F12=Cancel"
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ],
+     "attributes": {
+      "TRTYPCD": "DFHBMFSE",
+      "TRTYDSC": "DFHBMPRF",
+      "INFOMSG": "DFHBMASB"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-FROM-TRANID": "    ",
+     "CDEMO-FROM-PROGRAM": "        ",
+     "CDEMO-TO-TRANID": "    ",
+     "CDEMO-TO-PROGRAM": "        ",
+     "CDEMO-USER-ID": "        ",
+     "CDEMO-USER-TYPE": " ",
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CUST-ID": "000000000",
+     "CDEMO-CUST-FNAME": "                         ",
+     "CDEMO-CUST-MNAME": "                         ",
+     "CDEMO-CUST-LNAME": "                         ",
+     "CDEMO-ACCT-ID": "00000000000",
+     "CDEMO-ACCT-STATUS": " ",
+     "CDEMO-CARD-NUM": "0000000000000000",
+     "CDEMO-LAST-MAP": "       ",
+     "CDEMO-LAST-MAPSET": "       ",
+     "TTUP-CHANGE-ACTION": "\u0000",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-374",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-608",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1089-1105",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1110-1132",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1140-1148",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1264",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1271-1313",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1386-1421",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1428-1441",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:559-571",
+    "app/cpy/COCOM01Y.cpy:19-44",
+    "app/cpy/COTTL01Y.cpy:17-22",
+    "app/cpy/CSDAT01Y.cpy:17-41",
+    "app/app-transaction-type-db2/bms/COTRTUP.bms:111-135"
+   ],
+   "asked_in": "coverage round: tests/coverage-round/scenarios/COTRTUPC/ (prompt, answer, log)"
+  },
+  {
+   "id": "pf1-detail-redisplay-preserves-original-leading-spaces",
+   "purpose": "Show original values verbatim and clear saved proposed values after invalid PF1, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "07",
+     "TTUP-OLD-TTYP-TYPE-DESC": "  Fee!                                            ",
+     "TTUP-NEW-TTYP-TYPE": "77",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Proposed 7                                        "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF1",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "99",
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP",
+     "erase": true,
+     "freekb": true,
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRTYPCD": "07",
+      "TRTYDSC": "  Fee!                                            ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "Invalid key pressed                                                           ",
+      "FKEYS": "ENTER=Process F3=Exit",
+      "FKEY04": "F4=Delete",
+      "FKEY05": "F5=Save ",
+      "FKEY06": "F6=Add",
+      "FKEY12": "F12=Cancel"
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY04",
+      "FKEY12"
+     ],
+     "attributes": {
+      "TRTYPCD": "DFHBMPRF",
+      "TRTYDSC": "DFHBMFSE",
+      "INFOMSG": "DFHBMASB"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "07",
+     "TTUP-OLD-TTYP-TYPE-DESC": "  Fee!                                            ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:352-362",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:376-380",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-608",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1149-1156",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1185-1193",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1221-1225",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1251-1264",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1285-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1315-1322",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1397-1421",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:559-571"
+   ],
+   "asked_in": "coverage round: tests/coverage-round/scenarios/COTRTUPC/ (prompt, answer, log)"
+  },
+  {
+   "id": "pf2-creation-redisplay-uses-saved-new-values",
+   "purpose": "Invalid PF2 during creation displays saved new values and ignores typed replacements, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "R",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "77",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft 7                                           "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF2",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "88",
+     "TRTYDSC": "Replacement"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP",
+     "erase": true,
+     "freekb": true,
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRTYPCD": "77",
+      "TRTYDSC": "Draft 7                                           ",
+      "INFOMSG": "  Enter new transaction type details.        ",
+      "ERRMSG": "Invalid key pressed                                                           ",
+      "FKEYS": "ENTER=Process F3=Exit",
+      "FKEY04": "F4=Delete",
+      "FKEY05": "F5=Save ",
+      "FKEY06": "F6=Add",
+      "FKEY12": "F12=Cancel"
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY12"
+     ],
+     "attributes": {
+      "TRTYPCD": "DFHBMPRF",
+      "TRTYDSC": "DFHBMFSE",
+      "INFOMSG": "DFHBMASB"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "R",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "77",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft 7                                           "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-608",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1157-1164",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1197-1202",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1235-1236",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1251-1264",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1285-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1315-1322",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1397-1421",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:559-571"
+   ],
+   "asked_in": "coverage round: tests/coverage-round/scenarios/COTRTUPC/ (prompt, answer, log)"
+  },
+  {
+   "id": "pf4-pending-save-keeps-all-input-protected",
+   "purpose": "Reject PF4 during save confirmation and keep both transaction fields protected, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "07",
+     "TTUP-OLD-TTYP-TYPE-DESC": "  Fee!                                            ",
+     "TTUP-NEW-TTYP-TYPE": "07",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Proposed 7                                        "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF4",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP",
+     "erase": true,
+     "freekb": true,
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRTYPCD": "07",
+      "TRTYDSC": "Proposed 7                                        ",
+      "INFOMSG": "   Changes validated.Press F5 to save        ",
+      "ERRMSG": "Invalid key pressed                                                           ",
+      "FKEYS": "ENTER=Process F3=Exit",
+      "FKEY04": "F4=Delete",
+      "FKEY05": "F5=Save ",
+      "FKEY06": "F6=Add",
+      "FKEY12": "F12=Cancel"
+     },
+     "cursor": "TRTYDSC",
+     "editable": [],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY05",
+      "FKEY12"
+     ],
+     "attributes": {
+      "TRTYPCD": "DFHBMPRF",
+      "TRTYDSC": "DFHBMPRF",
+      "INFOMSG": "DFHBMASB"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "07",
+     "TTUP-OLD-TTYP-TYPE-DESC": "  Fee!                                            ",
+     "TTUP-NEW-TTYP-TYPE": "07",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Proposed 7                                        "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-608",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1157-1164",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1197-1202",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1237-1238",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1251-1264",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1271-1273",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1291-1295",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1315-1322",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1368-1372",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1386-1421",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:559-571"
+   ],
+   "asked_in": "coverage round: tests/coverage-round/scenarios/COTRTUPC/ (prompt, answer, log)"
+  },
+  {
+   "id": "signed-detail-key-no-change-restores-editable-original",
+   "purpose": "Normalize a signed detail key, bypass punctuation validation for unchanged text, and restore the editable original description, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "07",
+     "TTUP-OLD-TTYP-TYPE-DESC": "  Fee!                                            ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "+7",
+     "TRTYDSC": "Fee!"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP",
+     "erase": true,
+     "freekb": true,
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRTYPCD": "07",
+      "TRTYDSC": "  Fee!                                            ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "No change detected with respect to values fetched.                            ",
+      "FKEYS": "ENTER=Process F3=Exit",
+      "FKEY04": "F4=Delete",
+      "FKEY05": "F5=Save ",
+      "FKEY06": "F6=Add",
+      "FKEY12": "F12=Cancel"
+     },
+     "cursor": "TRTYDSC",
+     "editable": [
+      "TRTYDSC"
+     ],
+     "visible_legends": [
+      "FKEYS",
+      "FKEY04",
+      "FKEY12"
+     ],
+     "attributes": {
+      "TRTYPCD": "DFHBMPRF",
+      "TRTYDSC": "DFHBMFSE",
+      "INFOMSG": "DFHBMASB"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "S",
+     "TTUP-OLD-TTYP-TYPE": "07",
+     "TTUP-OLD-TTYP-TYPE-DESC": "  Fee!                                            ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:625-635",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:663-683",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:712-750",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:783-811",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:820-841",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:934-972",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1023-1030",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1149-1156",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1185-1193",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1285-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1315-1322",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1377-1381",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:559-571"
+   ],
+   "asked_in": "coverage round: tests/coverage-round/scenarios/COTRTUPC/ (prompt, answer, log)"
+  },
+  {
+   "id": "review-state-invalid-key-gets-bright-fallback-info",
+   "purpose": "State V with invalid PF2 displays original values and a bright fallback search prompt, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "V",
+     "TTUP-OLD-TTYP-TYPE": "07",
+     "TTUP-OLD-TTYP-TYPE-DESC": "  Fee!                                            ",
+     "TTUP-NEW-TTYP-TYPE": "77",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft 7                                           "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF2",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "88",
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP",
+     "erase": true,
+     "freekb": true,
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRTYPCD": "07",
+      "TRTYDSC": "  Fee!                                            ",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "Invalid key pressed                                                           ",
+      "FKEYS": "ENTER=Process F3=Exit",
+      "FKEY04": "F4=Delete",
+      "FKEY05": "F5=Save ",
+      "FKEY06": "F6=Add",
+      "FKEY12": "F12=Cancel"
+     },
+     "cursor": "TRTYPCD",
+     "editable": [
+      "TRTYPCD"
+     ],
+     "visible_legends": [
+      "FKEYS"
+     ],
+     "attributes": {
+      "TRTYPCD": "DFHBMFSE",
+      "TRTYDSC": "DFHBMPRF",
+      "INFOMSG": "DFHBMASB"
+     }
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "V",
+     "TTUP-OLD-TTYP-TYPE": "07",
+     "TTUP-OLD-TTYP-TYPE-DESC": "  Fee!                                            ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:305-306",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:352-362",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-608",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1165-1168",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1185-1193",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1247",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1251-1264",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1296-1297",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1323-1325",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1386-1392",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1397-1421",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:559-571"
+   ],
+   "asked_in": "coverage round: tests/coverage-round/scenarios/COTRTUPC/ (prompt, answer, log)"
+  },
+  {
+   "id": "send-lengerr-still-returns-pending-save-context",
+   "purpose": "Ignore a nonnormal SEND response and return saved context, as the source does; omit terminal display because its resulting state is platform-dependent.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "07",
+     "TTUP-OLD-TTYP-TYPE-DESC": "  Fee!                                            ",
+     "TTUP-NEW-TTYP-TYPE": "07",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Proposed 7                                        "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "responses": [
+     {
+      "command": "SEND",
+      "resource": "CTRTUPA",
+      "occurrence": 1,
+      "response": "LENGERR"
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF2",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYDSC": "Ignored"
+    }
+   },
+   "then": {
+    "messages": [
+     {
+      "kind": "CICS SEND MAP",
+      "map": "CTRTUPA",
+      "mapset": "COTRTUP",
+      "from": "CTRTUPAO",
+      "erase": true,
+      "freekb": true,
+      "cursor": "TRTYDSC",
+      "fields": {
+       "TRNNAME": "CTTU",
+       "PGMNAME": "COTRTUPC",
+       "TITLE01": "      AWS Mainframe Modernization       ",
+       "TITLE02": "              CardDemo                  ",
+       "CURDATE": "06/10/22",
+       "CURTIME": "10:00:00",
+       "TRTYPCD": "07",
+       "TRTYDSC": "Proposed 7                                        ",
+       "INFOMSG": "   Changes validated.Press F5 to save        ",
+       "ERRMSG": "Invalid key pressed                                                           "
+      },
+      "attributes": {
+       "TRTYPCD": "DFHBMPRF",
+       "TRTYDSC": "DFHBMPRF",
+       "INFOMSG": "DFHBMASB",
+       "FKEYS": "DFHBMASB",
+       "FKEY05": "DFHBMASB",
+       "FKEY12": "DFHBMASB"
+      }
+     }
+    ],
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "07",
+     "TTUP-OLD-TTYP-TYPE-DESC": "  Fee!                                            ",
+     "TTUP-NEW-TTYP-TYPE": "07",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Proposed 7                                        "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:203-208",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-608",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:539-542",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1089-1105",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1110-1132",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1157-1164",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1197-1202",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1237-1264",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1291-1295",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1315-1322",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1368-1372",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1386-1421",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1428-1441",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:559-571"
+   ],
+   "asked_in": "coverage round: tests/coverage-round/scenarios/COTRTUPC/ (prompt, answer, log)"
+  }
+ ]
+}

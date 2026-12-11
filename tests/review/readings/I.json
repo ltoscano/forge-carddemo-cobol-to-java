@@ -1,0 +1,633 @@
+{
+ "reader": "I",
+ "readings": [
+  {
+   "program": "COACTVWC",
+   "id": "account-found-customer-not-found",
+   "then": {
+    "screen": {
+     "map": "CACTVWA",
+     "mapset": "COACTVW",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CAVW",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "PGMNAME": "COACTVWC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "00000000001",
+      "ACSTTUS": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-ACTIVE-STATUS to this field"
+      },
+      "ACURBAL": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-CURR-BAL to this field"
+      },
+      "ACRDLIM": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-CREDIT-LIMIT to this field"
+      },
+      "ACSHLIM": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-CASH-CREDIT-LIMIT to this field"
+      },
+      "ACRCYCR": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-CURR-CYC-CREDIT to this field"
+      },
+      "ACRCYDB": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-CURR-CYC-DEBIT to this field"
+      },
+      "ADTOPEN": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-OPEN-DATE to this field"
+      },
+      "AEXPDT": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-EXPIRAION-DATE to this field"
+      },
+      "AREISDT": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-REISSUE-DATE to this field"
+      },
+      "AADDGRP": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-GROUP-ID to this field"
+      },
+      "ERRMSG": "CustId:000000123 not found in customer master.Resp: 000000013  REAS:0000000   ",
+      "INFOMSG": "Enter or update id of account to display     "
+     },
+     "attributes": {
+      "ACCTSID": {
+       "attr": "DFHBMFSE",
+       "color": "DFHDFCOL"
+      },
+      "INFOMSG": {
+       "color": "DFHNEUTR"
+      }
+     },
+     "cursor": "ACCTSID",
+     "not_set": "customer fields (ACSTNUM ... ACSPFLG) stay LOW-VALUES"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CAVW",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000123",
+     "CDEMO-CARD-NUM": "4444333322221111",
+     "WS-THIS-PROGCOMMAREA (bytes 161-172)": "as received"
+    },
+    "data_changes": [],
+    "messages": [],
+    "exit": null
+   },
+   "deciding_lines": [
+    "app/cpy/CSSTRPFY.cpy:60-61",
+    "app/cbl/COACTVWC.cbl:282-314",
+    "app/cbl/COACTVWC.cbl:361-374",
+    "app/cbl/COACTVWC.cbl:394-406",
+    "app/cbl/COACTVWC.cbl:596-681",
+    "app/cbl/COACTVWC.cbl:416-591",
+    "app/cbl/COACTVWC.cbl:687-718",
+    "app/cbl/COACTVWC.cbl:723-788",
+    "app/cbl/COACTVWC.cbl:825-857",
+    "app/cbl/COACTVWC.cbl:86-105"
+   ],
+   "notes": "PF16 maps to PFK04, which is not ENTER/PF03, so it is treated as ENTER. The STRING overflows WS-RETURN-MSG (78 chars into 75): RESP2 is cut to its first 7 digits. RESP/RESP2 come out as 9 digits + space. INFOMSG shows the prompt, never 'Displaying details of given Account'; account fields are still shown although the customer read failed."
+  },
+  {
+   "program": "COACTVWC",
+   "id": "account-found-customer-other-error",
+   "then": {
+    "screen": {
+     "map": "CACTVWA",
+     "mapset": "COACTVW",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CAVW",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "PGMNAME": "COACTVWC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "00000000001",
+      "ACSTTUS": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-ACTIVE-STATUS to this field"
+      },
+      "ACURBAL": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-CURR-BAL to this field"
+      },
+      "ACRDLIM": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-CREDIT-LIMIT to this field"
+      },
+      "ACSHLIM": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-CASH-CREDIT-LIMIT to this field"
+      },
+      "ACRCYCR": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-CURR-CYC-CREDIT to this field"
+      },
+      "ACRCYDB": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-CURR-CYC-DEBIT to this field"
+      },
+      "ADTOPEN": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-OPEN-DATE to this field"
+      },
+      "AEXPDT": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-EXPIRAION-DATE to this field"
+      },
+      "AREISDT": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-REISSUE-DATE to this field"
+      },
+      "AADDGRP": {
+       "undecidable": "the given ACCTDAT record has only ACCT-ID; the program moves ACCT-GROUP-ID to this field"
+      },
+      "ERRMSG": "File Error: READ     on CUSTDAT   returned RESP 000000012 ,RESP2 000000034    ",
+      "INFOMSG": "Enter or update id of account to display     "
+     },
+     "attributes": {
+      "ACCTSID": {
+       "attr": "DFHBMFSE",
+       "color": "DFHDFCOL"
+      },
+      "INFOMSG": {
+       "color": "DFHNEUTR"
+      }
+     },
+     "cursor": "ACCTSID",
+     "not_set": "customer fields (ACSTNUM ... ACSPFLG) stay LOW-VALUES"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CAVW",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000123",
+     "CDEMO-CARD-NUM": "4444333322221111",
+     "WS-THIS-PROGCOMMAREA (bytes 161-172)": "as received"
+    },
+    "data_changes": [],
+    "messages": [],
+    "exit": null
+   },
+   "deciding_lines": [
+    "app/cpy/CSSTRPFY.cpy:62-63",
+    "app/cbl/COACTVWC.cbl:282-314",
+    "app/cbl/COACTVWC.cbl:361-374",
+    "app/cbl/COACTVWC.cbl:394-406",
+    "app/cbl/COACTVWC.cbl:596-681",
+    "app/cbl/COACTVWC.cbl:416-591",
+    "app/cbl/COACTVWC.cbl:687-718",
+    "app/cbl/COACTVWC.cbl:723-788",
+    "app/cbl/COACTVWC.cbl:825-869",
+    "app/cbl/COACTVWC.cbl:86-105"
+   ],
+   "notes": "PF17 maps to PFK05 and is treated as ENTER. WS-FILE-ERROR-MESSAGE is 80 bytes moved into 75: the trailing 5-space filler is lost. Account fields still displayed."
+  },
+  {
+   "program": "COACTVWC",
+   "id": "account-other-error-survives-customer-not-found",
+   "then": {
+    "screen": {
+     "map": "CACTVWA",
+     "mapset": "COACTVW",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CAVW",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "PGMNAME": "COACTVWC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "00000000001",
+      "ERRMSG": "File Error: READ     on ACCTDAT   returned RESP 000000012 ,RESP2 000000034    ",
+      "INFOMSG": "Enter or update id of account to display     "
+     },
+     "attributes": {
+      "ACCTSID": {
+       "attr": "DFHBMFSE",
+       "color": "DFHRED"
+      },
+      "INFOMSG": {
+       "color": "DFHNEUTR"
+      }
+     },
+     "cursor": "ACCTSID",
+     "not_set": "customer fields (ACSTNUM ... ACSPFLG) stay LOW-VALUES; account fields stay LOW-VALUES"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CAVW",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000123",
+     "CDEMO-CARD-NUM": "4444333322221111",
+     "WS-THIS-PROGCOMMAREA (bytes 161-172)": "as received"
+    },
+    "data_changes": [],
+    "messages": [],
+    "exit": null
+   },
+   "deciding_lines": [
+    "app/cpy/CSSTRPFY.cpy:52-53",
+    "app/cbl/COACTVWC.cbl:282-314",
+    "app/cbl/COACTVWC.cbl:361-374",
+    "app/cbl/COACTVWC.cbl:394-406",
+    "app/cbl/COACTVWC.cbl:596-681",
+    "app/cbl/COACTVWC.cbl:416-591",
+    "app/cbl/COACTVWC.cbl:687-718",
+    "app/cbl/COACTVWC.cbl:774-857",
+    "app/cbl/COACTVWC.cbl:557-559"
+   ],
+   "notes": "After an ACCTDAT error 9000-READ-ACCT only tests DID-NOT-FIND-ACCT-IN-ACCTDAT (never set), so CUSTDAT is still read; its NOTFND does not overwrite the message because WS-RETURN-MSG is no longer off. ACCTSID turns red (FLG-ACCTFILTER-NOT-OK)."
+  },
+  {
+   "program": "COACTVWC",
+   "id": "blank-account-overwrites-specific-prompt",
+   "then": {
+    "screen": {
+     "map": "CACTVWA",
+     "mapset": "COACTVW",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CAVW",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "PGMNAME": "COACTVWC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "*          ",
+      "ERRMSG": "No input received                                                             ",
+      "INFOMSG": "Enter or update id of account to display     "
+     },
+     "attributes": {
+      "ACCTSID": {
+       "attr": "DFHBMFSE",
+       "color": "DFHRED"
+      },
+      "INFOMSG": {
+       "color": "DFHNEUTR"
+      }
+     },
+     "cursor": "ACCTSID",
+     "not_set": "account and customer fields stay LOW-VALUES"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CAVW",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "CDEMO-CUST-ID": "000000123",
+     "CDEMO-CARD-NUM": "4444333322221111"
+    },
+    "data_changes": [],
+    "messages": [],
+    "exit": null
+   },
+   "deciding_lines": [
+    "app/cpy/CSSTRPFY.cpy:30-31",
+    "app/cbl/COACTVWC.cbl:282-314",
+    "app/cbl/COACTVWC.cbl:361-367",
+    "app/cbl/COACTVWC.cbl:622-662",
+    "app/cbl/COACTVWC.cbl:460-535",
+    "app/cbl/COACTVWC.cbl:541-591",
+    "app/cbl/COACTVWC.cbl:394-406"
+   ],
+   "notes": "'Account number not provided' is set in 2210 and then overwritten by 'No input received' in the cross-field edit. No file is read. CDEMO-ACCT-ID is zeroed."
+  },
+  {
+   "program": "COMEN01C",
+   "id": "blank-option-normalizes-to-zero",
+   "then": {
+    "screen": {
+     "map": "COMEN1A",
+     "mapset": "COMEN01",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CM00",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "PGMNAME": "COMEN01C",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "OPTN001": "01. Account View                        ",
+      "OPTN002": "02. Account Update                      ",
+      "OPTN003": "03. Credit Card List                    ",
+      "OPTN004": "04. Credit Card View                    ",
+      "OPTN005": "05. Credit Card Update                  ",
+      "OPTN006": "06. Transaction List                    ",
+      "OPTN007": "07. Transaction View                    ",
+      "OPTN008": "08. Transaction Add                     ",
+      "OPTN009": "09. Transaction Reports                 ",
+      "OPTN010": "10. Bill Payment                        ",
+      "OPTN011": "11. Pending Authorization View          ",
+      "OPTN012": "                                        ",
+      "OPTION": "00",
+      "ERRMSG": "Please enter a valid option number...                                         "
+     },
+     "cursor": "OPTION (IC attribute of the map; SEND has no CURSOR option)",
+     "notes": "OPTN012 is not rebuilt (only 11 options): it carries the 40 spaces received in COMEN1AI, which overlays COMEN1AO"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CM00"
+    },
+    "commarea": {
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-PGM-CONTEXT": "1",
+     "other fields": "as received"
+    },
+    "data_changes": [],
+    "messages": [],
+    "exit": null
+   },
+   "deciding_lines": [
+    "app/cbl/COMEN01C.cbl:75-110",
+    "app/cbl/COMEN01C.cbl:115-145",
+    "app/cbl/COMEN01C.cbl:208-233",
+    "app/cbl/COMEN01C.cbl:238-300",
+    "app/cpy/COMEN02Y.cpy:19-98"
+   ],
+   "notes": "Backward scan stops at index 1; ' ' is right-justified into WS-OPTION-X and INSPECT turns it into '00'. Option 0 fails the check; the admin user skips the USRTYPE test, and ERR-FLG-ON skips the XCTL."
+  },
+  {
+   "program": "COMEN01C",
+   "id": "entry-without-commarea",
+   "then": {
+    "screen": null,
+    "transfer": {
+     "type": "XCTL",
+     "program": "COSGN00C",
+     "commarea": null
+    },
+    "commarea": null,
+    "data_changes": [],
+    "messages": [],
+    "exit": null
+   },
+   "deciding_lines": [
+    "app/cbl/COMEN01C.cbl:82-84",
+    "app/cbl/COMEN01C.cbl:196-203"
+   ],
+   "notes": "CDEMO-FROM-PROGRAM is set to 'COSGN00C' but no commarea is passed on the XCTL, so it is lost."
+  },
+  {
+   "program": "COMEN01C",
+   "id": "entry-without-commarea-keeps-nonblank-destination",
+   "then": {
+    "screen": null,
+    "transfer": {
+     "type": "XCTL",
+     "program": "COACTVWC",
+     "commarea": null
+    },
+    "commarea": null,
+    "data_changes": [],
+    "messages": [],
+    "exit": null
+   },
+   "deciding_lines": [
+    "app/cbl/COMEN01C.cbl:82-84",
+    "app/cbl/COMEN01C.cbl:196-203"
+   ],
+   "notes": "With EIBCALEN=0 the destination is whatever CDEMO-TO-PROGRAM holds in working storage (no VALUE clause in COCOM01Y); only spaces/low-values fall back to COSGN00C."
+  },
+  {
+   "program": "COSGN00C",
+   "id": "administrator-login",
+   "then": {
+    "screen": null,
+    "transfer": {
+     "type": "XCTL",
+     "program": "COADM01C"
+    },
+    "commarea": {
+     "CDEMO-FROM-TRANID": "CC00",
+     "CDEMO-FROM-PROGRAM": "COSGN00C",
+     "CDEMO-USER-ID": "ADMIN001",
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-PGM-CONTEXT": "0",
+     "other fields": {
+      "undecidable": "COSGN00C never copies DFHCOMMAREA into CARDDEMO-COMMAREA; the remaining fields are uninitialized working storage"
+     }
+    },
+    "data_changes": [],
+    "messages": [],
+    "exit": null
+   },
+   "deciding_lines": [
+    "app/cbl/COSGN00C.cbl:80-96",
+    "app/cbl/COSGN00C.cbl:108-140",
+    "app/cbl/COSGN00C.cbl:209-240"
+   ],
+   "notes": "User id and password are upper-cased before the read and the compare, so mixed case logs in. The incoming commarea ('PREVIOUS') is ignored."
+  },
+  {
+   "program": "COSGN00C",
+   "id": "both-credentials-spaces",
+   "then": {
+    "screen": {
+     "map": "COSGN0A",
+     "mapset": "COSGN00",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CC00",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "PGMNAME": "COSGN00C",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00 ",
+      "APPLID": {
+       "undecidable": "EXEC CICS ASSIGN APPLID: set by the CICS region"
+      },
+      "SYSID": {
+       "undecidable": "EXEC CICS ASSIGN SYSID: set by the CICS region"
+      },
+      "USERID": "        ",
+      "PASSWD": "        ",
+      "ERRMSG": "Please enter User ID ...                                                      "
+     },
+     "cursor": "USERID",
+     "notes": "USERID and PASSWD carry the received spaces (COSGN0AI overlays COSGN0AO)"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CC00",
+     "commarea_length": 160
+    },
+    "commarea": {
+     "CDEMO-USER-ID": "        ",
+     "other fields": {
+      "undecidable": "uninitialized working storage; the incoming commarea is not copied"
+     }
+    },
+    "data_changes": [],
+    "messages": [],
+    "exit": null
+   },
+   "deciding_lines": [
+    "app/cbl/COSGN00C.cbl:75-102",
+    "app/cbl/COSGN00C.cbl:108-140",
+    "app/cbl/COSGN00C.cbl:145-157",
+    "app/cbl/COSGN00C.cbl:177-204"
+   ],
+   "notes": "Only the user-id message is shown (first WHEN wins). After the EVALUATE the blank user id is still moved to CDEMO-USER-ID; USRSEC is not read."
+  },
+  {
+   "program": "COTRN01C",
+   "id": "amount-loses-high-order-integer-digit",
+   "then": {
+    "screen": {
+     "map": "COTRN1A",
+     "mapset": "COTRN01",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CT01",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "PGMNAME": "COTRN01C",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRNIDIN": "0000000000000003",
+      "TRNID": "0000000000000003",
+      "CARDNUM": "4000000000000003",
+      "TTYPCD": "01",
+      "TCATCD": "0001",
+      "TRNSRC": "          ",
+      "TDESC": "                                                            ",
+      "TRNAMT": "+23456789.12",
+      "TORIGDT": "2022-06-09",
+      "TPROCDT": "2022-06-10",
+      "MID": "000000001",
+      "MNAME": "                              ",
+      "MCITY": "                         ",
+      "MZIP": "          ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRNIDIN"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CT01"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "other fields": "as received"
+    },
+    "data_changes": [],
+    "messages": [],
+    "exit": null
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN01C.cbl:86-139",
+    "app/cbl/COTRN01C.cbl:144-192",
+    "app/cbl/COTRN01C.cbl:213-225",
+    "app/cbl/COTRN01C.cbl:267-282",
+    "app/cbl/COTRN01C.cbl:49"
+   ],
+   "notes": "WS-TRAN-AMT is PIC +99999999.99 (8 integer digits) for an S9(9)V99 amount: the leading 1 of 123456789.12 is dropped. READ ... UPDATE is never followed by REWRITE/UNLOCK; the lock lasts until task end. No data change."
+  },
+  {
+   "program": "COTRN01C",
+   "id": "clear-key-is-unsupported-even-after-mapfail",
+   "then": {
+    "screen": {
+     "map": "COTRN1A",
+     "mapset": "COTRN01",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CT01",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "PGMNAME": "COTRN01C",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ERRMSG": "Invalid key pressed. Please see below...                                      "
+     },
+     "other fields": {
+      "undecidable": "MAPFAIL leaves COTRN1AI untouched; its content is uninitialized working storage (no VALUE clauses)"
+     },
+     "cursor": {
+      "undecidable": "no length field is set to -1 in this path; SEND ... CURSOR uses whatever the uninitialized length fields hold"
+     }
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CT01"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "other fields": "as received"
+    },
+    "data_changes": [],
+    "messages": [],
+    "exit": null
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN01C.cbl:88-92",
+    "app/cbl/COTRN01C.cbl:110-132",
+    "app/cbl/COTRN01C.cbl:213-262",
+    "app/cbl/COTRN01C.cbl:230-238"
+   ],
+   "notes": "RESP on the RECEIVE suppresses the MAPFAIL condition and its code is never tested; CLEAR falls into WHEN OTHER. The 50-char message is padded into the 80-char WS-MESSAGE and sent as the first 78."
+  },
+  {
+   "program": "COTRN01C",
+   "id": "enter-alphabetic-id-and-zero-amount",
+   "then": {
+    "screen": {
+     "map": "COTRN1A",
+     "mapset": "COTRN01",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CT01",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "PGMNAME": "COTRN01C",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRNIDIN": "ABC             ",
+      "TRNID": "ABC             ",
+      "CARDNUM": "                ",
+      "TTYPCD": "00",
+      "TCATCD": "0000",
+      "TRNSRC": "          ",
+      "TDESC": "                                                            ",
+      "TRNAMT": "+00000000.00",
+      "TORIGDT": "          ",
+      "TPROCDT": "          ",
+      "MID": "000000000",
+      "MNAME": "                              ",
+      "MCITY": "                         ",
+      "MZIP": "          ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRNIDIN"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CT01"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "other fields": "as received"
+    },
+    "data_changes": [],
+    "messages": [],
+    "exit": null
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN01C.cbl:110-114",
+    "app/cbl/COTRN01C.cbl:144-192",
+    "app/cbl/COTRN01C.cbl:213-225",
+    "app/cbl/COTRN01C.cbl:267-282"
+   ],
+   "notes": "No numeric check on the transaction id: any non-blank value is used as the key. Zero amount is shown with sign and leading zeros ('+00000000.00')."
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "program": "DBUNLDGS",
+ "path": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+ "module": "authorization-ims-db2-mq",
+ "lines": 366,
+ "code_lines": 211,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "UNLDGSAM",
+    "step": "STEP01",
+    "path": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL",
+    "parm": "DLI,DBUNLDGS,DLIGSAMP,,,,,,,,,,,N"
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": true,
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "ims": true
+ },
+ "outputs": {
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CBLTDLI",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:222",
+     "expect": "CBLTDLI"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "CIPAUDTY",
+   "path": "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:147",
+    "expect": "CIPAUDTY"
+   }
+  },
+  {
+   "name": "CIPAUSMY",
+   "path": "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:143",
+    "expect": "CIPAUSMY"
+   }
+  },
+  {
+   "name": "IMSFUNCS",
+   "path": "app/app-authorization-ims-db2-mq/cpy/IMSFUNCS.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:136",
+    "expect": "IMSFUNCS"
+   }
+  },
+  {
+   "name": "PADFLPCB",
+   "path": "app/app-authorization-ims-db2-mq/cpy/PADFLPCB.CPY",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:156",
+    "expect": "PADFLPCB"
+   }
+  },
+  {
+   "name": "PASFLPCB",
+   "path": "app/app-authorization-ims-db2-mq/cpy/PASFLPCB.CPY",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:155",
+    "expect": "PASFLPCB"
+   }
+  },
+  {
+   "name": "PAUTBPCB",
+   "path": "app/app-authorization-ims-db2-mq/cpy/PAUTBPCB.CPY",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:154",
+    "expect": "PAUTBPCB"
+   }
+  }
+ ],
+ "unresolved": [
+  "uses IMS (DL/I): segments read and written are not extracted"
+ ],
+ "notes": null
+}

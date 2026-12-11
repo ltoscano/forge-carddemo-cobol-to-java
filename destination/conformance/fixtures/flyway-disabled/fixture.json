@@ -1,0 +1,6 @@
+{
+ "rule": "flyway",
+ "what": "the loader configuration sets spring.flyway.enabled: false",
+ "command": "./conformance/check.sh flyway",
+ "expect_in_output": "conformance: FAIL flyway"
+}

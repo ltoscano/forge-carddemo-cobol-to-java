@@ -1,0 +1,4 @@
+services:
+  test:
+    environment:
+      POSTGRES_IMAGE: postgres:17

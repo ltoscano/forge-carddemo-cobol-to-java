@@ -1,0 +1,87 @@
+{
+ "step": "implement-issue-154",
+ "output": ".agents/online-broker-failure/issues/metrics/online-broker-failure.md",
+ "duration": {
+  "started_at": "2026-12-02T05:53:56+00:00",
+  "finished_at": "2026-12-02T06:16:29+00:00",
+  "seconds": 1353.8
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that I can start",
+   "started_at": "2026-12-02T05:54:00+00:00",
+   "seconds": 13.0
+  },
+  {
+   "phase": "2/6 read before writing",
+   "started_at": "2026-12-02T05:54:13+00:00",
+   "seconds": 105.0
+  },
+  {
+   "phase": "3/6 write the test, see it red, change Region.run",
+   "started_at": "2026-12-02T05:55:58+00:00",
+   "seconds": 365.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-12-02T06:02:03+00:00",
+   "seconds": 866.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-02T06:16:29+00:00",
+   "seconds": 0.8,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 36,
+    "input": 76,
+    "output": 30243,
+    "cache_read": 3749602,
+    "cache_write_5m": 701794,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 36,
+     "input": 76,
+     "output": 30243,
+     "cache_read": 3749602,
+     "cache_write_5m": 701794,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 4.8641,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 4.8641,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-adb32378d2c4ea618.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T05:53:53+00:00",
+  "last_at": "2026-12-02T06:32:11+00:00",
+  "seconds": 2298.1
+ }
+}

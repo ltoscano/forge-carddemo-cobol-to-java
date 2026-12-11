@@ -1,0 +1,10 @@
+{
+ "program": "COTRTUPC",
+ "tool": "codex exec",
+ "sandbox": "read-only",
+ "model": [
+  "gpt-6.1-sol"
+ ],
+ "tokens": 108945,
+ "seconds": 292
+}

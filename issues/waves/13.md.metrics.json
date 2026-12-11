@@ -1,0 +1,82 @@
+{
+ "step": "next-wave-13",
+ "output": "issues/waves/13.md",
+ "duration": {
+  "started_at": "2026-12-02T07:02:52+00:00",
+  "finished_at": "2026-12-02T07:10:04+00:00",
+  "seconds": 432.0
+ },
+ "phases": [
+  {
+   "phase": "1/4 what the last wave taught",
+   "started_at": "2026-12-02T07:03:10+00:00",
+   "seconds": 230.0
+  },
+  {
+   "phase": "2/4 choose",
+   "started_at": "2026-12-02T07:07:00+00:00",
+   "seconds": 149.0
+  },
+  {
+   "phase": "3/4 open",
+   "started_at": "2026-12-02T07:09:29+00:00",
+   "seconds": 35.0
+  },
+  {
+   "phase": "4/4 report",
+   "started_at": "2026-12-02T07:10:04+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 48,
+    "input": 96,
+    "output": 31018,
+    "cache_read": 5352222,
+    "cache_write_5m": 162121,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 48,
+     "input": 96,
+     "output": 31018,
+     "cache_read": 5352222,
+     "cache_write_5m": 162121,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 2.5018,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.5018,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-aba02d9f5ea6f8c09.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T07:02:39+00:00",
+  "last_at": "2026-12-02T07:10:23+00:00",
+  "seconds": 463.5
+ }
+}

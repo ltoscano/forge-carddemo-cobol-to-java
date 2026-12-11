@@ -1,0 +1,22 @@
+{
+ "program": "CBACT01C",
+ "origin": "constructed",
+ "purpose": "Records whose FILLER X(178) holds text: DISPLAY of the group shows it (same defect as issue #205)",
+ "inputs": {
+  "ACCTFILE": {
+   "file": "ACCTFILE"
+  }
+ },
+ "stubs": [
+  "stubs/CEE3ABD.cbl",
+  "stubs/COBDATFT.cbl"
+ ],
+ "expect_exit": 0,
+ "notes": "outputs/VBRCFILE is kept untranslated (see as_is): 100 records, alternately 12 bytes (VBRC-REC1) and 39 bytes (VBRC-REC2).",
+ "as_is": {
+  "VBRCFILE": "variable-length records (CBACT01C.cbl:80-85): kept as the reference runtime writes them, a 4-byte prefix (length, 2 bytes big-endian, then 2 zero bytes) before each record, in the code page of the run; z/OS writes an RDW and EBCDIC. Compare the records, also displayed in sysout.txt. Decisions R6 and M27."
+ },
+ "targets": [
+  "app/cbl/CBACT01C.cbl:151"
+ ]
+}

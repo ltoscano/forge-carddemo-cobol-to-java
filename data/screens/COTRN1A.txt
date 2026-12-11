@@ -1,0 +1,50 @@
+COTRN1A (map set COTRN01, app/bms/COTRN01.bms:26), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                              View Transaction                                  |
+|                                                                                |
+|      Enter Tran ID:  _______________                                           |
+|                                                                                |
+|      ----------------------------------------------------------------------    |
+|                                                                                |
+|      Transaction ID:  ...............       Card Number:  ...............      |
+|                                                                                |
+|      Type CD:  .      Category CD:  ...      Source:  .........                |
+|                                                                                |
+|      Description:  ........................................................... |
+|                                                                                |
+|      Amount:  ...........     Orig Date:  .........     Proc Date:  .........  |
+|                                                                                |
+|      Merchant ID:  ........     Merchant Name:  .............................  |
+|                                                                                |
+|      Merchant City:  ........................       Merchant Zip:  .........   |
+|                                                                                |
+|                                                                                |
+| .............................................................................. |
+| ENTER=Fetch  F3=Back  F4=Clear  F5=Browse Tran.                                |
++--------------------------------------------------------------------------------+
+
+Named fields (21):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN01.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COTRN01.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN01.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN01.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COTRN01.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN01.bms:70)
+TRNIDIN    row  6 col 22 len  16  input   FSET,IC,NORM,UNPROT  GREEN  (app/bms/COTRN01.bms:85)
+TRNID      row 10 col 23 len  16  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:105)
+CARDNUM    row 10 col 59 len  16  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:118)
+TTYPCD     row 12 col 16 len   2  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:132)
+TCATCD     row 12 col 37 len   4  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:144)
+TRNSRC     row 12 col 55 len  10  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:156)
+TDESC      row 14 col 20 len  60  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:168)
+TRNAMT     row 16 col 15 len  12  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:180)
+TORIGDT    row 16 col 43 len  10  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:192)
+TPROCDT    row 16 col 69 len  10  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:204)
+MID        row 18 col 20 len   9  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:216)
+MNAME      row 18 col 49 len  30  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:228)
+MCITY      row 20 col 22 len  25  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:240)
+MZIP       row 20 col 68 len  10  output  ASKIP,NORM  BLUE  (app/bms/COTRN01.bms:252)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/bms/COTRN01.bms:259)

@@ -1,0 +1,6 @@
+{
+ "rule": "second-persistence-framework",
+ "what": "module online depends on javax.persistence:javax.persistence-api",
+ "command": "./conformance/check.sh second-persistence-framework",
+ "expect_in_output": "conformance: FAIL second-persistence-framework"
+}

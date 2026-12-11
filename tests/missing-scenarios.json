@@ -1,0 +1,319 @@
+{
+ "programs": [
+  {
+   "program": "CBEXPORT",
+   "source": "app/cbl/CBEXPORT.cbl",
+   "paragraphs": 21,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "CBIMPORT",
+   "source": "app/cbl/CBIMPORT.cbl",
+   "paragraphs": 16,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "CBPAUP0C",
+   "source": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+   "paragraphs": 9,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "CBSTM03A",
+   "source": "app/cbl/CBSTM03A.CBL",
+   "paragraphs": 23,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "CBSTM03B",
+   "source": "app/cbl/CBSTM03B.CBL",
+   "paragraphs": 10,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COACCT01",
+   "source": "app/app-vsam-mq/cbl/COACCT01.cbl",
+   "paragraphs": 13,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COACTUPC",
+   "source": "app/cbl/COACTUPC.cbl",
+   "paragraphs": 44,
+   "not_cited": 2,
+   "gaps": [
+    {
+     "paragraph": "1230-EDIT-ALPHANUM-REQD",
+     "lines": "1955-2008",
+     "reasons": [
+      "no PERFORM, PERFORM THRU or GO TO in the program names it from outside its own lines (only its own GO TO ...-EXIT, COACTUPC.cbl:1978, :2004, :2073, :2100): dead code; the other model says the same after being asked for scenarios on it (tests/coverage-round/scenarios/COACTUPC/codex-answer.md)"
+     ]
+    },
+    {
+     "paragraph": "1240-EDIT-ALPHANUM-OPT",
+     "lines": "2061-2104",
+     "reasons": [
+      "no PERFORM, PERFORM THRU or GO TO in the program names it from outside its own lines (only its own GO TO ...-EXIT, COACTUPC.cbl:1978, :2004, :2073, :2100): dead code; the other model says the same after being asked for scenarios on it (tests/coverage-round/scenarios/COACTUPC/codex-answer.md)"
+     ]
+    }
+   ]
+  },
+  {
+   "program": "COACTVWC",
+   "source": "app/cbl/COACTVWC.cbl",
+   "paragraphs": 18,
+   "not_cited": 1,
+   "gaps": [
+    {
+     "paragraph": "SEND-LONG-TEXT",
+     "lines": "896-906",
+     "reasons": [
+      "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it"
+     ]
+    }
+   ]
+  },
+  {
+   "program": "COADM01C",
+   "source": "app/cbl/COADM01C.cbl",
+   "paragraphs": 8,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COBIL00C",
+   "source": "app/cbl/COBIL00C.cbl",
+   "paragraphs": 16,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COBTUPDT",
+   "source": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+   "paragraphs": 9,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COCRDLIC",
+   "source": "app/cbl/COCRDLIC.cbl",
+   "paragraphs": 21,
+   "not_cited": 2,
+   "gaps": [
+    {
+     "paragraph": "SEND-PLAIN-TEXT",
+     "lines": "1422-1432",
+     "reasons": [
+      "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it"
+     ]
+    },
+    {
+     "paragraph": "SEND-LONG-TEXT",
+     "lines": "1441-1451",
+     "reasons": [
+      "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it"
+     ]
+    }
+   ]
+  },
+  {
+   "program": "COCRDSLC",
+   "source": "app/cbl/COCRDSLC.cbl",
+   "paragraphs": 18,
+   "not_cited": 2,
+   "gaps": [
+    {
+     "paragraph": "9150-GETCARD-BYACCT",
+     "lines": "779-809",
+     "reasons": [
+      "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it"
+     ]
+    },
+    {
+     "paragraph": "SEND-LONG-TEXT",
+     "lines": "820-830",
+     "reasons": [
+      "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it"
+     ]
+    }
+   ]
+  },
+  {
+   "program": "COCRDUPC",
+   "source": "app/cbl/COCRDUPC.cbl",
+   "paragraphs": 23,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "CODATE01",
+   "source": "app/app-vsam-mq/cbl/CODATE01.cbl",
+   "paragraphs": 13,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COMEN01C",
+   "source": "app/cbl/COMEN01C.cbl",
+   "paragraphs": 7,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COPAUA0C",
+   "source": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+   "paragraphs": 21,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COPAUS0C",
+   "source": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+   "paragraphs": 20,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COPAUS1C",
+   "source": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+   "paragraphs": 15,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COPAUS2C",
+   "source": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+   "paragraphs": 2,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "CORPT00C",
+   "source": "app/cbl/CORPT00C.cbl",
+   "paragraphs": 10,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COSGN00C",
+   "source": "app/cbl/COSGN00C.cbl",
+   "paragraphs": 6,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COTRN00C",
+   "source": "app/cbl/COTRN00C.cbl",
+   "paragraphs": 16,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COTRN01C",
+   "source": "app/cbl/COTRN01C.cbl",
+   "paragraphs": 9,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COTRN02C",
+   "source": "app/cbl/COTRN02C.cbl",
+   "paragraphs": 18,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COTRTLIC",
+   "source": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+   "paragraphs": 33,
+   "not_cited": 2,
+   "gaps": [
+    {
+     "paragraph": "9550-CLOSE-BACK-CURSOR-EXIT",
+     "lines": "2049-2065",
+     "reasons": [
+      "holds only EXIT; the rest of its line range is the COPY of a procedure copybook (CSSTRPFY, CSUTLDPY or CSDB2RPY), whose paragraphs are performed by their own names: scenarios.py gives the COPY line to the EXIT paragraph (limit of its paragraph detector), no statement of the program is left without a test"
+     ]
+    },
+    {
+     "paragraph": "SEND-PLAIN-TEXT",
+     "lines": "2066-2076",
+     "reasons": [
+      "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it"
+     ]
+    }
+   ]
+  },
+  {
+   "program": "COTRTUPC",
+   "source": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+   "paragraphs": 32,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COUSR00C",
+   "source": "app/cbl/COUSR00C.cbl",
+   "paragraphs": 16,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COUSR01C",
+   "source": "app/cbl/COUSR01C.cbl",
+   "paragraphs": 9,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COUSR02C",
+   "source": "app/cbl/COUSR02C.cbl",
+   "paragraphs": 11,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "COUSR03C",
+   "source": "app/cbl/COUSR03C.cbl",
+   "paragraphs": 11,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "CSUTLDTC",
+   "source": "app/cbl/CSUTLDTC.cbl",
+   "paragraphs": 1,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "DBUNLDGS",
+   "source": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+   "paragraphs": 8,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "PAUDBLOD",
+   "source": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+   "paragraphs": 9,
+   "not_cited": 0,
+   "gaps": []
+  },
+  {
+   "program": "PAUDBUNL",
+   "source": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+   "paragraphs": 6,
+   "not_cited": 0,
+   "gaps": []
+  }
+ ],
+ "no_scenarios": [],
+ "unexplained": 0
+}

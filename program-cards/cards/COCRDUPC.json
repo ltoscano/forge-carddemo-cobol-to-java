@@ -1,0 +1,244 @@
+{
+ "program": "COCRDUPC",
+ "path": "app/cbl/COCRDUPC.cbl",
+ "module": "base",
+ "lines": 1560,
+ "code_lines": 1365,
+ "family": "online",
+ "starts": {
+  "transactions": [
+   "CCUP"
+  ],
+  "jobs": [],
+  "called_by": [],
+  "control_from": [
+   {
+    "program": "COCRDLIC",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COMEN01C",
+    "kind": "XCTL"
+   }
+  ]
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [
+   {
+    "map": "LIT-THISMAP",
+    "mapset": "LIT-THISMAPSET",
+    "evidence": {
+     "at": "app/cbl/COCRDUPC.cbl:579",
+     "expect": "RECEIVE"
+    }
+   }
+  ],
+  "data": [
+   {
+    "store": "CARDDAT",
+    "dataset": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+    "access": "cics",
+    "operations": [
+     "READ",
+     "REWRITE"
+    ],
+    "records": [
+     "CARD-RECORD",
+     "CARD-UPDATE-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/COCRDUPC.cbl:1382",
+      "expect": "READ"
+     },
+     {
+      "at": "app/cbl/COCRDUPC.cbl:1427",
+      "expect": "READ"
+     },
+     {
+      "at": "app/cbl/COCRDUPC.cbl:1477",
+      "expect": "REWRITE"
+     }
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [
+   {
+    "map": "CCARD-NEXT-MAP",
+    "mapset": "CCARD-NEXT-MAPSET",
+    "evidence": {
+     "at": "app/cbl/COCRDUPC.cbl:1329",
+     "expect": "SEND"
+    }
+   }
+  ],
+  "data": [
+   {
+    "store": "CARDDAT",
+    "dataset": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+    "access": "cics",
+    "operations": [
+     "READ",
+     "REWRITE"
+    ],
+    "records": [
+     "CARD-RECORD",
+     "CARD-UPDATE-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/COCRDUPC.cbl:1382",
+      "expect": "READ"
+     },
+     {
+      "at": "app/cbl/COCRDUPC.cbl:1427",
+      "expect": "READ"
+     },
+     {
+      "at": "app/cbl/COCRDUPC.cbl:1477",
+      "expect": "REWRITE"
+     }
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [],
+  "calls_dynamic": [],
+  "xctl": [
+   "COMEN01C"
+  ],
+  "link": [],
+  "start": [],
+  "return_transid": [
+   "CCUP"
+  ],
+  "other_cics_commands": {
+   "ABEND": 1,
+   "HANDLE": 2,
+   "RETURN": 1,
+   "SEND": 1,
+   "SYNCPOINT": 1,
+   "XCTL": 1
+  }
+ },
+ "copybooks": [
+  {
+   "name": "COCOM01Y",
+   "path": "app/cpy/COCOM01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:272",
+    "expect": "COCOM01Y"
+   }
+  },
+  {
+   "name": "COCRDUP",
+   "path": "app/cpy-bms/COCRDUP.CPY",
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:334",
+    "expect": "COCRDUP"
+   }
+  },
+  {
+   "name": "COTTL01Y",
+   "path": "app/cpy/COTTL01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:332",
+    "expect": "COTTL01Y"
+   }
+  },
+  {
+   "name": "CSDAT01Y",
+   "path": "app/cpy/CSDAT01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:337",
+    "expect": "CSDAT01Y"
+   }
+  },
+  {
+   "name": "CSMSG01Y",
+   "path": "app/cpy/CSMSG01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:340",
+    "expect": "CSMSG01Y"
+   }
+  },
+  {
+   "name": "CSMSG02Y",
+   "path": "app/cpy/CSMSG02Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:343",
+    "expect": "CSMSG02Y"
+   }
+  },
+  {
+   "name": "CSSTRPFY",
+   "path": "app/cpy/CSSTRPFY.cpy",
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:1528",
+    "expect": "CSSTRPFY"
+   }
+  },
+  {
+   "name": "CSUSR01Y",
+   "path": "app/cpy/CSUSR01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:346",
+    "expect": "CSUSR01Y"
+   }
+  },
+  {
+   "name": "CVACT02Y",
+   "path": "app/cpy/CVACT02Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:353",
+    "expect": "CVACT02Y"
+   }
+  },
+  {
+   "name": "CVCRD01Y",
+   "path": "app/cpy/CVCRD01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:268",
+    "expect": "CVCRD01Y"
+   }
+  },
+  {
+   "name": "CVCUS01Y",
+   "path": "app/cpy/CVCUS01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:359",
+    "expect": "CVCUS01Y"
+   }
+  },
+  {
+   "name": "DFHAID",
+   "path": null,
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:328",
+    "expect": "DFHAID"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "DFHBMSCA",
+   "path": null,
+   "evidence": {
+    "at": "app/cbl/COCRDUPC.cbl:327",
+    "expect": "DFHBMSCA"
+   },
+   "in_tree": false
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

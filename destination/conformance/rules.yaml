@@ -1,0 +1,192 @@
+# Conformance rules of the destination stack.
+#
+# Source: suggested-destination-stack.md, section 8 (approved, decision-log.md S0; its rows are a baseline revised by
+# exception, S1), with the amendments of decision-log.md (F rows of step 3). Fields kept from the document: status,
+# technology, version, reason, escape, negative_fixture. Field `check` says how the rule is checked HERE: by
+# whom (enforcer = maven-enforcer execution with the rule id as execution id; archunit = a test of module
+# architecture-tests whose failure starts with "RULE <id>:"; scan = conformance/scan.py; modules = the module
+# check of step 2, conformance/modules/modules.py). `fixtures` names the planted violations under
+# conformance/fixtures/ that prove the check fails.
+#
+# Run all:   ./conformance/check.sh            (exit 0 only if every applicable rule passes)
+# Run some:  ./conformance/check.sh <id> ...
+# Rules whose check says "not applicable before <step>" are listed by check.sh and are not enforced yet.
+
+approved:
+  - id: java-lts
+    status: confirmed
+    technology: Java (Eclipse Temurin)
+    version: "25.0.5.1+2"
+    check: "enforcer: requireJavaVersion [25,26) and requireProperty maven.compiler.release=25 in every module; archunit: every class file has version 69 (Java 25); scan: no toolchains.xml, no compiler release/source/target other than 25 in any POM, every eclipse-temurin FROM is the pinned 25.0.5.1_2 image"
+    escape: "Maven runs on 25 while another toolchain compiles; the deployed image uses another JRE"
+    negative_fixture: "a module with maven.compiler.release=21; a Dockerfile FROM eclipse-temurin:21-jre"
+    fixtures: [java-lts-release-21, java-lts-temurin-21]
+  - id: spring-boot
+    status: confirmed
+    technology: Spring Boot (parent / BOM)
+    version: "4.2.0"
+    check: "scan: resolved dependency list of every module (mvn dependency:list): every org.springframework.boot:* at 4.2.0; no <version> in any POM and no *.version property except those in conformance/version-overrides.allow; no imported BOM"
+    escape: "a module imports another BOM or overrides a managed version; effective-pom prints fine with a wrong version"
+    negative_fixture: "a module overriding spring-boot-starter-web to another version"
+    fixtures: [spring-boot-override]
+  - id: spring-batch
+    status: confirmed
+    technology: Spring Batch
+    version: "6.1.0"
+    check: "scan: resolved dependency list: org.springframework.batch:* exactly 6.1.0, and present in module batch"
+    escape: "dependency:tree shows a mismatch but does not fail"
+    negative_fixture: "spring-batch-core pinned to 6.0.6 in one module"
+    fixtures: [spring-batch-606]
+  - id: postgres
+    status: confirmed
+    technology: PostgreSQL server and pgjdbc driver
+    version: "server 18.7 (postgres:18.7-trixie@sha256:64c8b0d3...); driver 42.7.15"
+    check: "scan: resolved Compose config (all profiles): service postgres uses the locked reference and the test service passes the same reference to Testcontainers (POSTGRES_IMAGE); resolved dependency list: org.postgresql:postgresql exactly 42.7.15; integration test reaches_the_real_database_postgresql_18_7 (SELECT version() starts with 'PostgreSQL 18.7') passed"
+    escape: "a tag prefix admits other variants; an allow-list on coordinates accepts any driver version; tests use another image"
+    negative_fixture: "compose image postgres:18-alpine; Testcontainers using postgres:17"
+    fixtures: [postgres-compose-alpine, postgres-testcontainers-17]
+  - id: flyway
+    status: confirmed
+    technology: Flyway core + flyway-database-postgresql
+    version: "12.11.0"
+    check: "scan: resolved dependency list of module loader has both artifacts at 12.11.0; no configuration sets spring.flyway.enabled=false; integration test FlywayMigrationIT (flyway_schema_history holds the expected migrations on the real database) passed"
+    escape: "the PostgreSQL module is missing (Flyway fails at runtime only) or migrations never run"
+    negative_fixture: "a build without flyway-database-postgresql; a profile with spring.flyway.enabled=false"
+    fixtures: [flyway-no-postgresql-module, flyway-disabled]
+  - id: spring-jdbc
+    status: confirmed
+    technology: Spring JDBC / JdbcClient as the only data access
+    version: "managed (Spring Framework 7.1.0)"
+    check: "scan: no other data-access library in any resolved dependency list; archunit: no class depends on JPA, Hibernate, MyBatis, jOOQ, Spring ORM or Spring Data JPA, Jdbi, Ebean, Querydsl"
+    escape: "the allow-list passes while code uses another access library pulled transitively"
+    negative_fixture: "a repository class using a JPA EntityManager"
+    fixtures: [spring-jdbc-entitymanager]
+  - id: artemis
+    status: confirmed
+    technology: Apache Artemis broker and Jakarta client (spring-boot-starter-artemis)
+    version: "broker apache/artemis:2.57.0@sha256:e9e3b52c... ; client org.apache.artemis:artemis-jakarta-client 2.57.0"
+    check: "scan: resolved Compose config: service artemis uses the locked reference and the test service passes the same to Testcontainers (ARTEMIS_IMAGE); resolved dependency list: artemis-jakarta-client exactly 2.57.0 in module online, every org.apache.artemis:* at 2.57.0, no org.apache.activemq:* (old groupId)"
+    escape: "`2.57.0*` admits other tags; the client version is not asserted; the old groupId slips in"
+    negative_fixture: "client from org.apache.activemq; image apache/activemq-artemis:2.44.0"
+    fixtures: [artemis-old-image]
+  - id: angular
+    status: confirmed
+    technology: Angular
+    version: "22.3.0"
+    check: "scan: ui/package-lock.json: every @angular/* resolved at exactly 22.3.0; ui/package.json: every @angular/* pinned to exactly 22.3.0 (no range); the ui image installs with npm ci"
+    escape: "checking only the major; a range in package.json resolved differently"
+    negative_fixture: "@angular/core 22.2.0 in the lockfile"
+    fixtures: [angular-core-2220]
+  - id: testcontainers
+    status: proposed
+    technology: Testcontainers (testcontainers-postgresql, Artemis support)
+    version: "2.0.5"
+    check: "scan: resolved dependency list: every org.testcontainers:* at 2.0.5 and in test scope only; the test service command does not skip tests; after the run, failsafe reports: more than zero integration tests, none skipped, none failed, and a report for every *IT.java class"
+    escape: "the dependency is present but integration tests are skipped"
+    negative_fixture: "an integration test annotated @Disabled; -DskipITs in the CI command"
+    fixtures: [testcontainers-disabled-it, testcontainers-skipits]
+  - id: base-images
+    status: proposed
+    technology: Container images (runtime, build, tooling)
+    version: "the digest-pinned references of section 5.1, as amended (lock/images.txt)"
+    check: "scan: every image reference in the resolved Compose config of every profile (images, *_IMAGE variables), every Dockerfile FROM after ARG substitution with the build args of Compose, and every image literal in test code is in lock/images.txt; services that build use a local image name carddemo-*:local"
+    escape: "ARG-substituted FROM lines, overrides, external build stages, test/helper images escape a plain line scan"
+    negative_fixture: "FROM ${BASE} with BASE=debian:latest; a compose override file with an untagged image"
+    fixtures: [base-images-arg-latest, base-images-override]
+forbidden:
+  - id: in-memory-db
+    status: confirmed
+    technology: H2, HSQLDB, Derby, embedded PostgreSQL substitutes
+    reason: hide ordering, padding, numeric and transaction differences
+    check: "enforcer: bannedDependencies on resolved dependencies (com.h2database, org.hsqldb, org.apache.derby, io.zonky.test); scan: packaged application jars and our classes hold no org/h2/, org/hsqldb/, org/apache/derby/, io/zonky/ class; no jdbc:h2, jdbc:hsqldb, jdbc:derby URL in any source or configuration"
+    escape: "shaded or copied drivers; a substitute configured only by URL"
+    negative_fixture: "a test dependency on com.h2database:h2; a test property spring.datasource.url=jdbc:h2:mem:"
+    fixtures: [in-memory-db-h2-dependency, in-memory-db-h2-url]
+  - id: embedded-broker-substitute
+    status: confirmed
+    technology: embedded Artemis or another broker in tests instead of the container
+    reason: tests must hit the real broker
+    check: "enforcer: bannedDependencies org.apache.artemis:artemis-server, artemis-jakarta-server, org.apache.activemq (old groupId); archunit: no use of the broker classes (org.apache.activemq.artemis.core.server.impl, .embedded, ActiveMQServer(s)) or artemis-junit; scan: spring.artemis.mode is native in every configuration that sets it, and set to native wherever Artemis is configured; packaged jars hold none of those broker classes (the client jars hold a few interfaces of core.server, which are allowed)"
+    escape: "old groupId, shading, direct server construction, embedded mode by property"
+    negative_fixture: "a test with spring.artemis.mode=embedded"
+    fixtures: [embedded-broker-mode]
+  - id: floating-point-amounts
+    status: confirmed
+    technology: float/double/Float/Double in domain, codecs, online and batch code; JavaScript arithmetic on amounts in the UI
+    reason: COBOL decimals are exact
+    check: "archunit (ASM): no field, parameter, result, local variable, constant, opcode or call of type float/double/Float/Double in any production class of any module; allow-list architecture-tests/src/test/resources/float-allow.txt (empty). UI part: not applicable before the step that builds the first screen with an amount (no amount field exists in ui/)"
+    escape: "boxed types, code outside scanned packages, arithmetic in the Angular code"
+    negative_fixture: "a codec returning double; a boxed Double field; a UI component summing amounts with +"
+    fixtures: [floating-point-codec-double, floating-point-boxed-field]
+  - id: second-persistence-framework
+    status: proposed
+    technology: JPA/Hibernate, MyBatis, jOOQ
+    reason: hide ordering and flush timing; one data access style
+    check: "enforcer: bannedDependencies jakarta.persistence, javax.persistence, org.hibernate*, org.mybatis*, org.jooq*; scan: packaged-class scan for the same packages"
+    escape: "old javax.persistence; shaded implementations"
+    negative_fixture: "a dependency on javax.persistence:javax.persistence-api"
+    fixtures: [second-persistence-javax]
+  - id: second-web-framework
+    status: proposed
+    technology: WebFlux, JAX-RS implementations, a second UI framework
+    reason: one online stack
+    check: "enforcer: bannedDependencies org.springframework:spring-webflux, org.glassfish.jersey*, org.jboss.resteasy*; scan: ui lockfile without react, react-dom, vue, svelte, preact; ui/src and ui/public without their runtime markers; packaged-class scan"
+    escape: "other coordinates; vendored browser code"
+    negative_fixture: "react in ui/package-lock.json; a vendored vue.min.js under ui/src/assets"
+    fixtures: [second-web-react-lockfile, second-web-vendored-vue]
+  - id: other-brokers
+    status: proposed
+    technology: Kafka, RabbitMQ clients
+    reason: different delivery semantics from MQ
+    check: "enforcer: bannedDependencies org.apache.kafka, com.rabbitmq, org.springframework.kafka, org.springframework.amqp; scan: packaged-class scan"
+    escape: "shaded clients; a bridge service outside the build"
+    negative_fixture: "a dependency on spring-kafka"
+    fixtures: [other-brokers-spring-kafka]
+  - id: unpinned-images
+    status: confirmed
+    technology: mutable image references (no digest, ":latest", variables left unresolved)
+    reason: replicability
+    check: "scan (same collection as base-images): every reference is name:tag@sha256:<64 hex>"
+    escape: "a named tag accepted without a digest"
+    negative_fixture: "postgres:18.7-trixie without digest"
+    fixtures: [unpinned-postgres-no-digest]
+  - id: module-boundaries
+    status: proposed
+    technology: dependency direction between modules
+    reason: the shared module depends on nothing of ours; a context depends on another only where it uses its data (bounded-contexts/contexts.json); nothing depends on an application or a test module
+    check: "modules: conformance/modules/modules.py check over the POMs (a copy of the step-3 script and of its inputs: contexts.json, stack.json); archunit: the same direction in bytecode, and every module is compiled and checked; enforcer: banCircularDependencies"
+    escape: "an unused forbidden POM dependency passes ArchUnit; an acyclic edge in the wrong direction passes the cycle check"
+    negative_fixture: "shared module declaring a dependency on online"
+    fixtures: [module-boundaries-shared-on-online, module-boundaries-transitive-use]
+  - id: context-api-only
+    status: proposed
+    technology: use of another context's classes
+    reason: parallel work on contexts depends only on the api packages; a context's internals can change without breaking another
+    check: "archunit: a class of a context module uses a class of another context only if it is in that context's api package"
+    escape: "a context imports an internal class of a context it may depend on"
+    negative_fixture: "transactions using an internal class of accounts"
+    fixtures: [context-api-only-internal]
+  - id: collation-in-core
+    status: proposed
+    technology: comparison of character data outside the shared comparators
+    reason: character keys and CH sort fields compare in EBCDIC (cp037) byte order, numeric fields numerically (decision S3); String.compareTo compares UTF-16 code units, which is neither
+    check: "archunit: no class outside org.carddemo.sharedcore.compare calls String.compareTo or compareToIgnoreCase, uses String.CASE_INSENSITIVE_ORDER or java.text.Collator"
+    escape: "a key comparison written with String.compareTo in a context"
+    negative_fixture: "a context class comparing two keys with compareTo"
+    fixtures: [collation-string-compareto]
+  - id: lock-manifest
+    status: proposed
+    technology: resolved Maven dependencies against the lock manifest
+    reason: the stack cannot drift silently; a new or changed dependency is a reviewed change of lock/maven-dependencies.txt
+    check: "scan: the resolved dependency list of every module (artifact, version and scope, per module) equals lock/maven-dependencies.txt (rewrite with ./conformance/check.sh --write-lock and review the diff). Per module because the first version, a union over modules, missed a dependency added to a module when another module already resolved it (fixture lock-manifest-new-dependency)"
+    escape: "a dependency added or upgraded without anyone noticing"
+    negative_fixture: "a new dependency (commons-lang3) in one module"
+    fixtures: [lock-manifest-new-dependency]
+gates:
+  - id: manifest-completeness
+    status: proposed
+    technology: legacy manifest vs migration map
+    check: "not applicable before the issues step (decision-log.md M23): no migration map exists yet; every program, copybook, map, JCL member, CSD transaction and data file of pre-analysis/inventory.json will have to map to a destination artefact, a test, or an explicit exclusion with its decision reference"
+    escape: "a new or renamed legacy file not listed"
+    negative_fixture: "a manifest with one program removed"
+    fixtures: []

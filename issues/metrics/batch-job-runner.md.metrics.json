@@ -1,0 +1,75 @@
+{
+ "step": "implement-issue-44",
+ "output": ".agents/batch-job-runner/issues/metrics/batch-job-runner.md",
+ "duration": {
+  "started_at": "2026-12-02T12:48:01+00:00",
+  "finished_at": "2026-12-02T12:51:29+00:00",
+  "seconds": 208.9
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that I can start",
+   "started_at": "2026-12-02T12:48:17+00:00",
+   "seconds": 9.0
+  },
+  {
+   "phase": "2/6 read before writing",
+   "started_at": "2026-12-02T12:48:26+00:00",
+   "seconds": 155.0
+  },
+  {
+   "phase": "stop: REPRO and SORT on a keyed file need the loader's table codec, unreachable from batch",
+   "started_at": "2026-12-02T12:51:01+00:00",
+   "seconds": 28.9
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 43,
+    "input": 88,
+    "output": 21050,
+    "cache_read": 4550744,
+    "cache_write_5m": 173789,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 43,
+     "input": 88,
+     "output": 21050,
+     "cache_read": 4550744,
+     "cache_write_5m": 173789,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 2.2004,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.2004,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a6a2e97a76ef09937.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T12:47:58+00:00",
+  "last_at": "2026-12-02T12:51:39+00:00",
+  "seconds": 221.5
+ }
+}

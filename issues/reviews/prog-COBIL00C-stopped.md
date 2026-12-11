@@ -1,0 +1,11 @@
+# Review of #33 `prog-COBIL00C`, second stop: the agent is right, and a `method` pull request is owed (BPR4)
+
+- **Checked**: `tools/queue.py review 33`. The unit is stopped. Pull request #158 is at head `7dec4ed`, `protected-paths` is green, and `tests-conformance-parity` is red. There are 7 files, none outside the unit. I read the agent's stop comment on #33 in full.
+- **Verified on the source** (`COBIL00C.cbl`): `initial-selection-account-not-found` sends at `:364` and again at `:122`, which makes 2. `readprev-other-error-before-invalid-id-conversion` sends at `:495`, at `:233` (WRITE-TRANSACT-FILE: the payment block does not test WS-ERR-FLG again) and at `:242`, which makes 3. The translation makes the same SENDs, and its first SEND matches what each scenario lists.
+- **Verified on the harness** (`main` `167bdb6`): `ScenarioHarness.java:629-632` checks that the number of listed sends equals the number made, whatever `prefix_only` says. `tests/cannot-set-up.json:385, 396, 397, 410` list `prefix_only` as not compared. BPR1 point 1 asked for this, and #169 did not carry it.
+- **Reach**: 4 scenarios carry `prefix_only`, all of them COBIL00C. 2 are red. The other 2 are green only because their count happens to match.
+- **Decided**: BPR4, option (a). Under `prefix_only` the listed sends are a lower bound. The rejected options were to rewrite the scenarios (that would write in the GnuCOBOL side of a z/OS difference), to drop the two scenarios as "cannot be set up" (that would lose a correct comparison), or to merge red.
+- **Done**: a comment on #33 with the owed correction and its proofs. The issue stays `needs-attention`. I did not touch the translation, the scenarios or the harness.
+- **Owed**: a `method` pull request. It changes `compareScreen` to `>=` under `prefix_only`, regenerates `tests/cannot-set-up.json`, adds three proofs in `ScenarioHarnessProofIT`, and runs `tools/ci.sh COBIL00C` with the branch on top. After that: bring the branch up to date, review again, and copy decisions 1-7 of #158.
+- **Agent's resumed run**: 383.1 s (`issues/metrics/prog-COBIL00C-resumed.md.metrics.json` on the branch). Its cost is attached after the run and is not known here.
+- **Not run here**: the branch was not run locally. The 28/2 count is the agent's own quick run, and the red check of #158 agrees with it.

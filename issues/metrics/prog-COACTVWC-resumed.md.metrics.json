@@ -1,0 +1,94 @@
+{
+ "step": "implement-issue-27",
+ "output": ".agents/prog-COACTVWC/issues/metrics/prog-COACTVWC-resumed.md",
+ "duration": {
+  "started_at": "2026-12-02T03:49:52+00:00",
+  "finished_at": "2026-12-02T03:52:45+00:00",
+  "seconds": 173.2
+ },
+ "phases": [
+  {
+   "phase": "0/6 take the issue (resume)",
+   "started_at": "2026-12-02T03:50:01+00:00",
+   "seconds": 10.0
+  },
+  {
+   "phase": "1/6 check dependencies and main",
+   "started_at": "2026-12-02T03:50:11+00:00",
+   "seconds": 9.0
+  },
+  {
+   "phase": "2/6 read what changed on main",
+   "started_at": "2026-12-02T03:50:20+00:00",
+   "seconds": 4.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "3/6 translate: no change needed, translation from the earlier run",
+   "started_at": "2026-12-02T03:50:24+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-12-02T03:50:24+00:00",
+   "seconds": 141.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-02T03:52:45+00:00",
+   "seconds": 0.2,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 17,
+    "input": 38,
+    "output": 7351,
+    "cache_read": 1077530,
+    "cache_write_5m": 128132,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 17,
+     "input": 38,
+     "output": 7351,
+     "cache_read": 1077530,
+     "cache_write_5m": 128132,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.0033,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.0033,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a1f78b01802d05c43.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T03:49:49+00:00",
+  "last_at": "2026-12-02T04:03:48+00:00",
+  "seconds": 839.7
+ }
+}

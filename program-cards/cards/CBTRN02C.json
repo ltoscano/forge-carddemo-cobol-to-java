@@ -1,0 +1,306 @@
+{
+ "program": "CBTRN02C",
+ "path": "app/cbl/CBTRN02C.cbl",
+ "module": "base",
+ "lines": 731,
+ "code_lines": 672,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "POSTTRAN",
+    "step": "STEP15",
+    "path": "app/jcl/POSTTRAN.jcl",
+    "parm": null
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [
+   {
+    "store": "ACCTFILE",
+    "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ",
+     "REWRITE"
+    ],
+    "records": [
+     "ACCOUNT-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN02C.cbl:395",
+      "expect": "READ"
+     },
+     {
+      "at": "app/cbl/CBTRN02C.cbl:554",
+      "expect": "REWRITE"
+     }
+    ],
+    "file": "ACCOUNT-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "I-O"
+    ]
+   },
+   {
+    "store": "DALYTRAN",
+    "dataset": "AWS.M2.CARDDEMO.DALYTRAN.PS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "DALYTRAN-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN02C.cbl:346",
+      "expect": "READ"
+     }
+    ],
+    "file": "DALYTRAN-FILE",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "TCATBALF",
+    "dataset": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ",
+     "REWRITE",
+     "WRITE"
+    ],
+    "records": [
+     "TRAN-CAT-BAL-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN02C.cbl:474",
+      "expect": "READ"
+     },
+     {
+      "at": "app/cbl/CBTRN02C.cbl:528",
+      "expect": "REWRITE"
+     },
+     {
+      "at": "app/cbl/CBTRN02C.cbl:510",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "TCATBAL-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "I-O"
+    ]
+   },
+   {
+    "store": "XREFFILE",
+    "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "CARD-XREF-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN02C.cbl:383",
+      "expect": "READ"
+     }
+    ],
+    "file": "XREF-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [
+   {
+    "store": "ACCTFILE",
+    "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ",
+     "REWRITE"
+    ],
+    "records": [
+     "ACCOUNT-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN02C.cbl:395",
+      "expect": "READ"
+     },
+     {
+      "at": "app/cbl/CBTRN02C.cbl:554",
+      "expect": "REWRITE"
+     }
+    ],
+    "file": "ACCOUNT-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "I-O"
+    ]
+   },
+   {
+    "store": "DALYREJS",
+    "dataset": "AWS.M2.CARDDEMO.DALYREJS(+1)",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [
+     "REJECT-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN02C.cbl:451",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "DALYREJS-FILE",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   },
+   {
+    "store": "TCATBALF",
+    "dataset": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ",
+     "REWRITE",
+     "WRITE"
+    ],
+    "records": [
+     "TRAN-CAT-BAL-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN02C.cbl:474",
+      "expect": "READ"
+     },
+     {
+      "at": "app/cbl/CBTRN02C.cbl:528",
+      "expect": "REWRITE"
+     },
+     {
+      "at": "app/cbl/CBTRN02C.cbl:510",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "TCATBAL-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "I-O"
+    ]
+   },
+   {
+    "store": "TRANFILE",
+    "dataset": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [
+     "TRAN-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN02C.cbl:564",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "TRANSACT-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CEE3ABD",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/CBTRN02C.cbl:711",
+     "expect": "CEE3ABD"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "CVACT01Y",
+   "path": "app/cpy/CVACT01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN02C.cbl:121",
+    "expect": "CVACT01Y"
+   }
+  },
+  {
+   "name": "CVACT03Y",
+   "path": "app/cpy/CVACT03Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN02C.cbl:112",
+    "expect": "CVACT03Y"
+   }
+  },
+  {
+   "name": "CVTRA01Y",
+   "path": "app/cpy/CVTRA01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN02C.cbl:126",
+    "expect": "CVTRA01Y"
+   }
+  },
+  {
+   "name": "CVTRA05Y",
+   "path": "app/cpy/CVTRA05Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN02C.cbl:107",
+    "expect": "CVTRA05Y"
+   }
+  },
+  {
+   "name": "CVTRA06Y",
+   "path": "app/cpy/CVTRA06Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN02C.cbl:102",
+    "expect": "CVTRA06Y"
+   }
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

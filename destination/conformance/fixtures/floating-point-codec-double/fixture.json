@@ -1,0 +1,6 @@
+{
+ "rule": "floating-point-amounts",
+ "what": "a codec of the shared module returns double",
+ "command": "./conformance/check.sh floating-point-amounts",
+ "expect_in_output": "conformance: FAIL floating-point-amounts"
+}

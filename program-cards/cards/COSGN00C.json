@@ -1,0 +1,205 @@
+{
+ "program": "COSGN00C",
+ "path": "app/cbl/COSGN00C.cbl",
+ "module": "base",
+ "lines": 260,
+ "code_lines": 172,
+ "family": "online",
+ "starts": {
+  "transactions": [
+   "CC00"
+  ],
+  "jobs": [],
+  "called_by": [],
+  "control_from": [
+   {
+    "program": "COADM01C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COBIL00C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COMEN01C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COPAUS0C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "CORPT00C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COTRN00C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COTRN01C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COTRN02C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COUSR00C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COUSR01C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COUSR02C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COUSR03C",
+    "kind": "XCTL"
+   }
+  ]
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [
+   {
+    "map": "COSGN0A",
+    "mapset": "COSGN00",
+    "evidence": {
+     "at": "app/cbl/COSGN00C.cbl:110",
+     "expect": "RECEIVE"
+    }
+   }
+  ],
+  "data": [
+   {
+    "store": "USRSEC",
+    "dataset": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+    "access": "cics",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "SEC-USER-DATA"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/COSGN00C.cbl:211",
+      "expect": "READ"
+     }
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [
+   {
+    "map": "COSGN0A",
+    "mapset": "COSGN00",
+    "evidence": {
+     "at": "app/cbl/COSGN00C.cbl:151",
+     "expect": "SEND"
+    }
+   }
+  ],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [],
+  "calls_dynamic": [],
+  "xctl": [
+   "COADM01C",
+   "COMEN01C"
+  ],
+  "link": [],
+  "start": [],
+  "return_transid": [
+   "CC00"
+  ],
+  "other_cics_commands": {
+   "ASSIGN": 2,
+   "RETURN": 2,
+   "SEND TEXT": 1,
+   "XCTL": 2
+  }
+ },
+ "copybooks": [
+  {
+   "name": "COCOM01Y",
+   "path": "app/cpy/COCOM01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COSGN00C.cbl:48",
+    "expect": "COCOM01Y"
+   }
+  },
+  {
+   "name": "COSGN00",
+   "path": "app/cpy-bms/COSGN00.CPY",
+   "evidence": {
+    "at": "app/cbl/COSGN00C.cbl:50",
+    "expect": "COSGN00"
+   }
+  },
+  {
+   "name": "COTTL01Y",
+   "path": "app/cpy/COTTL01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COSGN00C.cbl:52",
+    "expect": "COTTL01Y"
+   }
+  },
+  {
+   "name": "CSDAT01Y",
+   "path": "app/cpy/CSDAT01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COSGN00C.cbl:53",
+    "expect": "CSDAT01Y"
+   }
+  },
+  {
+   "name": "CSMSG01Y",
+   "path": "app/cpy/CSMSG01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COSGN00C.cbl:54",
+    "expect": "CSMSG01Y"
+   }
+  },
+  {
+   "name": "CSUSR01Y",
+   "path": "app/cpy/CSUSR01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COSGN00C.cbl:55",
+    "expect": "CSUSR01Y"
+   }
+  },
+  {
+   "name": "DFHAID",
+   "path": null,
+   "evidence": {
+    "at": "app/cbl/COSGN00C.cbl:57",
+    "expect": "DFHAID"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "DFHBMSCA",
+   "path": null,
+   "evidence": {
+    "at": "app/cbl/COSGN00C.cbl:58",
+    "expect": "DFHBMSCA"
+   },
+   "in_tree": false
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

@@ -1,0 +1,72 @@
+{
+ "step": "implement-issue-8",
+ "output": ".agents/prog-COADM01C/issues/metrics/prog-COADM01C.md",
+ "duration": {
+  "started_at": "2026-11-30T16:28:04+00:00",
+  "finished_at": "2026-11-30T16:42:50+00:00",
+  "seconds": 886.1
+ },
+ "phases": [
+  {
+   "phase": "1/6 take the issue and check dependencies",
+   "started_at": "2026-11-30T16:28:06+00:00",
+   "seconds": 326.0
+  },
+  {
+   "phase": "2/6 read the source, copybooks, contracts and tests",
+   "started_at": "2026-11-30T16:33:32+00:00",
+   "seconds": 146.0
+  },
+  {
+   "phase": "3/6 translate COADM01C",
+   "started_at": "2026-11-30T16:35:58+00:00",
+   "seconds": 404.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-11-30T16:42:42+00:00",
+   "seconds": 8.1,
+   "skipped": "stopped: 5 scenarios expect CDEMO-TO-PROGRAM spaces that the shared core (OP4) gives as LOW-VALUES"
+  }
+ ],
+ "session_id": "854e5c58-180c-47cc-bd4d-1fa5d8650f74",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 33,
+    "input": 66,
+    "output": 27883,
+    "cache_read": 4294539,
+    "cache_write_5m": 0,
+    "cache_write_1h": 104728
+   },
+   "by_scope": {
+    "main": {
+     "requests": 33,
+     "input": 66,
+     "output": 27883,
+     "cache_read": 4294539,
+     "cache_write_5m": 0,
+     "cache_write_1h": 104728
+    }
+   },
+   "cost_usd": 2.2547,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.2547,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

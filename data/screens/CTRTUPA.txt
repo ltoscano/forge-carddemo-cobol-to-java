@@ -1,0 +1,44 @@
+CTRTUPA (map set COTRTUP, app/app-transaction-type-db2/bms/COTRTUP.bms:25), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                            Maintain Transaction Type                           |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|    Transaction Type  :   __                                                    |
+|                                                                                |
+|    Description       :   __________________________________________________    |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                       .............................................            |
+| .............................................................................. |
+| ENTER=Process F3=Exit F4=Delete F5=Save.  F6=Add                    F12=Cancel |
++--------------------------------------------------------------------------------+
+
+Named fields (15):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/app-transaction-type-db2/bms/COTRTUP.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/app-transaction-type-db2/bms/COTRTUP.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,NORM  BLUE  (app/app-transaction-type-db2/bms/COTRTUP.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,NORM  BLUE  (app/app-transaction-type-db2/bms/COTRTUP.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/app-transaction-type-db2/bms/COTRTUP.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,NORM  BLUE  (app/app-transaction-type-db2/bms/COTRTUP.bms:70)
+TRTYPCD    row 12 col 27 len   2  input   IC,UNPROT  (app/app-transaction-type-db2/bms/COTRTUP.bms:84)
+TRTYDSC    row 14 col 27 len  50  input   UNPROT  (app/app-transaction-type-db2/bms/COTRTUP.bms:94)
+INFOMSG    row 22 col 24 len  45  output  ASKIP  NEUTRAL  (app/app-transaction-type-db2/bms/COTRTUP.bms:100)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/app-transaction-type-db2/bms/COTRTUP.bms:107)
+FKEYS      row 24 col  2 len  21  output  ASKIP,NORM  YELLOW  (app/app-transaction-type-db2/bms/COTRTUP.bms:111)
+FKEY04     row 24 col 24 len   9  output  ASKIP,DRK  YELLOW  (app/app-transaction-type-db2/bms/COTRTUP.bms:116)
+FKEY05     row 24 col 34 len   8  output  ASKIP,DRK  YELLOW  (app/app-transaction-type-db2/bms/COTRTUP.bms:121)
+FKEY06     row 24 col 44 len   6  output  ASKIP,DRK  YELLOW  (app/app-transaction-type-db2/bms/COTRTUP.bms:126)
+FKEY12     row 24 col 70 len  10  output  ASKIP,DRK  YELLOW  (app/app-transaction-type-db2/bms/COTRTUP.bms:131)

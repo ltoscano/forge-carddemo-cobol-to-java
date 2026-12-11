@@ -1,0 +1,92 @@
+{
+ "step": "implement-issue-128",
+ "output": ".agents/authorizations-dli-responses/issues/metrics/authorizations-dli-responses.md",
+ "duration": {
+  "started_at": "2026-12-01T23:50:07+00:00",
+  "finished_at": "2026-12-01T23:52:55+00:00",
+  "seconds": 168.9
+ },
+ "phases": [
+  {
+   "phase": "0/6 take the issue",
+   "started_at": "2026-12-01T23:50:12+00:00",
+   "seconds": 9.0
+  },
+  {
+   "phase": "1/6 check that we can start",
+   "started_at": "2026-12-01T23:50:21+00:00",
+   "seconds": 6.0
+  },
+  {
+   "phase": "2/6 read before writing",
+   "started_at": "2026-12-01T23:50:27+00:00",
+   "seconds": 107.0
+  },
+  {
+   "phase": "3/6 translate",
+   "started_at": "2026-12-01T23:52:14+00:00",
+   "seconds": 0.0,
+   "skipped": "stop: 12 runnable scenarios of COPAUS0C and COPAUS1C contradict the rule's 'I/O area in detail not applied'"
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-12-01T23:52:14+00:00",
+   "seconds": 33.0,
+   "skipped": "stop before writing code"
+  },
+  {
+   "phase": "5/6 stop: note, push, comment, label",
+   "started_at": "2026-12-01T23:52:47+00:00",
+   "seconds": 8.9
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 32,
+    "input": 66,
+    "output": 18436,
+    "cache_read": 3357872,
+    "cache_write_5m": 120727,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 32,
+     "input": 66,
+     "output": 18436,
+     "cache_read": 3357872,
+     "cache_write_5m": 120727,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.6442,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.6442,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-ac7b7cf3227045eba.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T23:50:03+00:00",
+  "last_at": "2026-12-01T23:53:12+00:00",
+  "seconds": 188.6
+ }
+}

@@ -1,0 +1,2721 @@
+{
+ "root": "legacy",
+ "files_by_kind": {
+  "assembler": {
+   "files": 2,
+   "lines": 114,
+   "bytes": 3993
+  },
+  "assembler-macro": {
+   "files": 2,
+   "lines": 43,
+   "bytes": 1972
+  },
+  "bms-map": {
+   "files": 21,
+   "lines": 5756,
+   "bytes": 372817
+  },
+  "cics-csd": {
+   "files": 4,
+   "lines": 685,
+   "bytes": 40663
+  },
+  "cobol": {
+   "files": 44,
+   "lines": 30175,
+   "bytes": 1756999
+  },
+  "control-card": {
+   "files": 8,
+   "lines": 253,
+   "bytes": 12399
+  },
+  "copybook": {
+   "files": 62,
+   "lines": 10651,
+   "bytes": 503377
+  },
+  "data": {
+   "files": 13,
+   "lines": 1990,
+   "bytes": 479086
+  },
+  "db2-dclgen": {
+   "files": 3,
+   "lines": 192,
+   "bytes": 13472
+  },
+  "doc": {
+   "files": 6,
+   "lines": 1112,
+   "bytes": 50894
+  },
+  "image": {
+   "files": 12,
+   "lines": 1,
+   "bytes": 3254476
+  },
+  "ims-dbd": {
+   "files": 4,
+   "lines": 135,
+   "bytes": 6616
+  },
+  "ims-psb": {
+   "files": 4,
+   "lines": 88,
+   "bytes": 4387
+  },
+  "jcl": {
+   "files": 55,
+   "lines": 3388,
+   "bytes": 199310
+  },
+  "jcl-proc": {
+   "files": 6,
+   "lines": 588,
+   "bytes": 32855
+  },
+  "scheduler": {
+   "files": 2,
+   "lines": 664,
+   "bytes": 49614
+  },
+  "shell": {
+   "files": 9,
+   "lines": 408,
+   "bytes": 9236
+  },
+  "sql-ddl": {
+   "files": 6,
+   "lines": 53,
+   "bytes": 2342
+  },
+  "text": {
+   "files": 10,
+   "lines": 4582,
+   "bytes": 357170
+  },
+  "unknown": {
+   "files": 56,
+   "lines": 253,
+   "bytes": 918085
+  }
+ },
+ "files_by_extension": {
+  "(none)": {
+   "files": 47,
+   "lines": 176,
+   "bytes": 10209,
+   "kind": "unknown"
+  },
+  "asm": {
+   "files": 2,
+   "lines": 114,
+   "bytes": 3993,
+   "kind": "assembler"
+  },
+  "awk": {
+   "files": 1,
+   "lines": 5,
+   "bytes": 113,
+   "kind": "unknown"
+  },
+  "bms": {
+   "files": 21,
+   "lines": 5756,
+   "bytes": 372817,
+   "kind": "bms-map"
+  },
+  "ca7": {
+   "files": 1,
+   "lines": 571,
+   "bytes": 29514,
+   "kind": "scheduler"
+  },
+  "cbl": {
+   "files": 44,
+   "lines": 30175,
+   "bytes": 1756999,
+   "kind": "cobol"
+  },
+  "controlm": {
+   "files": 1,
+   "lines": 93,
+   "bytes": 20100,
+   "kind": "scheduler"
+  },
+  "cpy": {
+   "files": 62,
+   "lines": 10651,
+   "bytes": 503377,
+   "kind": "copybook"
+  },
+  "csd": {
+   "files": 4,
+   "lines": 685,
+   "bytes": 40663,
+   "kind": "cics-csd"
+  },
+  "ctl": {
+   "files": 8,
+   "lines": 253,
+   "bytes": 12399,
+   "kind": "control-card"
+  },
+  "dat": {
+   "files": 1,
+   "lines": 0,
+   "bytes": 51736,
+   "kind": "data"
+  },
+  "dbd": {
+   "files": 4,
+   "lines": 135,
+   "bytes": 6616,
+   "kind": "ims-dbd"
+  },
+  "dcl": {
+   "files": 3,
+   "lines": 192,
+   "bytes": 13472,
+   "kind": "db2-dclgen"
+  },
+  "ddl": {
+   "files": 6,
+   "lines": 53,
+   "bytes": 2342,
+   "kind": "sql-ddl"
+  },
+  "drawio": {
+   "files": 1,
+   "lines": 1,
+   "bytes": 8872,
+   "kind": "image"
+  },
+  "gitignore": {
+   "files": 1,
+   "lines": 8,
+   "bytes": 135,
+   "kind": "unknown"
+  },
+  "gitkeep": {
+   "files": 3,
+   "lines": 0,
+   "bytes": 0,
+   "kind": "unknown"
+  },
+  "init": {
+   "files": 1,
+   "lines": 0,
+   "bytes": 350,
+   "kind": "unknown"
+  },
+  "jcl": {
+   "files": 55,
+   "lines": 3388,
+   "bytes": 199310,
+   "kind": "jcl"
+  },
+  "mac": {
+   "files": 2,
+   "lines": 43,
+   "bytes": 1972,
+   "kind": "assembler-macro"
+  },
+  "md": {
+   "files": 6,
+   "lines": 1112,
+   "bytes": 50894,
+   "kind": "doc"
+  },
+  "png": {
+   "files": 11,
+   "lines": 0,
+   "bytes": 3245604,
+   "kind": "image"
+  },
+  "prc": {
+   "files": 6,
+   "lines": 588,
+   "bytes": 32855,
+   "kind": "jcl-proc"
+  },
+  "ps": {
+   "files": 12,
+   "lines": 1990,
+   "bytes": 427350,
+   "kind": "data"
+  },
+  "psb": {
+   "files": 4,
+   "lines": 88,
+   "bytes": 4387,
+   "kind": "ims-psb"
+  },
+  "sh": {
+   "files": 9,
+   "lines": 408,
+   "bytes": 9236,
+   "kind": "shell"
+  },
+  "template": {
+   "files": 1,
+   "lines": 64,
+   "bytes": 4538,
+   "kind": "unknown"
+  },
+  "txt": {
+   "files": 10,
+   "lines": 4582,
+   "bytes": 357170,
+   "kind": "text"
+  },
+  "zip": {
+   "files": 2,
+   "lines": 0,
+   "bytes": 902740,
+   "kind": "unknown"
+  }
+ },
+ "unknown_extensions": {
+  "(none)": "LICENSE",
+  "awk": "scripts/pad.awk",
+  "gitignore": ".gitignore",
+  "gitkeep": "app/cpy-bms/.gitkeep",
+  "init": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+  "template": "scripts/compile_batch.jcl.template",
+  "zip": "samples/m2/mf/CardDemo_runtime.zip"
+ },
+ "unreadable": [],
+ "directories": [
+  {
+   "dir": ".",
+   "kind": "doc",
+   "files": 3
+  },
+  {
+   "dir": ".",
+   "kind": "unknown",
+   "files": 3
+  },
+  {
+   "dir": "app/app-authorization-ims-db2-mq",
+   "kind": "doc",
+   "files": 1
+  },
+  {
+   "dir": "app/app-authorization-ims-db2-mq/bms",
+   "kind": "bms-map",
+   "files": 2
+  },
+  {
+   "dir": "app/app-authorization-ims-db2-mq/cbl",
+   "kind": "cobol",
+   "files": 8
+  },
+  {
+   "dir": "app/app-authorization-ims-db2-mq/cpy",
+   "kind": "copybook",
+   "files": 9
+  },
+  {
+   "dir": "app/app-authorization-ims-db2-mq/cpy-bms",
+   "kind": "copybook",
+   "files": 2
+  },
+  {
+   "dir": "app/app-authorization-ims-db2-mq/csd",
+   "kind": "cics-csd",
+   "files": 1
+  },
+  {
+   "dir": "app/app-authorization-ims-db2-mq/data/EBCDIC",
+   "kind": "data",
+   "files": 1
+  },
+  {
+   "dir": "app/app-authorization-ims-db2-mq/dcl",
+   "kind": "db2-dclgen",
+   "files": 1
+  },
+  {
+   "dir": "app/app-authorization-ims-db2-mq/ddl",
+   "kind": "sql-ddl",
+   "files": 2
+  },
+  {
+   "dir": "app/app-authorization-ims-db2-mq/ims",
+   "kind": "ims-dbd",
+   "files": 4
+  },
+  {
+   "dir": "app/app-authorization-ims-db2-mq/ims",
+   "kind": "ims-psb",
+   "files": 4
+  },
+  {
+   "dir": "app/app-authorization-ims-db2-mq/jcl",
+   "kind": "jcl",
+   "files": 5
+  },
+  {
+   "dir": "app/app-transaction-type-db2",
+   "kind": "doc",
+   "files": 1
+  },
+  {
+   "dir": "app/app-transaction-type-db2/bms",
+   "kind": "bms-map",
+   "files": 2
+  },
+  {
+   "dir": "app/app-transaction-type-db2/cbl",
+   "kind": "cobol",
+   "files": 3
+  },
+  {
+   "dir": "app/app-transaction-type-db2/cpy",
+   "kind": "copybook",
+   "files": 2
+  },
+  {
+   "dir": "app/app-transaction-type-db2/cpy-bms",
+   "kind": "copybook",
+   "files": 2
+  },
+  {
+   "dir": "app/app-transaction-type-db2/csd",
+   "kind": "cics-csd",
+   "files": 1
+  },
+  {
+   "dir": "app/app-transaction-type-db2/ctl",
+   "kind": "control-card",
+   "files": 7
+  },
+  {
+   "dir": "app/app-transaction-type-db2/dcl",
+   "kind": "db2-dclgen",
+   "files": 2
+  },
+  {
+   "dir": "app/app-transaction-type-db2/ddl",
+   "kind": "sql-ddl",
+   "files": 4
+  },
+  {
+   "dir": "app/app-transaction-type-db2/jcl",
+   "kind": "jcl",
+   "files": 3
+  },
+  {
+   "dir": "app/app-vsam-mq",
+   "kind": "doc",
+   "files": 1
+  },
+  {
+   "dir": "app/app-vsam-mq/cbl",
+   "kind": "cobol",
+   "files": 2
+  },
+  {
+   "dir": "app/app-vsam-mq/csd",
+   "kind": "cics-csd",
+   "files": 1
+  },
+  {
+   "dir": "app/asm",
+   "kind": "assembler",
+   "files": 2
+  },
+  {
+   "dir": "app/bms",
+   "kind": "bms-map",
+   "files": 17
+  },
+  {
+   "dir": "app/catlg",
+   "kind": "text",
+   "files": 1
+  },
+  {
+   "dir": "app/cbl",
+   "kind": "cobol",
+   "files": 31
+  },
+  {
+   "dir": "app/cpy",
+   "kind": "copybook",
+   "files": 30
+  },
+  {
+   "dir": "app/cpy-bms",
+   "kind": "copybook",
+   "files": 17
+  },
+  {
+   "dir": "app/cpy-bms",
+   "kind": "unknown",
+   "files": 1
+  },
+  {
+   "dir": "app/csd",
+   "kind": "cics-csd",
+   "files": 1
+  },
+  {
+   "dir": "app/csd",
+   "kind": "unknown",
+   "files": 1
+  },
+  {
+   "dir": "app/ctl",
+   "kind": "control-card",
+   "files": 1
+  },
+  {
+   "dir": "app/data/ASCII",
+   "kind": "text",
+   "files": 9
+  },
+  {
+   "dir": "app/data/EBCDIC",
+   "kind": "data",
+   "files": 12
+  },
+  {
+   "dir": "app/data/EBCDIC",
+   "kind": "unknown",
+   "files": 2
+  },
+  {
+   "dir": "app/jcl",
+   "kind": "jcl",
+   "files": 38
+  },
+  {
+   "dir": "app/maclib",
+   "kind": "assembler-macro",
+   "files": 2
+  },
+  {
+   "dir": "app/proc",
+   "kind": "jcl-proc",
+   "files": 2
+  },
+  {
+   "dir": "app/scheduler",
+   "kind": "scheduler",
+   "files": 2
+  },
+  {
+   "dir": "diagrams",
+   "kind": "image",
+   "files": 12
+  },
+  {
+   "dir": "samples/jcl",
+   "kind": "jcl",
+   "files": 9
+  },
+  {
+   "dir": "samples/m2/mf",
+   "kind": "unknown",
+   "files": 1
+  },
+  {
+   "dir": "samples/m2/unikix",
+   "kind": "unknown",
+   "files": 1
+  },
+  {
+   "dir": "samples/proc",
+   "kind": "jcl-proc",
+   "files": 4
+  },
+  {
+   "dir": "scripts",
+   "kind": "shell",
+   "files": 9
+  },
+  {
+   "dir": "scripts",
+   "kind": "unknown",
+   "files": 2
+  },
+  {
+   "dir": "scripts/markers",
+   "kind": "unknown",
+   "files": 45
+  }
+ ],
+ "totals": {
+  "cobol_programs": 44,
+  "cobol_by_family": {
+   "batch": 11,
+   "batch-not-run-by-any-jcl": 2,
+   "online": 25,
+   "subprogram": 2,
+   "subprogram-not-called-in-tree": 4
+  },
+  "markers": {
+   "binary_fields": 222,
+   "clock_reads": 59,
+   "exec_dli": 26,
+   "exec_sql": 32,
+   "ims_call": 9,
+   "mq_call": 22,
+   "packed_decimal_fields": 30,
+   "programs_with_dynamic_call": 3,
+   "signed_decimal_fields": 41
+  },
+  "exec_cics_by_verb": {
+   "RETURN": 38,
+   "READ": 27,
+   "SEND": 24,
+   "RECEIVE": 14,
+   "XCTL": 13,
+   "HANDLE": 10,
+   "SEND TEXT": 9,
+   "RECEIVE MAP": 7,
+   "SEND MAP": 7,
+   "SYNCPOINT": 7,
+   "READPREV": 6,
+   "STARTBR": 6,
+   "ABEND": 5,
+   "ASKTIME": 5,
+   "ENDBR": 5,
+   "FORMATTIME": 5,
+   "READNEXT": 4,
+   "RETRIEVE": 3,
+   "WRITE": 3,
+   "ASSIGN": 2,
+   "REWRITE": 2,
+   "WRITEQ": 2,
+   "DELETE": 1,
+   "INQUIRE": 1,
+   "LINK": 1
+  },
+  "file_organizations": {
+   "INDEXED": 31,
+   "SEQUENTIAL": 21
+  },
+  "call_targets_in_tree": {
+   "CBSTM03B": 13,
+   "CSUTLDTC": 4
+  },
+  "call_targets_not_in_tree": {
+   "CBLTDLI": 9,
+   "CEE3ABD": 11,
+   "CEEDAYS": 1,
+   "COBDATFT": 1,
+   "MQCLOSE": 7,
+   "MQGET": 3,
+   "MQOPEN": 7,
+   "MQPUT": 4,
+   "MQPUT1": 1,
+   "MVSWAIT": 1
+  },
+  "copy_members": 73,
+  "jcl_jobs": 61,
+  "jcl_exec_pgm": {
+   "IDCAMS": 63,
+   "IEBGENER": 16,
+   "IEFBR14": 11,
+   "IKJEFT01": 10,
+   "SDSF": 10,
+   "SORT": 6,
+   "DFSRRC00": 5,
+   "HEWL": 4,
+   "IGYCRCTL": 4,
+   "ASMA90": 2,
+   "CBTRN03C": 2,
+   "DFHECP1$": 2,
+   "CBACT01C": 1,
+   "CBACT02C": 1,
+   "CBACT03C": 1,
+   "CBACT04C": 1,
+   "CBCUS01C": 1,
+   "CBEXPORT": 1,
+   "CBIMPORT": 1,
+   "CBSTM03A": 1,
+   "CBTRN02C": 1,
+   "COBSWAIT": 1,
+   "DFHCSDUP": 1,
+   "DSNHPC": 1,
+   "FTP": 1,
+   "IEWL": 1,
+   "IKJEFT1B": 1
+  },
+  "jcl_pgm_not_cobol_in_tree": [
+   "ASMA90",
+   "DFHCSDUP",
+   "DFHECP1$",
+   "DFSRRC00",
+   "DSNHPC",
+   "FTP",
+   "HEWL",
+   "IDCAMS",
+   "IEBGENER",
+   "IEFBR14",
+   "IEWL",
+   "IGYCRCTL",
+   "IKJEFT01",
+   "IKJEFT1B",
+   "SDSF",
+   "SORT"
+  ]
+ },
+ "cobol": {
+  "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl": {
+   "lines": 386,
+   "code_lines": 266,
+   "family": "subprogram-not-called-in-tree",
+   "procedure_division_using": true,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 9,
+    "clock_reads": 2,
+    "exec_dli": 5
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "CIPAUDTY",
+    "CIPAUSMY"
+   ],
+   "organizations": {}
+  },
+  "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl": {
+   "lines": 1026,
+   "code_lines": 771,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ASKTIME": 2,
+    "FORMATTIME": 2,
+    "READ": 3,
+    "RETRIEVE": 1,
+    "RETURN": 2,
+    "WRITEQ": 1
+   },
+   "markers": {
+    "binary_fields": 17,
+    "clock_reads": 4,
+    "exec_dli": 8,
+    "mq_call": 4,
+    "packed_decimal_fields": 3,
+    "signed_decimal_fields": 3
+   },
+   "call_static": {
+    "MQCLOSE": 1,
+    "MQGET": 1,
+    "MQOPEN": 1,
+    "MQPUT1": 1
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CCPAUERY",
+    "CCPAURLY",
+    "CCPAURQY",
+    "CIPAUDTY",
+    "CIPAUSMY",
+    "CMQGMOV",
+    "CMQMDV",
+    "CMQODV",
+    "CMQPMOV",
+    "CMQTML",
+    "CMQV",
+    "CVACT01Y",
+    "CVACT03Y",
+    "CVCUS01Y"
+   ],
+   "organizations": {}
+  },
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl": {
+   "lines": 1032,
+   "code_lines": 792,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "READ": 3,
+    "RECEIVE": 1,
+    "RETURN": 1,
+    "SEND": 2,
+    "SYNCPOINT": 1
+   },
+   "markers": {
+    "binary_fields": 7,
+    "clock_reads": 1,
+    "exec_dli": 6
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "CIPAUDTY",
+    "CIPAUSMY",
+    "COCOM01Y",
+    "COPAU00",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSMSG02Y",
+    "CVACT01Y",
+    "CVACT02Y",
+    "CVACT03Y",
+    "CVCUS01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl": {
+   "lines": 604,
+   "code_lines": 461,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "LINK": 1,
+    "RECEIVE": 1,
+    "RETURN": 1,
+    "SEND": 2,
+    "SYNCPOINT": 1
+   },
+   "markers": {
+    "binary_fields": 4,
+    "clock_reads": 1,
+    "exec_dli": 7
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "CIPAUDTY",
+    "CIPAUSMY",
+    "COCOM01Y",
+    "COPAU01",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSMSG02Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl": {
+   "lines": 244,
+   "code_lines": 201,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ASKTIME": 1,
+    "FORMATTIME": 1,
+    "RETURN": 1
+   },
+   "markers": {
+    "binary_fields": 1,
+    "clock_reads": 2,
+    "exec_sql": 4,
+    "packed_decimal_fields": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "CIPAUDTY"
+   ],
+   "organizations": {}
+  },
+  "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL": {
+   "lines": 366,
+   "code_lines": 198,
+   "family": "subprogram-not-called-in-tree",
+   "procedure_division_using": true,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 8,
+    "clock_reads": 2,
+    "ims_call": 4,
+    "packed_decimal_fields": 1
+   },
+   "call_static": {
+    "CBLTDLI": 4
+   },
+   "call_dynamic": {
+    "FAILED": 1
+   },
+   "copy": [
+    "CIPAUDTY",
+    "CIPAUSMY",
+    "IMSFUNCS",
+    "PADFLPCB",
+    "PASFLPCB",
+    "PAUTBPCB"
+   ],
+   "organizations": {}
+  },
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL": {
+   "lines": 369,
+   "code_lines": 251,
+   "family": "subprogram-not-called-in-tree",
+   "procedure_division_using": true,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 8,
+    "clock_reads": 2,
+    "ims_call": 3,
+    "packed_decimal_fields": 2
+   },
+   "call_static": {
+    "CBLTDLI": 3
+   },
+   "call_dynamic": {
+    "FAIL": 2,
+    "THRU": 1,
+    "TO": 1
+   },
+   "copy": [
+    "CIPAUDTY",
+    "CIPAUSMY",
+    "IMSFUNCS",
+    "PAUTBPCB"
+   ],
+   "organizations": {
+    "SEQUENTIAL": 2
+   }
+  },
+  "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL": {
+   "lines": 317,
+   "code_lines": 207,
+   "family": "subprogram-not-called-in-tree",
+   "procedure_division_using": true,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 8,
+    "clock_reads": 2,
+    "ims_call": 2,
+    "packed_decimal_fields": 1
+   },
+   "call_static": {
+    "CBLTDLI": 2
+   },
+   "call_dynamic": {
+    "FAILED": 1
+   },
+   "copy": [
+    "CIPAUDTY",
+    "CIPAUSMY",
+    "IMSFUNCS",
+    "PAUTBPCB"
+   ],
+   "organizations": {
+    "SEQUENTIAL": 2
+   }
+  },
+  "app/app-transaction-type-db2/cbl/COBTUPDT.cbl": {
+   "lines": 237,
+   "code_lines": 177,
+   "family": "batch-not-run-by-any-jcl",
+   "procedure_division_using": false,
+   "exec_cics": {},
+   "markers": {
+    "exec_sql": 5
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "DCLTRTYP"
+   ],
+   "organizations": {
+    "SEQUENTIAL": 1
+   }
+  },
+  "app/app-transaction-type-db2/cbl/COTRTLIC.cbl": {
+   "lines": 2098,
+   "code_lines": 1597,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "RECEIVE MAP": 1,
+    "RETURN": 3,
+    "SEND MAP": 1,
+    "SEND TEXT": 2,
+    "SYNCPOINT": 2,
+    "XCTL": 2
+   },
+   "markers": {
+    "binary_fields": 10,
+    "clock_reads": 2,
+    "exec_sql": 16,
+    "packed_decimal_fields": 8
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COTRTLI",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSDB2RPY",
+    "CSDB2RWY",
+    "CSMSG01Y",
+    "CSSTRPFY",
+    "CSUSR01Y",
+    "CVACT02Y",
+    "CVCRD01Y",
+    "DCLTRTYP",
+    "DFHAID",
+    "DFHBMSCA",
+    "SQLCA"
+   ],
+   "organizations": {}
+  },
+  "app/app-transaction-type-db2/cbl/COTRTUPC.cbl": {
+   "lines": 1702,
+   "code_lines": 1241,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ABEND": 1,
+    "HANDLE": 2,
+    "RECEIVE MAP": 1,
+    "RETURN": 1,
+    "SEND": 1,
+    "SEND MAP": 1,
+    "SYNCPOINT": 3,
+    "XCTL": 1
+   },
+   "markers": {
+    "binary_fields": 2,
+    "clock_reads": 2,
+    "exec_sql": 7,
+    "packed_decimal_fields": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COTRTUP",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSMSG02Y",
+    "CSSETATY",
+    "CSSTRPFY",
+    "CSUSR01Y",
+    "CSUTLDWY",
+    "CVCRD01Y",
+    "DCLTRCAT",
+    "DCLTRTYP",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/app-vsam-mq/cbl/COACCT01.cbl": {
+   "lines": 620,
+   "code_lines": 500,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "READ": 1,
+    "RETRIEVE": 1,
+    "RETURN": 1
+   },
+   "markers": {
+    "binary_fields": 15,
+    "mq_call": 9,
+    "packed_decimal_fields": 1,
+    "signed_decimal_fields": 5
+   },
+   "call_static": {
+    "MQCLOSE": 3,
+    "MQGET": 1,
+    "MQOPEN": 3,
+    "MQPUT": 2
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CMQGMOV",
+    "CMQMDV",
+    "CMQODV",
+    "CMQPMOV",
+    "CMQTML",
+    "CMQV",
+    "CVACT01Y",
+    "REPLACING"
+   ],
+   "organizations": {}
+  },
+  "app/app-vsam-mq/cbl/CODATE01.cbl": {
+   "lines": 524,
+   "code_lines": 409,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ASKTIME": 1,
+    "FORMATTIME": 1,
+    "RETRIEVE": 1,
+    "RETURN": 1
+   },
+   "markers": {
+    "binary_fields": 15,
+    "clock_reads": 2,
+    "mq_call": 9,
+    "packed_decimal_fields": 1
+   },
+   "call_static": {
+    "MQCLOSE": 3,
+    "MQGET": 1,
+    "MQOPEN": 3,
+    "MQPUT": 2
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CMQGMOV",
+    "CMQMDV",
+    "CMQODV",
+    "CMQPMOV",
+    "CMQTML",
+    "CMQV",
+    "REPLACING"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/CBACT01C.cbl": {
+   "lines": 430,
+   "code_lines": 358,
+   "family": "batch",
+   "procedure_division_using": false,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 7,
+    "packed_decimal_fields": 2,
+    "signed_decimal_fields": 9
+   },
+   "call_static": {
+    "CEE3ABD": 1,
+    "COBDATFT": 1
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CODATECN",
+    "CVACT01Y"
+   ],
+   "organizations": {
+    "INDEXED": 1,
+    "SEQUENTIAL": 3
+   }
+  },
+  "app/cbl/CBACT02C.cbl": {
+   "lines": 178,
+   "code_lines": 129,
+   "family": "batch",
+   "procedure_division_using": false,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 7
+   },
+   "call_static": {
+    "CEE3ABD": 1
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CVACT02Y"
+   ],
+   "organizations": {
+    "INDEXED": 1
+   }
+  },
+  "app/cbl/CBACT03C.cbl": {
+   "lines": 178,
+   "code_lines": 130,
+   "family": "batch",
+   "procedure_division_using": false,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 7
+   },
+   "call_static": {
+    "CEE3ABD": 1
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CVACT03Y"
+   ],
+   "organizations": {
+    "INDEXED": 1
+   }
+  },
+  "app/cbl/CBACT04C.cbl": {
+   "lines": 652,
+   "code_lines": 552,
+   "family": "batch",
+   "procedure_division_using": true,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 8,
+    "clock_reads": 1,
+    "signed_decimal_fields": 2
+   },
+   "call_static": {
+    "CEE3ABD": 1
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CVACT01Y",
+    "CVACT03Y",
+    "CVTRA01Y",
+    "CVTRA02Y",
+    "CVTRA05Y"
+   ],
+   "organizations": {
+    "INDEXED": 4,
+    "SEQUENTIAL": 1
+   }
+  },
+  "app/cbl/CBCUS01C.cbl": {
+   "lines": 178,
+   "code_lines": 130,
+   "family": "batch",
+   "procedure_division_using": false,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 7
+   },
+   "call_static": {
+    "CEE3ABD": 1
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CVCUS01Y"
+   ],
+   "organizations": {
+    "INDEXED": 1
+   }
+  },
+  "app/cbl/CBEXPORT.cbl": {
+   "lines": 582,
+   "code_lines": 396,
+   "family": "batch",
+   "procedure_division_using": false,
+   "exec_cics": {},
+   "markers": {
+    "clock_reads": 2
+   },
+   "call_static": {
+    "CEE3ABD": 1
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CVACT01Y",
+    "CVACT02Y",
+    "CVACT03Y",
+    "CVCUS01Y",
+    "CVEXPORT",
+    "CVTRA05Y"
+   ],
+   "organizations": {
+    "INDEXED": 6
+   }
+  },
+  "app/cbl/CBIMPORT.cbl": {
+   "lines": 487,
+   "code_lines": 337,
+   "family": "batch",
+   "procedure_division_using": false,
+   "exec_cics": {},
+   "markers": {
+    "clock_reads": 7
+   },
+   "call_static": {
+    "CEE3ABD": 1
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CVACT01Y",
+    "CVACT02Y",
+    "CVACT03Y",
+    "CVCUS01Y",
+    "CVEXPORT",
+    "CVTRA05Y"
+   ],
+   "organizations": {
+    "INDEXED": 1,
+    "SEQUENTIAL": 6
+   }
+  },
+  "app/cbl/CBSTM03A.CBL": {
+   "lines": 924,
+   "code_lines": 784,
+   "family": "batch",
+   "procedure_division_using": false,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 4,
+    "packed_decimal_fields": 1,
+    "signed_decimal_fields": 2
+   },
+   "call_static": {
+    "CBSTM03B": 13,
+    "CEE3ABD": 1
+   },
+   "call_dynamic": {},
+   "copy": [
+    "COSTM01",
+    "CUSTREC",
+    "CVACT01Y",
+    "CVACT03Y"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/CBSTM03B.CBL": {
+   "lines": 230,
+   "code_lines": 162,
+   "family": "subprogram",
+   "procedure_division_using": true,
+   "exec_cics": {},
+   "markers": {},
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [],
+   "organizations": {
+    "INDEXED": 4
+   }
+  },
+  "app/cbl/CBTRN01C.cbl": {
+   "lines": 494,
+   "code_lines": 415,
+   "family": "batch-not-run-by-any-jcl",
+   "procedure_division_using": false,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 7
+   },
+   "call_static": {
+    "CEE3ABD": 1
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CVACT01Y",
+    "CVACT02Y",
+    "CVACT03Y",
+    "CVCUS01Y",
+    "CVTRA05Y",
+    "CVTRA06Y"
+   ],
+   "organizations": {
+    "INDEXED": 5,
+    "SEQUENTIAL": 1
+   }
+  },
+  "app/cbl/CBTRN02C.cbl": {
+   "lines": 731,
+   "code_lines": 619,
+   "family": "batch",
+   "procedure_division_using": false,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 7,
+    "clock_reads": 1,
+    "signed_decimal_fields": 1
+   },
+   "call_static": {
+    "CEE3ABD": 1
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CVACT01Y",
+    "CVACT03Y",
+    "CVTRA01Y",
+    "CVTRA05Y",
+    "CVTRA06Y"
+   ],
+   "organizations": {
+    "INDEXED": 4,
+    "SEQUENTIAL": 2
+   }
+  },
+  "app/cbl/CBTRN03C.cbl": {
+   "lines": 649,
+   "code_lines": 545,
+   "family": "batch",
+   "procedure_division_using": false,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 7,
+    "packed_decimal_fields": 2,
+    "signed_decimal_fields": 3
+   },
+   "call_static": {
+    "CEE3ABD": 1
+   },
+   "call_dynamic": {},
+   "copy": [
+    "CVACT03Y",
+    "CVTRA03Y",
+    "CVTRA04Y",
+    "CVTRA05Y",
+    "CVTRA07Y"
+   ],
+   "organizations": {
+    "INDEXED": 3,
+    "SEQUENTIAL": 3
+   }
+  },
+  "app/cbl/COACTUPC.cbl": {
+   "lines": 4236,
+   "code_lines": 3368,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ABEND": 1,
+    "HANDLE": 2,
+    "READ": 5,
+    "RECEIVE MAP": 1,
+    "RETURN": 1,
+    "SEND": 1,
+    "SEND MAP": 1,
+    "XCTL": 1
+   },
+   "markers": {
+    "binary_fields": 2,
+    "clock_reads": 2,
+    "packed_decimal_fields": 4,
+    "signed_decimal_fields": 15
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COACTUP",
+    "COCOM01Y",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSLKPCDY",
+    "CSMSG01Y",
+    "CSMSG02Y",
+    "CSSETATY",
+    "CSSTRPFY",
+    "CSUSR01Y",
+    "CSUTLDPY",
+    "CSUTLDWY",
+    "CVACT01Y",
+    "CVACT03Y",
+    "CVCRD01Y",
+    "CVCUS01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COACTVWC.cbl": {
+   "lines": 941,
+   "code_lines": 703,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ABEND": 1,
+    "HANDLE": 2,
+    "READ": 3,
+    "RECEIVE MAP": 1,
+    "RETURN": 3,
+    "SEND": 1,
+    "SEND MAP": 1,
+    "SEND TEXT": 2,
+    "XCTL": 1
+   },
+   "markers": {
+    "binary_fields": 2,
+    "clock_reads": 2
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COACTVW",
+    "COCOM01Y",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSMSG02Y",
+    "CSSTRPFY",
+    "CSUSR01Y",
+    "CVACT01Y",
+    "CVACT02Y",
+    "CVACT03Y",
+    "CVCRD01Y",
+    "CVCUS01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COADM01C.cbl": {
+   "lines": 288,
+   "code_lines": 189,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "RECEIVE": 1,
+    "RETURN": 2,
+    "SEND": 1
+   },
+   "markers": {
+    "binary_fields": 3,
+    "clock_reads": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COADM01",
+    "COADM02Y",
+    "COCOM01Y",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSUSR01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COBIL00C.cbl": {
+   "lines": 572,
+   "code_lines": 420,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ASKTIME": 1,
+    "ENDBR": 1,
+    "FORMATTIME": 1,
+    "READ": 2,
+    "READPREV": 1,
+    "RECEIVE": 1,
+    "RETURN": 1,
+    "REWRITE": 1,
+    "SEND": 1,
+    "STARTBR": 1,
+    "WRITE": 1
+   },
+   "markers": {
+    "binary_fields": 2,
+    "clock_reads": 3,
+    "packed_decimal_fields": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COBIL00",
+    "COCOM01Y",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CVACT01Y",
+    "CVACT03Y",
+    "CVTRA05Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COBSWAIT.cbl": {
+   "lines": 41,
+   "code_lines": 13,
+   "family": "batch",
+   "procedure_division_using": false,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 1
+   },
+   "call_static": {
+    "MVSWAIT": 1
+   },
+   "call_dynamic": {},
+   "copy": [],
+   "organizations": {}
+  },
+  "app/cbl/COCRDLIC.cbl": {
+   "lines": 1459,
+   "code_lines": 1093,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ENDBR": 1,
+    "READNEXT": 2,
+    "READPREV": 2,
+    "RECEIVE MAP": 1,
+    "RETURN": 3,
+    "SEND MAP": 1,
+    "SEND TEXT": 2,
+    "STARTBR": 2,
+    "XCTL": 3
+   },
+   "markers": {
+    "binary_fields": 6,
+    "clock_reads": 2,
+    "packed_decimal_fields": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COCRDLI",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSSTRPFY",
+    "CSUSR01Y",
+    "CVACT02Y",
+    "CVCRD01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COCRDSLC.cbl": {
+   "lines": 887,
+   "code_lines": 642,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ABEND": 1,
+    "HANDLE": 2,
+    "READ": 2,
+    "RECEIVE MAP": 1,
+    "RETURN": 3,
+    "SEND": 1,
+    "SEND MAP": 1,
+    "SEND TEXT": 2,
+    "XCTL": 1
+   },
+   "markers": {
+    "binary_fields": 2,
+    "clock_reads": 2
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COCRDSL",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSMSG02Y",
+    "CSSTRPFY",
+    "CSUSR01Y",
+    "CVACT02Y",
+    "CVCRD01Y",
+    "CVCUS01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COCRDUPC.cbl": {
+   "lines": 1560,
+   "code_lines": 1194,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ABEND": 1,
+    "HANDLE": 2,
+    "READ": 2,
+    "RECEIVE MAP": 1,
+    "RETURN": 1,
+    "SEND": 1,
+    "SEND MAP": 1,
+    "XCTL": 1
+   },
+   "markers": {
+    "binary_fields": 2,
+    "clock_reads": 2
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COCRDUP",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSMSG02Y",
+    "CSSTRPFY",
+    "CSUSR01Y",
+    "CVACT02Y",
+    "CVCRD01Y",
+    "CVCUS01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COMEN01C.cbl": {
+   "lines": 308,
+   "code_lines": 213,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "INQUIRE": 1,
+    "RECEIVE": 1,
+    "RETURN": 1,
+    "SEND": 1,
+    "XCTL": 1
+   },
+   "markers": {
+    "binary_fields": 3,
+    "clock_reads": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COMEN01",
+    "COMEN02Y",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSUSR01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/CORPT00C.cbl": {
+   "lines": 649,
+   "code_lines": 498,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "RECEIVE": 1,
+    "RETURN": 2,
+    "SEND": 2,
+    "WRITEQ": 1
+   },
+   "markers": {
+    "binary_fields": 4,
+    "clock_reads": 3
+   },
+   "call_static": {
+    "CSUTLDTC": 2
+   },
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "CORPT00",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CVTRA05Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COSGN00C.cbl": {
+   "lines": 260,
+   "code_lines": 172,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ASSIGN": 2,
+    "READ": 1,
+    "RECEIVE": 1,
+    "RETURN": 2,
+    "SEND": 1,
+    "SEND TEXT": 1,
+    "XCTL": 2
+   },
+   "markers": {
+    "binary_fields": 2,
+    "clock_reads": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COSGN00",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSUSR01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COTRN00C.cbl": {
+   "lines": 699,
+   "code_lines": 529,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ENDBR": 1,
+    "READNEXT": 1,
+    "READPREV": 1,
+    "RECEIVE": 1,
+    "RETURN": 1,
+    "SEND": 2,
+    "STARTBR": 1
+   },
+   "markers": {
+    "binary_fields": 5,
+    "clock_reads": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COTRN00",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CVTRA05Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COTRN01C.cbl": {
+   "lines": 330,
+   "code_lines": 231,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "READ": 1,
+    "RECEIVE": 1,
+    "RETURN": 1,
+    "SEND": 1
+   },
+   "markers": {
+    "binary_fields": 2,
+    "clock_reads": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COTRN01",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CVTRA05Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COTRN02C.cbl": {
+   "lines": 783,
+   "code_lines": 614,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ENDBR": 1,
+    "READ": 2,
+    "READPREV": 1,
+    "RECEIVE": 1,
+    "RETURN": 2,
+    "SEND": 1,
+    "STARTBR": 1,
+    "WRITE": 1
+   },
+   "markers": {
+    "binary_fields": 2,
+    "clock_reads": 1,
+    "signed_decimal_fields": 1
+   },
+   "call_static": {
+    "CSUTLDTC": 2
+   },
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COTRN02",
+    "COTTL01Y",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CVACT01Y",
+    "CVACT03Y",
+    "CVTRA05Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COUSR00C.cbl": {
+   "lines": 695,
+   "code_lines": 531,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "ENDBR": 1,
+    "READNEXT": 1,
+    "READPREV": 1,
+    "RECEIVE": 1,
+    "RETURN": 1,
+    "SEND": 2,
+    "STARTBR": 1
+   },
+   "markers": {
+    "binary_fields": 5,
+    "clock_reads": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COTTL01Y",
+    "COUSR00",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSUSR01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COUSR01C.cbl": {
+   "lines": 299,
+   "code_lines": 198,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "RECEIVE": 1,
+    "RETURN": 1,
+    "SEND": 1,
+    "WRITE": 1
+   },
+   "markers": {
+    "binary_fields": 2,
+    "clock_reads": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COTTL01Y",
+    "COUSR01",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSUSR01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COUSR02C.cbl": {
+   "lines": 414,
+   "code_lines": 303,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "READ": 1,
+    "RECEIVE": 1,
+    "RETURN": 1,
+    "REWRITE": 1,
+    "SEND": 1
+   },
+   "markers": {
+    "binary_fields": 2,
+    "clock_reads": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COTTL01Y",
+    "COUSR02",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSUSR01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/COUSR03C.cbl": {
+   "lines": 359,
+   "code_lines": 251,
+   "family": "online",
+   "procedure_division_using": false,
+   "exec_cics": {
+    "DELETE": 1,
+    "READ": 1,
+    "RECEIVE": 1,
+    "RETURN": 1,
+    "SEND": 1
+   },
+   "markers": {
+    "binary_fields": 2,
+    "clock_reads": 1
+   },
+   "call_static": {},
+   "call_dynamic": {},
+   "copy": [
+    "COCOM01Y",
+    "COTTL01Y",
+    "COUSR03",
+    "CSDAT01Y",
+    "CSMSG01Y",
+    "CSUSR01Y",
+    "DFHAID",
+    "DFHBMSCA"
+   ],
+   "organizations": {}
+  },
+  "app/cbl/CSUTLDTC.cbl": {
+   "lines": 157,
+   "code_lines": 114,
+   "family": "subprogram",
+   "procedure_division_using": true,
+   "exec_cics": {},
+   "markers": {
+    "binary_fields": 8
+   },
+   "call_static": {
+    "CEEDAYS": 1
+   },
+   "call_dynamic": {},
+   "copy": [],
+   "organizations": {}
+  }
+ },
+ "jcl": {
+  "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl": {
+   "lines": 47,
+   "exec_pgm": {
+    "DFSRRC00": 1
+   },
+   "exec_proc": {}
+  },
+  "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl": {
+   "lines": 47,
+   "exec_pgm": {
+    "DFSRRC00": 1,
+    "IEFBR14": 1
+   },
+   "exec_proc": {}
+  },
+  "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL": {
+   "lines": 51,
+   "exec_pgm": {
+    "DFSRRC00": 1
+   },
+   "exec_proc": {}
+  },
+  "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL": {
+   "lines": 53,
+   "exec_pgm": {
+    "DFSRRC00": 1
+   },
+   "exec_proc": {}
+  },
+  "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL": {
+   "lines": 69,
+   "exec_pgm": {
+    "DFSRRC00": 1,
+    "IEFBR14": 1
+   },
+   "exec_proc": {}
+  },
+  "app/app-transaction-type-db2/jcl/CREADB21.jcl": {
+   "lines": 84,
+   "exec_pgm": {
+    "IEFBR14": 1,
+    "IKJEFT01": 4
+   },
+   "exec_proc": {}
+  },
+  "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl": {
+   "lines": 30,
+   "exec_pgm": {
+    "IKJEFT01": 1
+   },
+   "exec_proc": {}
+  },
+  "app/app-transaction-type-db2/jcl/TRANEXTR.jcl": {
+   "lines": 122,
+   "exec_pgm": {
+    "IEBGENER": 2,
+    "IEFBR14": 1,
+    "IKJEFT01": 2
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/ACCTFILE.jcl": {
+   "lines": 65,
+   "exec_pgm": {
+    "IDCAMS": 3
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/CARDFILE.jcl": {
+   "lines": 128,
+   "exec_pgm": {
+    "IDCAMS": 6,
+    "SDSF": 2
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/CBADMCDJ.jcl": {
+   "lines": 167,
+   "exec_pgm": {
+    "DFHCSDUP": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/CBEXPORT.jcl": {
+   "lines": 72,
+   "exec_pgm": {
+    "CBEXPORT": 1,
+    "IDCAMS": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/CBIMPORT.jcl": {
+   "lines": 68,
+   "exec_pgm": {
+    "CBIMPORT": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/CLOSEFIL.jcl": {
+   "lines": 34,
+   "exec_pgm": {
+    "SDSF": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/COMBTRAN.jcl": {
+   "lines": 52,
+   "exec_pgm": {
+    "IDCAMS": 1,
+    "SORT": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/CREASTMT.JCL": {
+   "lines": 97,
+   "exec_pgm": {
+    "CBSTM03A": 1,
+    "IDCAMS": 2,
+    "IEFBR14": 1,
+    "SORT": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/CUSTFILE.jcl": {
+   "lines": 84,
+   "exec_pgm": {
+    "IDCAMS": 3,
+    "SDSF": 2
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/DALYREJS.jcl": {
+   "lines": 32,
+   "exec_pgm": {
+    "IDCAMS": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/DEFCUST.jcl": {
+   "lines": 47,
+   "exec_pgm": {
+    "IDCAMS": 2
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/DEFGDGB.jcl": {
+   "lines": 63,
+   "exec_pgm": {
+    "IDCAMS": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/DEFGDGD.jcl": {
+   "lines": 94,
+   "exec_pgm": {
+    "IDCAMS": 3,
+    "IEBGENER": 3
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/DISCGRP.jcl": {
+   "lines": 65,
+   "exec_pgm": {
+    "IDCAMS": 3
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/DUSRSECJ.jcl": {
+   "lines": 92,
+   "exec_pgm": {
+    "IDCAMS": 2,
+    "IEBGENER": 1,
+    "IEFBR14": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/ESDSRRDS.jcl": {
+   "lines": 124,
+   "exec_pgm": {
+    "IDCAMS": 4,
+    "IEBGENER": 1,
+    "IEFBR14": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/FTPJCL.JCL": {
+   "lines": 42,
+   "exec_pgm": {
+    "FTP": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/INTCALC.jcl": {
+   "lines": 44,
+   "exec_pgm": {
+    "CBACT04C": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/INTRDRJ1.JCL": {
+   "lines": 19,
+   "exec_pgm": {
+    "IDCAMS": 1,
+    "IEBGENER": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/INTRDRJ2.JCL": {
+   "lines": 14,
+   "exec_pgm": {
+    "IDCAMS": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/OPENFIL.jcl": {
+   "lines": 34,
+   "exec_pgm": {
+    "SDSF": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/POSTTRAN.jcl": {
+   "lines": 45,
+   "exec_pgm": {
+    "CBTRN02C": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/PRTCATBL.jcl": {
+   "lines": 66,
+   "exec_pgm": {
+    "IEFBR14": 1,
+    "SORT": 1
+   },
+   "exec_proc": {
+    "REPROC": 1
+   }
+  },
+  "app/jcl/READACCT.jcl": {
+   "lines": 50,
+   "exec_pgm": {
+    "CBACT01C": 1,
+    "IEFBR14": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/READCARD.jcl": {
+   "lines": 31,
+   "exec_pgm": {
+    "CBACT02C": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/READCUST.jcl": {
+   "lines": 30,
+   "exec_pgm": {
+    "CBCUS01C": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/READXREF.jcl": {
+   "lines": 31,
+   "exec_pgm": {
+    "CBACT03C": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/REPTFILE.jcl": {
+   "lines": 32,
+   "exec_pgm": {
+    "IDCAMS": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/TCATBALF.jcl": {
+   "lines": 65,
+   "exec_pgm": {
+    "IDCAMS": 3
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/TRANBKP.jcl": {
+   "lines": 71,
+   "exec_pgm": {
+    "IDCAMS": 2
+   },
+   "exec_proc": {
+    "REPROC": 1
+   }
+  },
+  "app/jcl/TRANCATG.jcl": {
+   "lines": 65,
+   "exec_pgm": {
+    "IDCAMS": 3
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/TRANFILE.jcl": {
+   "lines": 125,
+   "exec_pgm": {
+    "IDCAMS": 6,
+    "SDSF": 2
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/TRANIDX.jcl": {
+   "lines": 58,
+   "exec_pgm": {
+    "IDCAMS": 3
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/TRANREPT.jcl": {
+   "lines": 84,
+   "exec_pgm": {
+    "CBTRN03C": 1,
+    "SORT": 1
+   },
+   "exec_proc": {
+    "REPROC": 1
+   }
+  },
+  "app/jcl/TRANTYPE.jcl": {
+   "lines": 65,
+   "exec_pgm": {
+    "IDCAMS": 3
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/TXT2PDF1.JCL": {
+   "lines": 41,
+   "exec_pgm": {
+    "IKJEFT1B": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/WAITSTEP.jcl": {
+   "lines": 27,
+   "exec_pgm": {
+    "COBSWAIT": 1
+   },
+   "exec_proc": {}
+  },
+  "app/jcl/XREFFILE.jcl": {
+   "lines": 106,
+   "exec_pgm": {
+    "IDCAMS": 6
+   },
+   "exec_proc": {}
+  },
+  "app/proc/REPROC.prc": {
+   "lines": 32,
+   "exec_pgm": {
+    "IDCAMS": 1
+   },
+   "exec_proc": {}
+  },
+  "app/proc/TRANREPT.prc": {
+   "lines": 82,
+   "exec_pgm": {
+    "CBTRN03C": 1,
+    "SORT": 1
+   },
+   "exec_proc": {
+    "REPROC": 1
+   }
+  },
+  "samples/jcl/BATCMP.jcl": {
+   "lines": 42,
+   "exec_pgm": {},
+   "exec_proc": {
+    "BUILDBAT": 1
+   }
+  },
+  "samples/jcl/BMSCMP.jcl": {
+   "lines": 47,
+   "exec_pgm": {
+    "SDSF": 1
+   },
+   "exec_proc": {
+    "BUILDBMS": 1
+   }
+  },
+  "samples/jcl/CICCMP.jcl": {
+   "lines": 50,
+   "exec_pgm": {
+    "SDSF": 1
+   },
+   "exec_proc": {
+    "BUILDONL": 1
+   }
+  },
+  "samples/jcl/CICDBCMP.jcl": {
+   "lines": 56,
+   "exec_pgm": {},
+   "exec_proc": {
+    "BLDCIDB2": 1
+   }
+  },
+  "samples/jcl/IMSMQCMP.jcl": {
+   "lines": 114,
+   "exec_pgm": {
+    "DFHECP1$": 1,
+    "IEBGENER": 3,
+    "IEWL": 1,
+    "IGYCRCTL": 1
+   },
+   "exec_proc": {}
+  },
+  "samples/jcl/LISTCAT.jcl": {
+   "lines": 39,
+   "exec_pgm": {
+    "IDCAMS": 1,
+    "IEFBR14": 1
+   },
+   "exec_proc": {}
+  },
+  "samples/jcl/RACFCMDS.jcl": {
+   "lines": 34,
+   "exec_pgm": {
+    "IKJEFT01": 1
+   },
+   "exec_proc": {}
+  },
+  "samples/jcl/REPRTEST.jcl": {
+   "lines": 36,
+   "exec_pgm": {},
+   "exec_proc": {
+    "REPROC": 1
+   }
+  },
+  "samples/jcl/SORTTEST.jcl": {
+   "lines": 38,
+   "exec_pgm": {
+    "SORT": 1
+   },
+   "exec_proc": {}
+  },
+  "samples/proc/BLDCIDB2.prc": {
+   "lines": 177,
+   "exec_pgm": {
+    "DFHECP1$": 1,
+    "DSNHPC": 1,
+    "HEWL": 1,
+    "IGYCRCTL": 1,
+    "IKJEFT01": 2
+   },
+   "exec_proc": {}
+  },
+  "samples/proc/BUILDBAT.prc": {
+   "lines": 83,
+   "exec_pgm": {
+    "HEWL": 1,
+    "IEBGENER": 1,
+    "IGYCRCTL": 1
+   },
+   "exec_proc": {}
+  },
+  "samples/proc/BUILDBMS.prc": {
+   "lines": 105,
+   "exec_pgm": {
+    "ASMA90": 2,
+    "HEWL": 1,
+    "IEBGENER": 2,
+    "IEFBR14": 1
+   },
+   "exec_proc": {}
+  },
+  "samples/proc/BUILDONL.prc": {
+   "lines": 109,
+   "exec_pgm": {
+    "HEWL": 1,
+    "IEBGENER": 2,
+    "IGYCRCTL": 1
+   },
+   "exec_proc": {}
+  }
+ },
+ "evidence": {
+  "EXEC CICS ABEND": [
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1695",
+   "app/cbl/COACTUPC.cbl:4222",
+   "app/cbl/COACTVWC.cbl:934"
+  ],
+  "EXEC CICS ASKTIME": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:857",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:986",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:91"
+  ],
+  "EXEC CICS ASSIGN": [
+   "app/cbl/COSGN00C.cbl:198",
+   "app/cbl/COSGN00C.cbl:202"
+  ],
+  "EXEC CICS DELETE": [
+   "app/cbl/COUSR03C.cbl:307"
+  ],
+  "EXEC CICS ENDBR": [
+   "app/cbl/COBIL00C.cbl:503",
+   "app/cbl/COCRDLIC.cbl:1258",
+   "app/cbl/COTRN00C.cbl:694"
+  ],
+  "EXEC CICS FORMATTIME": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:861",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:990",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:95"
+  ],
+  "EXEC CICS HANDLE": [
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:348",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1691",
+   "app/cbl/COACTUPC.cbl:862"
+  ],
+  "EXEC CICS INQUIRE": [
+   "app/cbl/COMEN01C.cbl:148"
+  ],
+  "EXEC CICS LINK": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:248"
+  ],
+  "EXEC CICS READ": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:477",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:525",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:573"
+  ],
+  "EXEC CICS READNEXT": [
+   "app/cbl/COCRDLIC.cbl:1146",
+   "app/cbl/COCRDLIC.cbl:1197",
+   "app/cbl/COTRN00C.cbl:626"
+  ],
+  "EXEC CICS READPREV": [
+   "app/cbl/COBIL00C.cbl:474",
+   "app/cbl/COCRDLIC.cbl:1294",
+   "app/cbl/COCRDLIC.cbl:1322"
+  ],
+  "EXEC CICS RECEIVE": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:715",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:400",
+   "app/cbl/COADM01C.cbl:194"
+  ],
+  "EXEC CICS RECEIVE MAP": [
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:931",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:642",
+   "app/cbl/COACTUPC.cbl:1040"
+  ],
+  "EXEC CICS RETRIEVE": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:233",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:191",
+   "app/app-vsam-mq/cbl/CODATE01.cbl:140"
+  ],
+  "EXEC CICS RETURN": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:226",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:1021",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:254"
+  ],
+  "EXEC CICS REWRITE": [
+   "app/cbl/COBIL00C.cbl:379",
+   "app/cbl/COUSR02C.cbl:360"
+  ],
+  "EXEC CICS SEND": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:695",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:703",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:381"
+  ],
+  "EXEC CICS SEND MAP": [
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1588",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1433",
+   "app/cbl/COACTUPC.cbl:3594"
+  ],
+  "EXEC CICS SEND TEXT": [
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2067",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2086",
+   "app/cbl/COACTVWC.cbl:878"
+  ],
+  "EXEC CICS STARTBR": [
+   "app/cbl/COBIL00C.cbl:443",
+   "app/cbl/COCRDLIC.cbl:1129",
+   "app/cbl/COCRDLIC.cbl:1273"
+  ],
+  "EXEC CICS SYNCPOINT": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:686",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:558",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1856"
+  ],
+  "EXEC CICS WRITE": [
+   "app/cbl/COBIL00C.cbl:512",
+   "app/cbl/COTRN02C.cbl:713",
+   "app/cbl/COUSR01C.cbl:240"
+  ],
+  "EXEC CICS WRITEQ": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:1001",
+   "app/cbl/CORPT00C.cbl:517"
+  ],
+  "EXEC CICS XCTL": [
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:620",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:648",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:457"
+  ],
+  "EXEC DLI": [
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:223",
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:255",
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:310"
+  ],
+  "EXEC SQL": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:65",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:68",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:141"
+  ],
+  "IMS call": [
+   "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:222",
+   "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:267",
+   "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:302"
+  ],
+  "JCL PGM=ASMA90": [
+   "samples/proc/BUILDBMS.prc:49",
+   "samples/proc/BUILDBMS.prc:78"
+  ],
+  "JCL PGM=CBACT01C": [
+   "app/jcl/READACCT.jcl:32"
+  ],
+  "JCL PGM=CBACT02C": [
+   "app/jcl/READCARD.jcl:22"
+  ],
+  "JCL PGM=CBACT03C": [
+   "app/jcl/READXREF.jcl:22"
+  ],
+  "JCL PGM=CBACT04C": [
+   "app/jcl/INTCALC.jcl:22"
+  ],
+  "JCL PGM=CBCUS01C": [
+   "app/jcl/READCUST.jcl:21"
+  ],
+  "JCL PGM=CBEXPORT": [
+   "app/jcl/CBEXPORT.jcl:43"
+  ],
+  "JCL PGM=CBIMPORT": [
+   "app/jcl/CBIMPORT.jcl:22"
+  ],
+  "JCL PGM=CBSTM03A": [
+   "app/jcl/CREASTMT.JCL:79"
+  ],
+  "JCL PGM=CBTRN02C": [
+   "app/jcl/POSTTRAN.jcl:23"
+  ],
+  "JCL PGM=CBTRN03C": [
+   "app/jcl/TRANREPT.jcl:59",
+   "app/proc/TRANREPT.prc:57"
+  ],
+  "JCL PGM=COBSWAIT": [
+   "app/jcl/WAITSTEP.jcl:22"
+  ],
+  "JCL PGM=DFHCSDUP": [
+   "app/jcl/CBADMCDJ.jcl:27"
+  ],
+  "JCL PGM=DFHECP1$": [
+   "samples/jcl/IMSMQCMP.jcl:28",
+   "samples/proc/BLDCIDB2.prc:68"
+  ],
+  "JCL PGM=DFSRRC00": [
+   "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl:24",
+   "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl:15",
+   "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL:26"
+  ],
+  "JCL PGM=DSNHPC": [
+   "samples/proc/BLDCIDB2.prc:46"
+  ],
+  "JCL PGM=FTP": [
+   "app/jcl/FTPJCL.JCL:30"
+  ],
+  "JCL PGM=HEWL": [
+   "samples/proc/BLDCIDB2.prc:114",
+   "samples/proc/BUILDBAT.prc:74",
+   "samples/proc/BUILDBMS.prc:68"
+  ],
+  "JCL PGM=IDCAMS": [
+   "app/jcl/ACCTFILE.jcl:22",
+   "app/jcl/ACCTFILE.jcl:33",
+   "app/jcl/ACCTFILE.jcl:54"
+  ],
+  "JCL PGM=IEBGENER": [
+   "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:31",
+   "app/app-transaction-type-db2/jcl/TRANEXTR.jcl:42",
+   "app/jcl/DEFGDGD.jcl:36"
+  ],
+  "JCL PGM=IEFBR14": [
+   "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl:7",
+   "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL:25",
+   "app/app-transaction-type-db2/jcl/CREADB21.jcl:64"
+  ],
+  "JCL PGM=IEWL": [
+   "samples/jcl/IMSMQCMP.jcl:100"
+  ],
+  "JCL PGM=IGYCRCTL": [
+   "samples/jcl/IMSMQCMP.jcl:37",
+   "samples/proc/BLDCIDB2.prc:80",
+   "samples/proc/BUILDBAT.prc:35"
+  ],
+  "JCL PGM=IKJEFT01": [
+   "app/app-transaction-type-db2/jcl/CREADB21.jcl:40",
+   "app/app-transaction-type-db2/jcl/CREADB21.jcl:52",
+   "app/app-transaction-type-db2/jcl/CREADB21.jcl:65"
+  ],
+  "JCL PGM=IKJEFT1B": [
+   "app/jcl/TXT2PDF1.JCL:24"
+  ],
+  "JCL PGM=SDSF": [
+   "app/jcl/CARDFILE.jcl:22",
+   "app/jcl/CARDFILE.jcl:118",
+   "app/jcl/CLOSEFIL.jcl:22"
+  ],
+  "JCL PGM=SORT": [
+   "app/jcl/COMBTRAN.jcl:22",
+   "app/jcl/CREASTMT.JCL:44",
+   "app/jcl/PRTCATBL.jcl:43"
+  ],
+  "MQ call": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:262",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:400",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:758"
+  ],
+  "clock read": [
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:186",
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:187",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:857"
+  ],
+  "dynamic CALL": [
+   "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:291",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:306",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:309"
+  ],
+  "file ORGANIZATION INDEXED": [
+   "app/cbl/CBACT01C.cbl:30",
+   "app/cbl/CBACT02C.cbl:30",
+   "app/cbl/CBACT03C.cbl:30"
+  ],
+  "file ORGANIZATION SEQUENTIAL": [
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:27",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:33",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:27"
+  ]
+ }
+}

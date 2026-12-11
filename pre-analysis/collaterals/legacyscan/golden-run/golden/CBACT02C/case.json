@@ -1,0 +1,12 @@
+{
+ "exit_code": 0,
+ "mask": [],
+ "program": "CBACT02C",
+ "record_layout": {
+  "copybook": "CVACT02Y",
+  "footer_lines": 1,
+  "header_lines": 1,
+  "record": "CARD-RECORD"
+ },
+ "stdout_lines": 52
+}

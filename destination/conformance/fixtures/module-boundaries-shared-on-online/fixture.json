@@ -1,0 +1,6 @@
+{
+ "rule": "module-boundaries",
+ "what": "the shared module declares a dependency on online",
+ "command": "./conformance/check.sh module-boundaries",
+ "expect_in_output": "conformance: FAIL module-boundaries"
+}

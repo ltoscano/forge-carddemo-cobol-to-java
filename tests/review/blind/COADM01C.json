@@ -1,0 +1,41 @@
+{
+ "program": "COADM01C",
+ "scenarios": [
+  {
+   "id": "blank-option-becomes-zero-and-is-rejected",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COSGN00C",
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COADM1A",
+    "fields": {
+     "OPTION": "  "
+    }
+   }
+  },
+  {
+   "id": "clear-with-mapfail",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "cics": {
+     "RECEIVE": {
+      "RESP": "MAPFAIL"
+     }
+    }
+   },
+   "when": {
+    "aid": "CLEAR",
+    "map": "COADM1A",
+    "fields": {}
+   }
+  }
+ ]
+}

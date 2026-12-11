@@ -1,0 +1,9 @@
+# Proof of the acceptance pattern of the added units (run 2026-11-30, from the root of the experiment, after tools/ci.sh)
+# A unit's command reads the failsafe report of its named test by exact path:
+#   grep -q 'tests="[1-9]' $R && grep -q 'failures="0"' $R && grep -q 'errors="0"' $R && grep -q 'skipped="0"' $R
+$ R=destination/loader/target/failsafe-reports/TEST-org.carddemo.loader.RoundTripIT.xml       (exists, 14 tests green)
+RoundTripIT: 0
+$ R=destination/loader/target/failsafe-reports/TEST-org.carddemo.loader.ImsRoundTripIT.xml    (does not exist)
+ImsRoundTripIT: 2
+$ R=<copy of the RoundTripIT report with failures="1">
+planted failure: 1

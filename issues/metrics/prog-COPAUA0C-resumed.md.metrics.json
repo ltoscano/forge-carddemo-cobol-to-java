@@ -1,0 +1,85 @@
+{
+ "step": "implement-issue-55",
+ "output": ".agents/prog-COPAUA0C/issues/metrics/prog-COPAUA0C-resumed.md",
+ "duration": {
+  "started_at": "2026-12-02T10:43:29+00:00",
+  "finished_at": "2026-12-02T10:50:57+00:00",
+  "seconds": 448.0
+ },
+ "phases": [
+  {
+   "phase": "0/6 resume the issue in its clone",
+   "started_at": "2026-12-02T10:43:40+00:00",
+   "seconds": 6.0
+  },
+  {
+   "phase": "1/6 check dependencies and main",
+   "started_at": "2026-12-02T10:43:46+00:00",
+   "seconds": 8.0
+  },
+  {
+   "phase": "2/6 merge main and read what changed",
+   "started_at": "2026-12-02T10:43:54+00:00",
+   "seconds": 8.0
+  },
+  {
+   "phase": "4/6 marker, commit, quick run from a clean tree",
+   "started_at": "2026-12-02T10:44:02+00:00",
+   "seconds": 405.0
+  },
+  {
+   "phase": "5/6 note, metrics, pull request",
+   "started_at": "2026-12-02T10:50:47+00:00",
+   "seconds": 10.0
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 21,
+    "input": 46,
+    "output": 5708,
+    "cache_read": 1256334,
+    "cache_write_5m": 212830,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 21,
+     "input": 46,
+     "output": 5708,
+     "cache_read": 1256334,
+     "cache_write_5m": 212830,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.4298,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.4298,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a637fbc1efcc96b3e.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T12:47:58+00:00",
+  "last_at": "2026-12-02T13:08:13+00:00",
+  "seconds": 1214.6
+ }
+}

@@ -1,0 +1,26 @@
+# transaction	program	source: every DEFINE TRANSACTION of the four CSDs of the region, in their order (TerminalGatewayIT checks this table against the CSDs)
+CAUP	COACTUPC	app/csd/CARDDEMO.CSD:306
+CAVW	COACTVWC	app/csd/CARDDEMO.CSD:317
+CA00	COADM01C	app/csd/CARDDEMO.CSD:327
+CB00	COBIL00C	app/csd/CARDDEMO.CSD:337
+CCDL	COCRDSLC	app/csd/CARDDEMO.CSD:347
+CCLI	COCRDLIC	app/csd/CARDDEMO.CSD:357
+CCUP	COCRDUPC	app/csd/CARDDEMO.CSD:367
+CC00	COSGN00C	app/csd/CARDDEMO.CSD:378
+CDV1	COCRDSEC	app/csd/CARDDEMO.CSD:388
+CM00	COMEN01C	app/csd/CARDDEMO.CSD:399
+CR00	CORPT00C	app/csd/CARDDEMO.CSD:409
+CT00	COTRN00C	app/csd/CARDDEMO.CSD:419
+CT01	COTRN01C	app/csd/CARDDEMO.CSD:429
+CT02	COTRN02C	app/csd/CARDDEMO.CSD:439
+CU00	COUSR00C	app/csd/CARDDEMO.CSD:449
+CU01	COUSR01C	app/csd/CARDDEMO.CSD:459
+CU02	COUSR02C	app/csd/CARDDEMO.CSD:469
+CU03	COUSR03C	app/csd/CARDDEMO.CSD:479
+CPVD	COPAUS1C	app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd:39
+CPVS	COPAUS0C	app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd:49
+CP00	COPAUA0C	app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd:59
+CTLI	COTRTLIC	app/app-transaction-type-db2/csd/CRDDEMOD.csd:25
+CTTU	COTRTUPC	app/app-transaction-type-db2/csd/CRDDEMOD.csd:35
+CDRA	COACCT01	app/app-vsam-mq/csd/CRDDEMOM.csd:17
+CDRD	CODATE01	app/app-vsam-mq/csd/CRDDEMOM.csd:27

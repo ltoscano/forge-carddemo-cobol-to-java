@@ -1,0 +1,6 @@
+{
+ "rule": "postgres",
+ "what": "the tests are given postgres:17 for Testcontainers",
+ "command": "./conformance/check.sh postgres",
+ "expect_in_output": "conformance: FAIL postgres"
+}

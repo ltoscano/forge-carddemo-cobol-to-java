@@ -1,0 +1,80 @@
+{
+ "step": "implement-issue-28",
+ "output": ".agents/prog-COACTUPC/issues/metrics/prog-COACTUPC-resumed.md",
+ "duration": {
+  "started_at": "2026-12-02T07:57:11+00:00",
+  "finished_at": "2026-12-02T08:25:57+00:00",
+  "seconds": 1726.9
+ },
+ "phases": [
+  {
+   "phase": "1/6 check dependencies and base",
+   "started_at": "2026-12-02T07:57:18+00:00",
+   "seconds": 21.0
+  },
+  {
+   "phase": "2/6 read the issue, module, contracts, source and scenarios",
+   "started_at": "2026-12-02T07:57:39+00:00",
+   "seconds": 504.0
+  },
+  {
+   "phase": "3/6 translate COACTUPC",
+   "started_at": "2026-12-02T08:06:03+00:00",
+   "seconds": 1174.0
+  },
+  {
+   "phase": "4/6 stop: two scenarios contradict the source; comment, label, push",
+   "started_at": "2026-12-02T08:25:37+00:00",
+   "seconds": 20.9
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 39,
+    "input": 82,
+    "output": 16431,
+    "cache_read": 3257645,
+    "cache_write_5m": 421731,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 39,
+     "input": 82,
+     "output": 16431,
+     "cache_read": 3257645,
+     "cache_write_5m": 421731,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 3.0891,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 3.0891,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a813203ae3b3355e7.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T11:45:52+00:00",
+  "last_at": "2026-12-02T12:13:33+00:00",
+  "seconds": 1660.9
+ }
+}

@@ -1,0 +1,66 @@
+CACTVWA (map set COACTVW, app/bms/COACTVW.bms:25), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                                 View Account                                   |
+|                   Account Number :   ___________        Active Y/N:  .         |
+|        Opened:  __________            Credit Limit        : _______________    |
+|        Expiry:  __________            Cash credit Limit   : _______________    |
+|        Reissue: __________            Current Balance     : _______________    |
+|                                       Current Cycle Credit: _______________    |
+|        Account Group: __________      Current Cycle Debit : _______________    |
+|                                Customer Details                                |
+|        Customer id  : _________                 SSN: ____________              |
+|        Date of birth: __________                FICO Score: ___                |
+| First Name                 Middle Name:               Last Name :              |
+| _________________________  _________________________  _________________________|
+| Address: __________________________________________________   State     __     |
+|          __________________________________________________   Zip       _____  |
+| City     __________________________________________________   Country   ___    |
+| Phone 1: _____________ Government Issued Id Ref    :     ____________________  |
+| Phone 2: _____________ EFT Account Id:  __________  Primary Card Holder Y/N: _ |
+|                                                                                |
+|                       .............................................            |
+| .............................................................................. |
+|   F3=Exit                                                                      |
++--------------------------------------------------------------------------------+
+
+Named fields (37):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/COACTVW.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/bms/COACTVW.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,NORM  BLUE  (app/bms/COACTVW.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,NORM  BLUE  (app/bms/COACTVW.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/bms/COACTVW.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,NORM  BLUE  (app/bms/COACTVW.bms:70)
+ACCTSID    row  5 col 39 len  11  input   FSET,IC,NORM,UNPROT  GREEN  (app/bms/COACTVW.bms:84)
+ACSTTUS    row  5 col 71 len   1  output  ASKIP  (app/bms/COACTVW.bms:97)
+ADTOPEN    row  6 col 18 len  10  input     (app/bms/COACTVW.bms:107)
+ACRDLIM    row  6 col 62 len  15  input     (app/bms/COACTVW.bms:117)
+AEXPDT     row  7 col 18 len  10  input     (app/bms/COACTVW.bms:128)
+ACSHLIM    row  7 col 62 len  15  input     (app/bms/COACTVW.bms:138)
+AREISDT    row  8 col 18 len  10  input     (app/bms/COACTVW.bms:149)
+ACURBAL    row  8 col 62 len  15  input     (app/bms/COACTVW.bms:159)
+ACRCYCR    row  9 col 62 len  15  input     (app/bms/COACTVW.bms:171)
+AADDGRP    row 10 col 24 len  10  input     (app/bms/COACTVW.bms:182)
+ACRCYDB    row 10 col 62 len  15  input     (app/bms/COACTVW.bms:192)
+ACSTNUM    row 12 col 24 len   9  input     (app/bms/COACTVW.bms:207)
+ACSTSSN    row 12 col 55 len  12  input     (app/bms/COACTVW.bms:216)
+ACSTDOB    row 13 col 24 len  10  input     (app/bms/COACTVW.bms:225)
+ACSTFCO    row 13 col 62 len   3  input     (app/bms/COACTVW.bms:234)
+ACSFNAM    row 15 col  2 len  25  input     (app/bms/COACTVW.bms:251)
+ACSMNAM    row 15 col 29 len  25  input     (app/bms/COACTVW.bms:256)
+ACSLNAM    row 15 col 56 len  25  input     (app/bms/COACTVW.bms:261)
+ACSADL1    row 16 col 11 len  50  input     (app/bms/COACTVW.bms:268)
+ACSSTTE    row 16 col 74 len   2  input     (app/bms/COACTVW.bms:277)
+ACSADL2    row 17 col 11 len  50  input     (app/bms/COACTVW.bms:282)
+ACSZIPC    row 17 col 74 len   5  input     (app/bms/COACTVW.bms:291)
+ACSCITY    row 18 col 11 len  50  input     (app/bms/COACTVW.bms:301)
+ACSCTRY    row 18 col 74 len   3  input     (app/bms/COACTVW.bms:310)
+ACSPHN1    row 19 col 11 len  13  input     (app/bms/COACTVW.bms:319)
+ACSGOVT    row 19 col 59 len  20  input     (app/bms/COACTVW.bms:326)
+ACSPHN2    row 20 col 11 len  13  input     (app/bms/COACTVW.bms:335)
+ACSEFTC    row 20 col 42 len  10  input     (app/bms/COACTVW.bms:342)
+ACSPFLG    row 20 col 79 len   1  input     (app/bms/COACTVW.bms:351)
+INFOMSG    row 22 col 24 len  45  output  PROT  NEUTRAL  (app/bms/COACTVW.bms:356)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/bms/COACTVW.bms:365)

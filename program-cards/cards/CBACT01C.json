@@ -1,0 +1,166 @@
+{
+ "program": "CBACT01C",
+ "path": "app/cbl/CBACT01C.cbl",
+ "module": "base",
+ "lines": 430,
+ "code_lines": 358,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "READACCT",
+    "step": "STEP05",
+    "path": "app/jcl/READACCT.jcl",
+    "parm": null
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [
+   {
+    "store": "ACCTFILE",
+    "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "ACCOUNT-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBACT01C.cbl:166",
+      "expect": "READ"
+     }
+    ],
+    "file": "ACCTFILE-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [
+   {
+    "store": "ARRYFILE",
+    "dataset": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBACT01C.cbl:264",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "ARRY-FILE",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   },
+   {
+    "store": "OUTFILE",
+    "dataset": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBACT01C.cbl:243",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "OUT-FILE",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   },
+   {
+    "store": "VBRCFILE",
+    "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBACT01C.cbl:290",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "VBRC-FILE",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CEE3ABD",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/CBACT01C.cbl:410",
+     "expect": "CEE3ABD"
+    }
+   },
+   {
+    "target": "COBDATFT",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/CBACT01C.cbl:231",
+     "expect": "COBDATFT"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "CODATECN",
+   "path": "app/cpy/CODATECN.cpy",
+   "evidence": {
+    "at": "app/cbl/CBACT01C.cbl:90",
+    "expect": "CODATECN"
+   }
+  },
+  {
+   "name": "CVACT01Y",
+   "path": "app/cpy/CVACT01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBACT01C.cbl:89",
+    "expect": "CVACT01Y"
+   }
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

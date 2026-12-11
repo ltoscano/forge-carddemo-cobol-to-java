@@ -1,0 +1,85 @@
+{
+ "step": "review-unit-40",
+ "output": "issues/reviews/data-export-import.md",
+ "duration": {
+  "started_at": "2026-12-01T11:30:38+00:00",
+  "finished_at": "2026-12-01T11:42:07+00:00",
+  "seconds": 689.7
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-12-01T11:30:42+00:00",
+   "seconds": 14.0
+  },
+  {
+   "phase": "2/5 reading",
+   "started_at": "2026-12-01T11:30:56+00:00",
+   "seconds": 22.0
+  },
+  {
+   "phase": "3/5 merge",
+   "started_at": "2026-12-01T11:31:18+00:00",
+   "seconds": 35.0
+  },
+  {
+   "phase": "4/5 main",
+   "started_at": "2026-12-01T11:31:53+00:00",
+   "seconds": 10.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-01T11:32:03+00:00",
+   "seconds": 604.7
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 24,
+    "input": 52,
+    "output": 9251,
+    "cache_read": 1648000,
+    "cache_write_5m": 256219,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 24,
+     "input": 52,
+     "output": 9251,
+     "cache_read": 1648000,
+     "cache_write_5m": 256219,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.7959,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.7959,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a4a13dbfe58470f39.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T11:30:33+00:00",
+  "last_at": "2026-12-01T11:55:06+00:00",
+  "seconds": 1472.6
+ }
+}

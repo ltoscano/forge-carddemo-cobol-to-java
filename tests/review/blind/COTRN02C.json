@@ -1,0 +1,326 @@
+{
+ "program": "COTRN02C",
+ "scenarios": [
+  {
+   "id": "add-first-transaction-with-negative-amount",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "CCXREF",
+      "key": "4000000000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4000000000000001",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "store": "TRANSACT",
+      "operation": "STARTBR",
+      "RESP": "NORMAL"
+     },
+     {
+      "store": "TRANSACT",
+      "operation": "READPREV",
+      "RESP": "ENDFILE"
+     },
+     {
+      "store": "TRANSACT",
+      "operation": "WRITE",
+      "RESP": "NORMAL"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COTRN2A",
+    "fields": {
+     "CARDNIN": "4000000000000001",
+     "TTYPCD": "01",
+     "TCATCD": "0001",
+     "TRNSRC": "WEB       ",
+     "TDESC": "PURCHASE                                                    ",
+     "TRNAMT": "-99999999.99",
+     "TORIGDT": "2022-06-09",
+     "TPROCDT": "2022-06-10",
+     "MID": "000000001",
+     "MNAME": "SHOP                          ",
+     "MCITY": "ROME                     ",
+     "MZIP": "00100     ",
+     "CONFIRM": "y"
+    }
+   }
+  },
+  {
+   "id": "add-transaction-after-last-id",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-USER-ID": "TESTUSER"
+    },
+    "data": [
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4000000000000001",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000042",
+      "fields": {
+       "TRAN-ID": "0000000000000042",
+       "FILLER": "12345678901234567890"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "store": "TRANSACT",
+      "operation": "STARTBR",
+      "RESP": "NORMAL"
+     },
+     {
+      "store": "TRANSACT",
+      "operation": "READPREV",
+      "RESP": "NORMAL",
+      "key": "0000000000000042"
+     },
+     {
+      "store": "TRANSACT",
+      "operation": "WRITE",
+      "RESP": "NORMAL"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COTRN2A",
+    "fields": {
+     "ACTIDIN": "00000000001",
+     "CARDNIN": "XXXXXXXXXXXXXXXX",
+     "TTYPCD": "01",
+     "TCATCD": "0001",
+     "TRNSRC": "WEB       ",
+     "TDESC": "PURCHASE                                                    ",
+     "TRNAMT": "+00000012.34",
+     "TORIGDT": "2022-06-09",
+     "TPROCDT": "2022-06-10",
+     "MID": "000000001",
+     "MNAME": "SHOP                          ",
+     "MCITY": "ROME                     ",
+     "MZIP": "00100     ",
+     "CONFIRM": "Y"
+    }
+   }
+  },
+  {
+   "id": "pf5-with-y-immediately-adds-copy",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4000000000000001",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000042",
+      "fields": {
+       "TRAN-ID": "0000000000000042",
+       "TRAN-TYPE-CD": "99",
+       "TRAN-CAT-CD": "9876",
+       "TRAN-SOURCE": "OTHER     ",
+       "TRAN-DESC": "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789",
+       "TRAN-AMT": "-000000123.45",
+       "TRAN-MERCHANT-ID": "123456789",
+       "TRAN-MERCHANT-NAME": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwx",
+       "TRAN-MERCHANT-CITY": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWX",
+       "TRAN-MERCHANT-ZIP": "ZZZZZZZZZZ",
+       "TRAN-CARD-NUM": "4000000000000002",
+       "TRAN-ORIG-TS": "2020-02-29 12:34:56.123456",
+       "TRAN-PROC-TS": "2019-01-01 01:02:03.987654",
+       "FILLER": "12345678901234567890"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "store": "TRANSACT",
+      "operation": "STARTBR",
+      "RESP": "NORMAL"
+     },
+     {
+      "store": "TRANSACT",
+      "operation": "READPREV",
+      "RESP": "NORMAL",
+      "key": "0000000000000042"
+     },
+     {
+      "store": "TRANSACT",
+      "operation": "STARTBR",
+      "RESP": "NORMAL"
+     },
+     {
+      "store": "TRANSACT",
+      "operation": "READPREV",
+      "RESP": "NORMAL",
+      "key": "0000000000000042"
+     },
+     {
+      "store": "TRANSACT",
+      "operation": "WRITE",
+      "RESP": "NORMAL"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "COTRN2A",
+    "fields": {
+     "ACTIDIN": "00000000001",
+     "CARDNIN": "4000000000000001",
+     "CONFIRM": "Y"
+    }
+   }
+  },
+  {
+   "id": "transaction-id-overflows-sixteen-digits",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4000000000000001",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "TRANSACT",
+      "key": "9999999999999999",
+      "fields": {
+       "TRAN-ID": "9999999999999999",
+       "FILLER": "12345678901234567890"
+      },
+      "absent": false
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000000",
+      "absent": true
+     }
+    ],
+    "responses": [
+     {
+      "store": "TRANSACT",
+      "operation": "STARTBR",
+      "RESP": "NORMAL"
+     },
+     {
+      "store": "TRANSACT",
+      "operation": "READPREV",
+      "RESP": "NORMAL",
+      "key": "9999999999999999"
+     },
+     {
+      "store": "TRANSACT",
+      "operation": "WRITE",
+      "RESP": "NORMAL"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COTRN2A",
+    "fields": {
+     "ACTIDIN": "00000000001",
+     "CARDNIN": "4000000000000001",
+     "TTYPCD": "01",
+     "TCATCD": "0001",
+     "TRNSRC": "WEB       ",
+     "TDESC": "PURCHASE                                                    ",
+     "TRNAMT": "+00000012.34",
+     "TORIGDT": "2022-06-09",
+     "TPROCDT": "2022-06-10",
+     "MID": "000000001",
+     "MNAME": "SHOP                          ",
+     "MCITY": "ROME                     ",
+     "MZIP": "00100     ",
+     "CONFIRM": "Y"
+    }
+   }
+  },
+  {
+   "id": "account-must-be-entirely-numeric",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COTRN2A",
+    "fields": {
+     "ACTIDIN": "1          ",
+     "CARDNIN": "4000000000000001",
+     "TTYPCD": "01",
+     "TRNSRC": "WEB       ",
+     "CONFIRM": "Y"
+    }
+   }
+  },
+  {
+   "id": "account-not-found",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "absent": true
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COTRN2A",
+    "fields": {
+     "ACTIDIN": "00000000001",
+     "CARDNIN": "4000000000000002",
+     "TDESC": "PURCHASE                                                    ",
+     "CONFIRM": "Y"
+    }
+   }
+  }
+ ]
+}

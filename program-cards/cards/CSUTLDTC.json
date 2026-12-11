@@ -1,0 +1,53 @@
+{
+ "program": "CSUTLDTC",
+ "path": "app/cbl/CSUTLDTC.cbl",
+ "module": "base",
+ "lines": 157,
+ "code_lines": 127,
+ "family": "subprogram",
+ "starts": {
+  "transactions": [],
+  "jobs": [],
+  "called_by": [
+   "CORPT00C",
+   "COTRN02C"
+  ],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": true,
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CEEDAYS",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/CSUTLDTC.cbl:116",
+     "expect": "CEEDAYS"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [],
+ "unresolved": [],
+ "notes": null
+}

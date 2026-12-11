@@ -1,0 +1,6 @@
+{
+ "rule": "in-memory-db",
+ "what": "module online has a test dependency on com.h2database:h2",
+ "command": "./conformance/check.sh in-memory-db",
+ "expect_in_output": "conformance: FAIL in-memory-db"
+}

@@ -1,0 +1,83 @@
+{
+ "step": "parity-tests-2-java-completion",
+ "output": "tests/COMPLETION-2.md",
+ "duration": {
+  "started_at": "2026-11-29T20:57:15+00:00",
+  "finished_at": "2026-11-29T21:18:39+00:00",
+  "seconds": 1284.2
+ },
+ "phases": [
+  {
+   "phase": "1/4 check the scenarios with the current script",
+   "started_at": "2026-11-29T20:57:20+00:00",
+   "seconds": 23.0
+  },
+  {
+   "phase": "2/4 rewrite given (normalize --all)",
+   "started_at": "2026-11-29T20:57:43+00:00",
+   "seconds": 454.0
+  },
+  {
+   "phase": "3/4 extend the contract and the harness",
+   "started_at": "2026-11-29T21:05:17+00:00",
+   "seconds": 0.0,
+   "skipped": "already extended to after, screen, state, responses by PC1 to PC4; the rewritten given use only those keys, responses with command, resource, integer occurrence, response, detail"
+  },
+  {
+   "phase": "4/4 coverage and clean-state run",
+   "started_at": "2026-11-29T21:05:17+00:00",
+   "seconds": 802.2
+  }
+ ],
+ "session_id": "0a8e8fbf-9252-471f-969d-23a39bcdc0e9",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 61,
+    "input": 128,
+    "output": 47690,
+    "cache_read": 8256712,
+    "cache_write_5m": 0,
+    "cache_write_1h": 97174
+   },
+   "by_scope": {
+    "main": {
+     "requests": 61,
+     "input": 128,
+     "output": 47690,
+     "cache_read": 8256712,
+     "cache_write_5m": 0,
+     "cache_write_1h": 97174
+    }
+   },
+   "cost_usd": 3.383,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [
+  {
+   "name": "codex",
+   "model": "gpt-6.1-sol",
+   "tokens_total": 329018,
+   "seconds": 1104.0,
+   "cost_usd": null,
+   "note": "tokens as reported by the external tool; no price available: cost not computed"
+  }
+ ],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 3.383,
+  "complete": false,
+  "not_priced": [
+   "external codex (gpt-6.1-sol)"
+  ],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

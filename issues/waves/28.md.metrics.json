@@ -1,0 +1,59 @@
+{
+ "step": "next-wave-2",
+ "output": "issues/waves/28.md",
+ "duration": {
+  "started_at": "2026-12-03T05:21:51+00:00",
+  "finished_at": "2026-12-03T05:22:12+00:00",
+  "seconds": 22.0
+ },
+ "phases": [],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 13,
+    "input": 30,
+    "output": 4437,
+    "cache_read": 553694,
+    "cache_write_5m": 176972,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 13,
+     "input": 30,
+     "output": 4437,
+     "cache_read": 553694,
+     "cache_write_5m": 176972,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.0845,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.0845,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-afb896978361d3230.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-03T04:11:12+00:00",
+  "last_at": "2026-12-03T04:29:04+00:00",
+  "seconds": 1072.0
+ }
+}

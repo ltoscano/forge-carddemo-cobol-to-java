@@ -1,0 +1,89 @@
+{
+ "program": "CBACT02C",
+ "path": "app/cbl/CBACT02C.cbl",
+ "module": "base",
+ "lines": 178,
+ "code_lines": 144,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "READCARD",
+    "step": "STEP05",
+    "path": "app/jcl/READCARD.jcl",
+    "parm": null
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [
+   {
+    "store": "CARDFILE",
+    "dataset": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "CARD-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBACT02C.cbl:93",
+      "expect": "READ"
+     }
+    ],
+    "file": "CARDFILE-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CEE3ABD",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/CBACT02C.cbl:158",
+     "expect": "CEE3ABD"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "CVACT02Y",
+   "path": "app/cpy/CVACT02Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBACT02C.cbl:45",
+    "expect": "CVACT02Y"
+   }
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

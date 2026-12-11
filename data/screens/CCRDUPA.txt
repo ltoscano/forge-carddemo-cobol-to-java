@@ -1,0 +1,46 @@
+CCRDUPA (map set COCRDUP, app/bms/COCRDUP.bms:25), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                              Update Credit Card Details                        |
+|                                                                                |
+|                                                                                |
+|                       Account Number    :   ...........                        |
+|                       Card Number       :   ________________                   |
+|                                                                                |
+|                                                                                |
+|    Name on card      :  __________________________________________________     |
+|                                                                                |
+|    Card Active Y/N   :  _                                                      |
+|                                                                                |
+|    Expiry Date       :  __ / ____  ..                                          |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                         ........................................               |
+|                                                                                |
+|                                                                                |
+| ...............................................................................|
+|.ENTER=Process F3=Exit F5=Save F12=Cancel                                       |
++--------------------------------------------------------------------------------+
+
+Named fields (17):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/COCRDUP.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/bms/COCRDUP.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,NORM  BLUE  (app/bms/COCRDUP.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,NORM  BLUE  (app/bms/COCRDUP.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/bms/COCRDUP.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,NORM  BLUE  (app/bms/COCRDUP.bms:70)
+ACCTSID    row  7 col 46 len  11  output  FSET,IC,NORM,PROT  DEFAULT  (app/bms/COCRDUP.bms:84)
+CARDSID    row  8 col 46 len  16  input   FSET,NORM,UNPROT  DEFAULT  (app/bms/COCRDUP.bms:96)
+CRDNAME    row 11 col 26 len  50  input   UNPROT  (app/bms/COCRDUP.bms:107)
+CRDSTCD    row 13 col 26 len   1  input   UNPROT  (app/bms/COCRDUP.bms:117)
+EXPMON     row 15 col 26 len   2  input   UNPROT  (app/bms/COCRDUP.bms:127)
+EXPYEAR    row 15 col 31 len   4  input   UNPROT  (app/bms/COCRDUP.bms:135)
+EXPDAY     row 15 col 37 len   2  output  DRK,FSET,PROT  (app/bms/COCRDUP.bms:142)
+INFOMSG    row 20 col 26 len  40  output  PROT  NEUTRAL  (app/bms/COCRDUP.bms:149)
+ERRMSG     row 23 col  2 len  80  output  ASKIP,BRT,FSET  RED  (app/bms/COCRDUP.bms:154)
+FKEYS      row 24 col  2 len  21  output  ASKIP,NORM  YELLOW  (app/bms/COCRDUP.bms:158)
+FKEYSC     row 24 col 24 len  18  output  ASKIP,DRK  YELLOW  (app/bms/COCRDUP.bms:163)

@@ -1,0 +1,6 @@
+{
+ "rule": "spring-jdbc",
+ "what": "a repository class of online uses a JPA EntityManager",
+ "command": "./conformance/check.sh spring-jdbc",
+ "expect_in_output": "conformance: FAIL spring-jdbc"
+}

@@ -1,0 +1,241 @@
+openapi: 3.1.0
+info:
+  title: CardDemo online region
+  version: 0.1.0
+  description: |
+    What the CICS region did around the online programs (issue online-gateway, decision I5 of decision-log.md),
+    as HTTP/JSON under /api/, proxied by the nginx of the ui service (destination/ui/nginx.conf).
+
+    A terminal is a session of the region. A key sent on a terminal starts one task: the transaction the terminal
+    was told to run next (EXEC CICS RETURN TRANSID), with the commarea kept since then, or, on a clear screen, the
+    transaction typed. The region routes the transaction to its program (DEFINE TRANSACTION of the CSD), carries out
+    the XCTL of the program's reply in the same task, and answers with everything the task sent to the terminal, in
+    order. One task is one unit of work (decision S13): committed when the task ends normally, rolled back on an
+    abend; the messages the task put reach their queues only after the commit.
+
+    This is the wire, not the program contract (P2): it never carries the database, forced responses, working
+    storage or the commarea. Text values are the characters of the legacy field, its length and padding included;
+    a field left at LOW-VALUES holds U+0000 characters (JSON "\u0000"), as the program left it.
+servers:
+  - url: /
+paths:
+  /api/terminals:
+    post:
+      operationId: openTerminal
+      summary: Open a terminal session; it starts on a clear screen, with no transaction to run next.
+      responses:
+        "201":
+          description: The terminal.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Terminal" }
+  /api/terminals/{terminalId}:
+    parameters:
+      - $ref: "#/components/parameters/TerminalId"
+    delete:
+      operationId: closeTerminal
+      summary: Close a terminal session; what the region kept for it (next transaction, commarea) is dropped.
+      responses:
+        "204": { description: Closed. }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/terminals/{terminalId}/keys:
+    parameters:
+      - $ref: "#/components/parameters/TerminalId"
+    post:
+      operationId: pressKey
+      summary: Press an attention key on the terminal, with the fields of the map; runs one task.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/KeyInput" }
+      responses:
+        "200":
+          description: What the task did. An abend is a normal answer here (end.kind ABEND), not an HTTP error.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TaskResult" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+  /api/region/transactions:
+    get:
+      operationId: listTransactions
+      summary: The transactions the region routes (CEMT INQUIRE TRANSACTION), from the DEFINE TRANSACTION of the CSDs.
+      responses:
+        "200":
+          description: Every transaction, in the order of the CSDs.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/TransactionDefinition" }
+  /api/operator/files:
+    get:
+      operationId: listFiles
+      summary: The files of the region and their state (CEMT INQUIRE FILE).
+      responses:
+        "200":
+          description: Every DEFINE FILE of the CSD, in its order.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: "#/components/schemas/FileState" }
+  /api/operator/commands:
+    post:
+      operationId: operatorCommand
+      summary: |
+        An operator command, as the jobs CLOSEFIL and OPENFIL send it (legacy/app/jcl/CLOSEFIL.jcl:26-30):
+        CEMT SET FIL(name) CLO | OPE (also FILE, CLOSED, OPEN). Nothing else is accepted.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/OperatorCommand" }
+      responses:
+        "200":
+          description: The file named, in its new state.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FileState" }
+        "400": { $ref: "#/components/responses/Problem" }
+components:
+  parameters:
+    TerminalId:
+      name: terminalId
+      in: path
+      required: true
+      schema: { type: string }
+  responses:
+    Problem:
+      description: The request cannot be carried out (RFC 9457 problem details).
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            properties:
+              title: { type: string }
+              status: { type: integer }
+              detail: { type: string }
+  schemas:
+    Terminal:
+      type: object
+      required: [terminalId]
+      properties:
+        terminalId: { type: string }
+    Aid:
+      type: string
+      description: The attention key (DFHAID).
+      enum: [ENTER, CLEAR, PA1, PA2, PA3, PF1, PF2, PF3, PF4, PF5, PF6, PF7, PF8, PF9, PF10, PF11, PF12,
+             PF13, PF14, PF15, PF16, PF17, PF18, PF19, PF20, PF21, PF22, PF23, PF24]
+    KeyInput:
+      type: object
+      required: [aid]
+      properties:
+        aid: { $ref: "#/components/schemas/Aid" }
+        transactionId:
+          type: string
+          description: |
+            The transaction typed on a clear screen. Required when the terminal has no transaction to run next;
+            ignored when it has one (CICS runs the transaction of RETURN TRANSID whatever is typed).
+        map:
+          type: string
+          description: The map shown on the terminal when the key was pressed, by its name in the BMS source; absent on a clear screen.
+        fields:
+          type: object
+          description: The fields the terminal sends back with the key, by the name of the map field (without the I/O suffix).
+          additionalProperties: { type: string }
+    TaskResult:
+      type: object
+      required: [terminalId, transactionId, programs, sends, end]
+      properties:
+        terminalId: { type: string }
+        transactionId: { type: string, description: The transaction that ran (EIBTRNID). }
+        programs:
+          type: array
+          description: The programs that ran in the task, in order (the first, then each one an XCTL named).
+          items: { $ref: "#/components/schemas/ProgramRun" }
+        sends:
+          type: array
+          description: Everything the task sent to the terminal, in order.
+          items: { $ref: "#/components/schemas/Send" }
+        end: { $ref: "#/components/schemas/TaskEnd" }
+    ProgramRun:
+      type: object
+      required: [program, installed]
+      properties:
+        program: { type: string }
+        installed: { type: boolean, description: false when the region has no implementation of the program. }
+        transfer: { $ref: "#/components/schemas/Transfer" }
+    Transfer:
+      type: object
+      required: [kind]
+      properties:
+        kind: { type: string, enum: [XCTL, LINK, RETURN, START] }
+        program: { type: string }
+        transactionId: { type: string }
+    Send:
+      oneOf:
+        - $ref: "#/components/schemas/MapSend"
+        - $ref: "#/components/schemas/TextSend"
+      discriminator:
+        propertyName: type
+        mapping:
+          map: "#/components/schemas/MapSend"
+          text: "#/components/schemas/TextSend"
+    MapSend:
+      type: object
+      description: EXEC CICS SEND MAP.
+      required: [type, mapset, map, fields, options]
+      properties:
+        type: { const: map }
+        mapset: { type: string }
+        map: { type: string }
+        fields:
+          type: object
+          description: The output fields of the symbolic map as the program set them; U+0000 where it left LOW-VALUES.
+          additionalProperties: { type: string }
+        cursor: { type: [string, "null"], description: The field the cursor is put on. }
+        options: { type: array, items: { type: string }, description: "ERASE, ERASEAUP, ALARM, FREEKB, DATAONLY, MAPONLY, CURSOR" }
+    TextSend:
+      type: object
+      description: EXEC CICS SEND TEXT.
+      required: [type, text, options]
+      properties:
+        type: { const: text }
+        text: { type: string }
+        options: { type: array, items: { type: string } }
+    TaskEnd:
+      type: object
+      required: [kind]
+      properties:
+        kind:
+          type: string
+          description: |
+            RETURN: the task ended normally and committed; nextTransactionId is the transaction the next key runs
+            (RETURN TRANSID), absent when the conversation ended. ABEND: the task abended and its unit of work was
+            rolled back; the terminal is back on a clear screen. NOT_RECOGNIZED: no transaction of that name.
+          enum: [RETURN, ABEND, NOT_RECOGNIZED]
+        nextTransactionId: { type: string }
+        abendCode: { type: string }
+        message: { type: string, description: The message of the region for an abend or an unknown transaction. }
+    TransactionDefinition:
+      type: object
+      required: [transactionId, program, installed, source]
+      properties:
+        transactionId: { type: string }
+        program: { type: string }
+        installed: { type: boolean }
+        source: { type: string, description: "The CSD and line of the definition." }
+    FileState:
+      type: object
+      required: [file, open, source]
+      properties:
+        file: { type: string }
+        open: { type: boolean }
+        source: { type: string }
+    OperatorCommand:
+      type: object
+      required: [command]
+      properties:
+        command: { type: string, example: "CEMT SET FIL(USRSEC ) CLO" }

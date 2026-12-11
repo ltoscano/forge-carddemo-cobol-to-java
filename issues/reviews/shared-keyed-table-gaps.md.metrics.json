@@ -1,0 +1,80 @@
+{
+ "step": "review-unit-92",
+ "output": "issues/reviews/shared-keyed-table-gaps.md",
+ "duration": {
+  "started_at": "2026-12-01T09:06:33+00:00",
+  "finished_at": "2026-12-01T09:07:34+00:00",
+  "seconds": 61.6
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical checks",
+   "started_at": "2026-12-01T09:06:33+00:00",
+   "seconds": 4.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "2/5 reading the stop",
+   "started_at": "2026-12-01T09:06:37+00:00",
+   "seconds": 28.0
+  },
+  {
+   "phase": "3/5 decide on the stop",
+   "started_at": "2026-12-01T09:07:05+00:00",
+   "seconds": 29.0
+  },
+  {
+   "phase": "4/5 hand back to the agent",
+   "started_at": "2026-12-01T09:07:34+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-01T09:07:34+00:00",
+   "seconds": 0.6,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "b48dc686-6c30-45fb-b6db-88e89a89db39",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 7,
+    "input": 14,
+    "output": 5714,
+    "cache_read": 810592,
+    "cache_write_5m": 0,
+    "cache_write_1h": 9664
+   },
+   "by_scope": {
+    "main": {
+     "requests": 7,
+     "input": 14,
+     "output": 5714,
+     "cache_read": 810592,
+     "cache_write_5m": 0,
+     "cache_write_1h": 9664
+    }
+   },
+   "cost_usd": 0.3538,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.3538,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

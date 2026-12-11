@@ -1,0 +1,66 @@
+{
+ "program": "COUSR02C",
+ "stratum": "read",
+ "base": "9f790293d30925f6800e7a73b1bb2a05f2deece8",
+ "breaks": [
+  {
+   "kind": "decision",
+   "file": "destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java",
+   "line": 126,
+   "what": "First entry (CDEMO-PGM-REENTER off): the test CDEMO-CU02-USR-SELECTED NOT = SPACES AND LOW-VALUES (COUSR02C.cbl:99-100) reduced to NOT = SPACES, so a selection of LOW-VALUES is taken as a user id.",
+   "input_that_shows_it": "First entry with a COMMAREA of 194 bytes, CDEMO-PGM-CONTEXT 0 and CDEMO-CU02-USR-SELECTED = 8 x LOW-VALUES. Source: no PROCESS-ENTER-KEY, one SEND of the empty screen with ERRMSG spaces. Break: PROCESS-ENTER-KEY runs, sends 'User ID can NOT be empty...' and then the screen again with that message.",
+   "diff": "diff --git a/destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java b/destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java\nindex f5135d9..4290dd9 100644\n--- a/destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java\n+++ b/destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java\n@@ -123,7 +123,7 @@ public final class Cousr02c implements OnlineProgram {\n                     carddemoCommarea.setNumber(CardDemoCommarea.CDEMO_PGM_CONTEXT, BigDecimal.ONE);  // SET CDEMO-PGM-REENTER\n                     cousr2a.lowValues();                            // MOVE LOW-VALUES TO COUSR2AO\n                     cousr2a.setLength(\"USRIDIN\", -1);               // MOVE -1 TO USRIDINL OF COUSR2AI\n-                    if (!empty(carddemoCommarea.get(CDEMO_CU02_USR_SELECTED))) {\n+                    if (!Text.isSpaces(carddemoCommarea.get(CDEMO_CU02_USR_SELECTED))) {\n                         cousr2a.move(\"USRIDIN\", carddemoCommarea.get(CDEMO_CU02_USR_SELECTED));\n                         processEnterKey();\n                     }\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "A scenario 'initial-entry-low-value-selection': given commarea CDEMO-PGM-CONTEXT '0', CDEMO-CU02-USR-SELECTED '\\u0000' x 8; then one send of COUSR2A with ERRMSG spaces, cursor USRIDIN, no READ of USRSEC, RETURN CU02 with CDEMO-PGM-CONTEXT '1' (COUSR02C.cbl:95-105). The only first-entry scenario without a selection (initial-entry-without-selection) uses spaces."
+  },
+  {
+   "kind": "value",
+   "file": "destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java",
+   "line": 322,
+   "what": "POPULATE-HEADER-INFO: WS-CURTIME-MM takes WS-CURTIME-SECOND and WS-CURTIME-SS takes WS-CURTIME-MINUTE (COUSR02C.cbl:311-315), so the time in the header shows minutes and seconds swapped.",
+   "input_that_shows_it": "Any task that sends the map at a time whose minute differs from its second, e.g. 10:01:02: source CURTIME '10:01:02', break '10:02:01'.",
+   "diff": "diff --git a/destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java b/destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java\nindex f5135d9..3358f10 100644\n--- a/destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java\n+++ b/destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java\n@@ -319,8 +319,8 @@ public final class Cousr02c implements OnlineProgram {\n             cousr2a.move(\"CURDATE\", wsDateTime.get(\"WS-CURDATE-MM-DD-YY\"));\n \n             wsDateTime.move(\"WS-CURTIME-HH\", wsDateTime.get(\"WS-CURTIME-HOURS\"));\n-            wsDateTime.move(\"WS-CURTIME-MM\", wsDateTime.get(\"WS-CURTIME-MINUTE\"));\n-            wsDateTime.move(\"WS-CURTIME-SS\", wsDateTime.get(\"WS-CURTIME-SECOND\"));\n+            wsDateTime.move(\"WS-CURTIME-MM\", wsDateTime.get(\"WS-CURTIME-SECOND\"));\n+            wsDateTime.move(\"WS-CURTIME-SS\", wsDateTime.get(\"WS-CURTIME-MINUTE\"));\n             cousr2a.move(\"CURTIME\", wsDateTime.get(\"WS-CURTIME-HH-MM-SS\"));\n         }\n \n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "Any scenario of COUSR02C with a clock whose minute differs from its second (e.g. '2022-06-10 10:01:02', CURTIME '10:01:02'). All 30 scenarios of COUSR02C that set a clock use 10:00:00. Across all scenarios of the repository, 711 clocks have minute = second and 39 do not."
+  },
+  {
+   "kind": "data",
+   "file": "destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java",
+   "line": 232,
+   "what": "UPDATE-USER-INFO: the key moved to SEC-USR-ID before READ UPDATE is folded to upper case (the source moves USRIDINI as it is, COUSR02C.cbl:216-217), so for a lower-case id another record is read and the REWRITE replaces that record.",
+   "input_that_shows_it": "PF5 with USRIDIN 'user0001', FNAME changed; USRSEC holds 'user0001' and 'USER0001'. Source: READ UPDATE and REWRITE of 'user0001'. Break: READ UPDATE of 'USER0001', REWRITE of 'USER0001' with the names typed for 'user0001' (the wrong user changed); with 'USER0001' absent, 'User ID NOT found...' instead of the update.",
+   "diff": "diff --git a/destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java b/destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java\nindex f5135d9..2d0d5dd 100644\n--- a/destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java\n+++ b/destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java\n@@ -229,7 +229,7 @@ public final class Cousr02c implements OnlineProgram {\n             }\n \n             if (!errFlgOn()) {\n-                secUsrId = Text.move(cousr2a.get(\"USRIDIN\"), SecUserData.SEC_USR_ID_LENGTH);\n+                secUsrId = Text.move(cousr2a.get(\"USRIDIN\").toUpperCase(), SecUserData.SEC_USR_ID_LENGTH);\n                 readUserSecFile();\n                 // the source does not test WS-ERR-FLG again here: whatever the READ answered, it compares (:219-234)\n \n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "A PF5 (or PF3) scenario with a lower-case user id that exists only in lower case, or next to an upper-case twin: data_changes REWRITE of key 'user0001' only (COUSR02C.cbl:216-237, 358-366). The case-sensitivity of the key is tested on ENTER only (enter-case-sensitive-id-not-found); no PF5 or PF3 scenario has an id that is not upper case."
+  }
+ ],
+ "invented": [],
+ "findings": [
+  {
+   "kind": "test_hole",
+   "summary": "The LOW-VALUES half of the first-entry test on CDEMO-CU02-USR-SELECTED (COUSR02C.cbl:99-100) is never exercised: a translation that tests only SPACES passes all 33 scenarios.",
+   "evidence": "Break 1 of review.json: tools/ci.sh --quick users COUSR02C ends 'gate: COUSR02C: 33 tests, 33 passed' and 'ci: QUICK OK'.",
+   "repeat": "In a clone at 9f79029: apply the diff of break 1 to destination/users/src/main/java/org/carddemo/users/programs/Cousr02c.java, run tools/ci.sh --quick users COUSR02C, then git checkout -- destination."
+  },
+  {
+   "kind": "test_hole",
+   "summary": "No scenario of COUSR02C has a clock whose minute differs from its second, so the order of minutes and seconds in CURTIME (COUSR02C.cbl:311-315) is not tested; the same holds for 711 of the 750 clocks in tests/scenarios.",
+   "evidence": "Break 2 of review.json: swapping WS-CURTIME-MINUTE and WS-CURTIME-SECOND leaves 'gate: COUSR02C: 33 tests, 33 passed', 'ci: QUICK OK'.",
+   "repeat": "Apply the diff of break 2, run tools/ci.sh --quick users COUSR02C, then git checkout -- destination. Count: python3 over tests/scenarios/*/scenarios.json, given.clock with characters minute == second."
+  },
+  {
+   "kind": "test_hole",
+   "summary": "The key of the READ UPDATE / REWRITE in UPDATE-USER-INFO (COUSR02C.cbl:216-217, 358-366) is tested only with upper-case ids: a translation that folds the key to upper case rewrites another user's record and passes all 33 scenarios.",
+   "evidence": "Break 3 of review.json: 'gate: COUSR02C: 33 tests, 33 passed', 'ci: QUICK OK'. None of the PF3/PF5 scenarios has a USRIDIN that is not upper case.",
+   "repeat": "Apply the diff of break 3, run tools/ci.sh --quick users COUSR02C, then git checkout -- destination."
+  }
+ ],
+ "not_done": [
+  "Step 3, invented inputs: skipped, the legacy cannot be run (online CICS program, stratum read).",
+  "A control change (the text 'Please modify to update ...' shortened) was run to show the runs compile and test the working copy: caught by save-without-modification, pf3-no-change-honors-sign-on-caller and failed-read-still-compares-equal-buffer. It is not one of the three breaks.",
+  "Only the quick run (module users) was used for each break, as the skill says; the full CI was not run on any break."
+ ]
+}

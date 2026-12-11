@@ -1,0 +1,6 @@
+{
+ "rule": "testcontainers",
+ "what": "the command of service test has -DskipITs",
+ "command": "./conformance/check.sh testcontainers",
+ "expect_in_output": "conformance: FAIL testcontainers"
+}

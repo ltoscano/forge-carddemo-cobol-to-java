@@ -1,0 +1,13 @@
+check: AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS: 50 records; FAIL numeric fields with bytes that are not a number: ACCT-ID; keys are not in ascending EBCDIC byte order
+check: AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS: 50 records; ok
+check: AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS: 50 records; ok
+check: AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS: 50 records; ok
+check: AWS.M2.CARDDEMO.EXPORT.DATA: 500 records; non-text bytes in 2 character fields; ok
+check: AWS.M2.CARDDEMO.DALYTRAN.PS: 300 records; ok
+check: AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS: 51 records; ok
+check: AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS: 50 records; ok
+check: AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS: 18 records; ok
+check: AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS: 1 records; non-text bytes in 11 character fields; FAIL numeric fields with bytes that are not a number: TRAN-AMT, TRAN-CAT-CD, TRAN-MERCHANT-ID
+check: AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS: 7 records; ok
+check: AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS: 10 records; ok
+check: 12 samples checked, 2 failed; 20 files have no sample data in the legacy

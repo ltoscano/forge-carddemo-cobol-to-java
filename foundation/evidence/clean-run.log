@@ -1,0 +1,84 @@
+# Clean-state run, started 2026-11-28T23:31:14Z, after: docker compose --profile '*' down -v --rmi local; removal of every target/, node_modules/, dist/, .angular/, conformance/.out/
+# volumes left: 0 carddemo_*; images left: 1 carddemo-* (carddemo-python* belongs to another project)
+
+$ docker compose build --no-cache
+#37 unpacking to docker.io/library/carddemo-online:local 0.2s done
+#37 DONE 0.9s
+
+#38 [online] resolving provenance for metadata file
+#38 DONE 0.0s
+ Image carddemo-loader:local Built 
+ Image carddemo-online:local Built 
+ Image carddemo-ui:local Built 
+# exit 0 in 20 s
+
+$ docker compose up -d --wait
+# exit 0 in 24 s
+
+$ docker compose ps -a --format table {{.Service}}	{{.Status}}
+SERVICE    STATUS
+artemis    Up 23 seconds (healthy)
+loader     Exited (0) 16 seconds ago
+online     Up 16 seconds (healthy)
+postgres   Up 23 seconds (healthy)
+ui         Up 10 seconds (healthy)
+# exit 0 in 0 s
+
+$ docker compose --profile test run --rm test
+[INFO] online ............................................. SUCCESS [ 15.874 s]
+[INFO] batch .............................................. SUCCESS [  4.934 s]
+[INFO] loader ............................................. SUCCESS [  9.640 s]
+[INFO] architecture-tests ................................. SUCCESS [  1.426 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  38.992 s
+[INFO] Finished at: 2026-11-28T23:32:40Z
+[INFO] ------------------------------------------------------------------------
+# exit 0 in 42 s
+
+$ ./conformance/check.sh
+PASS spring-jdbc
+PASS testcontainers
+PASS unpinned-images
+conformance: pass java-lts
+conformance: pass spring-boot
+conformance: pass spring-batch
+conformance: pass postgres
+conformance: pass flyway
+conformance: pass spring-jdbc
+conformance: pass artemis
+conformance: pass angular
+conformance: pass testcontainers
+conformance: pass base-images
+conformance: pass in-memory-db
+conformance: pass embedded-broker-substitute
+conformance: pass floating-point-amounts
+conformance: pass second-persistence-framework
+conformance: pass second-web-framework
+conformance: pass other-brokers
+conformance: pass unpinned-images
+conformance: pass module-boundaries
+conformance: pass context-api-only
+conformance: pass collation-in-core
+conformance: pass lock-manifest
+conformance: not applicable yet: manifest-completeness (see rules.yaml)
+conformance: 21 rules checked, 0 failed, 1 not applicable yet
+# exit 0 in 38 s
+
+$ python3 .claude/skills/foundation-2-java/scripts/modules.py check --contexts bounded-contexts/contexts.json --stack foundation/stack.json --out destination
+modules: 13 modules, 55 dependencies between them checked; failures 0
+# exit 0 in 0 s
+
+$ docker compose run --rm batch
+2026-11-28T23:33:22.901Z  INFO 1 --- [batch] [           main] o.s.b.b.a.JobLauncherApplicationRunner   : Running default command line with: []
+2026-11-28T23:33:22.903Z  INFO 1 --- [batch] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-28T23:33:22.905Z  INFO 1 --- [batch] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+# exit 0 in 5 s
+
+$ curl -s -o /dev/null -w ui http %{http_code}
+ http://localhost:8080/
+ui http 200
+# exit 0 in 0 s
+
+# clean-state run ended 2026-11-28T23:33:23Z

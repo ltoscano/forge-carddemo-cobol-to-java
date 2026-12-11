@@ -1,0 +1,73 @@
+{
+ "step": "review-unit-4",
+ "output": "issues/reviews/prog-COCRDSLC.md",
+ "duration": {
+  "started_at": "2026-11-30T21:42:32+00:00",
+  "finished_at": "2026-11-30T21:43:48+00:00",
+  "seconds": 77.0
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical check",
+   "started_at": "2026-11-30T21:42:34+00:00",
+   "seconds": 7.0
+  },
+  {
+   "phase": "2/5 read the description and the diff",
+   "started_at": "2026-11-30T21:42:41+00:00",
+   "seconds": 31.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-11-30T21:43:12+00:00",
+   "seconds": 36.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-11-30T21:43:48+00:00",
+   "seconds": 1.0,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "85215c6b-cb59-4938-acdc-3ace9f9a28ad",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 9,
+    "input": 20,
+    "output": 5518,
+    "cache_read": 1093458,
+    "cache_write_5m": 0,
+    "cache_write_1h": 14931
+   },
+   "by_scope": {
+    "main": {
+     "requests": 9,
+     "input": 20,
+     "output": 5518,
+     "cache_read": 1093458,
+     "cache_write_5m": 0,
+     "cache_write_1h": 14931
+    }
+   },
+   "cost_usd": 0.4486,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.4486,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "program": "CBTRN02C",
+ "origin": "constructed",
+ "purpose": "Adversarial review, invented: ADD without ON SIZE ERROR overflowing TRAN-CAT-BAL (999999999.00 + 504.77), ACCT-CURR-BAL (9999999999.00 + 504.77) and ACCT-CURR-CYC-CREDIT (9999999999.00 + 454.66)",
+ "targets": [
+  "app/cbl/CBTRN02C.cbl:527",
+  "app/cbl/CBTRN02C.cbl:546-548"
+ ],
+ "inputs": {
+  "DALYTRAN": {
+   "file": "DALYTRAN"
+  },
+  "TRANFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT"
+  },
+  "XREFFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS"
+  },
+  "ACCTFILE": {
+   "file": "ACCTFILE"
+  },
+  "TCATBALF": {
+   "file": "TCATBALF"
+  }
+ },
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "env": {
+  "COB_CURRENT_DATE": "2022/06/10 23:00:00"
+ },
+ "expect_exit": 0,
+ "volatile": {
+  "TRANFILE": [
+   {
+    "field": "TRAN-PROC-TS (hundredths of a second)",
+    "offset": 324,
+    "length": 2,
+    "why": "set from FUNCTION CURRENT-DATE (CBTRN02C.cbl:693, :700); COB_CURRENT_DATE fixes the clock to the second, not the hundredths"
+   }
+  ]
+ }
+}

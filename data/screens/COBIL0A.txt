@@ -1,0 +1,39 @@
+COBIL0A (map set COBIL00, app/bms/COBIL00.bms:26), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                                   Bill Payment                                 |
+|                                                                                |
+|      Enter Acct ID: ___________                                                |
+|                                                                                |
+|      ----------------------------------------------------------------------    |
+|                                                                                |
+|                                                                                |
+|      Your current balance is:  ..............                                  |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|      Do you want to pay your balance now. Please confirm:  _  (Y/N)            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+| .............................................................................. |
+| ENTER=Continue  F3=Back  F4=Clear                                              |
++--------------------------------------------------------------------------------+
+
+Named fields (10):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/COBIL00.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COBIL00.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COBIL00.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COBIL00.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COBIL00.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COBIL00.bms:70)
+ACTIDIN    row  6 col 22 len  11  input   FSET,IC,NORM,UNPROT  GREEN  (app/bms/COBIL00.bms:85)
+CURBAL     row 11 col 33 len  14  output  ASKIP,FSET,NORM  BLUE  (app/bms/COBIL00.bms:103)
+CONFIRM    row 15 col 61 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COBIL00.bms:115)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/bms/COBIL00.bms:127)

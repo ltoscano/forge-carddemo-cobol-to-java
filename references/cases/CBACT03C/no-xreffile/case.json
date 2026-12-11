@@ -1,0 +1,13 @@
+{
+ "program": "CBACT03C",
+ "origin": "constructed",
+ "purpose": "The legacy-data case `CBACT03C/readxref-step05` without the dataset of XREFFILE: OPEN INPUT of a file that does not exist, error display and abend",
+ "targets": [
+  "app/cbl/CBACT03C.cbl: the OPEN error branch for XREFFILE, the I/O status display and the abend paragraph"
+ ],
+ "inputs": {},
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "expect_exit": 99
+}

@@ -1,0 +1,57 @@
+{
+ "program": "COBSWAIT",
+ "path": "app/cbl/COBSWAIT.cbl",
+ "module": "base",
+ "lines": 41,
+ "code_lines": 13,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "WAITSTEP",
+    "step": "WAIT",
+    "path": "app/jcl/WAITSTEP.jcl",
+    "parm": null
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "MVSWAIT",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/COBSWAIT.cbl:38",
+     "expect": "MVSWAIT"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [],
+ "unresolved": [],
+ "notes": null
+}

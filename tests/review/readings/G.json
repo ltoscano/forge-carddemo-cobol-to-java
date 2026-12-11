@@ -1,0 +1,749 @@
+{
+ "reader": "G",
+ "readings": [
+  {
+   "program": "COACCT01",
+   "id": "account-found",
+   "then": {
+    "messages": [
+     {
+      "queue": "CARD.DEMO.REPLY.ACCT",
+      "operation": "MQPUT (syncpoint)",
+      "MQMD-MSGID": "111111111111111111111111",
+      "MQMD-CORRELID": "222222222222222222222222",
+      "MQMD-FORMAT": "MQSTR",
+      "length": 1000,
+      "body": "ACCOUNT ID : 00000000001ACCOUNT STATUS : NBALANCE : 00000001234ECREDIT LIMIT : 00000100000{CASH LIMIT : 00000005000{OPEN DATE : 2020-01-02EXPR DATE : 2030-03-04REIS DATE : 2024-05-06CREDIT BAL : 00000000678RDEBIT BAL : 00000000000{GROUP ID : G1                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ",
+      "body_encoding": "signed amounts are PIC S9(10)V99 zoned with trailing overpunch sign, shown as their EBCDIC character (+5 'E', +0 '{', -9 'R'); rest of the 1000 bytes spaces"
+     }
+    ],
+    "data_changes": [],
+    "transfer": {
+     "type": "RETURN",
+     "detail": "after the reply the loop issues SYNCPOINT and MQGET again; the next MQGET result is not given - on MQRC 2033 (no message) 8000-TERMINATION closes input, reply and error queues and issues EXEC CICS RETURN (no TRANSID)"
+    },
+    "exit": "normal task end"
+   },
+   "deciding_lines": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:191-198",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:334-375",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:390-427",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:462-499",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:130-169",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:538-550"
+   ],
+   "notes": "Reply goes to the fixed queue CARD.DEMO.REPLY.ACCT, never to MQMD-REPLYTOQ (IGNORED.REPLY); the request suffix after the 11-digit key is ignored. Amounts are sent as raw zoned-decimal bytes without decimal point or edited sign."
+  },
+  {
+   "program": "COACCT01",
+   "id": "account-not-found",
+   "then": {
+    "messages": [
+     {
+      "queue": "CARD.DEMO.REPLY.ACCT",
+      "operation": "MQPUT (syncpoint)",
+      "MQMD-MSGID": "the MSGID of the request message (not given)",
+      "MQMD-CORRELID": "the CORRELID of the request message (not given)",
+      "MQMD-FORMAT": "MQSTR",
+      "length": 1000,
+      "body": "INVALID REQUEST PARAMETERS ACCT ID : 00000000001                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        "
+     }
+    ],
+    "data_changes": [],
+    "transfer": {
+     "type": "RETURN",
+     "detail": "loop continues with SYNCPOINT + MQGET; on no message (next GET not given) queues closed and EXEC CICS RETURN"
+    },
+    "exit": "normal task end"
+   },
+   "deciding_lines": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:393-405",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:428-435",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:462-499"
+   ],
+   "notes": "NOTFND is answered on the reply queue (not the error queue) with a 1000-byte space-padded text; no error message is written."
+  },
+  {
+   "program": "COACCT01",
+   "id": "account-read-error",
+   "then": {
+    "messages": [
+     {
+      "queue": "CARD.DEMO.ERROR",
+      "operation": "MQPUT (syncpoint)",
+      "MQMD-MSGID": "left as returned by the MQGET of the request (not given)",
+      "MQMD-FORMAT": "MQSTR",
+      "length": 1000,
+      "body": "                           ERROR WHILE READING ACCTF  16  00123  TEST.ACCT.REQUEST                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      "
+     }
+    ],
+    "data_changes": [],
+    "transfer": {
+     "type": "RETURN",
+     "detail": "8000-TERMINATION right after the error: MQCLOSE of input queue, reply queue and error queue, then EXEC CICS RETURN; no reply is put on CARD.DEMO.REPLY.ACCT and no further messages are read"
+    },
+    "exit": "normal task end (no ABEND, no ROLLBACK: the consumed request and the error message are committed at task end)"
+   },
+   "deciding_lines": [
+    "app/app-vsam-mq/cbl/COACCT01.cbl:185",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:437-445",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:58-67",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:501-536",
+    "app/app-vsam-mq/cbl/COACCT01.cbl:538-619"
+   ],
+   "notes": "MQ-ERROR-PARA is never set on this path, so the error text starts with 25 spaces; 'ERROR WHILE READING ACCTFILE' (28 chars) is truncated to 25; RESP 16 lands in the field named MQ-APPL-CONDITION-CODE."
+  },
+  {
+   "program": "CODATE01",
+   "id": "drain-zero-length-and-ordinary-requests",
+   "then": {
+    "messages": [
+     {
+      "queue": "CARD.DEMO.REPLY.DATE",
+      "operation": "MQPUT (syncpoint)",
+      "MQMD-MSGID": "111111111111111111111111",
+      "MQMD-CORRELID": "AAAAAAAAAAAAAAAAAAAAAAAA",
+      "MQMD-FORMAT": "MQSTR",
+      "length": 1000,
+      "body": "SYSTEM DATE : 02-29-2024SYSTEM TIME : 00:00:00                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          "
+     },
+     {
+      "queue": "CARD.DEMO.REPLY.DATE",
+      "operation": "MQPUT (syncpoint)",
+      "MQMD-MSGID": "222222222222222222222222",
+      "MQMD-CORRELID": "BBBBBBBBBBBBBBBBBBBBBBBB",
+      "MQMD-FORMAT": "MQSTR",
+      "length": 1000,
+      "body": "SYSTEM DATE : 02-29-2024SYSTEM TIME : 00:00:00                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          "
+     }
+    ],
+    "data_changes": [],
+    "unit_of_work": "no SYNCPOINT before the first MQGET; EXEC CICS SYNCPOINT after reply 1 and after reply 2 (before each following MQGET)",
+    "transfer": {
+     "type": "RETURN",
+     "detail": "third MQGET returns MQCC 2 / MQRC 2033 -> NO-MORE-MSGS; MQCLOSE input, reply, error queues; EXEC CICS RETURN"
+    },
+    "exit": "normal task end"
+   },
+   "deciding_lines": [
+    "app/app-vsam-mq/cbl/CODATE01.cbl:140-147",
+    "app/app-vsam-mq/cbl/CODATE01.cbl:161-167",
+    "app/app-vsam-mq/cbl/CODATE01.cbl:274-337",
+    "app/app-vsam-mq/cbl/CODATE01.cbl:339-361",
+    "app/app-vsam-mq/cbl/CODATE01.cbl:366-403",
+    "app/app-vsam-mq/cbl/CODATE01.cbl:442-454"
+   ],
+   "notes": "The request content and its length are ignored (a zero-length message gets the same reply); MQMD-REPLYTOQ is ignored, replies always go to CARD.DEMO.REPLY.DATE. Both replies use the given clock; if the clock moved between the two the time would differ."
+  },
+  {
+   "program": "CODATE01",
+   "id": "error-close-failure-is-logged-and-retried",
+   "then": {
+    "messages": [
+     {
+      "queue": "CARD.DEMO.ERROR",
+      "operation": "MQPUT (syncpoint)",
+      "MQMD-FORMAT": "MQSTR",
+      "length": 1000,
+      "body": "CICS RETRIEVE              RESP: 0000001600000000END  00  00000                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         "
+     },
+     {
+      "queue": "CARD.DEMO.ERROR",
+      "operation": "MQPUT (syncpoint), issued after the first MQCLOSE of the error queue failed",
+      "MQMD-FORMAT": "MQSTR",
+      "length": 1000,
+      "body": "CICS RETRIEVE              MQCLOSE ERR                02  02019  CARD.DEMO.ERROR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ",
+      "assumption": "MQPUT outcome not given; taken as MQCC-OK like every unlisted call (with a real MQRC 2019 handle the put would fail, DISPLAY the MQ-ERR-DISPLAY and still re-enter 8000-TERMINATION)"
+     }
+    ],
+    "data_changes": [],
+    "transfer": {
+     "type": "RETURN",
+     "detail": "input and reply queues are never opened; 8000-TERMINATION -> MQCLOSE error queue fails (2/2019) -> 9000-ERROR -> PERFORM 8000-TERMINATION again -> second MQCLOSE OK -> EXEC CICS RETURN"
+    },
+    "exit": "normal task end"
+   },
+   "deciding_lines": [
+    "app/app-vsam-mq/cbl/CODATE01.cbl:136",
+    "app/app-vsam-mq/cbl/CODATE01.cbl:140-158",
+    "app/app-vsam-mq/cbl/CODATE01.cbl:150-155",
+    "app/app-vsam-mq/cbl/CODATE01.cbl:405-440",
+    "app/app-vsam-mq/cbl/CODATE01.cbl:442-454",
+    "app/app-vsam-mq/cbl/CODATE01.cbl:501-523"
+   ],
+   "notes": "Bug: MOVE WS-CICS-RESP2-CD TO WS-CICS-RESP2-CD (line 151) moves RESP2 onto itself, so RESP2=7 is lost and printed as 00000000; the 25-byte STRING fills MQ-APPL-RETURN-MESSAGE exactly. The failed close is retried by recursive PERFORM of 8000-TERMINATION."
+  },
+  {
+   "program": "COPAUS2C",
+   "id": "duplicate-insert-updates-fraud-and-date-only",
+   "then": {
+    "data_changes": [
+     {
+      "store": "CARDDEMO.AUTHFRDS",
+      "operation": "INSERT attempted, SQLCODE -803 (no row added)"
+     },
+     {
+      "store": "CARDDEMO.AUTHFRDS",
+      "operation": "UPDATE",
+      "key": {
+       "CARD_NUM": "4000000000000001",
+       "AUTH_TS": "2022-06-09 12:34:56.789000"
+      },
+      "fields": {
+       "AUTH_FRAUD": "F",
+       "FRAUD_RPT_DATE": "2022-06-11"
+      }
+     }
+    ],
+    "commarea": {
+     "PA-FRAUD-RPT-DATE": "06/10/22",
+     "WS-FRD-UPDATE-STATUS": "S",
+     "WS-FRD-ACT-MSG": "UPDT SUCCESS                                      "
+    },
+    "transfer": {
+     "type": "RETURN",
+     "detail": "EXEC CICS RETURN to the linking program; no SYNCPOINT in this program"
+    },
+    "exit": "normal"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:91-101",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:103-114",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:137",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:141-204",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:221-233",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:218-219"
+   ],
+   "notes": "AUTH-TS is rebuilt as '22-06-09 12.34.56789000' from 999999999-876543210=123456789; the duplicate path updates only AUTH_FRAUD (from WS-FRD-ACTION, not PA-AUTH-FRAUD) and FRAUD_RPT_DATE (DB2 CURRENT DATE, 2022-06-11), leaving AUTH_TYPE, amounts, merchant, MATCH_STATUS, ACCT_ID, CUST_ID as they were; the commarea date comes from the CICS clock in MMDDYY with '/' (06/10/22)."
+  },
+  {
+   "program": "COPAUS2C",
+   "id": "duplicate-remove-updates-exact-composite-key",
+   "then": {
+    "data_changes": [
+     {
+      "store": "CARDDEMO.AUTHFRDS",
+      "operation": "INSERT attempted, SQLCODE -803 (no row added)"
+     },
+     {
+      "store": "CARDDEMO.AUTHFRDS",
+      "operation": "UPDATE",
+      "key": {
+       "CARD_NUM": "4000000000000001",
+       "AUTH_TS": "2022-06-09 12:34:56.789000"
+      },
+      "fields": {
+       "AUTH_FRAUD": "R",
+       "FRAUD_RPT_DATE": "2022-06-10"
+      }
+     }
+    ],
+    "commarea": {
+     "PA-FRAUD-RPT-DATE": "06/10/22",
+     "WS-FRD-UPDATE-STATUS": "S",
+     "WS-FRD-ACT-MSG": "UPDT SUCCESS                                      "
+    },
+    "transfer": {
+     "type": "RETURN",
+     "detail": "EXEC CICS RETURN to the linking program"
+    },
+    "exit": "normal"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:103-114",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:137",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:199-204",
+    "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:221-233"
+   ],
+   "notes": "WHERE uses both CARD_NUM and the full timestamp, so the rows at .788000 and for card ...0002 are untouched. WS-FRD-ACT-MSG and WS-FRD-UPDATE-STATUS are overwritten whatever they held on entry."
+  },
+  {
+   "program": "PAUDBUNL",
+   "id": "copy-roots-and-all-children",
+   "then": {
+    "data_changes": [
+     {
+      "store": "OPFILE1 (DD OUTFIL1)",
+      "operation": "write",
+      "records_hex": [
+       "12345678901CF9F8F7F6F5F4F3F2F1E9C1F1C2F2C3F3C4F4C5F512345678912C00000010005C00000000789D00000000000C000CFFFD00000002550C00000000201DD9D6D6E360C6C9D3D3C5D960C9E260D7D9C5E2C5D9E5C5C460F0F1F2F3F4F5F6F7F8",
+       "00000000002DF0F0F0F0F0F0F0F0F0404040404040404040404000000000000C00000000000C00000000000C00000000000C0000000000000000000C00000000000C40404040404040404040404040404040404040404040404040404040404040404040"
+      ],
+      "record_length": 100
+     },
+     {
+      "store": "OPFILE2 (DD OUTFIL2)",
+      "operation": "write",
+      "record_length": 206,
+      "records_hex": [
+       "12345678901C00001C123456789CF0F0F0F1F0F1F2F3F5F9F5F9F1F2F3F4F5F6F7F8F9F0F1F2F3F4F5F6C1E4E3C8F0F1F2F0F0F2F0F0F0F0E2D9C3F0F0F1C1F0F0F0F0F1F0F5D9F0F0F1F1F2F3F4F5F60123456789012D0000000000001CF9F9F9F9F9F9F9F9F9D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5C3C3C3C3C3C3C3C3C3C3C3C3C3E9E9F1F2F3F4F5F6F7F8F9E3E3E3E3E3E3E3E3E3E3E3E3E3E3E3C5C6F1F9F9F9F0F1F0F1C3C8C9D3C460C6C9D3D3C5D960F1F2F3F4",
+       "12345678901C00001C123456790CF0F0F0F1F0F1F2F3F5F9F5F9F1F2F3F4F5F6F7F8F9F0F1F2F3F4F5F6C1E4E3C8F0F1F2F0F0F2F0F0F0F0E2D9C3F0F0F1C1F0F0F0F0F1F0F5D9F0F0F1F1F2F3F4F5F60123456789012D0000000000001CF9F9F9F9F9F9F9F9F9D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5C3C3C3C3C3C3C3C3C3C3C3C3C3E9E9F1F2F3F4F5F6F7F8F9E3E3E3E3E3E3E3E3E3E3E3E3E3E3E3C5C6F1F9F9F9F0F1F0F1C3C8C9D3C460C6C9D3D3C5D960F1F2F3F4",
+       "00000000002D00001C123456789CF0F0F0F1F0F1F2F3F5F9F5F9F1F2F3F4F5F6F7F8F9F0F1F2F3F4F5F6C1E4E3C8F0F1F2F0F0F2F0F0F0F0E2D9C3F0F0F1C1F0F0F0F0F1F0F5D9F0F0F1F1F2F3F4F5F60123456789012D0000000000001CF9F9F9F9F9F9F9F9F9D4D4D4D4D4D4D4D4D4D4D4D4D4D4D4D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5D5C3C3C3C3C3C3C3C3C3C3C3C3C3E9E9F1F2F3F4F5F6F7F8F9E3E3E3E3E3E3E3E3E3E3E3E3E3E3E3C5C6F1F9F9F9F0F1F0F1C3C8C9D3C460C6C9D3D3C5D960F1F2F3F4"
+      ]
+     }
+    ],
+    "messages": [
+     "STARTING PROGRAM PAUDBUNL::",
+     "*-------------------------------------*",
+     "TODAYS DATE            :220610",
+     " ",
+     "CHILD SEG FLAG GE : Y",
+     "CHILD SEG FLAG GE : Y",
+     "CLOSING THE FILE"
+    ],
+    "exit": "RETURN-CODE 0 (GOBACK)"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:161-170",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:176-200",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:207-247",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:253-285",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:289-304"
+   ],
+   "notes": "Each OPFILE2 record is ROOT-SEG-KEY (PA-ACCT-ID as S9(11) COMP-3) + the 200-byte child; the second root has a negative packed ACCT-ID (X'...2D') which passes IS NUMERIC and is copied. OPEN OPFILE2 / CLOSE OPFILE1 statuses not given, taken as '00'. The PARM is not read (ACCEPT PRM-INFO is commented out)."
+  },
+  {
+   "program": "PAUDBUNL",
+   "id": "child-gb-fails-after-one-child",
+   "then": {
+    "data_changes": [
+     {
+      "store": "OPFILE1 (DD OUTFIL1)",
+      "operation": "write",
+      "records_hex": [
+       "00000000000CF0F0F0F0F0F0F0F0F0404040404040404040404000000000000C00000000000C00000000000C00000000000C0000000000000000000C00000000000C40404040404040404040404040404040404040404040404040404040404040404040"
+      ],
+      "record_length": 100
+     },
+     {
+      "store": "OPFILE2 (DD OUTFIL2)",
+      "operation": "write",
+      "records_hex": [
+       "00000000000C00000C000000000C404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040F0F0F0F0F0F00000000000000C0000000000000C40404040404040F0F040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040"
+      ],
+      "record_length": 206
+     }
+    ],
+    "messages": [
+     "STARTING PROGRAM PAUDBUNL::",
+     "*-------------------------------------*",
+     "TODAYS DATE            :220610",
+     " ",
+     "GNP CALL FAILED  :GB",
+     "KFB AREA IN CHILD:012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234",
+     "IMSUNLOD ABENDING ..."
+    ],
+    "exit": "RETURN-CODE 16 (9999-ABEND does GOBACK, no real ABEND); 4000-FILE-CLOSE not performed, 'CLOSING THE FILE' not displayed, files left to be closed by the runtime"
+   },
+   "deciding_lines": [
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:232-236",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:253-283",
+    "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:308-314"
+   ],
+   "notes": "GB on GNP is not treated as end of children: only GE is. 9999-ABEND sets RC 16 and returns without closing the files."
+  },
+  {
+   "program": "COBTUPDT",
+   "id": "continue-after-errors-and-retain-message-tail",
+   "then": {
+    "messages": [
+     "OPEN FILE OK",
+     "PROCESSING   A01AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "ADDING RECORD",
+     "RECORD INSERTED SUCCESSFULLY",
+     "PROCESSING   A01AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "ADDING RECORD",
+     "Error accessing: TRANSACTION_TYPE table. SQLCODE: -803                          ",
+     "PROCESSING   X02BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+     "ERROR: TYPE NOT VALIDSACTION_TYPE table. SQLCODE: -803                          ",
+     "PROCESSING   U01BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+     "UPDATING RECORD",
+     "RECORD UPDATED SUCCESSFULLY"
+    ],
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "INSERT",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      }
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "UPDATE",
+      "key": "01",
+      "fields": {
+       "TR_DESCRIPTION": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+      }
+     }
+    ],
+    "exit": "RETURN-CODE 4 (STOP RUN)"
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:82-99",
+    "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:100-130",
+    "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:132-164",
+    "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:166-195",
+    "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:230-233"
+   ],
+   "notes": "9999-ABEND only DISPLAYs and sets RETURN-CODE 4, processing continues. STRING never clears WS-RETURN-MSG, so the type error keeps the tail of the previous SQL message ('ERROR: TYPE NOT VALIDSACTION_TYPE table. SQLCODE: -803'). Open status not given, taken as '00'. No COMMIT in the program: DB2 changes rely on normal termination."
+  },
+  {
+   "program": "COBTUPDT",
+   "id": "delete-existing-record",
+   "then": {
+    "messages": [
+     "OPEN FILE OK",
+     "PROCESSING   D01AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "DELETING RECORD",
+     "RECORD DELETED SUCCESSFULLY"
+    ],
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "DELETE",
+      "key": "01"
+     }
+    ],
+    "exit": "RETURN-CODE 0 (STOP RUN)"
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:100-119",
+    "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:196-209"
+   ],
+   "notes": "The description of the delete record is ignored; row 02 untouched."
+  },
+  {
+   "program": "COBTUPDT",
+   "id": "delete-other-positive-sqlcode",
+   "then": {
+    "messages": [
+     "OPEN FILE OK",
+     "PROCESSING   D01AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "DELETING RECORD"
+    ],
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "DELETE",
+      "key": "01",
+      "note": "row deleted by DB2 (1 row affected, SQLCODE +1 warning)"
+     }
+    ],
+    "exit": "RETURN-CODE 0 (STOP RUN)"
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:196-226"
+   ],
+   "notes": "SQLCODE +1 matches no WHEN (only 0, +100, <0), so nothing is displayed after 'DELETING RECORD' and the return code stays 0."
+  },
+  {
+   "program": "CSUTLDTC",
+   "id": "bad-date-value",
+   "then": {
+    "commarea": {
+     "LS-RESULT": "0003Mesg Code: 2508 Datevalue error TstDate: \\x00\\x0A2022-02- Mask used:YYYY-MM-DD    ",
+     "LS-RESULT_encoding": "80 bytes; '\\x00\\x0A' are two binary bytes (the halfword length 10 of WS-DATE-TO-TEST), everything else is text",
+     "LS-DATE": "2022-02-30",
+     "LS-DATE-FORMAT": "YYYY-MM-DD"
+    },
+    "transfer": {
+     "type": "EXIT PROGRAM",
+     "detail": "return to the caller"
+    },
+    "exit": "RETURN-CODE 3"
+   },
+   "deciding_lines": [
+    "app/cbl/CSUTLDTC.cbl:90-100",
+    "app/cbl/CSUTLDTC.cbl:105-124",
+    "app/cbl/CSUTLDTC.cbl:128-134",
+    "app/cbl/CSUTLDTC.cbl:42-57"
+   ],
+   "notes": "Line 122 moves the whole varying-length group WS-DATE-TO-TEST (2-byte length + text) into the 10-byte WS-DATE, so TstDate shows X'000A' followed by only the first 8 characters of the date. Severity X'0003'=3 and message X'09CC'=2508."
+  },
+  {
+   "program": "CSUTLDTC",
+   "id": "bad-picture-string",
+   "then": {
+    "commarea": {
+     "LS-RESULT": "0003Mesg Code: 2518 Bad Pic String  TstDate: \\x00\\x0A2022-06- Mask used:XXXXXXXXXX    ",
+     "LS-RESULT_encoding": "80 bytes; '\\x00\\x0A' are two binary bytes, rest text",
+     "LS-DATE": "2022-06-10",
+     "LS-DATE-FORMAT": "XXXXXXXXXX"
+    },
+    "transfer": {
+     "type": "EXIT PROGRAM",
+     "detail": "return to the caller"
+    },
+    "exit": "RETURN-CODE 3"
+   },
+   "deciding_lines": [
+    "app/cbl/CSUTLDTC.cbl:105-124",
+    "app/cbl/CSUTLDTC.cbl:141-142",
+    "app/cbl/CSUTLDTC.cbl:97-98"
+   ],
+   "notes": "Message X'09D6'=2518; same truncated TstDate as above; the mask is echoed as given."
+  },
+  {
+   "program": "CORPT00C",
+   "id": "custom-confirmation-after-normalization",
+   "then": {
+    "screen": {
+     "map": "CORPT0A",
+     "mapset": "CORPT00",
+     "erase": true,
+     "fields": {
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "TRNNAME": "CR00",
+      "PGMNAME": "CORPT00C",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "CUSTOM": "X",
+      "SDTMM": "06",
+      "SDTDD": "01",
+      "SDTYYYY": "2022",
+      "EDTMM": "06",
+      "EDTDD": "09",
+      "EDTYYYY": "2022",
+      "ERRMSG": "Please confirm to print the Custom report...                                  "
+     },
+     "not_sent": "MONTHLY, YEARLY, CONFIRM (low-values from RECEIVE)",
+     "cursor": "CONFIRM"
+    },
+    "messages": [
+     "PROCESS ENTER KEY (DISPLAY to the CICS region log)"
+    ],
+    "data_changes": [],
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "other fields": "unchanged"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CR00",
+     "detail": "EXEC CICS RETURN TRANSID('CR00') COMMAREA(CARDDEMO-COMMAREA)"
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CORPT00C.cbl:172-186",
+    "app/cbl/CORPT00C.cbl:208-213",
+    "app/cbl/CORPT00C.cbl:256-327",
+    "app/cbl/CORPT00C.cbl:381-436",
+    "app/cbl/CORPT00C.cbl:462-474",
+    "app/cbl/CORPT00C.cbl:556-591"
+   ],
+   "notes": "Typed '6 ', '1 ', '9 ' are normalized by NUMVAL-C to '06', '01', '09' and the normalized values are echoed back (CORPT0AO redefines CORPT0AI). Both CSUTLDTC calls return 0000; no TDQ record is written because CONFIRM is empty."
+  },
+  {
+   "program": "CORPT00C",
+   "id": "custom-ignores-helper-message-2513",
+   "then": {
+    "screen": {
+     "map": "CORPT0A",
+     "mapset": "CORPT00",
+     "erase": true,
+     "fields": {
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "TRNNAME": "CR00",
+      "PGMNAME": "CORPT00C",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "MONTHLY": " ",
+      "YEARLY": " ",
+      "CUSTOM": " ",
+      "SDTMM": "  ",
+      "SDTDD": "  ",
+      "SDTYYYY": "    ",
+      "EDTMM": "  ",
+      "EDTDD": "  ",
+      "EDTYYYY": "    ",
+      "CONFIRM": " ",
+      "ERRMSG": "Custom report submitted for printing ...                                      "
+     },
+     "ERRMSG_color": "DFHGREEN",
+     "cursor": "MONTHLY"
+    },
+    "data_changes": [
+     {
+      "store": "TDQ JOBS",
+      "operation": "WRITEQ TD",
+      "records": [
+       "//TRNRPT00 JOB 'TRAN REPORT',CLASS=A,MSGCLASS=0,                                ",
+       "// NOTIFY=&SYSUID                                                               ",
+       "//*                                                                             ",
+       "//JOBLIB JCLLIB ORDER=('AWS.M2.CARDDEMO.PROC')                                  ",
+       "//*                                                                             ",
+       "//STEP10 EXEC PROC=TRANREPT                                                     ",
+       "//*                                                                             ",
+       "//STEP05R.SYMNAMES DD *                                                         ",
+       "TRAN-CARD-NUM,263,16,ZD                                                         ",
+       "TRAN-PROC-DT,305,10,CH                                                          ",
+       "PARM-START-DATE,C'1400-01-01'                                                   ",
+       "PARM-END-DATE,C'1400-12-31'                                                     ",
+       "/*                                                                              ",
+       "//STEP10R.DATEPARM DD *                                                         ",
+       "1400-01-01 1400-12-31                                                           ",
+       "/*                                                                              ",
+       "/*EOF                                                                           "
+      ],
+      "assumption": "WRITEQ TD responses not given, taken as NORMAL"
+     }
+    ],
+    "messages": [
+     "PROCESS ENTER KEY (DISPLAY to the CICS region log)"
+    ],
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "other fields": "unchanged"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CR00",
+     "detail": "EXEC CICS RETURN TRANSID('CR00') COMMAREA(CARDDEMO-COMMAREA)"
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CORPT00C.cbl:396-426",
+    "app/cbl/CORPT00C.cbl:429-436",
+    "app/cbl/CORPT00C.cbl:476-510",
+    "app/cbl/CORPT00C.cbl:515-527",
+    "app/cbl/CORPT00C.cbl:445-456",
+    "app/cbl/CORPT00C.cbl:633-646",
+    "app/cbl/CORPT00C.cbl:81-127"
+   ],
+   "notes": "Severity 0003 with message 2513 is accepted for both dates, so a year-1400 range is submitted. 17 lines are written, '/*EOF' included (written before the loop test). Input fields are reset to spaces by INITIALIZE-ALL-FIELDS."
+  },
+  {
+   "program": "CORPT00C",
+   "id": "custom-normalized-reversed-range",
+   "then": {
+    "screen": {
+     "map": "CORPT0A",
+     "mapset": "CORPT00",
+     "erase": true,
+     "fields": {
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "TRNNAME": "CR00",
+      "PGMNAME": "CORPT00C",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "MONTHLY": " ",
+      "YEARLY": " ",
+      "CUSTOM": " ",
+      "SDTMM": "  ",
+      "SDTDD": "  ",
+      "SDTYYYY": "    ",
+      "EDTMM": "  ",
+      "EDTDD": "  ",
+      "EDTYYYY": "    ",
+      "CONFIRM": " ",
+      "ERRMSG": "Custom report submitted for printing ...                                      "
+     },
+     "ERRMSG_color": "DFHGREEN",
+     "cursor": "MONTHLY"
+    },
+    "data_changes": [
+     {
+      "store": "TDQ JOBS",
+      "operation": "WRITEQ TD",
+      "records": [
+       "//TRNRPT00 JOB 'TRAN REPORT',CLASS=A,MSGCLASS=0,                                ",
+       "// NOTIFY=&SYSUID                                                               ",
+       "//*                                                                             ",
+       "//JOBLIB JCLLIB ORDER=('AWS.M2.CARDDEMO.PROC')                                  ",
+       "//*                                                                             ",
+       "//STEP10 EXEC PROC=TRANREPT                                                     ",
+       "//*                                                                             ",
+       "//STEP05R.SYMNAMES DD *                                                         ",
+       "TRAN-CARD-NUM,263,16,ZD                                                         ",
+       "TRAN-PROC-DT,305,10,CH                                                          ",
+       "PARM-START-DATE,C'2022-06-09'                                                   ",
+       "PARM-END-DATE,C'2022-06-01'                                                     ",
+       "/*                                                                              ",
+       "//STEP10R.DATEPARM DD *                                                         ",
+       "2022-06-09 2022-06-01                                                           ",
+       "/*                                                                              ",
+       "/*EOF                                                                           "
+      ],
+      "assumption": "WRITEQ TD responses not given, taken as NORMAL"
+     }
+    ],
+    "messages": [
+     "PROCESS ENTER KEY (DISPLAY to the CICS region log)"
+    ],
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "other fields": "unchanged"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CR00",
+     "detail": "EXEC CICS RETURN TRANSID('CR00') COMMAREA(CARDDEMO-COMMAREA)"
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CORPT00C.cbl:256",
+    "app/cbl/CORPT00C.cbl:305-327",
+    "app/cbl/CORPT00C.cbl:381-436",
+    "app/cbl/CORPT00C.cbl:476-510"
+   ],
+   "notes": "Any non-blank CUSTOM ('?') selects Custom; there is no check that the start date precedes the end date, so the reversed range 2022-06-09..2022-06-01 is submitted."
+  },
+  {
+   "program": "CORPT00C",
+   "id": "decline-clears-entire-form",
+   "then": {
+    "screen": {
+     "map": "CORPT0A",
+     "mapset": "CORPT00",
+     "erase": true,
+     "fields": {
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "TRNNAME": "CR00",
+      "PGMNAME": "CORPT00C",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "MONTHLY": " ",
+      "YEARLY": " ",
+      "CUSTOM": " ",
+      "SDTMM": "  ",
+      "SDTDD": "  ",
+      "SDTYYYY": "    ",
+      "EDTMM": "  ",
+      "EDTDD": "  ",
+      "EDTYYYY": "    ",
+      "CONFIRM": " ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "MONTHLY"
+    },
+    "data_changes": [],
+    "messages": [
+     "PROCESS ENTER KEY (DISPLAY to the CICS region log)"
+    ],
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "other fields": "unchanged"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CR00",
+     "detail": "EXEC CICS RETURN TRANSID('CR00') COMMAREA(CARDDEMO-COMMAREA)"
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CORPT00C.cbl:212-238",
+    "app/cbl/CORPT00C.cbl:462-483",
+    "app/cbl/CORPT00C.cbl:633-646",
+    "app/cbl/CORPT00C.cbl:556-580"
+   ],
+   "notes": "MONTHLY wins over YEARLY/CUSTOM (first WHEN); the 99/99/9999 dates are never validated. Lower-case 'n' declines: all input fields and the message are blanked, nothing is written to JOBS, no message is shown (ERRMSG spaces)."
+  }
+ ]
+}

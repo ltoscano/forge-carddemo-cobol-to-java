@@ -1,0 +1,313 @@
+{
+ "program": "COUSR00C",
+ "scenarios": [
+  {
+   "id": "browse-end-overwrites-invalid-selection-message",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CU00-NEXT-PAGE-FLG": "N"
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "USER0001",
+      "fields": {}
+     }
+    ],
+    "read_order": {
+     "READNEXT": [
+      "USER0001"
+     ]
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COUSR0A",
+    "fields": {
+     "SEL0001": "X",
+     "USRID01": "OLD00001",
+     "PAGENUM": "00000007"
+    }
+   }
+  },
+  {
+   "id": "endbr-closes-short-first-entry-browse-between-sends",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COADM01C",
+     "CDEMO-PGM-CONTEXT": "0",
+     "CDEMO-CU00-PAGE-NUM": "00000009",
+     "CDEMO-CU00-USRID-FIRST": "OLDFIRST",
+     "CDEMO-CU00-USRID-LAST": "OLDLAST ",
+     "CDEMO-CU00-NEXT-PAGE-FLG": "Y",
+     "CDEMO-CU00-USR-SEL-FLG": "D",
+     "CDEMO-CU00-USR-SELECTED": "OLDUSER "
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "USER0001",
+      "fields": {
+       "SEC-USR-ID": "USER0001",
+       "SEC-USR-FNAME": "ABCDEFGHIJKLMNOPQRST",
+       "SEC-USR-LNAME": "ZYXWVUTSRQPONMLKJIHG",
+       "SEC-USR-PWD": "PASSWORD",
+       "SEC-USR-TYPE": "A",
+       "SEC-USR-FILLER": "                       "
+      },
+      "absent": false
+     }
+    ],
+    "read_order": {
+     "READNEXT": [
+      "USER0001"
+     ]
+    },
+    "cics_responses": [
+     {
+      "command": "STARTBR",
+      "resp": "NORMAL",
+      "resp2": 0
+     },
+     {
+      "command": "READNEXT",
+      "occurrence": 2,
+      "resp": "ENDFILE",
+      "resp2": 0
+     },
+     {
+      "command": "ENDBR",
+      "occurrence": 1,
+      "resp": "NORMAL"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COUSR0A",
+    "fields": {}
+   }
+  },
+  {
+   "id": "enter-exactly-ten-records",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CU00-NEXT-PAGE-FLG": "Y"
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "USER0001",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0002",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0003",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0004",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0005",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0006",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0007",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0008",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0009",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0010",
+      "fields": {}
+     }
+    ],
+    "read_order": {
+     "READNEXT": [
+      "USER0001",
+      "USER0002",
+      "USER0003",
+      "USER0004",
+      "USER0005",
+      "USER0006",
+      "USER0007",
+      "USER0008",
+      "USER0009",
+      "USER0010"
+     ]
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COUSR0A",
+    "fields": {
+     "PAGENUM": "00000009"
+    }
+   }
+  },
+  {
+   "id": "enter-forward-lookahead-error",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CU00-NEXT-PAGE-FLG": "Y"
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "USER0001",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0002",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0003",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0004",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0005",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0006",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0007",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0008",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0009",
+      "fields": {}
+     },
+     {
+      "store": "USRSEC",
+      "key": "USER0010",
+      "fields": {}
+     }
+    ],
+    "read_order": {
+     "READNEXT": [
+      "USER0001",
+      "USER0002",
+      "USER0003",
+      "USER0004",
+      "USER0005",
+      "USER0006",
+      "USER0007",
+      "USER0008",
+      "USER0009",
+      "USER0010"
+     ]
+    },
+    "cics_responses": [
+     {
+      "command": "READNEXT",
+      "occurrence": 11,
+      "resp": "IOERR",
+      "resp2": 0
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COUSR0A",
+    "fields": {
+     "PAGENUM": "00000007",
+     "USRIDIN": "USER0001"
+    }
+   }
+  },
+  {
+   "id": "enter-found-short-page-clears-old-rows",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CU00-PAGE-NUM": "00000007",
+     "CDEMO-CU00-USRID-FIRST": "OLDFIRST",
+     "CDEMO-CU00-USRID-LAST": "OLDLAST ",
+     "CDEMO-CU00-NEXT-PAGE-FLG": "Y",
+     "CDEMO-CU00-USR-SEL-FLG": "D",
+     "CDEMO-CU00-USR-SELECTED": "OLDUSER "
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "USER0005",
+      "fields": {
+       "SEC-USR-FNAME": "ABCDEFGHIJKLMNOPQRST",
+       "SEC-USR-LNAME": "ZYXWVUTSRQPONMLKJIHG",
+       "SEC-USR-TYPE": "U"
+      }
+     }
+    ],
+    "read_order": {
+     "READNEXT": [
+      "USER0005"
+     ]
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COUSR0A",
+    "fields": {
+     "USRIDIN": "USER0005",
+     "PAGENUM": "00000007",
+     "USRID10": "OLD00010",
+     "FNAME10": "ABCDEFGHIJKLMNOPQRST",
+     "LNAME10": "ZYXWVUTSRQPONMLKJIHG",
+     "UTYPE10": "A"
+    }
+   }
+  }
+ ]
+}

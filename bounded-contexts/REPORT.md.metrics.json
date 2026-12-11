@@ -1,0 +1,79 @@
+{
+ "step": "bounded-contexts",
+ "output": "bounded-contexts/REPORT.md",
+ "duration": {
+  "started_at": "2026-11-28T21:56:36+00:00",
+  "finished_at": "2026-11-28T21:59:40+00:00",
+  "seconds": 184.1
+ },
+ "phases": [
+  {
+   "phase": "1/5 Check the program cards",
+   "started_at": "2026-11-28T21:56:39+00:00",
+   "seconds": 11.0
+  },
+  {
+   "phase": "2/5 Record aliases proven by legacy definitions",
+   "started_at": "2026-11-28T21:56:50+00:00",
+   "seconds": 16.0
+  },
+  {
+   "phase": "3/5 Compute the partition",
+   "started_at": "2026-11-28T21:57:06+00:00",
+   "seconds": 3.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "4/5 Read the result and list decisions for the user",
+   "started_at": "2026-11-28T21:57:09+00:00",
+   "seconds": 151.0
+  },
+  {
+   "phase": "5/5 Verify, write the metrics, hand over",
+   "started_at": "2026-11-28T21:59:40+00:00",
+   "seconds": 0.1,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "b9335d69-fdcd-456f-9533-9f16c6cfa97c",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 18,
+    "input": 36,
+    "output": 18708,
+    "cache_read": 1611111,
+    "cache_write_5m": 0,
+    "cache_write_1h": 48789
+   },
+   "by_scope": {
+    "main": {
+     "requests": 18,
+     "input": 36,
+     "output": 18708,
+     "cache_read": 1611111,
+     "cache_write_5m": 0,
+     "cache_write_1h": 48789
+    }
+   },
+   "cost_usd": 1.0868,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.0868,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

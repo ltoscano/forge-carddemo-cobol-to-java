@@ -1,0 +1,6 @@
+{
+ "rule": "base-images",
+ "what": "the reference COBOL image is FROM ${BASE} with ARG BASE=debian:latest",
+ "command": "./conformance/check.sh base-images",
+ "expect_in_output": "conformance: FAIL base-images"
+}

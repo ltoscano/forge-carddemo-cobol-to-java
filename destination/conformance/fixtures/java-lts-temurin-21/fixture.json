@@ -1,0 +1,6 @@
+{
+ "rule": "java-lts",
+ "what": "the runtime stage of the Java images is FROM eclipse-temurin:21-jre",
+ "command": "./conformance/check.sh java-lts",
+ "expect_in_output": "conformance: FAIL java-lts"
+}

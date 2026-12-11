@@ -1,0 +1,6 @@
+{
+ "rule": "postgres",
+ "what": "service postgres uses postgres:18-alpine",
+ "command": "./conformance/check.sh postgres",
+ "expect_in_output": "conformance: FAIL postgres"
+}

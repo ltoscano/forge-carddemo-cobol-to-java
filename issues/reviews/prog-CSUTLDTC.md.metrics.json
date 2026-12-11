@@ -1,0 +1,73 @@
+{
+ "step": "review-unit-30",
+ "output": "issues/reviews/prog-CSUTLDTC.md",
+ "duration": {
+  "started_at": "2026-12-01T09:04:16+00:00",
+  "finished_at": "2026-12-01T09:05:18+00:00",
+  "seconds": 62.6
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical checks",
+   "started_at": "2026-12-01T09:04:16+00:00",
+   "seconds": 7.0
+  },
+  {
+   "phase": "2/5 reading the pull request",
+   "started_at": "2026-12-01T09:04:23+00:00",
+   "seconds": 11.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-01T09:04:34+00:00",
+   "seconds": 44.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-01T09:05:18+00:00",
+   "seconds": 0.6,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "b48dc686-6c30-45fb-b6db-88e89a89db39",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 12,
+    "input": 24,
+    "output": 5356,
+    "cache_read": 1008427,
+    "cache_write_5m": 0,
+    "cache_write_1h": 27786
+   },
+   "by_scope": {
+    "main": {
+     "requests": 12,
+     "input": 24,
+     "output": 5356,
+     "cache_read": 1008427,
+     "cache_write_5m": 0,
+     "cache_write_1h": 27786
+    }
+   },
+   "cost_usd": 0.5312,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.5312,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

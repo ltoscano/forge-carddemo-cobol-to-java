@@ -1,0 +1,80 @@
+{
+ "step": "review-unit-7",
+ "output": "issues/reviews/prog-COBSWAIT.md",
+ "duration": {
+  "started_at": "2026-12-01T11:55:11+00:00",
+  "finished_at": "2026-12-01T11:57:17+00:00",
+  "seconds": 126.3
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-12-01T11:55:14+00:00",
+   "seconds": 17.0
+  },
+  {
+   "phase": "2/5 reading",
+   "started_at": "2026-12-01T11:55:31+00:00",
+   "seconds": 58.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-01T11:56:29+00:00",
+   "seconds": 38.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-01T11:57:07+00:00",
+   "seconds": 10.3
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 26,
+    "input": 56,
+    "output": 12318,
+    "cache_read": 1809049,
+    "cache_write_5m": 166293,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 26,
+     "input": 56,
+     "output": 12318,
+     "cache_read": 1809049,
+     "cache_write_5m": 166293,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.4399,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.4399,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-aa88ee7d38ee4c569.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T11:55:06+00:00",
+  "last_at": "2026-12-01T12:08:44+00:00",
+  "seconds": 817.7
+ }
+}

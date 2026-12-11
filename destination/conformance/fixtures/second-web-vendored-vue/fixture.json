@@ -1,0 +1,6 @@
+{
+ "rule": "second-web-framework",
+ "what": "a vendored vue.min.js under ui/src/assets",
+ "command": "./conformance/check.sh second-web-framework",
+ "expect_in_output": "conformance: FAIL second-web-framework"
+}

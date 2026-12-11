@@ -1,0 +1,27 @@
+  PROBLEM COACTVWC: pre-copy-local-menu-context-discards-incoming-area: given: keys the format does not name: working_storage (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: xref-not-found-stops-further-reads: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: xref-other-read-error: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: missing-account-still-reads-missing-customer: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: account-other-error-survives-customer-not-found: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: customer-other-error-overwrites-missing-account: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: customer-other-error-overwrites-account-other-error: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: customer-found-after-account-failure-displays-residual-account: given: keys the format does not name: cics, working_storage (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: ... and 7 more (scenario-check.json)
+  PROBLEM COPAUA0C: summary-insufficient-adds-previous-detail-amount: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: account-insufficient-inserts-declined-summary: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: missing-card-can-use-stale-summary-and-approve: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: missing-customer-overrides-insufficient-reason: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: missing-account-without-summary-still-inserts: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: missing-account-with-summary-can-approve: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: short-request-keeps-previous-trailing-fields: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: processing-limit-stops-after-request-501: given: keys the format does not name: queued_after_stimulus, task_state (use after, screen, state, responses, or platform)
+  PROBLEM DBUNLDGS: first-entry-empty-database: given.data: store 'SYSIN' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PADFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PADFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: child-gb-is-fatal: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: child-gsam-insert-fails: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: then.data_changes: store 'DDPAUTP0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: then.data_changes: store 'DDPAUTP0' is not a store or DD name of the legacy
+check: 35 programs, 1144 scenarios, 32 problems; 130 scenarios depend on a condition of the platform and cannot be run; 109 state an expected output in a shape the format does not define (what a harness does with it is a decision)

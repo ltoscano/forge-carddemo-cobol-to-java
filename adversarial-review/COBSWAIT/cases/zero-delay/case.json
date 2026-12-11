@@ -1,0 +1,1 @@
+{"program": "COBSWAIT", "origin": "constructed", "purpose": "A delay of zero: MVSWAIT is still called (COBSWAIT.cbl:37-38 have no condition)", "inputs": {}, "stdin": "sysin.txt", "stubs": ["stubs/MVSWAIT.cbl"], "expect_exit": 0}

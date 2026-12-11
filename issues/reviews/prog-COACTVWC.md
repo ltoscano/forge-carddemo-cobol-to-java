@@ -1,0 +1,10 @@
+# Review of #27 `prog-COACTVWC`: stopped, a defect of its scenarios (method change owed)
+
+- **Checked**: `tools/queue.py review 27` (no pull request; branch `prog-COACTVWC` at `25a47c3`, 4 files, 693-line translation, no scenario value in the code); the agent's comment in full; the three failing scenarios in `tests/scenarios/COACTVWC/scenarios.json`; `COACTVWC.cbl:471-490, 776-788`; `ScenarioData.java:102-135` (P10); the first ACCTDAT sample record; `codex-answer.md:3` of COACTVWC, COCRDLIC, COPAUS1C.
+- **Found**: the stop is right. The scenarios give ACCTDAT key `00000000001` with only `ACCT-ID` and expect blank details. The harness builds the row from the sample record, and the source shows its fields. The author's prose states "unspecified record/COMMAREA fields have their PIC defaults", and that never reached `given`.
+- **Scope**: non-absent rows whose key is in a sample, counted over all scenarios. Of the three programs that state blank record defaults, only COACTVWC has such rows (4 ACCTDAT rows; 3 partial). One item, not a rule for all.
+- **Kind**: a defect of what judges the unit. Correcting it is a change of the method (protected `tests/`), so it was not made here.
+- **Decided**: AVR1. `tests/scenarios/COACTVWC/given-defaults.json`, a `data` section for ACCTDAT (every ACCOUNT-RECORD field at its PIC default), goes through a `method` pull request. This is the route of LR1/M66 and TLR1.
+- **Done**: comment on #27 (what is owed, the proof); row AVR1 in `decision-log.md`; #27 stays `needs-attention`.
+- **Owed**: the `method` pull request with its proof: `--verify` fails with 33 values missing and then passes; `tools/ci.sh COACTVWC` goes from 27/4/3 to 30/4/0 with the branch on top; the translated programs stay green. After that, the branch is opened as it is, with `destination/translated/COACTVWC`.
+- **Agent's run**: 556.7 s (`issues/metrics/prog-COACTVWC.md.metrics.json` on the branch); its tokens and cost are attached later. This review's cost is reported as 0 (`RUN_METRICS_TOKENS=later`).

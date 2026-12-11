@@ -1,0 +1,23 @@
+START OF EXECUTION OF PROGRAM CBTRN01C
+0000000000683580010001POS TERM  Purchase at Abshire-Lowe                                                                            0000005047G800000000Abshire-Lowe                                      North Enoshaven                                   72112     00000000000000002022-06-10 19:27:53.000000                                              
+INVALID CARD NUMBER FOR XREF
+CARD NUMBER 0000000000000000 COULD NOT BE VERIFIED. SKIPPING TRANSACTION ID-0000000000683580
+0000000001774260030001OPERATOR  Return item at Nitzsche, Nicolas and Lowe                                                           0000009190}800000000Nitzsche, Nicolas and Lowe                        Fidelshire                                        53378     09279871086362322022-06-10 19:27:53.000000                                              
+SUCCESSFUL READ OF XREF
+CARD NUMBER: 0927987108636232
+ACCOUNT ID : 00000000020
+CUSTOMER ID: 000000020
+INVALID ACCOUNT NUMBER FOUND
+ACCOUNT 00000000020 NOT FOUND
+0000000006292564010001POS TERM  Purchase at Ernser, Roob and Gleason                                                                0000000678H800000000Ernser, Roob and Gleason                          North Makenziemouth                               78487-796560096191506745262022-06-10 19:27:53.000000                                              
+SUCCESSFUL READ OF XREF
+CARD NUMBER: 6009619150674526
+ACCOUNT ID : 00000000005
+CUSTOMER ID: 000000005
+SUCCESSFUL READ OF ACCOUNT FILE
+SUCCESSFUL READ OF XREF
+CARD NUMBER: 6009619150674526
+ACCOUNT ID : 00000000005
+CUSTOMER ID: 000000005
+SUCCESSFUL READ OF ACCOUNT FILE
+END OF EXECUTION OF PROGRAM CBTRN01C

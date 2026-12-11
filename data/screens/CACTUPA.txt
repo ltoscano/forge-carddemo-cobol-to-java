@@ -1,0 +1,83 @@
+CACTUPA (map set COACTUP, app/bms/COACTUP.bms:25), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                                 Update Account                                 |
+|                   Account Number :   ___________        Active Y/N:  _         |
+|        Opened : ____ - __ - __        Credit Limit        : _______________    |
+|        Expiry : ____ - __ - __        Cash credit Limit   : _______________    |
+|        Reissue: ____ - __ - __        Current Balance     : _______________    |
+|                                       Current Cycle Credit: _______________    |
+|        Account Group: __________      Current Cycle Debit : _______________    |
+|                                Customer Details                                |
+|        Customer id  : _________                 SSN:  999 - 99 - 9999          |
+|        Date of birth: ____ - __ - __            FICO Score:  ___               |
+| First Name                 Middle Name:               Last Name :              |
+| _________________________  _________________________  _________________________|
+| Address: __________________________________________________   State     __     |
+|          __________________________________________________   Zip       _____  |
+| City     __________________________________________________   Country   ___    |
+| Phone 1: ___ ___ ____  Government Issued Id Ref    :     ____________________  |
+| Phone 2: ___ ___ ____  EFT Account Id:  __________  Primary Card Holder Y/N: _ |
+|                                                                                |
+|                       .............................................            |
+| .............................................................................. |
+| ENTER=Process F3=Exit F5=Save F12=Cancel                                       |
++--------------------------------------------------------------------------------+
+
+Named fields (54):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/COACTUP.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/bms/COACTUP.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,NORM  BLUE  (app/bms/COACTUP.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,NORM  BLUE  (app/bms/COACTUP.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/bms/COACTUP.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,NORM  BLUE  (app/bms/COACTUP.bms:70)
+ACCTSID    row  5 col 39 len  11  input   IC,UNPROT  (app/bms/COACTUP.bms:84)
+ACSTTUS    row  5 col 71 len   1  input   UNPROT  (app/bms/COACTUP.bms:94)
+OPNYEAR    row  6 col 18 len   4  input   FSET,UNPROT  (app/bms/COACTUP.bms:104)
+OPNMON     row  6 col 25 len   2  input   UNPROT  (app/bms/COACTUP.bms:112)
+OPNDAY     row  6 col 30 len   2  input   UNPROT  (app/bms/COACTUP.bms:120)
+ACRDLIM    row  6 col 62 len  15  input   FSET,UNPROT  (app/bms/COACTUP.bms:132)
+EXPYEAR    row  7 col 18 len   4  input   UNPROT  (app/bms/COACTUP.bms:142)
+EXPMON     row  7 col 25 len   2  input   UNPROT  (app/bms/COACTUP.bms:150)
+EXPDAY     row  7 col 30 len   2  input   UNPROT  (app/bms/COACTUP.bms:158)
+ACSHLIM    row  7 col 62 len  15  input   FSET,UNPROT  (app/bms/COACTUP.bms:170)
+RISYEAR    row  8 col 18 len   4  input   UNPROT  (app/bms/COACTUP.bms:180)
+RISMON     row  8 col 25 len   2  input   UNPROT  (app/bms/COACTUP.bms:188)
+RISDAY     row  8 col 30 len   2  input   UNPROT  (app/bms/COACTUP.bms:196)
+ACURBAL    row  8 col 62 len  15  input   FSET,UNPROT  (app/bms/COACTUP.bms:208)
+ACRCYCR    row  9 col 62 len  15  input   FSET,UNPROT  (app/bms/COACTUP.bms:219)
+AADDGRP    row 10 col 24 len  10  input   UNPROT  (app/bms/COACTUP.bms:229)
+ACRCYDB    row 10 col 62 len  15  input   FSET,UNPROT  (app/bms/COACTUP.bms:240)
+ACSTNUM    row 12 col 24 len   9  input   UNPROT  (app/bms/COACTUP.bms:254)
+ACTSSN1    row 12 col 56 len   3  input   UNPROT  (app/bms/COACTUP.bms:264)
+ACTSSN2    row 12 col 62 len   2  input   UNPROT  (app/bms/COACTUP.bms:272)
+ACTSSN3    row 12 col 67 len   4  input   UNPROT  (app/bms/COACTUP.bms:280)
+DOBYEAR    row 13 col 24 len   4  input   UNPROT  (app/bms/COACTUP.bms:291)
+DOBMON     row 13 col 31 len   2  input   UNPROT  (app/bms/COACTUP.bms:299)
+DOBDAY     row 13 col 36 len   2  input   UNPROT  (app/bms/COACTUP.bms:307)
+ACSTFCO    row 13 col 63 len   3  input   UNPROT  (app/bms/COACTUP.bms:318)
+ACSFNAM    row 15 col  2 len  25  input   UNPROT  (app/bms/COACTUP.bms:336)
+ACSMNAM    row 15 col 29 len  25  input   UNPROT  (app/bms/COACTUP.bms:342)
+ACSLNAM    row 15 col 56 len  25  input   UNPROT  (app/bms/COACTUP.bms:348)
+ACSADL1    row 16 col 11 len  50  input   UNPROT  (app/bms/COACTUP.bms:356)
+ACSSTTE    row 16 col 74 len   2  input   UNPROT  (app/bms/COACTUP.bms:366)
+ACSADL2    row 17 col 11 len  50  input   UNPROT  (app/bms/COACTUP.bms:372)
+ACSZIPC    row 17 col 74 len   5  input   UNPROT  (app/bms/COACTUP.bms:382)
+ACSCITY    row 18 col 11 len  50  input   UNPROT  (app/bms/COACTUP.bms:392)
+ACSCTRY    row 18 col 74 len   3  input   UNPROT  (app/bms/COACTUP.bms:402)
+ACSPH1A    row 19 col 11 len   3  input   UNPROT  (app/bms/COACTUP.bms:412)
+ACSPH1B    row 19 col 15 len   3  input   UNPROT  (app/bms/COACTUP.bms:417)
+ACSPH1C    row 19 col 19 len   4  input   UNPROT  (app/bms/COACTUP.bms:422)
+ACSGOVT    row 19 col 59 len  20  input   UNPROT  (app/bms/COACTUP.bms:433)
+ACSPH2A    row 20 col 11 len   3  input   UNPROT  (app/bms/COACTUP.bms:443)
+ACSPH2B    row 20 col 15 len   3  input   UNPROT  (app/bms/COACTUP.bms:448)
+ACSPH2C    row 20 col 19 len   4  input   UNPROT  (app/bms/COACTUP.bms:453)
+ACSEFTC    row 20 col 42 len  10  input   UNPROT  (app/bms/COACTUP.bms:464)
+ACSPFLG    row 20 col 79 len   1  input   UNPROT  (app/bms/COACTUP.bms:474)
+INFOMSG    row 22 col 24 len  45  output  ASKIP  NEUTRAL  (app/bms/COACTUP.bms:480)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/bms/COACTUP.bms:489)
+FKEYS      row 24 col  2 len  21  output  ASKIP,NORM  YELLOW  (app/bms/COACTUP.bms:493)
+FKEY05     row 24 col 24 len   7  output  ASKIP,DRK  YELLOW  (app/bms/COACTUP.bms:498)
+FKEY12     row 24 col 32 len  10  output  ASKIP,DRK  YELLOW  (app/bms/COACTUP.bms:503)

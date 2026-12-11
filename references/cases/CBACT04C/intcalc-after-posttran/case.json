@@ -1,0 +1,45 @@
+{
+ "program": "CBACT04C",
+ "origin": "legacy-data",
+ "purpose": "Job INTCALC step STEP15 with the job's PARM, after the posting of the daily cycle: category balances and account master as `CBTRN02C/posttran-step15` left them, shipped cross-reference and disclosure groups. All inputs come from the legacy, directly or through that legacy-data case",
+ "inputs": {
+  "TCATBALF": {
+   "case": "CBTRN02C/posttran-step15",
+   "output": "TCATBALF"
+  },
+  "XREFFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS"
+  },
+  "ACCTFILE": {
+   "case": "CBTRN02C/posttran-step15",
+   "output": "ACCTFILE"
+  },
+  "DISCGRP": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS"
+  }
+ },
+ "parm": "2022071800",
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "env": {
+  "COB_CURRENT_DATE": "2022/07/18 23:00:00"
+ },
+ "expect_exit": 0,
+ "volatile": {
+  "TRANSACT": [
+   {
+    "field": "TRAN-ORIG-TS",
+    "offset": 298,
+    "length": 2,
+    "why": "hundredths of a second of FUNCTION CURRENT-DATE (CBACT04C.cbl:614), which COB_CURRENT_DATE does not fix; same decision as R8 (M27)"
+   },
+   {
+    "field": "TRAN-PROC-TS",
+    "offset": 324,
+    "length": 2,
+    "why": "hundredths of a second of FUNCTION CURRENT-DATE (CBACT04C.cbl:614), which COB_CURRENT_DATE does not fix; same decision as R8 (M27)"
+   }
+  ]
+ }
+}

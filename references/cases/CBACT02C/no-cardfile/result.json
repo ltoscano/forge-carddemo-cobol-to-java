@@ -1,0 +1,23 @@
+{
+ "case": "CBACT02C/no-cardfile",
+ "program": "CBACT02C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 99,
+ "expected_exit": 99,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {},
+ "sysout_sha256": "70965c6ff039b29edf7a8d288607ec30a18e73fafb439ba4e1d95fc109f257a1",
+ "sysout_lines": 5,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBACT02C.cbl": "d290cbbbec1e25859847d9dfe6b28040cd6b09c3b71747e39de7b4713d838e76"
+ },
+ "compile_warnings": 0
+}

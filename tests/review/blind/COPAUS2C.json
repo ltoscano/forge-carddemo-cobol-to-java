@@ -1,0 +1,140 @@
+{
+ "program": "COPAUS2C",
+ "scenarios": [
+  {
+   "id": "duplicate-insert-updates-fraud-and-date-only",
+   "given": {
+    "commarea": null,
+    "clock": "2022-06-10 10:00:00",
+    "db2": {
+     "CURRENT DATE": "2022-06-11",
+     "responses": [
+      {
+       "operation": "INSERT",
+       "SQLCODE": -803,
+       "SQLSTATE": "23505"
+      },
+      {
+       "operation": "UPDATE",
+       "SQLCODE": 0,
+       "SQLSTATE": "00000",
+       "rows_affected": 1
+      }
+     ]
+    },
+    "data": [
+     {
+      "store": "CARDDEMO.AUTHFRDS",
+      "key": {
+       "CARD_NUM": "4000000000000001",
+       "AUTH_TS": "2022-06-09 12:34:56.789000"
+      },
+      "fields": {
+       "AUTH_TYPE": "OLD ",
+       "TRANSACTION_AMT": "0000000003.21",
+       "APPROVED_AMT": "0000000001.00",
+       "MERCHANT_NAME": "CORNER SHOP           ",
+       "MATCH_STATUS": "M",
+       "AUTH_FRAUD": "R",
+       "FRAUD_RPT_DATE": "2020-01-01",
+       "ACCT_ID": "00012345678",
+       "CUST_ID": "001234567"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "WS-ACCT-ID": "99999999999",
+      "WS-CUST-ID": "999999999",
+      "PA-AUTH-TIME-9C": "876543210",
+      "PA-AUTH-ORIG-DATE": "220609",
+      "PA-CARD-NUM": "4000000000000001",
+      "PA-AUTH-TYPE": "NEW ",
+      "PA-TRANSACTION-AMT": "9999999999.99",
+      "PA-MERCHANT-NAME": "NEW MERCHANT          ",
+      "PA-MATCH-STATUS": "D",
+      "PA-AUTH-FRAUD": "R",
+      "WS-FRD-ACTION": "F",
+      "WS-FRD-UPDATE-STATUS": "F",
+      "WS-FRD-ACT-MSG": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwx"
+     }
+    }
+   }
+  },
+  {
+   "id": "duplicate-remove-updates-exact-composite-key",
+   "given": {
+    "commarea": null,
+    "clock": "2022-06-10 10:00:00",
+    "db2": {
+     "CURRENT DATE": "2022-06-10",
+     "responses": [
+      {
+       "operation": "INSERT",
+       "SQLCODE": -803,
+       "SQLSTATE": "23505"
+      },
+      {
+       "operation": "UPDATE",
+       "SQLCODE": 0,
+       "SQLSTATE": "00000",
+       "rows_affected": 1
+      }
+     ]
+    },
+    "data": [
+     {
+      "store": "CARDDEMO.AUTHFRDS",
+      "key": {
+       "CARD_NUM": "4000000000000001",
+       "AUTH_TS": "2022-06-09 12:34:56.789000"
+      },
+      "fields": {
+       "AUTH_FRAUD": "F",
+       "FRAUD_RPT_DATE": "2022-06-01"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDEMO.AUTHFRDS",
+      "key": {
+       "CARD_NUM": "4000000000000001",
+       "AUTH_TS": "2022-06-09 12:34:56.788000"
+      },
+      "fields": {
+       "AUTH_FRAUD": "F",
+       "FRAUD_RPT_DATE": "2022-06-02"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDEMO.AUTHFRDS",
+      "key": {
+       "CARD_NUM": "4000000000000002",
+       "AUTH_TS": "2022-06-09 12:34:56.789000"
+      },
+      "fields": {
+       "AUTH_FRAUD": "F",
+       "FRAUD_RPT_DATE": "2022-06-03"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "PA-AUTH-TIME-9C": "876543210",
+      "PA-AUTH-ORIG-DATE": "220609",
+      "PA-CARD-NUM": "4000000000000001",
+      "PA-AUTH-FRAUD": "F",
+      "WS-FRD-ACTION": "R"
+     }
+    }
+   }
+  }
+ ]
+}

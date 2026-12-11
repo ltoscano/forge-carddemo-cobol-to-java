@@ -1,0 +1,77 @@
+{
+ "step": "review-unit-57",
+ "output": "issues/reviews/online-gateway-merged.md",
+ "duration": {
+  "started_at": "2026-11-30T22:25:07+00:00",
+  "finished_at": "2026-11-30T22:29:29+00:00",
+  "seconds": 262.7
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical checks",
+   "started_at": "2026-11-30T22:25:10+00:00",
+   "seconds": 7.0
+  },
+  {
+   "phase": "2/5 reading the pull request",
+   "started_at": "2026-11-30T22:25:17+00:00",
+   "seconds": 48.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-11-30T22:26:05+00:00",
+   "seconds": 66.0
+  },
+  {
+   "phase": "4/5 stopped agent",
+   "started_at": "2026-11-30T22:27:11+00:00",
+   "seconds": 0.0,
+   "skipped": "a pull request was opened; no stop to judge"
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-11-30T22:27:11+00:00",
+   "seconds": 138.7
+  }
+ ],
+ "session_id": "f7e296de-596c-4adc-9e3d-0cf88b04dd82",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 24,
+    "input": 48,
+    "output": 12106,
+    "cache_read": 2200645,
+    "cache_write_5m": 0,
+    "cache_write_1h": 87097
+   },
+   "by_scope": {
+    "main": {
+     "requests": 24,
+     "input": 48,
+     "output": 12106,
+     "cache_read": 2200645,
+     "cache_write_5m": 0,
+     "cache_write_1h": 87097
+    }
+   },
+   "cost_usd": 1.3792,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.3792,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

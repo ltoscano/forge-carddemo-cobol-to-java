@@ -1,0 +1,102 @@
+{
+ "program": "CBTRN02C",
+ "stratum": "executed",
+ "base": "66208528479b99a6e2a48b5bbc47610168536781",
+ "breaks": [
+  {
+   "kind": "decision",
+   "file": "destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java",
+   "line": 372,
+   "what": "IF ACCT-EXPIRAION-DATE >= DALYTRAN-ORIG-TS (1:10) translated as a strict >: a transaction dated on the expiration day is rejected with 103 instead of posted",
+   "input_that_shows_it": "a daily transaction whose DALYTRAN-ORIG-TS date equals ACCT-EXPIRAION-DATE of its account (invented case boundaries, record 1: account 7, 2024-12-13)",
+   "diff": "diff --git a/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java b/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\nindex e8c7ae0..4ec91a0 100644\n--- a/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\n+++ b/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\n@@ -367,7 +367,7 @@ public final class CBTRN02C implements BatchProgram {\n                     wsValidationFailReasonDesc = Text.move(\"OVERLIMIT TRANSACTION\", FAIL_REASON_DESC_LENGTH);\n                 }\n                 // IF ACCT-EXPIRAION-DATE >= DALYTRAN-ORIG-TS (1:10): two X(10), compared in the collating sequence\n-                if (Comparators.characters().compare(acctExpiraionDate, text(DALYTRAN_ORIG_TS).substring(0, 10)) >= 0) {\n+                if (Comparators.characters().compare(acctExpiraionDate, text(DALYTRAN_ORIG_TS).substring(0, 10)) > 0) {\n                     // CONTINUE\n                 } else {\n                     wsValidationFailReason = 103;\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "No recorded case has a transaction date equal to an expiration date: every shipped DALYTRAN-ORIG-TS is 2022-06-10 and every shipped expiration is 2023-01-06 or later; validation-rejects uses 2099-12-31. CBTRN02C.cbl:413-419 says the equal date posts (>=). The invented case boundaries, recorded on the legacy, fails with this break (TRANSACTIONS REJECTED 1 -> 2)."
+  },
+  {
+   "kind": "value",
+   "file": "destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java",
+   "line": 363,
+   "what": "COMPUTE WS-TEMP-BAL (S9(09)V99, no ON SIZE ERROR) kept exact instead of losing the digits beyond nine: an account whose cycle credit minus debit plus amount has ten integer digits is rejected 102 instead of posted",
+   "input_that_shows_it": "account 7 with ACCT-CURR-CYC-CREDIT +1000000000.00 and a +504.77 transaction (invented case temp-bal-overflow): the legacy keeps 504.77 and posts",
+   "diff": "diff --git a/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java b/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\nindex e8c7ae0..03489fa 100644\n--- a/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\n+++ b/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\n@@ -358,8 +358,7 @@ public final class CBTRN02C implements BatchProgram {\n                 });\n                 // COMPUTE WS-TEMP-BAL = ACCT-CURR-CYC-CREDIT - ACCT-CURR-CYC-DEBIT + DALYTRAN-AMT: exact, then stored in\n                 // S9(09)V99 (no ROUNDED, no ON SIZE ERROR: high-order digits beyond nine are lost)\n-                wsTempBal = Store.move(acctCurrCycCredit.subtract(acctCurrCycDebit).add(dalytranAmt()),\n-                        WS_TEMP_BAL_TYPE, CompilerProfile.PROVISIONAL);\n+                wsTempBal = acctCurrCycCredit.subtract(acctCurrCycDebit).add(dalytranAmt()).setScale(2);\n                 if (Comparators.numeric().compare(acctCreditLimit, wsTempBal) >= 0) {\n                     // CONTINUE\n                 } else {\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "No recorded case puts more than nine integer digits into WS-TEMP-BAL (CBTRN02C.cbl:187, :403-405): every shipped cycle credit and debit is 0 and the largest credit limit is 9750.00. The legacy truncates (recorded: 1000000504.77 -> 504.77, posted). The invented cases temp-bal-overflow and add-overflow fail with this break (exit 0 -> 4)."
+  },
+  {
+   "kind": "data",
+   "file": "destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java",
+   "line": 344,
+   "what": "XREF-ACCT-ID taken from the customer id of the cross-reference record (XREF-CUST-ID) instead of its account id: the account read, posted and used for the category balance key is the wrong one",
+   "input_that_shows_it": "a CARDXREF record whose XREF-CUST-ID differs from XREF-ACCT-ID (for example card 4859452612877065 -> customer 000000001, account 00000000007): the legacy reads, posts and keys TCATBALF by account 7 (CBTRN02C.cbl:394, :468, :505)",
+   "diff": "diff --git a/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java b/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\nindex e8c7ae0..5901e70 100644\n--- a/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\n+++ b/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\n@@ -339,7 +339,7 @@ public final class CBTRN02C implements BatchProgram {\n                 wsValidationFailReasonDesc = Text.move(\"INVALID CARD NUMBER FOUND\", FAIL_REASON_DESC_LENGTH);\n             } else if (FileStatus.notInvalidKey(xreffileStatus)) {\n                 // the INTO; NOT INVALID KEY: CONTINUE\n-                xrefFile.recordRead().ifPresent(x -> xrefAcctId = x.accountId());\n+                xrefFile.recordRead().ifPresent(x -> xrefAcctId = x.customerId());\n             }\n         }\n \n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "In all 50 shipped CARDXREF records XREF-CUST-ID equals XREF-ACCT-ID numerically, and every case of CBTRN02C uses the shipped cross-reference: nothing tells the two fields apart. A constructed case with a cross-reference whose customer and account ids differ (and an account that exists for the account id) is missing. Not run: no invented case of this review covers it."
+  }
+ ],
+ "invented": [
+  {
+   "case": "temp-bal-overflow",
+   "what": "account 7 cycle credit +1000000000.00, transaction +504.77: WS-TEMP-BAL overflows S9(09)V99",
+   "result": "same",
+   "difference": "",
+   "reason": "legacy keeps 504.77 and posts; the translation does the same"
+  },
+  {
+   "case": "add-overflow",
+   "what": "ADD overflowing TRAN-CAT-BAL (999999999.00 + 504.77), ACCT-CURR-BAL (9999999999.00 + 504.77) and ACCT-CURR-CYC-CREDIT (9999999999.00 + 454.66)",
+   "result": "same",
+   "difference": "",
+   "reason": "legacy truncates the high-order digits (503.77, 503.77, 453.66); the translation does the same"
+  },
+  {
+   "case": "boundaries",
+   "what": "transaction date equal to the expiration date, WS-TEMP-BAL equal to the credit limit, and a transaction failing both 102 and 103",
+   "result": "same",
+   "difference": "",
+   "reason": "legacy posts the two limits and writes reason 103 for the double failure; the translation does the same"
+  },
+  {
+   "case": "empty-dalytran",
+   "what": "empty daily transaction file",
+   "result": "same",
+   "difference": "",
+   "reason": "0 processed, 0 rejected, exit 0, masters unchanged, on both"
+  },
+  {
+   "case": "create-then-update",
+   "what": "first transaction creates a category balance (before any READ INTO), the second of the same key rewrites it",
+   "result": "same",
+   "difference": "",
+   "reason": "legacy writes the created record with a FILLER of X'00' and balance -1019.00 after the rewrite; the translation does the same"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "test_hole",
+   "summary": "The equality limit of the expiration test (ACCT-EXPIRAION-DATE >= transaction date, CBTRN02C.cbl:413) is not tested: > instead of >= stays green",
+   "evidence": "break 1 survived tools/ci.sh --quick transactions CBTRN02C (gate: CBTRN02C 7 tests, 7 passed); with adversarial-review/CBTRN02C/cases/boundaries added to references/cases it fails",
+   "repeat": "git apply <the diff>; tools/ci.sh --quick transactions CBTRN02C; git checkout -- destination (diff of break 1 in review.json)"
+  },
+  {
+   "kind": "test_hole",
+   "summary": "The truncation of WS-TEMP-BAL S9(09)V99 (CBTRN02C.cbl:187, :403-405) is not tested: an exact sum stays green",
+   "evidence": "break 2 survived (gate: CBTRN02C 7 tests, 7 passed); the recorded invented cases temp-bal-overflow and add-overflow fail with it",
+   "repeat": "git apply <the diff>; tools/ci.sh --quick transactions CBTRN02C; git checkout -- destination (diff of break 2 in review.json)"
+  },
+  {
+   "kind": "test_hole",
+   "summary": "Customer id and account id of the cross-reference are equal in every shipped record, so reading the account by XREF-CUST-ID instead of XREF-ACCT-ID (CBTRN02C.cbl:394) stays green",
+   "evidence": "break 3 survived (gate: CBTRN02C 7 tests, 7 passed); python3 -c \"x=open('legacy/app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS','rb').read(); print(sum(int(x[i+16:i+25].decode('cp037'))==int(x[i+25:i+36].decode('cp037')) for i in range(0,len(x),50)))\" prints 50 of 50",
+   "repeat": "git apply <the diff>; tools/ci.sh --quick transactions CBTRN02C; git checkout -- destination (diff of break 3 in review.json)"
+  }
+ ],
+ "not_done": [
+  "Invented case short-last-record (a DALYTRAN of 800 bytes, ending inside its third record) was not run: reference.py run refuses an input that is not a whole number of records ('input DALYTRAN: 800 bytes is not a whole number of records of 350'), so the legacy's status on that READ (neither 00 nor 10, CBTRN02C.cbl:346-368) was not recorded. By reading only, not by execution: the translation's SequentialFile throws IllegalStateException on a record cut by the end (shared-core batch/SequentialFile.java:171-172) instead of returning a status; whether that equals the legacy is not judged.",
+  "No invented case was built for break 3 (cross-reference with customer id different from account id).",
+  "The full tools/ci.sh (conformance, images) was not run; every run here is --quick on module transactions."
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "step": "next-wave-1",
+ "output": "issues/waves/6.md",
+ "duration": {
+  "started_at": "2026-12-01T16:40:26+00:00",
+  "finished_at": "2026-12-01T16:53:35+00:00",
+  "seconds": 789.7
+ },
+ "phases": [
+  {
+   "phase": "1/4 state and reviews",
+   "started_at": "2026-12-01T16:50:48+00:00",
+   "seconds": 121.0
+  },
+  {
+   "phase": "2/4 choose",
+   "started_at": "2026-12-01T16:52:49+00:00",
+   "seconds": 6.0
+  },
+  {
+   "phase": "3/4 open",
+   "started_at": "2026-12-01T16:52:55+00:00",
+   "seconds": 24.0
+  },
+  {
+   "phase": "4/4 report",
+   "started_at": "2026-12-01T16:53:19+00:00",
+   "seconds": 16.7
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 26,
+    "input": 54,
+    "output": 11843,
+    "cache_read": 1759247,
+    "cache_write_5m": 151689,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 26,
+     "input": 54,
+     "output": 11843,
+     "cache_read": 1759247,
+     "cache_write_5m": 151689,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.3474,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.3474,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a1ccd0f09d8ffd41c.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T16:40:19+00:00",
+  "last_at": "2026-12-01T16:53:43+00:00",
+  "seconds": 803.9
+ }
+}

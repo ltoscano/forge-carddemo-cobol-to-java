@@ -1,0 +1,10 @@
+{"program": "CBTRN02C", "origin": "constructed",
+ "purpose": "Two daily transactions with the same id: the WRITE of the transaction master fails on the second (duplicate key), error display and abend after the balances of that transaction were already updated",
+ "targets": ["app/cbl/CBTRN02C.cbl:569", "app/cbl/CBTRN02C.cbl:574-577"],
+ "inputs": {"DALYTRAN": {"file": "DALYTRAN"},
+            "TRANFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT"},
+            "XREFFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS"},
+            "ACCTFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS"},
+            "TCATBALF": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS"}},
+ "stubs": ["stubs/CEE3ABD.cbl"], "env": {"COB_CURRENT_DATE": "2022/06/10 23:00:00"}, "expect_exit": 99,
+ "volatile": {"TRANFILE": [{"field": "TRAN-PROC-TS (hundredths of a second)", "offset": 324, "length": 2, "why": "set from FUNCTION CURRENT-DATE (CBTRN02C.cbl:693, :700); COB_CURRENT_DATE fixes the clock to the second, not the hundredths"}]}}

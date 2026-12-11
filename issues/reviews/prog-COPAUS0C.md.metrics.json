@@ -1,0 +1,77 @@
+{
+ "step": "review-unit-56",
+ "output": "issues/reviews/prog-COPAUS0C.md",
+ "duration": {
+  "started_at": "2026-12-02T14:27:22+00:00",
+  "finished_at": "2026-12-02T14:29:24+00:00",
+  "seconds": 122.8
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-12-02T14:27:30+00:00",
+   "seconds": 73.0
+  },
+  {
+   "phase": "4/5 stop: defect of what judges the unit (given defaults)",
+   "started_at": "2026-12-02T14:28:43+00:00",
+   "seconds": 41.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-02T14:29:24+00:00",
+   "seconds": 0.8,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 24,
+    "input": 50,
+    "output": 12980,
+    "cache_read": 1948265,
+    "cache_write_5m": 90545,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 24,
+     "input": 50,
+     "output": 12980,
+     "cache_read": 1948265,
+     "cache_write_5m": 90545,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.1022,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.1022,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a612d8812f5ffb405.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T14:27:17+00:00",
+  "last_at": "2026-12-02T14:29:36+00:00",
+  "seconds": 139.6
+ }
+}

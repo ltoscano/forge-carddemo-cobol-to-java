@@ -1,0 +1,85 @@
+{
+ "step": "implement-issue-32",
+ "output": ".agents/prog-CBTRN01C/issues/metrics/prog-CBTRN01C.md",
+ "duration": {
+  "started_at": "2026-12-01T23:50:07+00:00",
+  "finished_at": "2026-12-02T00:04:34+00:00",
+  "seconds": 867.8
+ },
+ "phases": [
+  {
+   "phase": "1/6 take the issue and check dependencies",
+   "started_at": "2026-12-01T23:50:11+00:00",
+   "seconds": 20.0
+  },
+  {
+   "phase": "2/6 read the issue, context, contracts, source and tests",
+   "started_at": "2026-12-01T23:50:31+00:00",
+   "seconds": 86.0
+  },
+  {
+   "phase": "3/6 translate CBTRN01C",
+   "started_at": "2026-12-01T23:51:57+00:00",
+   "seconds": 204.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-12-01T23:55:21+00:00",
+   "seconds": 545.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-02T00:04:26+00:00",
+   "seconds": 8.8
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 52,
+    "input": 110,
+    "output": 31497,
+    "cache_read": 6586543,
+    "cache_write_5m": 292480,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 52,
+     "input": 110,
+     "output": 31497,
+     "cache_read": 6586543,
+     "cache_write_5m": 292480,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 3.4101,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 3.4101,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a8d4c29d284d7436b.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T23:50:03+00:00",
+  "last_at": "2026-12-02T00:06:17+00:00",
+  "seconds": 974.5
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "golden": "../../pre-analysis/collaterals/legacyscan/golden-run/golden/CBACT02C",
+ "actual": "../../pre-analysis/collaterals/legacyscan/altered.stdout",
+ "record_length": 150,
+ "masked": [],
+ "differences": [
+  {
+   "kind": "field",
+   "record": 1,
+   "field": "CARD-EMBOSSED-NAME",
+   "expected": "Aniya Von                                         ",
+   "actual": "Aniya VoX                                         "
+  }
+ ],
+ "equal": false
+}

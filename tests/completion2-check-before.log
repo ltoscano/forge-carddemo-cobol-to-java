@@ -1,0 +1,60 @@
+  PROBLEM CBSTM03A: first-entry-empty-xref: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COACCT01: first-entry-queue-already-empty: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COACCT01: account-found: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COACCT01: account-not-found: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COACCT01: zero-account-key: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COACCT01: unsupported-function: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COACCT01: lowercase-function: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COACCT01: account-read-error: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COACCT01: error-queue-open-fails: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COACCT01: ... and 11 more (scenario-check.json)
+  PROBLEM COACTVWC: pre-copy-local-menu-context-discards-incoming-area: given: keys the format does not name: working_storage (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: xref-not-found-stops-further-reads: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: xref-other-read-error: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: missing-account-still-reads-missing-customer: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: account-other-error-survives-customer-not-found: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: customer-other-error-overwrites-missing-account: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: customer-other-error-overwrites-account-other-error: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: customer-found-after-account-failure-displays-residual-account: given: keys the format does not name: cics, working_storage (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: ... and 7 more (scenario-check.json)
+  PROBLEM COCRDSLC: card-read-other-response: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COCRDSLC: clear-ignores-receive-error-and-validates-buffer: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COCRDSLC: send-map-error-is-ignored: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COCRDSLC: platform-abend-sends-initialized-abend-data: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM CODATE01: first-entry-empty-input: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM CODATE01: unknown-function-and-nonnumeric-key-still-reply: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM CODATE01: drain-zero-length-and-ordinary-requests: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM CODATE01: retrieve-failure-reports-cics-responses: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM CODATE01: error-queue-open-failure-displays-and-returns: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM CODATE01: input-open-warning-is-fatal: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM CODATE01: reply-queue-open-failure-closes-input: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM CODATE01: first-get-error-is-logged: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM CODATE01: ... and 7 more (scenario-check.json)
+  PROBLEM COPAUA0C: first-entry-empty-request-queue: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COPAUA0C: retrieve-failure-does-not-stop-queue-open: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COPAUA0C: request-queue-open-failure: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COPAUA0C: request-get-failure-is-labelled-cics: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COPAUA0C: close-failure-is-warning: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COPAUA0C: approve-account-boundary-and-insert-new-summary: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COPAUA0C: existing-summary-wins-and-tc-is-rescheduled: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COPAUA0C: summary-insufficient-adds-previous-detail-amount: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: ... and 30 more (scenario-check.json)
+  PROBLEM COTRN00C: first-entry-builds-ten-rows-and-probes-next-page: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COTRN00C: initial-entry-ignores-pf3-dispatch: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COTRN00C: blank-search-with-immediate-endfile: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COTRN00C: search-startbr-not-found-preserves-old-rows: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COTRN00C: search-startbr-error: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COTRN00C: short-digit-search-is-not-numeric: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COTRN00C: numeric-error-overwritten-by-startbr-not-found: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COTRN00C: numeric-validation-replaces-unsent-selection-error: given.platform must be one line of text, for a condition no test can create; an answer of a command, a status or a code belongs in given.responses
+  PROBLEM COTRN00C: ... and 12 more (scenario-check.json)
+  PROBLEM DBUNLDGS: first-entry-empty-database: given.data: store 'SYSIN' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PADFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PADFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: child-gb-is-fatal: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: child-gsam-insert-fails: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: then.data_changes: store 'DDPAUTP0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: then.data_changes: store 'DDPAUTP0' is not a store or DD name of the legacy
+check: 35 programs, 1144 scenarios, 121 problems; 41 scenarios depend on a condition of the platform and cannot be run; 109 state an expected output in a shape the format does not define (what a harness does with it is a decision)

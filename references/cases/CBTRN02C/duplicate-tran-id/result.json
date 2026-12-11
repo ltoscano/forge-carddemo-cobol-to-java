@@ -1,0 +1,75 @@
+{
+ "case": "CBTRN02C/duplicate-tran-id",
+ "program": "CBTRN02C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 99,
+ "expected_exit": 99,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {
+  "TRANFILE": [
+   {
+    "field": "TRAN-PROC-TS (hundredths of a second)",
+    "offset": 324,
+    "length": 2,
+    "why": "set from FUNCTION CURRENT-DATE (CBTRN02C.cbl:693, :700); COB_CURRENT_DATE fixes the clock to the second, not the hundredths"
+   }
+  ]
+ },
+ "outputs": {
+  "ACCTFILE": {
+   "sha256": "e350134841cb737ec869de56384348bf239983d2e3de2360a0e6b379704f7223",
+   "bytes": 15000,
+   "records": 50,
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "written_by_the_program": true
+  },
+  "DALYREJS": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "records": 0,
+   "layout": "text",
+   "written_by_the_program": true
+  },
+  "DALYTRAN": {
+   "sha256": "fbaee36f347b21cfd6b29064ff8af6d9cf2e25c308e6d5e31e70c6a8bd579401",
+   "bytes": 700,
+   "records": 2,
+   "layout": "CVTRA06Y:DALYTRAN-RECORD",
+   "written_by_the_program": false
+  },
+  "TCATBALF": {
+   "sha256": "b726b3a14b2bd66042beb34a5fd9d894cba0079a82ce3a4bea70295492881580",
+   "bytes": 2500,
+   "records": 50,
+   "layout": "CVTRA01Y:TRAN-CAT-BAL-RECORD",
+   "written_by_the_program": true
+  },
+  "TRANFILE": {
+   "sha256": "144e41a61cdb190e8e46192991e406019bd8eae37f02c0f7e37f02862d11061c",
+   "bytes": 350,
+   "records": 1,
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "written_by_the_program": true
+  },
+  "XREFFILE": {
+   "sha256": "b07ab2e5fa2500501c1dcaffe478ee74c4562a290174020a093dfa6f0e6325d3",
+   "bytes": 2500,
+   "records": 50,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "208f5c63b28efa449eb8f38e56e8fbba50ebc01a18e180e20af0f5c8addbc5de",
+ "sysout_lines": 5,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of TCATBAL-FILE ('TCATBALF')\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of ACCOUNT-FILE ('ACCTFILE')\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of DALYREJS-FILE ('DALYREJS')\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of XREF-FILE ('XREFFILE')\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of TRANSACT-FILE ('TRANFILE')\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of DALYTRAN-FILE ('DALYTRAN')\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBTRN02C.cbl": "708f3cadc555acab63f11e2f3238f5372ac7180e6b01197bf960d96bf0d2e83f"
+ },
+ "compile_warnings": 0
+}

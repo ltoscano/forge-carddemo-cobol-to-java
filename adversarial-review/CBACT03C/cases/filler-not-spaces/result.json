@@ -1,0 +1,31 @@
+{
+ "case": "CBACT03C/filler-not-spaces",
+ "program": "CBACT03C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "XREFFILE": {
+   "sha256": "2b52a2e54c248e001242c7cd714e51fb897873646cea6ab08f367b3b66690292",
+   "bytes": 150,
+   "records": 3,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "7302e4897b31dc1219c24d68e947411b94571b4adb40fad6c92d776621254bf9",
+ "sysout_lines": 8,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBACT03C.cbl": "ee1019bc3ef7bc4e0f807b6e9b7167c9386ee7c2f647c63dfddc6fc464487855"
+ },
+ "compile_warnings": 0
+}

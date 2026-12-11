@@ -1,0 +1,1 @@
+{"program": "COBSWAIT", "origin": "constructed", "purpose": "Two SYSIN records: ACCEPT reads only the first one (00000100); the second is never read", "inputs": {}, "stdin": "sysin.txt", "stubs": ["stubs/MVSWAIT.cbl"], "expect_exit": 0}

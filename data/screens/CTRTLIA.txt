@@ -1,0 +1,69 @@
+CTRTLIA (map set COTRTLI, app/app-transaction-type-db2/bms/COTRTLI.bms:25), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                            Maintain Transaction Type                 Page  ___ |
+|                                                                                |
+|                              Type Filter:  __                                  |
+|                                                                                |
+|    Description Filter:  __________________________________________________     |
+|                                                                                |
+|    Select      Type                      Description                           |
+|    ------     -----     --------------------------------------------------     |
+|      .          ..      __________________________________________________     |
+|      .          ..      __________________________________________________     |
+|      .          ..      __________________________________________________     |
+|      .          ..      __________________________________________________     |
+|      .          ..      __________________________________________________     |
+|      .          ..      __________________________________________________     |
+|      .          ..      __________________________________________________     |
+|      .          ..      ..................................................     |
+|                                                                                |
+|                   .............................................                |
+|                                                                                |
+| .............................................................................. |
+| F2=Add.  F3=Exit  F7=Page Up   F8=Page Dn  F10=Save                            |
++--------------------------------------------------------------------------------+
+
+Named fields (40):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/app-transaction-type-db2/bms/COTRTLI.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/app-transaction-type-db2/bms/COTRTLI.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,NORM  BLUE  (app/app-transaction-type-db2/bms/COTRTLI.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,NORM  BLUE  (app/app-transaction-type-db2/bms/COTRTLI.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/app-transaction-type-db2/bms/COTRTLI.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,NORM  BLUE  (app/app-transaction-type-db2/bms/COTRTLI.bms:70)
+PAGENO     row  4 col 77 len   3  input     (app/app-transaction-type-db2/bms/COTRTLI.bms:82)
+TRTYPE     row  6 col 45 len   2  input   FSET,IC,NORM,UNPROT  GREEN  (app/app-transaction-type-db2/bms/COTRTLI.bms:89)
+TRDESC     row  8 col 26 len  50  input   FSET,NORM,UNPROT  GREEN  (app/app-transaction-type-db2/bms/COTRTLI.bms:101)
+TRTSEL1    row 12 col  7 len   1  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:133)
+TRTTYP1    row 12 col 18 len   2  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:140)
+TRTYPD1    row 12 col 26 len  50  input   FSET,NORM,UNPROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:147)
+TRTSEL2    row 13 col  7 len   1  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:154)
+TRTTYP2    row 13 col 18 len   2  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:161)
+TRTYPD2    row 13 col 26 len  50  input   FSET,NORM,UNPROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:168)
+TRTSEL3    row 14 col  7 len   1  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:175)
+TRTTYP3    row 14 col 18 len   2  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:182)
+TRTYPD3    row 14 col 26 len  50  input   FSET,NORM,UNPROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:189)
+TRTSEL4    row 15 col  7 len   1  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:196)
+TRTTYP4    row 15 col 18 len   2  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:203)
+TRTYPD4    row 15 col 26 len  50  input   FSET,NORM,UNPROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:210)
+TRTSEL5    row 16 col  7 len   1  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:217)
+TRTTYP5    row 16 col 18 len   2  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:224)
+TRTYPD5    row 16 col 26 len  50  input   FSET,NORM,UNPROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:231)
+TRTSEL6    row 17 col  7 len   1  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:238)
+TRTTYP6    row 17 col 18 len   2  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:245)
+TRTYPD6    row 17 col 26 len  50  input   FSET,NORM,UNPROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:252)
+TRTSEL7    row 18 col  7 len   1  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:259)
+TRTTYP7    row 18 col 18 len   2  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:266)
+TRTYPD7    row 18 col 26 len  50  input   FSET,NORM,UNPROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:273)
+TRTSELA    row 19 col  7 len   1  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:280)
+TRTTYPA    row 19 col 18 len   2  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:287)
+TRTDSCA    row 19 col 26 len  50  output  FSET,NORM,PROT  DEFAULT  (app/app-transaction-type-db2/bms/COTRTLI.bms:294)
+INFOMSG    row 21 col 20 len  45  output  PROT  NEUTRAL  (app/app-transaction-type-db2/bms/COTRTLI.bms:301)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/app-transaction-type-db2/bms/COTRTLI.bms:308)
+BUTNF02    row 24 col  2 len   7  output  ASKIP,NORM  TURQUOISE  (app/app-transaction-type-db2/bms/COTRTLI.bms:312)
+BUTNF03    row 24 col 11 len   7  output  ASKIP,NORM  TURQUOISE  (app/app-transaction-type-db2/bms/COTRTLI.bms:317)
+BUTNF07    row 24 col 20 len  10  output  ASKIP,NORM  TURQUOISE  (app/app-transaction-type-db2/bms/COTRTLI.bms:322)
+BUTNF08    row 24 col 33 len  10  output  ASKIP,NORM  TURQUOISE  (app/app-transaction-type-db2/bms/COTRTLI.bms:327)
+BUTNF10    row 24 col 45 len   8  output  ASKIP,NORM  TURQUOISE  (app/app-transaction-type-db2/bms/COTRTLI.bms:332)

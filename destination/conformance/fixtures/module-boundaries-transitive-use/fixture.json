@@ -1,0 +1,6 @@
+{
+ "rule": "module-boundaries",
+ "what": "transactions drops cards from its POM and still uses a cards class, reached through accounts (invisible to the POM check)",
+ "command": "./conformance/check.sh module-boundaries",
+ "expect_in_output": "conformance: FAIL module-boundaries"
+}

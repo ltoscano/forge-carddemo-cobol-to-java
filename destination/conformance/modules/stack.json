@@ -1,0 +1,11 @@
+{
+  "group_id": "org.carddemo",
+  "base_package": "org.carddemo",
+  "artifact_id": "destination",
+  "version": "0.1.0-SNAPSHOT",
+  "parent": {"group_id": "org.springframework.boot", "artifact_id": "spring-boot-starter-parent", "version": "4.2.0"},
+  "java_release": "25",
+  "shared_module": "shared-core",
+  "application_modules": ["online", "batch", "loader"],
+  "extra_modules": ["architecture-tests", "parity-tests"]
+}

@@ -1,0 +1,1 @@
+cobc options: -x -free -std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC

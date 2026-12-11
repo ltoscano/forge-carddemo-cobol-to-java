@@ -1,0 +1,22 @@
+[
+ {"name":"cc00","type":"CC00","key":"Enter","shot":"01-signon"},
+ {"name":"menu","type":"USER0001PASSWORD","key":"Enter","shot":"02-menu"},
+ {"name":"acct-before","type":"1","key":"Enter"},
+ {"name":"acct1","type":"00000000001","key":"Enter","shot":"03-account"},
+ {"name":"back","key":"F3"},
+ {"name":"cards","type":"3","key":"Enter","shot":"04-cards"},
+ {"name":"back","key":"F3"},
+ {"name":"trans","type":"6","key":"Enter","shot":"05-transactions"},
+ {"name":"back","key":"F3"},
+ {"name":"billpay","type":"10","key":"Enter"},
+ {"name":"billpay-acct","type":"00000000001","key":"Enter","shot":"06a-billpay"},
+ {"name":"billpay-confirm","type":"Y","key":"Enter","shot":"06b-billpay-done"},
+ {"name":"back","key":"F3"},
+ {"name":"acct-after","type":"1","key":"Enter"},
+ {"name":"acct1-after","type":"00000000001","key":"Enter","shot":"07-account-after"},
+ {"name":"back","key":"F3"},
+ {"name":"exit","key":"F3"},
+ {"name":"cc00b","type":"CC00","key":"Enter"},
+ {"name":"admin","type":"ADMIN001PASSWORD","key":"Enter","shot":"08-admin-menu"},
+ {"name":"users","type":"1","key":"Enter","shot":"09-users"}
+]

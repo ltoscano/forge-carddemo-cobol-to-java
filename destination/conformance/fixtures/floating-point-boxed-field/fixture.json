@@ -1,0 +1,6 @@
+{
+ "rule": "floating-point-amounts",
+ "what": "a class of context accounts has a boxed Double field",
+ "command": "./conformance/check.sh floating-point-amounts",
+ "expect_in_output": "conformance: FAIL floating-point-amounts"
+}

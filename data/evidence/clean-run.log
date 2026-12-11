@@ -1,0 +1,95 @@
+
+### docker compose --profile * down -v --remove-orphans
+ Volume carddemo_pgdata Removed 
+ Volume carddemo_datasets Removed 
+ Network carddemo_default Removed 
+ Volume carddemo_m2 Removed 
+### exit 0, 1 s
+
+### bash -c find . -name target -type d -prune -exec rm -rf {} + ; echo "target directories left: $(find . -name target -type d | wc -l)"; echo "volumes carddemo_*: $(docker volume ls -q --filter name=carddemo_ | wc -l)"
+target directories left:        0
+volumes carddemo_*:        0
+### exit 0, 0 s
+
+### docker compose build --no-cache
+#38 DONE 0.0s
+ Image carddemo-online:local Built 
+ Image carddemo-ui:local Built 
+ Image carddemo-loader:local Built 
+### exit 0, 28 s
+
+### docker compose up -d --wait
+ Container carddemo-artemis-1 Healthy 
+ Container carddemo-online-1 Healthy 
+ Container carddemo-loader-1 Exited 
+ Container carddemo-ui-1 Healthy 
+### exit 0, 24 s
+
+### bash -c docker compose logs loader | grep "loader:"; docker compose ps -a --format "{{.Service}} {{.State}} {{.Status}}"
+loader exited Exited (0) 16 seconds ago
+online running Up 16 seconds (healthy)
+postgres running Up 23 seconds (healthy)
+ui running Up 10 seconds (healthy)
+### exit 0, 1 s
+
+### docker compose run --rm -v <repo>/destination/../data/evidence/unload:/out loader unload transactions.transact /out/transact.unl
+2026-11-29T15:22:45.685Z  INFO 1 --- [loader] [           main] org.carddemo.loader.LoaderApplication    : Started LoaderApplication in 0.712 seconds (process running for 0.865)
+loader: transactions.transact: 1 records to /out/transact.unl
+2026-11-29T15:22:45.714Z  INFO 1 --- [loader] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-29T15:22:45.744Z  INFO 1 --- [loader] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+### exit 0, 2 s
+
+### docker compose run --rm -v <repo>/destination/../data/evidence/unload:/out loader unload accounts.acctdata /out/acctdata.unl
+2026-11-29T15:22:47.630Z  INFO 1 --- [loader] [           main] org.carddemo.loader.LoaderApplication    : Started LoaderApplication in 0.665 seconds (process running for 0.824)
+loader: accounts.acctdata: 50 records to /out/acctdata.unl
+2026-11-29T15:22:47.671Z  INFO 1 --- [loader] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-29T15:22:47.691Z  INFO 1 --- [loader] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+### exit 0, 1 s
+
+### bash -c cmp ../data/evidence/unload/transact.unl ../legacy/app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT && cmp ../data/evidence/unload/acctdata.unl ../legacy/app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS && echo 'unloads from the running stack identical to the legacy files'
+unloads from the running stack identical to the legacy files
+### exit 0, 0 s
+
+### docker compose --profile test run --rm -T test
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  49.812 s
+[INFO] Finished at: 2026-11-29T15:23:38Z
+[INFO] ------------------------------------------------------------------------
+### exit 0, 52 s
+
+### ./conformance/check.sh
+conformance: pass collation-in-core
+conformance: pass lock-manifest
+conformance: not applicable yet: manifest-completeness (see rules.yaml)
+conformance: 21 rules checked, 0 failed, 1 not applicable yet
+### exit 0, 39 s
+
+### python3 .claude/skills/bounded-contexts/scripts/partition.py --cards program-cards --out bounded-contexts --decisions bounded-contexts/decisions.json --verify
+verify: contexts.json matches the cards and the decisions
+### exit 0, 0 s
+
+### python3 .claude/skills/data-2-java/scripts/stores.py build --legacy legacy --contexts bounded-contexts/contexts.json --cards program-cards --layouts data/layouts.json --out data/stores.json --decisions data/decisions.json --verify
+verify: stores.json matches the inputs and the decisions
+### exit 0, 0 s
+
+### python3 .claude/skills/data-2-java/scripts/schema.py --stores data/stores.json --layouts data/layouts.json --sql destination/loader/src/main/resources/db/migration/V2__keyed_files.sql --map data/tables.json --verify
+verify: tables match the stores and the layouts
+### exit 0, 0 s
+
+### bash -c cmp data/tables.json destination/loader/src/main/resources/tables.json && echo "packaged tables.json identical to data/tables.json"
+packaged tables.json identical to data/tables.json
+### exit 0, 0 s
+
+### python3 .claude/skills/data-2-java/scripts/stores.py check --legacy legacy --stores data/stores.json --layouts data/layouts.json --out data/data-check.json
+check: AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS: 1 records; non-text bytes in 11 character fields; FAIL numeric fields with bytes that are not a number: TRAN-AMT, TRAN-CAT-CD, TRAN-MERCHANT-ID
+check: AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS: 7 records; ok
+check: AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS: 10 records; ok
+check: 12 samples checked, 1 failed; 20 files have no sample data in the legacy
+### exit 1, 0 s
+
+### bash -c cd destination && docker compose down
+ Container carddemo-artemis-1 Removed 
+ Container carddemo-postgres-1 Removed 
+ Network carddemo_default Removing 
+ Network carddemo_default Removed 
+### exit 0, 2 s

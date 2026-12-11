@@ -1,0 +1,59 @@
+{
+ "case": "CBTRN01C/no-custfile",
+ "program": "CBTRN01C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 99,
+ "expected_exit": 99,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "ACCTFILE": {
+   "sha256": "23167cdff65ca6dfa2e5bccee89112e3e83a80247a38e251f3981377ab098ec9",
+   "bytes": 15000,
+   "records": 50,
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "written_by_the_program": false
+  },
+  "CARDFILE": {
+   "sha256": "b5d968b6865bd48fb45928ef6cacce9b6aacdaec7b51cfcc9819b9fafcaed3e5",
+   "bytes": 7500,
+   "records": 50,
+   "layout": "CVACT02Y:CARD-RECORD",
+   "written_by_the_program": false
+  },
+  "DALYTRAN": {
+   "sha256": "479b1f99cb7adcd9b79e94708f04c8bde0a010ba87f2ed69ba8af1effe57d076",
+   "bytes": 105000,
+   "records": 300,
+   "layout": "CVTRA06Y:DALYTRAN-RECORD",
+   "written_by_the_program": false
+  },
+  "TRANFILE": {
+   "sha256": "aef36e51163a80999656487416e9edeec70b1e190fc70185c8e86c577e135073",
+   "bytes": 350,
+   "records": 1,
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "written_by_the_program": false
+  },
+  "XREFFILE": {
+   "sha256": "b07ab2e5fa2500501c1dcaffe478ee74c4562a290174020a093dfa6f0e6325d3",
+   "bytes": 2500,
+   "records": 50,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "0149c77b2193ccfd4b43e0c9226b78bef713e1986f48e32b8a7a4a9ff5c40fc6",
+ "sysout_lines": 5,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of DALYTRAN-FILE ('DALYTRAN')\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBTRN01C.cbl": "55c2aebd59528aa42b28878ba5ca4d17a00b3548fc25e4ce1529710d366fd576"
+ },
+ "compile_warnings": 0
+}

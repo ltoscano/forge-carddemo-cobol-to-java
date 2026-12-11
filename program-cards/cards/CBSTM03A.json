@@ -1,0 +1,161 @@
+{
+ "program": "CBSTM03A",
+ "path": "app/cbl/CBSTM03A.CBL",
+ "module": "base",
+ "lines": 924,
+ "code_lines": 784,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "CREASTMT",
+    "step": "STEP040",
+    "path": "app/jcl/CREASTMT.JCL",
+    "parm": null
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [
+   {
+    "store": "HTMLFILE",
+    "dataset": "AWS.M2.CARDDEMO.STATEMNT.HTML",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [
+     "HTML-ADDR-LN",
+     "HTML-BSIC-LN",
+     "HTML-FIXED-LN",
+     "HTML-L11",
+     "HTML-TRAN-LN"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBSTM03A.CBL:440",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "HTML-FILE",
+    "organization": null,
+    "open_modes": []
+   },
+   {
+    "store": "STMTFILE",
+    "dataset": "AWS.M2.CARDDEMO.STATEMNT.PS",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [
+     "ST-LINE0",
+     "ST-LINE1",
+     "ST-LINE10",
+     "ST-LINE11",
+     "ST-LINE12",
+     "ST-LINE13",
+     "ST-LINE14",
+     "ST-LINE14A",
+     "ST-LINE15",
+     "ST-LINE2",
+     "ST-LINE3",
+     "ST-LINE4",
+     "ST-LINE5",
+     "ST-LINE6",
+     "ST-LINE7",
+     "ST-LINE8",
+     "ST-LINE9"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBSTM03A.CBL:435",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "STMT-FILE",
+    "organization": null,
+    "open_modes": [
+     "OUTPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CBSTM03B",
+    "in_tree": true,
+    "evidence": {
+     "at": "app/cbl/CBSTM03A.CBL:351",
+     "expect": "CBSTM03B"
+    }
+   },
+   {
+    "target": "CEE3ABD",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/CBSTM03A.CBL:923",
+     "expect": "CEE3ABD"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "COSTM01",
+   "path": "app/cpy/COSTM01.CPY",
+   "evidence": {
+    "at": "app/cbl/CBSTM03A.CBL:51",
+    "expect": "COSTM01"
+   }
+  },
+  {
+   "name": "CUSTREC",
+   "path": "app/cpy/CUSTREC.cpy",
+   "evidence": {
+    "at": "app/cbl/CBSTM03A.CBL:55",
+    "expect": "CUSTREC"
+   }
+  },
+  {
+   "name": "CVACT01Y",
+   "path": "app/cpy/CVACT01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBSTM03A.CBL:57",
+    "expect": "CVACT01Y"
+   }
+  },
+  {
+   "name": "CVACT03Y",
+   "path": "app/cpy/CVACT03Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBSTM03A.CBL:53",
+    "expect": "CVACT03Y"
+   }
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

@@ -1,0 +1,51 @@
+{
+ "program": "COSGN00C",
+ "scenarios": [
+  {
+   "id": "administrator-login",
+   "given": {
+    "commarea": {
+     "CDEMO-USER-ID": "PREVIOUS",
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "dataset": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+      "key": "ADMIN001",
+      "fields": {
+       "SEC-USR-ID": "ADMIN001",
+       "SEC-USR-PWD": "PASSWORD",
+       "SEC-USR-TYPE": "A"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COSGN0A",
+    "fields": {
+     "USERID": "aDmIn001",
+     "PASSWD": "pAsSwOrD"
+    }
+   }
+  },
+  {
+   "id": "both-credentials-spaces",
+   "given": {
+    "commarea": {},
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COSGN0A",
+    "fields": {
+     "USERID": "        ",
+     "PASSWD": "        "
+    }
+   }
+  }
+ ]
+}

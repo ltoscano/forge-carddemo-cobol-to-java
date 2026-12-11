@@ -1,0 +1,31 @@
+{
+ "case": "CBACT02C/readcard-step05",
+ "program": "CBACT02C",
+ "origin": "legacy-data",
+ "parm": null,
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "CARDFILE": {
+   "sha256": "b5d968b6865bd48fb45928ef6cacce9b6aacdaec7b51cfcc9819b9fafcaed3e5",
+   "bytes": 7500,
+   "records": 50,
+   "layout": "CVACT02Y:CARD-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "49fee7f32ca60ee73a9a518f5db3422e94c2553256b09423b3fd60e48cab15dd",
+ "sysout_lines": 52,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBACT02C.cbl": "d290cbbbec1e25859847d9dfe6b28040cd6b09c3b71747e39de7b4713d838e76"
+ },
+ "compile_warnings": 0
+}

@@ -1,0 +1,242 @@
+{
+ "program": "CBACT04C",
+ "path": "app/cbl/CBACT04C.cbl",
+ "module": "base",
+ "lines": 652,
+ "code_lines": 599,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "INTCALC",
+    "step": "STEP15",
+    "path": "app/jcl/INTCALC.jcl",
+    "parm": "2022071800"
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": true,
+  "screens": [],
+  "data": [
+   {
+    "store": "ACCTFILE",
+    "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ",
+     "REWRITE"
+    ],
+    "records": [
+     "ACCOUNT-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBACT04C.cbl:373",
+      "expect": "READ"
+     },
+     {
+      "at": "app/cbl/CBACT04C.cbl:356",
+      "expect": "REWRITE"
+     }
+    ],
+    "file": "ACCOUNT-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "I-O"
+    ]
+   },
+   {
+    "store": "DISCGRP",
+    "dataset": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "DIS-GROUP-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBACT04C.cbl:416",
+      "expect": "READ"
+     }
+    ],
+    "file": "DISCGRP-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "TCATBALF",
+    "dataset": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "TRAN-CAT-BAL-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBACT04C.cbl:326",
+      "expect": "READ"
+     }
+    ],
+    "file": "TCATBAL-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "XREFFILE",
+    "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "CARD-XREF-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBACT04C.cbl:394",
+      "expect": "READ"
+     }
+    ],
+    "file": "XREF-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [
+   {
+    "store": "ACCTFILE",
+    "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ",
+     "REWRITE"
+    ],
+    "records": [
+     "ACCOUNT-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBACT04C.cbl:373",
+      "expect": "READ"
+     },
+     {
+      "at": "app/cbl/CBACT04C.cbl:356",
+      "expect": "REWRITE"
+     }
+    ],
+    "file": "ACCOUNT-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "I-O"
+    ]
+   },
+   {
+    "store": "TRANSACT",
+    "dataset": "AWS.M2.CARDDEMO.SYSTRAN(+1)",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [
+     "TRAN-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBACT04C.cbl:500",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "TRANSACT-FILE",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CEE3ABD",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/CBACT04C.cbl:632",
+     "expect": "CEE3ABD"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "CVACT01Y",
+   "path": "app/cpy/CVACT01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBACT04C.cbl:112",
+    "expect": "CVACT01Y"
+   }
+  },
+  {
+   "name": "CVACT03Y",
+   "path": "app/cpy/CVACT03Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBACT04C.cbl:102",
+    "expect": "CVACT03Y"
+   }
+  },
+  {
+   "name": "CVTRA01Y",
+   "path": "app/cpy/CVTRA01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBACT04C.cbl:97",
+    "expect": "CVTRA01Y"
+   }
+  },
+  {
+   "name": "CVTRA02Y",
+   "path": "app/cpy/CVTRA02Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBACT04C.cbl:107",
+    "expect": "CVTRA02Y"
+   }
+  },
+  {
+   "name": "CVTRA05Y",
+   "path": "app/cpy/CVTRA05Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBACT04C.cbl:117",
+    "expect": "CVTRA05Y"
+   }
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

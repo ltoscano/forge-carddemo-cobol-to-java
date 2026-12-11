@@ -1,0 +1,1322 @@
+{
+ "files": 329,
+ "open": 0,
+ "manifest": [
+  {
+   "file": ".gitignore",
+   "covered_by": "excluded: ignore rules of the sample repository: no behaviour of the application (I11)"
+  },
+  {
+   "file": "CODE_OF_CONDUCT.md",
+   "covered_by": "excluded: documentation of the sample repository (I11)"
+  },
+  {
+   "file": "CONTRIBUTING.md",
+   "covered_by": "excluded: documentation of the sample repository (I11)"
+  },
+  {
+   "file": "LICENSE",
+   "covered_by": "excluded: licence of the sample: stays with legacy/ in the repository (I11)"
+  },
+  {
+   "file": "NOTICE",
+   "covered_by": "excluded: notice of the sample: stays with legacy/ in the repository (I11)"
+  },
+  {
+   "file": "README.md",
+   "covered_by": "excluded: documentation of the sample, kept with legacy/ as evidence (it names the job chains, which units cover); no code (I11)"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/README.md",
+   "covered_by": "excluded: documentation of an optional module, kept with legacy/ as evidence; no code (I11)"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/bms/COPAU00.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/bms/COPAU01.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+   "covered_by": "unit prog-CBPAUP0C"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+   "covered_by": "unit prog-COPAUA0C"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+   "covered_by": "unit prog-COPAUS0C"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+   "covered_by": "unit prog-COPAUS1C"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+   "covered_by": "unit prog-COPAUS2C"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+   "covered_by": "unit prog-DBUNLDGS"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+   "covered_by": "unit prog-PAUDBLOD"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+   "covered_by": "unit prog-PAUDBUNL"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cpy-bms/COPAU00.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cpy-bms/COPAU01.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cpy/CCPAUERY.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cpy/CCPAURLY.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cpy/CCPAURQY.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cpy/IMSFUNCS.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cpy/PADFLPCB.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cpy/PASFLPCB.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/cpy/PAUTBPCB.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/csd/CRDDEMO2.csd",
+   "covered_by": "unit online-gateway"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/data/EBCDIC/AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0.dat",
+   "covered_by": "unit loader-ims-database"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/dcl/AUTHFRDS.dcl",
+   "covered_by": "excluded: COVERED BY THE UNITS OF THEIR PROGRAMS: DCLGEN declarations included by EXEC SQL INCLUDE in COTRTLIC, COTRTUPC, COBTUPDT (DCLTRTYP, DCLTRCAT) and COPAUS2C (AUTHFRDS); the cards name them without a path, so the rule does not link them (I13)"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/ddl/AUTHFRDS.ddl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/ddl/XAUTHFRD.ddl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/ims/DBPAUTP0.dbd",
+   "covered_by": "unit loader-ims-database"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/ims/DBPAUTX0.dbd",
+   "covered_by": "unit loader-ims-database"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/ims/DLIGSAMP.PSB",
+   "covered_by": "unit loader-ims-database"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/ims/PADFLDBD.DBD",
+   "covered_by": "unit batch-jobs-ims-db2"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/ims/PASFLDBD.DBD",
+   "covered_by": "unit batch-jobs-ims-db2"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/ims/PAUTBUNL.PSB",
+   "covered_by": "unit loader-ims-database"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/ims/PSBPAUTB.psb",
+   "covered_by": "unit loader-ims-database"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/ims/PSBPAUTL.psb",
+   "covered_by": "unit loader-ims-database"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl",
+   "covered_by": "unit batch-jobs-ims-db2"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl",
+   "covered_by": "unit batch-jobs-ims-db2"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL",
+   "covered_by": "unit batch-jobs-ims-db2"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL",
+   "covered_by": "unit batch-jobs-ims-db2"
+  },
+  {
+   "file": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL",
+   "covered_by": "unit batch-jobs-ims-db2"
+  },
+  {
+   "file": "app/app-transaction-type-db2/README.md",
+   "covered_by": "excluded: documentation of an optional module, kept with legacy/ as evidence; no code (I11)"
+  },
+  {
+   "file": "app/app-transaction-type-db2/bms/COTRTLI.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/app-transaction-type-db2/bms/COTRTUP.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+   "covered_by": "unit prog-COBTUPDT"
+  },
+  {
+   "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+   "covered_by": "unit prog-COTRTLIC"
+  },
+  {
+   "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+   "covered_by": "unit prog-COTRTUPC"
+  },
+  {
+   "file": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-transaction-type-db2/cpy-bms/COTRTUP.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/app-transaction-type-db2/csd/CRDDEMOD.csd",
+   "covered_by": "unit online-gateway"
+  },
+  {
+   "file": "app/app-transaction-type-db2/ctl/DB2CREAT.ctl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-transaction-type-db2/ctl/DB2FREE.ctl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-transaction-type-db2/ctl/DB2LTCAT.ctl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-transaction-type-db2/ctl/DB2LTTYP.ctl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-transaction-type-db2/ctl/DB2TEP41.ctl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-transaction-type-db2/ctl/DB2TIAD1.ctl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-transaction-type-db2/ctl/REPROCT.ctl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/app-transaction-type-db2/dcl/DCLTRCAT.dcl",
+   "covered_by": "excluded: COVERED BY THE UNITS OF THEIR PROGRAMS: DCLGEN declarations included by EXEC SQL INCLUDE in COTRTLIC, COTRTUPC, COBTUPDT (DCLTRTYP, DCLTRCAT) and COPAUS2C (AUTHFRDS); the cards name them without a path, so the rule does not link them (I13)"
+  },
+  {
+   "file": "app/app-transaction-type-db2/dcl/DCLTRTYP.dcl",
+   "covered_by": "excluded: COVERED BY THE UNITS OF THEIR PROGRAMS: DCLGEN declarations included by EXEC SQL INCLUDE in COTRTLIC, COTRTUPC, COBTUPDT (DCLTRTYP, DCLTRCAT) and COPAUS2C (AUTHFRDS); the cards name them without a path, so the rule does not link them (I13)"
+  },
+  {
+   "file": "app/app-transaction-type-db2/ddl/TRNTYCAT.ddl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-transaction-type-db2/ddl/TRNTYPE.ddl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-transaction-type-db2/ddl/XTRNTYCAT.ddl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-transaction-type-db2/ddl/XTRNTYPE.ddl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-transaction-type-db2/jcl/CREADB21.jcl",
+   "covered_by": "unit loader-db2-sample-rows"
+  },
+  {
+   "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+   "covered_by": "unit batch-jobs-ims-db2"
+  },
+  {
+   "file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl",
+   "covered_by": "unit batch-jobs-ims-db2"
+  },
+  {
+   "file": "app/app-vsam-mq/README.md",
+   "covered_by": "excluded: documentation of an optional module, kept with legacy/ as evidence; no code (I11)"
+  },
+  {
+   "file": "app/app-vsam-mq/cbl/COACCT01.cbl",
+   "covered_by": "unit prog-COACCT01"
+  },
+  {
+   "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+   "covered_by": "unit prog-CODATE01"
+  },
+  {
+   "file": "app/app-vsam-mq/csd/CRDDEMOM.csd",
+   "covered_by": "unit online-queue-edges"
+  },
+  {
+   "file": "app/asm/COBDATFT.asm",
+   "covered_by": "excluded: COVERED BY THE UNITS OF THEIR CALLERS: MVSWAIT is Platform.waitCentiseconds of the batch contract (P1), used by COBSWAIT, and must really wait; COBDATFT is called only by CBACT01C, whose recordings were made with the stub of R3 and its two declared limits (I13)"
+  },
+  {
+   "file": "app/asm/MVSWAIT.asm",
+   "covered_by": "excluded: COVERED BY THE UNITS OF THEIR CALLERS: MVSWAIT is Platform.waitCentiseconds of the batch contract (P1), used by COBSWAIT, and must really wait; COBDATFT is called only by CBACT01C, whose recordings were made with the stub of R3 and its two declared limits (I13)"
+  },
+  {
+   "file": "app/bms/COACTUP.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COACTVW.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COADM01.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COBIL00.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COCRDLI.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COCRDSL.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COCRDUP.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COMEN01.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/CORPT00.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COSGN00.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COTRN00.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COTRN01.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COTRN02.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COUSR00.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COUSR01.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COUSR02.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/bms/COUSR03.bms",
+   "covered_by": "data/screens.json (screen inventory)"
+  },
+  {
+   "file": "app/catlg/LISTCAT.txt",
+   "covered_by": "excluded: a listing of the catalog, kept as evidence of allocations and indexes; no behaviour (I12)"
+  },
+  {
+   "file": "app/cbl/CBACT01C.cbl",
+   "covered_by": "unit prog-CBACT01C"
+  },
+  {
+   "file": "app/cbl/CBACT02C.cbl",
+   "covered_by": "unit prog-CBACT02C"
+  },
+  {
+   "file": "app/cbl/CBACT03C.cbl",
+   "covered_by": "unit prog-CBACT03C"
+  },
+  {
+   "file": "app/cbl/CBACT04C.cbl",
+   "covered_by": "unit prog-CBACT04C"
+  },
+  {
+   "file": "app/cbl/CBCUS01C.cbl",
+   "covered_by": "unit prog-CBCUS01C"
+  },
+  {
+   "file": "app/cbl/CBEXPORT.cbl",
+   "covered_by": "unit prog-CBEXPORT"
+  },
+  {
+   "file": "app/cbl/CBIMPORT.cbl",
+   "covered_by": "unit prog-CBIMPORT"
+  },
+  {
+   "file": "app/cbl/CBSTM03A.CBL",
+   "covered_by": "unit prog-CBSTM03A"
+  },
+  {
+   "file": "app/cbl/CBSTM03B.CBL",
+   "covered_by": "unit prog-CBSTM03B"
+  },
+  {
+   "file": "app/cbl/CBTRN01C.cbl",
+   "covered_by": "unit prog-CBTRN01C"
+  },
+  {
+   "file": "app/cbl/CBTRN02C.cbl",
+   "covered_by": "unit prog-CBTRN02C"
+  },
+  {
+   "file": "app/cbl/CBTRN03C.cbl",
+   "covered_by": "unit prog-CBTRN03C"
+  },
+  {
+   "file": "app/cbl/COACTUPC.cbl",
+   "covered_by": "unit prog-COACTUPC"
+  },
+  {
+   "file": "app/cbl/COACTVWC.cbl",
+   "covered_by": "unit prog-COACTVWC"
+  },
+  {
+   "file": "app/cbl/COADM01C.cbl",
+   "covered_by": "unit prog-COADM01C"
+  },
+  {
+   "file": "app/cbl/COBIL00C.cbl",
+   "covered_by": "unit prog-COBIL00C"
+  },
+  {
+   "file": "app/cbl/COBSWAIT.cbl",
+   "covered_by": "unit prog-COBSWAIT"
+  },
+  {
+   "file": "app/cbl/COCRDLIC.cbl",
+   "covered_by": "unit prog-COCRDLIC"
+  },
+  {
+   "file": "app/cbl/COCRDSLC.cbl",
+   "covered_by": "unit prog-COCRDSLC"
+  },
+  {
+   "file": "app/cbl/COCRDUPC.cbl",
+   "covered_by": "unit prog-COCRDUPC"
+  },
+  {
+   "file": "app/cbl/COMEN01C.cbl",
+   "covered_by": "unit prog-COMEN01C"
+  },
+  {
+   "file": "app/cbl/CORPT00C.cbl",
+   "covered_by": "unit prog-CORPT00C"
+  },
+  {
+   "file": "app/cbl/COSGN00C.cbl",
+   "covered_by": "unit prog-COSGN00C"
+  },
+  {
+   "file": "app/cbl/COTRN00C.cbl",
+   "covered_by": "unit prog-COTRN00C"
+  },
+  {
+   "file": "app/cbl/COTRN01C.cbl",
+   "covered_by": "unit prog-COTRN01C"
+  },
+  {
+   "file": "app/cbl/COTRN02C.cbl",
+   "covered_by": "unit prog-COTRN02C"
+  },
+  {
+   "file": "app/cbl/COUSR00C.cbl",
+   "covered_by": "unit prog-COUSR00C"
+  },
+  {
+   "file": "app/cbl/COUSR01C.cbl",
+   "covered_by": "unit prog-COUSR01C"
+  },
+  {
+   "file": "app/cbl/COUSR02C.cbl",
+   "covered_by": "unit prog-COUSR02C"
+  },
+  {
+   "file": "app/cbl/COUSR03C.cbl",
+   "covered_by": "unit prog-COUSR03C"
+  },
+  {
+   "file": "app/cbl/CSUTLDTC.cbl",
+   "covered_by": "unit prog-CSUTLDTC"
+  },
+  {
+   "file": "app/cpy-bms/.gitkeep",
+   "covered_by": "excluded: an empty placeholder of the sample repository (I11)"
+  },
+  {
+   "file": "app/cpy-bms/COACTUP.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COACTVW.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COADM01.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COBIL00.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COCRDLI.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COCRDSL.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COCRDUP.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COMEN01.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/CORPT00.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COSGN00.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COTRN00.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COTRN01.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COTRN02.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COUSR00.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COUSR01.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COUSR02.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy-bms/COUSR03.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/COADM02Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/COCOM01Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CODATECN.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/COMEN02Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/COSTM01.CPY",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/COTTL01Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CSDAT01Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CSLKPCDY.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CSMSG01Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CSMSG02Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CSSETATY.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CSSTRPFY.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CSUSR01Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CSUTLDPY.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CSUTLDWY.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CUSTREC.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVACT01Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVACT02Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVACT03Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVCRD01Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVCUS01Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVEXPORT.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVTRA01Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVTRA02Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVTRA03Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVTRA04Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVTRA05Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVTRA06Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/CVTRA07Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/cpy/UNUSED1Y.cpy",
+   "covered_by": "data/layouts.json (record layouts); translated with the programs that copy it"
+  },
+  {
+   "file": "app/csd/.gitkeep",
+   "covered_by": "excluded: an empty placeholder of the sample repository (I11)"
+  },
+  {
+   "file": "app/csd/CARDDEMO.CSD",
+   "covered_by": "unit online-gateway"
+  },
+  {
+   "file": "app/ctl/REPROCT.ctl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/data/ASCII/acctdata.txt",
+   "covered_by": "excluded: another version of the data, not interchangeable with it: the EBCDIC files are the truth (S8, D11)"
+  },
+  {
+   "file": "app/data/ASCII/carddata.txt",
+   "covered_by": "excluded: another version of the data, not interchangeable with it: the EBCDIC files are the truth (S8, D11)"
+  },
+  {
+   "file": "app/data/ASCII/cardxref.txt",
+   "covered_by": "excluded: another version of the data, not interchangeable with it: the EBCDIC files are the truth (S8, D11)"
+  },
+  {
+   "file": "app/data/ASCII/custdata.txt",
+   "covered_by": "excluded: another version of the data, not interchangeable with it: the EBCDIC files are the truth (S8, D11)"
+  },
+  {
+   "file": "app/data/ASCII/dailytran.txt",
+   "covered_by": "excluded: another version of the data, not interchangeable with it: the EBCDIC files are the truth (S8, D11)"
+  },
+  {
+   "file": "app/data/ASCII/discgrp.txt",
+   "covered_by": "excluded: another version of the data, not interchangeable with it: the EBCDIC files are the truth (S8, D11)"
+  },
+  {
+   "file": "app/data/ASCII/tcatbal.txt",
+   "covered_by": "excluded: another version of the data, not interchangeable with it: the EBCDIC files are the truth (S8, D11)"
+  },
+  {
+   "file": "app/data/ASCII/trancatg.txt",
+   "covered_by": "excluded: another version of the data, not interchangeable with it: the EBCDIC files are the truth (S8, D11)"
+  },
+  {
+   "file": "app/data/ASCII/trantype.txt",
+   "covered_by": "excluded: another version of the data, not interchangeable with it: the EBCDIC files are the truth (S8, D11)"
+  },
+  {
+   "file": "app/data/EBCDIC/.gitkeep",
+   "covered_by": "excluded: an empty placeholder of the sample repository (I11)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCDATA.PS",
+   "covered_by": "excluded: byte-identical to ACCTDATA.PS and named by no job (D11)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+   "covered_by": "data/stores.json (sample data, loaded by the loader)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS",
+   "covered_by": "data/stores.json (sample data, loaded by the loader)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+   "covered_by": "data/stores.json (sample data, loaded by the loader)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS",
+   "covered_by": "data/stores.json (sample data, loaded by the loader)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS",
+   "covered_by": "data/stores.json (sample data, loaded by the loader)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+   "covered_by": "data/stores.json (sample data, loaded by the loader)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS",
+   "covered_by": "data/stores.json (sample data, loaded by the loader)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS",
+   "covered_by": "data/stores.json (sample data, loaded by the loader)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS",
+   "covered_by": "data/stores.json (sample data, loaded by the loader)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS",
+   "covered_by": "data/stores.json (sample data, loaded by the loader)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS",
+   "covered_by": "data/stores.json (sample data, loaded by the loader)"
+  },
+  {
+   "file": "app/data/EBCDIC/AWS.M2.CARDDEMO.USRSEC.PS",
+   "covered_by": "data/stores.json (sample data, loaded by the loader)"
+  },
+  {
+   "file": "app/jcl/ACCTFILE.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/CARDFILE.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/CBADMCDJ.jcl",
+   "covered_by": "unit online-gateway"
+  },
+  {
+   "file": "app/jcl/CBEXPORT.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/CBIMPORT.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/CLOSEFIL.jcl",
+   "covered_by": "unit batch-schedule"
+  },
+  {
+   "file": "app/jcl/COMBTRAN.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/CREASTMT.JCL",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/CUSTFILE.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/DALYREJS.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/DEFCUST.jcl",
+   "covered_by": "excluded: SCOPE: defines AWS.CUSTDATA.CLUSTER, a name no program or job uses. Not migrated (I12)"
+  },
+  {
+   "file": "app/jcl/DEFGDGB.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/DEFGDGD.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/DISCGRP.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/DUSRSECJ.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/ESDSRRDS.jcl",
+   "covered_by": "excluded: SCOPE: defines an ESDS and an RRDS copy of the user file, which no program and no scheduled job uses. Behaviour of the platform, not migrated (I12)"
+  },
+  {
+   "file": "app/jcl/FTPJCL.JCL",
+   "covered_by": "unit batch-external-edges"
+  },
+  {
+   "file": "app/jcl/INTCALC.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/INTRDRJ1.JCL",
+   "covered_by": "unit batch-internal-reader"
+  },
+  {
+   "file": "app/jcl/INTRDRJ2.JCL",
+   "covered_by": "unit batch-internal-reader"
+  },
+  {
+   "file": "app/jcl/OPENFIL.jcl",
+   "covered_by": "unit batch-schedule"
+  },
+  {
+   "file": "app/jcl/POSTTRAN.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/PRTCATBL.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/READACCT.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/READCARD.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/READCUST.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/READXREF.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/REPTFILE.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/TCATBALF.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/TRANBKP.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/TRANCATG.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/TRANFILE.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/TRANIDX.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/TRANREPT.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/TRANTYPE.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/jcl/TXT2PDF1.JCL",
+   "covered_by": "unit batch-external-edges"
+  },
+  {
+   "file": "app/jcl/WAITSTEP.jcl",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/jcl/XREFFILE.jcl",
+   "covered_by": "unit batch-dataset-jobs"
+  },
+  {
+   "file": "app/maclib/ASMWAIT.mac",
+   "covered_by": "excluded: COVERED BY THE UNITS OF THEIR CALLERS: macros of the two assembler routines (I13)"
+  },
+  {
+   "file": "app/maclib/COCDATFT.mac",
+   "covered_by": "excluded: COVERED BY THE UNITS OF THEIR CALLERS: macros of the two assembler routines (I13)"
+  },
+  {
+   "file": "app/proc/REPROC.prc",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/proc/TRANREPT.prc",
+   "covered_by": "unit batch-job-runner"
+  },
+  {
+   "file": "app/scheduler/CardDemo.ca7",
+   "covered_by": "unit batch-schedule"
+  },
+  {
+   "file": "app/scheduler/CardDemo.controlm",
+   "covered_by": "unit batch-schedule"
+  },
+  {
+   "file": "diagrams/Admin-Menu.png",
+   "covered_by": "excluded: diagrams of the sample, documentation kept as evidence (I11)"
+  },
+  {
+   "file": "diagrams/Application-Flow-Admin.png",
+   "covered_by": "excluded: diagrams of the sample, documentation kept as evidence (I11)"
+  },
+  {
+   "file": "diagrams/Application-Flow-User.png",
+   "covered_by": "excluded: diagrams of the sample, documentation kept as evidence (I11)"
+  },
+  {
+   "file": "diagrams/CARDDEMO-DataModel.drawio",
+   "covered_by": "excluded: diagrams of the sample, documentation kept as evidence (I11)"
+  },
+  {
+   "file": "diagrams/Main-Menu.png",
+   "covered_by": "excluded: diagrams of the sample, documentation kept as evidence (I11)"
+  },
+  {
+   "file": "diagrams/Signon-Screen.png",
+   "covered_by": "excluded: diagrams of the sample, documentation kept as evidence (I11)"
+  },
+  {
+   "file": "diagrams/auth_details.png",
+   "covered_by": "excluded: diagrams of the sample, documentation kept as evidence (I11)"
+  },
+  {
+   "file": "diagrams/auth_flow.png",
+   "covered_by": "excluded: diagrams of the sample, documentation kept as evidence (I11)"
+  },
+  {
+   "file": "diagrams/auth_fraud.png",
+   "covered_by": "excluded: diagrams of the sample, documentation kept as evidence (I11)"
+  },
+  {
+   "file": "diagrams/auth_summary.png",
+   "covered_by": "excluded: diagrams of the sample, documentation kept as evidence (I11)"
+  },
+  {
+   "file": "diagrams/db2_model.png",
+   "covered_by": "excluded: diagrams of the sample, documentation kept as evidence (I11)"
+  },
+  {
+   "file": "diagrams/ims_model.png",
+   "covered_by": "excluded: diagrams of the sample, documentation kept as evidence (I11)"
+  },
+  {
+   "file": "samples/jcl/BATCMP.jcl",
+   "covered_by": "excluded: build of the platform: compiles batch programs (I12)"
+  },
+  {
+   "file": "samples/jcl/BMSCMP.jcl",
+   "covered_by": "excluded: build of the platform: assembles BMS maps (I12)"
+  },
+  {
+   "file": "samples/jcl/CICCMP.jcl",
+   "covered_by": "excluded: build of the platform: compiles CICS programs (I12)"
+  },
+  {
+   "file": "samples/jcl/CICDBCMP.jcl",
+   "covered_by": "excluded: build of the platform: compiles CICS DB2 programs (I12)"
+  },
+  {
+   "file": "samples/jcl/IMSMQCMP.jcl",
+   "covered_by": "excluded: build of the platform: compiles IMS and MQ programs (I12)"
+  },
+  {
+   "file": "samples/jcl/LISTCAT.jcl",
+   "covered_by": "excluded: the job that prints the catalog listing (I12)"
+  },
+  {
+   "file": "samples/jcl/RACFCMDS.jcl",
+   "covered_by": "excluded: DEVIATION, not migrated: RACF registration of the CICS transactions and group membership (platform authorization). The application's own admin/user rule is migrated with COSGN00C; the platform's is not (I13)"
+  },
+  {
+   "file": "samples/jcl/REPRTEST.jcl",
+   "covered_by": "excluded: a test job of the sample's authors repeating the backup step of TRANBKP (REPROC) (I12)"
+  },
+  {
+   "file": "samples/jcl/SORTTEST.jcl",
+   "covered_by": "excluded: SCOPE: a test job of the sample's authors, run by no scheduler or script; its filter on one processing date is a variant of TRANREPT's date range, not a copy of it. Not migrated (I12)"
+  },
+  {
+   "file": "samples/m2/mf/CardDemo_runtime.zip",
+   "covered_by": "excluded: not translated: the application packaged for two other runtimes (Micro Focus, UniKix), with product configuration. They MAY HOLD OUTPUTS OF RUNS (the Micro Focus archive has a transaction master of 131,904 bytes and five backup generations, dated 2022-12-16): not inspected as references; owed to a completion of the references step (S9, I17)"
+  },
+  {
+   "file": "samples/m2/unikix/UniKix_CardDemo_runtime_v1.zip",
+   "covered_by": "excluded: not translated: the application packaged for two other runtimes (Micro Focus, UniKix), with product configuration. They MAY HOLD OUTPUTS OF RUNS (the Micro Focus archive has a transaction master of 131,904 bytes and five backup generations, dated 2022-12-16): not inspected as references; owed to a completion of the references step (S9, I17)"
+  },
+  {
+   "file": "samples/proc/BLDCIDB2.prc",
+   "covered_by": "excluded: build procedures of the platform; the DB2 bind options of BLDCIDB2.prc (isolation, current data) are evidence for the concurrency deviation of S13, not code to migrate (I12)"
+  },
+  {
+   "file": "samples/proc/BUILDBAT.prc",
+   "covered_by": "excluded: build procedures of the platform; the DB2 bind options of BLDCIDB2.prc (isolation, current data) are evidence for the concurrency deviation of S13, not code to migrate (I12)"
+  },
+  {
+   "file": "samples/proc/BUILDBMS.prc",
+   "covered_by": "excluded: build procedures of the platform; the DB2 bind options of BLDCIDB2.prc (isolation, current data) are evidence for the concurrency deviation of S13, not code to migrate (I12)"
+  },
+  {
+   "file": "samples/proc/BUILDONL.prc",
+   "covered_by": "excluded: build procedures of the platform; the DB2 bind options of BLDCIDB2.prc (isolation, current data) are evidence for the concurrency deviation of S13, not code to migrate (I12)"
+  },
+  {
+   "file": "scripts/compile_batch.jcl.template",
+   "covered_by": "excluded: build of the platform (I12)"
+  },
+  {
+   "file": "scripts/git-addSrcVersionInfo.sh",
+   "covered_by": "excluded: source version stamping of the sample repository (I12)"
+  },
+  {
+   "file": "scripts/local_compile.sh",
+   "covered_by": "excluded: build of the platform (I12)"
+  },
+  {
+   "file": "scripts/markers/ACCTFILE",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CARDFILE",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CBACT01C",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CBACT02C",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CBACT03C",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CBACT04C",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CBCUS01C",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CBTRN01C",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CBTRN02C",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CBTRN03C",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CUSTFILE",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CVACT01Y",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CVACT02Y",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CVACT03Y",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CVCUS01Y",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CVTRA01Y",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CVTRA02Y",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CVTRA03Y",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CVTRA04Y",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CVTRA05Y",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CVTRA06Y",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/CVTRA07Y",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/DALYREJS",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/DEFGDGB",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/DISCGRP",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/LISTCAT",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/POSTTRAN",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/RACFCMDS",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/READACCT",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/READCARD",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/READCUST",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/READXREF",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/REPRO",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/REPROC",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/REPROCT",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/REPRTEST",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/REPTFILE",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/TCATBAL",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/TCATBALF",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/TRANCAT",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/TRANCATG",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/TRANFILE",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/TRANREPT",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/TRANTYPE",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/markers/XREFFILE",
+   "covered_by": "excluded: empty files (0 bytes) that mark members of the sample (I11)"
+  },
+  {
+   "file": "scripts/pad.awk",
+   "covered_by": "excluded: pads lines to 80 columns for upload (I12)"
+  },
+  {
+   "file": "scripts/remote_compile.sh",
+   "covered_by": "excluded: build of the platform, on a remote mainframe (I12)"
+  },
+  {
+   "file": "scripts/remote_refresh.sh",
+   "covered_by": "unit batch-schedule"
+  },
+  {
+   "file": "scripts/remote_submit.sh",
+   "covered_by": "excluded: submits one job to a remote mainframe by FTP: the job is a unit, the transport is not (I12)"
+  },
+  {
+   "file": "scripts/run_full_batch.sh",
+   "covered_by": "unit batch-schedule"
+  },
+  {
+   "file": "scripts/run_interest_calc.sh",
+   "covered_by": "unit batch-schedule"
+  },
+  {
+   "file": "scripts/run_posting.sh",
+   "covered_by": "unit batch-schedule"
+  },
+  {
+   "file": "scripts/upld_module.sh",
+   "covered_by": "excluded: upload of members to a remote mainframe (I12)"
+  }
+ ]
+}

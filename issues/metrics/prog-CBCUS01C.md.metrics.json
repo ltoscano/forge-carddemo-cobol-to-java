@@ -1,0 +1,85 @@
+{
+ "step": "implement-issue-22",
+ "output": ".agents/prog-CBCUS01C/issues/metrics/prog-CBCUS01C.md",
+ "duration": {
+  "started_at": "2026-12-01T15:12:06+00:00",
+  "finished_at": "2026-12-01T15:16:35+00:00",
+  "seconds": 269.0
+ },
+ "phases": [
+  {
+   "phase": "1/6 take the issue and check dependencies",
+   "started_at": "2026-12-01T15:12:14+00:00",
+   "seconds": 13.0
+  },
+  {
+   "phase": "2/6 read the source, tests and module",
+   "started_at": "2026-12-01T15:12:27+00:00",
+   "seconds": 36.0
+  },
+  {
+   "phase": "3/6 translate CBCUS01C",
+   "started_at": "2026-12-01T15:13:03+00:00",
+   "seconds": 116.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-12-01T15:14:59+00:00",
+   "seconds": 86.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-01T15:16:25+00:00",
+   "seconds": 10.0
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 37,
+    "input": 78,
+    "output": 17731,
+    "cache_read": 3468426,
+    "cache_write_5m": 208771,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 37,
+     "input": 78,
+     "output": 17731,
+     "cache_read": 3468426,
+     "cache_write_5m": 208771,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 2.0925,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.0925,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-aa131b6f357d99616.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T15:12:02+00:00",
+  "last_at": "2026-12-01T15:30:51+00:00",
+  "seconds": 1128.9
+ }
+}

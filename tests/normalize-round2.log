@@ -1,0 +1,13 @@
+normalize-again: CBSTM03A: 14 scenarios asked again, 0 still with unnamed keys (77274 tokens, 435 s)
+normalize-again: COACTUPC: 10 scenarios asked again, 0 still with unnamed keys (118299 tokens, 897 s)
+normalize-again: COACTVWC: FAILED (the answer changes more than `given` in 1 scenarios, e.g. first-entry): nothing changed (88882 tokens, 561 s)
+normalize-again: COBTUPDT: 18 scenarios asked again, 0 still with unnamed keys (39840 tokens, 244 s)
+normalize-again: COCRDUPC: 8 scenarios asked again, 0 still with unnamed keys (76113 tokens, 652 s)
+normalize-again: COPAUA0C: FAILED (the answer changes more than `given` in 1 scenarios, e.g. missing-customer-still-approves): nothing changed (106049 tokens, 779 s)
+normalize-again: COPAUS0C: 20 scenarios asked again, 0 still with unnamed keys (102293 tokens, 752 s)
+normalize-again: COPAUS1C: 25 scenarios asked again, 0 still with unnamed keys (82977 tokens, 603 s)
+normalize-again: CORPT00C: 9 scenarios asked again, 0 still with unnamed keys (68034 tokens, 448 s)
+normalize-again: COTRN00C: 27 scenarios asked again, 0 still with unnamed keys (66740 tokens, 475 s)
+normalize-again: COTRN02C: 14 scenarios asked again, 0 still with unnamed keys (74209 tokens, 524 s)
+normalize-again: DBUNLDGS: FAILED (the answer changes more than `given` in 3 scenarios, e.g. root-fw-is-fatal): nothing changed (34379 tokens, 290 s)
+normalize-again: 12 programs, 3 failed; 935089 tokens and 6660 s in all

@@ -1,0 +1,10 @@
+{
+ "program": "COTRN02C",
+ "tool": "codex exec",
+ "sandbox": "read-only",
+ "model": [
+  "gpt-6.1-sol"
+ ],
+ "tokens": 83207,
+ "seconds": 722
+}

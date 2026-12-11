@@ -1,0 +1,318 @@
+{
+ "program": "COCRDLIC",
+ "scenarios": [
+  {
+   "id": "account-filter-skips-other-accounts",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COCRDLIC"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000001",
+      "fields": {
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000002",
+      "fields": {
+       "CARD-ACCT-ID": "00000000002",
+       "CARD-ACTIVE-STATUS": "N"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000003",
+      "fields": {
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-ACTIVE-STATUS": "N"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CCRDLIA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   }
+  },
+  {
+   "id": "backward-loop-endfile-leaves-bottom-aligned-row",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COCRDLIC",
+     "WS-CA-SCREEN-NUM": "3",
+     "WS-CA-FIRST-CARD-NUM": "4000000000000008",
+     "WS-CA-FIRST-CARD-ACCT-ID": "00000000002"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000007",
+      "fields": {
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-ACTIVE-STATUS": "N"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000008",
+      "fields": {
+       "CARD-ACCT-ID": "00000000002",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     }
+    ],
+    "cics_responses": [
+     {
+      "command": "READPREV",
+      "occurrence": 3,
+      "RESP": 20,
+      "RESP2": 0
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF7",
+    "map": "CCRDLIA",
+    "fields": {}
+   }
+  },
+  {
+   "id": "backward-page-discards-first-read-and-filters",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COCRDLIC",
+     "WS-CA-SCREEN-NUM": "3",
+     "WS-CA-FIRST-CARD-NUM": "4000000000000009",
+     "WS-CA-FIRST-CARD-ACCT-ID": "00000000001",
+     "WS-CA-LAST-PAGE-DISPLAYED": "0"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000001",
+      "fields": {
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000002",
+      "fields": {
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000003",
+      "fields": {
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000004",
+      "fields": {
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000005",
+      "fields": {
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000006",
+      "fields": {
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000007",
+      "fields": {
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-ACTIVE-STATUS": "N"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000008",
+      "fields": {
+       "CARD-ACCT-ID": "00000000002",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000009",
+      "fields": {
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     }
+    ],
+    "cics_responses": [
+     {
+      "command": "READPREV",
+      "occurrence": 1,
+      "RESP": 14,
+      "RESP2": 0,
+      "key": "4000000000000009"
+     },
+     {
+      "command": "READPREV",
+      "occurrence": 3,
+      "RESP": 14,
+      "RESP2": 0,
+      "key": "4000000000000007"
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF7",
+    "map": "CCRDLIA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   }
+  },
+  {
+   "id": "backward-start-response-ignored-loop-error-reported",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COCRDLIC",
+     "WS-CA-SCREEN-NUM": "3",
+     "WS-CA-FIRST-CARD-NUM": "4000000000000008",
+     "WS-CA-FIRST-CARD-ACCT-ID": "00000000002"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000008",
+      "fields": {
+       "CARD-ACCT-ID": "00000000002",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     }
+    ],
+    "cics_responses": [
+     {
+      "command": "STARTBR",
+      "RESP": 23,
+      "RESP2": 99
+     },
+     {
+      "command": "READPREV",
+      "occurrence": 1,
+      "RESP": 0,
+      "RESP2": 0,
+      "key": "4000000000000008"
+     },
+     {
+      "command": "READPREV",
+      "occurrence": 2,
+      "RESP": 12,
+      "RESP2": 0
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF7",
+    "map": "CCRDLIA",
+    "fields": {}
+   }
+  },
+  {
+   "id": "both-filters-match-one-card",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COCRDLIC"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000001",
+      "fields": {
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000002",
+      "fields": {
+       "CARD-ACCT-ID": "00000000002",
+       "CARD-ACTIVE-STATUS": "N",
+       "CARD-CVV-CD": "007",
+       "CARD-EXPIRAION-DATE": "2000-01-01"
+      },
+      "absent": false
+     },
+     {
+      "store": "CARDDAT",
+      "key": "4000000000000003",
+      "fields": {
+       "CARD-ACCT-ID": "00000000002",
+       "CARD-ACTIVE-STATUS": "Y"
+      },
+      "absent": false
+     }
+    ],
+    "cics_responses": [
+     {
+      "command": "READNEXT",
+      "occurrence": 2,
+      "RESP": 14,
+      "RESP2": 0
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CCRDLIA",
+    "fields": {
+     "ACCTSID": "00000000002",
+     "CARDSID": "4000000000000002"
+    }
+   }
+  }
+ ]
+}

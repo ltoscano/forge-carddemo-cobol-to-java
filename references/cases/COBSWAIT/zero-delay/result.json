@@ -1,0 +1,23 @@
+{
+ "case": "COBSWAIT/zero-delay",
+ "program": "COBSWAIT",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {},
+ "sysout_sha256": "4f37d8516ade0e13d0e243d60c3e258b569709764c82d4a736b445476fa3f4ba",
+ "sysout_lines": 1,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/COBSWAIT.cbl": "38a8d28235e58509776f5c8c74c113d5848a7ac68fab753c55ab887221c3b43a"
+ },
+ "compile_warnings": 0
+}

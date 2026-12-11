@@ -1,0 +1,52 @@
+{
+ "case": "CBTRN02C/no-dalytran",
+ "program": "CBTRN02C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 99,
+ "expected_exit": 99,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "ACCTFILE": {
+   "sha256": "23167cdff65ca6dfa2e5bccee89112e3e83a80247a38e251f3981377ab098ec9",
+   "bytes": 15000,
+   "records": 50,
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "written_by_the_program": true
+  },
+  "TCATBALF": {
+   "sha256": "725dbe47d34d67053090efde8819af686ce424ed9dc0c8fd3f33cd1bf786b68a",
+   "bytes": 2500,
+   "records": 50,
+   "layout": "CVTRA01Y:TRAN-CAT-BAL-RECORD",
+   "written_by_the_program": true
+  },
+  "TRANFILE": {
+   "sha256": "aef36e51163a80999656487416e9edeec70b1e190fc70185c8e86c577e135073",
+   "bytes": 350,
+   "records": 1,
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "written_by_the_program": true
+  },
+  "XREFFILE": {
+   "sha256": "b07ab2e5fa2500501c1dcaffe478ee74c4562a290174020a093dfa6f0e6325d3",
+   "bytes": 2500,
+   "records": 50,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "8a00954ae565609ed3df541e0895ea2ca32f2d5edee4ccb7d2f88f6d3992dea6",
+ "sysout_lines": 5,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBTRN02C.cbl": "708f3cadc555acab63f11e2f3238f5372ac7180e6b01197bf960d96bf0d2e83f"
+ },
+ "compile_warnings": 0
+}

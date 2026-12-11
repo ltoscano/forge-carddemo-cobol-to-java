@@ -1,0 +1,107 @@
+  PROBLEM CBSTM03A: accept-04-on-opens-first-read-and-closes: given: keys the format does not name: CBSTM03B_responses (use after, screen, state, responses, or platform)
+  PROBLEM CBSTM03A: transaction-open-fails: given: keys the format does not name: CBSTM03B_responses (use after, screen, state, responses, or platform)
+  PROBLEM CBSTM03A: xref-open-fails-after-transaction-load: given: keys the format does not name: CBSTM03B_responses (use after, screen, state, responses, or platform)
+  PROBLEM CBSTM03A: customer-open-fails: given: keys the format does not name: CBSTM03B_responses (use after, screen, state, responses, or platform)
+  PROBLEM CBSTM03A: account-open-fails: given: keys the format does not name: CBSTM03B_responses (use after, screen, state, responses, or platform)
+  PROBLEM CBSTM03A: later-transaction-read-rejects-04: given: keys the format does not name: CBSTM03B_responses (use after, screen, state, responses, or platform)
+  PROBLEM CBSTM03A: xref-read-error-after-completed-statement: given: keys the format does not name: CBSTM03B_responses (use after, screen, state, responses, or platform)
+  PROBLEM CBSTM03A: customer-read-rejects-04: given: keys the format does not name: CBSTM03B_responses (use after, screen, state, responses, or platform)
+  PROBLEM CBSTM03A: ... and 6 more (scenario-check.json)
+  PROBLEM COACTUPC: xref-not-found: given.responses must be a list
+  PROBLEM COACTUPC: xref-other-error: given.responses must be a list
+  PROBLEM COACTUPC: clear-receive-error-ignored: given.responses must be a list
+  PROBLEM COACTUPC: account-lock-fails: given.responses must be a list
+  PROBLEM COACTUPC: pf17-account-lock-fails: given.responses must be a list
+  PROBLEM COACTUPC: customer-lock-fails-but-success-status: given.responses must be a list
+  PROBLEM COACTUPC: account-rewrite-fails: given.responses must be a list
+  PROBLEM COACTUPC: customer-rewrite-fails-rolls-back: given.responses must be a list
+  PROBLEM COACTUPC: ... and 2 more (scenario-check.json)
+  PROBLEM COACTVWC: pre-copy-local-menu-context-discards-incoming-area: given: keys the format does not name: working_storage (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: xref-not-found-stops-further-reads: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: xref-other-read-error: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: missing-account-still-reads-missing-customer: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: account-other-error-survives-customer-not-found: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: customer-other-error-overwrites-missing-account: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: customer-other-error-overwrites-account-other-error: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: customer-found-after-account-failure-displays-residual-account: given: keys the format does not name: cics, working_storage (use after, screen, state, responses, or platform)
+  PROBLEM COACTVWC: ... and 7 more (scenario-check.json)
+  PROBLEM COBTUPDT: insert-success-preserves-character-key-and-description: given.responses: every entry needs "command" and "response"
+  PROBLEM COBTUPDT: insert-blank-key-and-description: given.responses: every entry needs "command" and "response"
+  PROBLEM COBTUPDT: update-existing-record: given.responses: every entry needs "command" and "response"
+  PROBLEM COBTUPDT: delete-existing-record: given.responses: every entry needs "command" and "response"
+  PROBLEM COBTUPDT: insert-negative-sqlcode: given.responses: every entry needs "command" and "response"
+  PROBLEM COBTUPDT: insert-positive-warning-with-change: given.responses: every entry needs "command" and "response"
+  PROBLEM COBTUPDT: insert-plus-one-hundred-is-ignored: given.responses: every entry needs "command" and "response"
+  PROBLEM COBTUPDT: update-record-not-found: given.responses: every entry needs "command" and "response"
+  PROBLEM COBTUPDT: ... and 10 more (scenario-check.json)
+  PROBLEM COCRDUPC: search-other-read-error: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COCRDUPC: pf5-saves-latest-received-values: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COCRDUPC: save-cannot-lock: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COCRDUPC: no-change-message-masks-lock-failure: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COCRDUPC: rewrite-fails: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COCRDUPC: platform-abend-sends-blank-description: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COCRDUPC: send-response-is-ignored: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COCRDUPC: receive-error-response-is-ignored: given: keys the format does not name: cics (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: summary-insufficient-adds-previous-detail-amount: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: account-insufficient-inserts-declined-summary: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: missing-card-can-use-stale-summary-and-approve: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: missing-customer-overrides-insufficient-reason: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: missing-account-without-summary-still-inserts: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: missing-account-with-summary-can-approve: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: short-request-keeps-previous-trailing-fields: given: keys the format does not name: task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUA0C: processing-limit-stops-after-request-501: given: keys the format does not name: queued_after_stimulus, task_state (use after, screen, state, responses, or platform)
+  PROBLEM COPAUS0C: caller-entry-with-five-rows-and-lookahead: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS0C: zero-account-and-missing-summary: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS0C: unsupported-clear-key: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS0C: selection-with-blank-saved-key: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS0C: pf7-backward-retains-page-number: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS0C: pf7-reposition-not-found: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS0C: pf7-reposition-error: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS0C: pf8-forward-partial-page: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS0C: ... and 12 more (scenario-check.json)
+  PROBLEM COPAUS1C: zero-account-is-numeric: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS1C: unhandled-key-overwrites-read-error: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS1C: pf8-displays-next-child: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS1C: pf8-next-ge: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS1C: pf8-next-gb: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS1C: schedule-tc-terminates-and-reschedules-once: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS1C: schedule-te-sends-error-but-continues-reading: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS1C: schedule-retry-tc-is-not-retried-again: given.responses: every entry needs "command" and "response"
+  PROBLEM COPAUS1C: ... and 17 more (scenario-check.json)
+  PROBLEM CORPT00C: pf3-back-despite-receive-mapfail: given.responses must be a list
+  PROBLEM CORPT00C: zero-start-month-rejected-by-helper: given.responses must be a list
+  PROBLEM CORPT00C: invalid-end-calendar-date: given.responses must be a list
+  PROBLEM CORPT00C: zero-year-uses-generic-date-message: given.responses must be a list
+  PROBLEM CORPT00C: custom-confirmation-after-normalization: given.responses must be a list
+  PROBLEM CORPT00C: custom-normalized-reversed-range: given.responses must be a list
+  PROBLEM CORPT00C: custom-ignores-helper-message-2513: given.responses must be a list
+  PROBLEM CORPT00C: tdq-first-write-fails: given.responses must be a list
+  PROBLEM CORPT00C: ... and 1 more (scenario-check.json)
+  PROBLEM COTRN00C: numeric-search-includes-found-record-and-clears-old-rows: given.screen: map None is not in the screen inventory
+  PROBLEM COTRN00C: blank-search-with-immediate-endfile: given.screen: map None is not in the screen inventory
+  PROBLEM COTRN00C: search-startbr-not-found-preserves-old-rows: given.screen: map None is not in the screen inventory
+  PROBLEM COTRN00C: search-startbr-error: given.screen: map None is not in the screen inventory
+  PROBLEM COTRN00C: short-digit-search-is-not-numeric: given.screen: map None is not in the screen inventory
+  PROBLEM COTRN00C: numeric-error-overwritten-by-startbr-not-found: given.screen: map None is not in the screen inventory
+  PROBLEM COTRN00C: invalid-first-selection-wins-and-browsing-continues: given.screen: map None is not in the screen inventory
+  PROBLEM COTRN00C: numeric-validation-replaces-unsent-selection-error: given.screen: map None is not in the screen inventory
+  PROBLEM COTRN00C: ... and 19 more (scenario-check.json)
+  PROBLEM COTRN02C: account-read-other-error: given.responses: every entry needs "command" and "response"
+  PROBLEM COTRN02C: card-read-other-error: given.responses: every entry needs "command" and "response"
+  PROBLEM COTRN02C: add-transaction-after-last-id: given.responses: every entry needs "command" and "response"
+  PROBLEM COTRN02C: add-first-transaction-with-negative-amount: given.responses: every entry needs "command" and "response"
+  PROBLEM COTRN02C: transaction-id-overflows-sixteen-digits: given.responses: every entry needs "command" and "response"
+  PROBLEM COTRN02C: pf5-copies-global-last-transaction: given.responses: every entry needs "command" and "response"
+  PROBLEM COTRN02C: pf5-with-y-immediately-adds-copy: given.responses: every entry needs "command" and "response"
+  PROBLEM COTRN02C: pf5-startbr-notfound: given.responses: every entry needs "command" and "response"
+  PROBLEM COTRN02C: ... and 6 more (scenario-check.json)
+  PROBLEM DBUNLDGS: first-entry-empty-database: given.data: store 'SYSIN' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PADFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PADFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: child-gb-is-fatal: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: child-gsam-insert-fails: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: then.data_changes: store 'DDPAUTP0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: then.data_changes: store 'DDPAUTP0' is not a store or DD name of the legacy
+check: 35 programs, 1144 scenarios, 177 problems; 130 scenarios depend on a condition of the platform and cannot be run; 109 state an expected output in a shape the format does not define (what a harness does with it is a decision)

@@ -1,0 +1,9 @@
+# Review of #135 shared-batch-helpers: pull request #138 merged
+
+- **Checked**: `tools/queue.py review 135`: protected-paths and tests-conformance-parity green on the head `aefbdca` (run 46785639518, 13m28s), mergeable, 8 files, 0 outside the unit, 0 missing; the agent lists nothing as a copy (a shared unit).
+- **Read**: the whole diff. `RecordLayout.element` (the private lookup made public) and `RecordLayout.field` (length and layout checked), `FileStatus.invalidKey` / `notInvalidKey`, new `codec.NumericDisplay.unsigned(long, int)`, `Text.isSpacesOrLowValues`; each documented with the source lines it mirrors. CBTRN01C: its four private helpers replaced, +12/-34, nothing else; no test of a context touched.
+- **Tests**: `SharedHelpersTest`, 13 tests; expected offsets recomputed from `CVTRA06Y.cpy` (0, 262) and `CVTRA07Y.cpy` (105 of 115), DISPLAY forms from `display/output.txt` of the reference runtime; the agent's negative run (13 of 13 failing) stated, not re-run here.
+- **Found**: no parity given up: the stricter refusals (SBH3, SBH4, SBH6) fall only on inputs CBTRN01C cannot produce, and its 8 parity tests stay green. Nothing built that no program uses. The agent's own full run failed on a `Dbpautp0IT` container timeout (shared machine, unrelated module); the checks of the pull request ran it green.
+- **Done**: merged (`f0d0428`), branch deleted, #135 closed. Decisions SBH1-SBH7 (agent) and SBHR1 (review) in `decision-log.md`. CBR2 and TVR2 paid; the eight online `empty(String)` copies stay, as NW9-1 chose.
+- **Owed**: nothing. prog-CBTRN02C, prog-CBTRN03C, prog-CBACT04C, which waited on this unit, may be opened. `main` after the merge not checked here: the loop checks it once after the wave.
+- **Agent's run**: 883.8 s (`issues/metrics/shared-batch-helpers.md.metrics.json`); tokens and cost attached later from its transcript.

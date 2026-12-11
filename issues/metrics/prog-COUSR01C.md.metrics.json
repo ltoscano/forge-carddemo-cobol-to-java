@@ -1,0 +1,83 @@
+{
+ "step": "implement-issue-17",
+ "output": ".agents/prog-COUSR01C/issues/metrics/prog-COUSR01C.md",
+ "duration": {
+  "started_at": "2026-11-30T16:27:56+00:00",
+  "finished_at": "2026-11-30T16:43:05+00:00",
+  "seconds": 909.6
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that the issue can start",
+   "started_at": "2026-11-30T16:28:00+00:00",
+   "seconds": 329.0
+  },
+  {
+   "phase": "2/6 read the issue, context, contracts, source and tests",
+   "started_at": "2026-11-30T16:33:29+00:00",
+   "seconds": 75.0
+  },
+  {
+   "phase": "3/6 translate COUSR01C",
+   "started_at": "2026-11-30T16:34:44+00:00",
+   "seconds": 468.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-11-30T16:42:32+00:00",
+   "seconds": 0.0,
+   "skipped": "stopped: scenario entry-without-commarea cannot be met through the harness (needs-attention)"
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-11-30T16:42:32+00:00",
+   "seconds": 0.0,
+   "skipped": "stopped before the pull request: acceptance command cannot exit 0"
+  },
+  {
+   "phase": "6/6 stop: comment, label needs-attention, push",
+   "started_at": "2026-11-30T16:42:32+00:00",
+   "seconds": 33.6
+  }
+ ],
+ "session_id": "9929aa3c-0752-415b-8c63-2fe54981bd17",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 40,
+    "input": 82,
+    "output": 29234,
+    "cache_read": 5164840,
+    "cache_write_5m": 0,
+    "cache_write_1h": 149589
+   },
+   "by_scope": {
+    "main": {
+     "requests": 40,
+     "input": 82,
+     "output": 29234,
+     "cache_read": 5164840,
+     "cache_write_5m": 0,
+     "cache_write_1h": 149589
+    }
+   },
+   "cost_usd": 2.8147,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.8147,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

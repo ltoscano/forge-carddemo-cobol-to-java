@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: loader
+  main:
+    web-application-type: none
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://postgres:5432/carddemo}
+    username: ${DB_USER:carddemo}
+    password: ${DB_PASSWORD:carddemo}
+  flyway:
+    enabled: false
+    locations: classpath:db/migration

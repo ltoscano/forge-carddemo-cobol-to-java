@@ -1,0 +1,262 @@
+{
+ "case": "CBCUS01C/fico-not-numeric",
+ "origin": "constructed",
+ "sources": {
+  "app/cbl/CBCUS01C.cbl": {
+   "statements": {
+    "71": [
+     "DISPLAY"
+    ],
+    "72": [
+     "PERFORM"
+    ],
+    "74": [
+     "PERFORM"
+    ],
+    "75": [
+     "IF"
+    ],
+    "76": [
+     "PERFORM"
+    ],
+    "77": [
+     "IF"
+    ],
+    "78": [
+     "DISPLAY"
+    ],
+    "83": [
+     "PERFORM"
+    ],
+    "85": [
+     "DISPLAY"
+    ],
+    "87": [
+     "GOBACK"
+    ],
+    "93": [
+     "READ"
+    ],
+    "94": [
+     "IF"
+    ],
+    "95": [
+     "MOVE"
+    ],
+    "96": [
+     "DISPLAY"
+    ],
+    "98": [
+     "IF"
+    ],
+    "99": [
+     "MOVE"
+    ],
+    "101": [
+     "MOVE"
+    ],
+    "104": [
+     "IF"
+    ],
+    "105": [
+     "CONTINUE"
+    ],
+    "107": [
+     "IF"
+    ],
+    "108": [
+     "MOVE"
+    ],
+    "110": [
+     "DISPLAY"
+    ],
+    "111": [
+     "MOVE"
+    ],
+    "112": [
+     "PERFORM"
+    ],
+    "113": [
+     "PERFORM"
+    ],
+    "116": [
+     "EXIT"
+    ],
+    "119": [
+     "MOVE"
+    ],
+    "120": [
+     "OPEN"
+    ],
+    "121": [
+     "IF"
+    ],
+    "122": [
+     "MOVE"
+    ],
+    "124": [
+     "MOVE"
+    ],
+    "126": [
+     "IF"
+    ],
+    "127": [
+     "CONTINUE"
+    ],
+    "129": [
+     "DISPLAY"
+    ],
+    "130": [
+     "MOVE"
+    ],
+    "131": [
+     "PERFORM"
+    ],
+    "132": [
+     "PERFORM"
+    ],
+    "134": [
+     "EXIT"
+    ],
+    "137": [
+     "ADD"
+    ],
+    "138": [
+     "CLOSE"
+    ],
+    "139": [
+     "IF"
+    ],
+    "140": [
+     "SUBTRACT"
+    ],
+    "142": [
+     "ADD"
+    ],
+    "144": [
+     "IF"
+    ],
+    "145": [
+     "CONTINUE"
+    ],
+    "147": [
+     "DISPLAY"
+    ],
+    "148": [
+     "MOVE"
+    ],
+    "149": [
+     "PERFORM"
+    ],
+    "150": [
+     "PERFORM"
+    ],
+    "152": [
+     "EXIT"
+    ],
+    "155": [
+     "DISPLAY"
+    ],
+    "156": [
+     "MOVE"
+    ],
+    "157": [
+     "MOVE"
+    ],
+    "158": [
+     "CALL"
+    ],
+    "162": [
+     "IF"
+    ],
+    "164": [
+     "MOVE"
+    ],
+    "165": [
+     "MOVE"
+    ],
+    "166": [
+     "MOVE"
+    ],
+    "167": [
+     "MOVE"
+    ],
+    "168": [
+     "DISPLAY"
+    ],
+    "170": [
+     "MOVE"
+    ],
+    "171": [
+     "MOVE"
+    ],
+    "172": [
+     "DISPLAY"
+    ],
+    "174": [
+     "EXIT"
+    ]
+   },
+   "paragraphs": {
+    "0": "Default Error Handler",
+    "92": "1000-CUSTFILE-GET-NEXT",
+    "118": "0000-CUSTFILE-OPEN",
+    "136": "9000-CUSTFILE-CLOSE",
+    "154": "Z-ABEND-PROGRAM",
+    "161": "Z-DISPLAY-IO-STATUS"
+   },
+   "run": [
+    71,
+    72,
+    74,
+    75,
+    76,
+    77,
+    78,
+    83,
+    85,
+    87,
+    93,
+    94,
+    95,
+    96,
+    98,
+    99,
+    104,
+    105,
+    107,
+    108,
+    116,
+    119,
+    120,
+    121,
+    122,
+    126,
+    127,
+    134,
+    137,
+    138,
+    139,
+    140,
+    144,
+    145,
+    152
+   ]
+  }
+ },
+ "verbs_traced": [
+  "ADD",
+  "CLOSE",
+  "CONTINUE",
+  "DISPLAY",
+  "EXIT",
+  "GOBACK",
+  "IF",
+  "MOVE",
+  "OPEN",
+  "PERFORM",
+  "READ",
+  "SUBTRACT",
+  "UNTIL"
+ ]
+}

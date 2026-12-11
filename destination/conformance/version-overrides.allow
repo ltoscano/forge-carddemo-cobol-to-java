@@ -1,0 +1,7 @@
+# Version properties the POMs may set (rule spring-boot). Everything else takes its version from the Spring Boot
+# 4.2.0 BOM. One line per property: "property <name>  <why>".
+property postgresql.version           pgjdbc 42.7.15 security release over Boot's 42.7.14 (suggested-destination-stack.md 5.1)
+property archunit.version             ArchUnit is not managed by Boot (decision F4)
+property extra-enforcer-rules.version extra-enforcer-rules is not managed by Boot (decision F4)
+property commons-net.version          Apache Commons Net is not managed by Boot (S15: the FTP PUT of FTPJCL; decision EER1)
+property pdfbox.version               Apache PDFBox is not managed by Boot (S15: the PDF of TXT2PDF1; decision EER1)

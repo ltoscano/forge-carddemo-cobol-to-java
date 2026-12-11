@@ -1,0 +1,184 @@
+{
+ "program": "COCRDUPC",
+ "scenarios": [
+  {
+   "id": "pf17-save-alias",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CCUP-CHANGE-ACTION": "N",
+     "CCUP-OLD-ACCTID": "00000000001",
+     "CCUP-OLD-CARDID": "1111222233334444",
+     "CCUP-OLD-CVV-CD": "123",
+     "CCUP-OLD-CARDDATA": "ALICE SMITH                                       20301231Y"
+    },
+    "data": [
+     {
+      "store": "CARDDAT",
+      "key": "1111222233334444",
+      "absent": false,
+      "fields": {
+       "CARD-NUM": "1111222233334444",
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-CVV-CD": "123",
+       "CARD-EMBOSSED-NAME": "ALICE SMITH                                       ",
+       "CARD-EXPIRAION-DATE": "2030-12-31",
+       "CARD-ACTIVE-STATUS": "Y"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF17",
+    "map": "CCRDUPA",
+    "fields": {
+     "ACCTSID": "00000000001",
+     "CARDSID": "1111222233334444",
+     "CRDNAME": "Bob Jones                                         ",
+     "CRDSTCD": "N",
+     "EXPMON": "01",
+     "EXPYEAR": "2031",
+     "EXPDAY": "31"
+    }
+   }
+  },
+  {
+   "id": "pf5-saves-latest-received-values",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CCUP-CHANGE-ACTION": "N",
+     "CCUP-OLD-ACCTID": "00000000002",
+     "CCUP-OLD-CARDID": "1111222233334444",
+     "CCUP-OLD-CVV-CD": "123",
+     "CCUP-OLD-CARDDATA": "ALICE SMITH                                       20301231Y",
+     "CCUP-NEW-CARDDATA": "BOB JONES                                         20310131N"
+    },
+    "data": [
+     {
+      "store": "CARDDAT",
+      "key": "1111222233334444",
+      "absent": false,
+      "fields": {
+       "CARD-NUM": "1111222233334444",
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-CVV-CD": "123",
+       "CARD-EMBOSSED-NAME": "Alice Smith                                       ",
+       "CARD-EXPIRAION-DATE": "2030-12-31",
+       "CARD-ACTIVE-STATUS": "Y"
+      }
+     }
+    ],
+    "cics": {
+     "READ UPDATE CARDDAT": {
+      "RESP": "NORMAL"
+     },
+     "REWRITE CARDDAT": {
+      "RESP": "NORMAL"
+     }
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CCRDUPA",
+    "fields": {
+     "ACCTSID": "00000000002",
+     "CARDSID": "1111222233334444",
+     "CRDNAME": "BOB2                                              ",
+     "CRDSTCD": "X",
+     "EXPMON": "13",
+     "EXPYEAR": "2100",
+     "EXPDAY": "99"
+    }
+   }
+  },
+  {
+   "id": "save-no-change-still-rewrites",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CCUP-CHANGE-ACTION": "N",
+     "CCUP-OLD-ACCTID": "00000000001",
+     "CCUP-OLD-CARDID": "1111222233334444",
+     "CCUP-OLD-CVV-CD": "123",
+     "CCUP-OLD-CARDDATA": "ALICE SMITH                                       20301231Y"
+    },
+    "data": [
+     {
+      "store": "CARDDAT",
+      "key": "1111222233334444",
+      "absent": false,
+      "fields": {
+       "CARD-NUM": "1111222233334444",
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-CVV-CD": "123",
+       "CARD-EMBOSSED-NAME": "ALICE SMITH                                       ",
+       "CARD-EXPIRAION-DATE": "2030-12-31",
+       "CARD-ACTIVE-STATUS": "Y"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CCRDUPA",
+    "fields": {
+     "ACCTSID": "00000000001",
+     "CARDSID": "1111222233334444",
+     "CRDNAME": "ALICE SMITH                                       ",
+     "CRDSTCD": "Y",
+     "EXPMON": "12",
+     "EXPYEAR": "2030",
+     "EXPDAY": "31"
+    }
+   }
+  },
+  {
+   "id": "account-not-numeric",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CCUP-CHANGE-ACTION": " "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CCRDUPA",
+    "fields": {
+     "ACCTSID": "12A00000001",
+     "CARDSID": "1111222233334444"
+    }
+   }
+  },
+  {
+   "id": "blank-name-and-other-invalid-details",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CCUP-CHANGE-ACTION": "S",
+     "CCUP-OLD-ACCTID": "00000000001",
+     "CCUP-OLD-CARDID": "1111222233334444",
+     "CCUP-OLD-CARDDATA": "ALICE SMITH                                       20301231Y"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CCRDUPA",
+    "fields": {
+     "ACCTSID": "00000000001",
+     "CARDSID": "1111222233334444",
+     "CRDNAME": "*                                                 ",
+     "CRDSTCD": " ",
+     "EXPMON": "00",
+     "EXPYEAR": "0000",
+     "EXPDAY": "99"
+    }
+   }
+  }
+ ]
+}

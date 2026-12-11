@@ -1,0 +1,12 @@
+ask: CBPAUP0C: 26 scenarios (66732 tokens, 565 s)
+ask: COACTVWC: 33 scenarios (90057 tokens, 689 s)
+ask: COMEN01C: 21 scenarios (56216 tokens, 395 s)
+ask: COPAUA0C: 30 scenarios (78408 tokens, 796 s)
+ask: COPAUS0C: 41 scenarios (118788 tokens, 679 s)
+ask: COSGN00C: 14 scenarios (59955 tokens, 206 s)
+ask: COTRN01C: 20 scenarios (57500 tokens, 424 s)
+ask: DBUNLDGS: 8 scenarios (85364 tokens, 319 s)
+ask: PAUDBLOD: 18 scenarios (67503 tokens, 409 s)
+ask: COPAUS1C: 34 scenarios (145634 tokens, 771 s)
+ask: 10 programs, 0 failed; 826157 tokens and 5253 s in all (for the metrics: --external codex:<model>:826157:5253)
+exit 0

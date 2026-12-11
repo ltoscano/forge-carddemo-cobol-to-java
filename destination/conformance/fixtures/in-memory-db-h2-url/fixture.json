@@ -1,0 +1,6 @@
+{
+ "rule": "in-memory-db",
+ "what": "a test property spring.datasource.url=jdbc:h2:mem:",
+ "command": "./conformance/check.sh in-memory-db",
+ "expect_in_output": "conformance: FAIL in-memory-db"
+}

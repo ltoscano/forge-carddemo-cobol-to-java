@@ -1,0 +1,6 @@
+{
+ "rule": "angular",
+ "what": "@angular/core 22.2.0 in the lockfile",
+ "command": "./conformance/check.sh angular",
+ "expect_in_output": "conformance: FAIL angular"
+}

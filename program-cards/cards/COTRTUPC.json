@@ -1,0 +1,249 @@
+{
+ "program": "COTRTUPC",
+ "path": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+ "module": "transaction-type-db2",
+ "lines": 1702,
+ "code_lines": 1429,
+ "family": "online",
+ "starts": {
+  "transactions": [
+   "CTTU"
+  ],
+  "jobs": [],
+  "called_by": [],
+  "control_from": [
+   {
+    "program": "COADM01C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COTRTLIC",
+    "kind": "XCTL"
+   }
+  ]
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [
+   {
+    "map": "LIT-THISMAP",
+    "mapset": "LIT-THISMAPSET",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:642",
+     "expect": "RECEIVE"
+    }
+   }
+  ],
+  "data": [],
+  "sql": [
+   {
+    "verb": "SELECT",
+    "table": "CARDDEMO.TRANSACTION_TYPE",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1475",
+     "expect": "SELECT"
+    }
+   }
+  ],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [
+   {
+    "map": "CCARD-NEXT-MAP",
+    "mapset": "CCARD-NEXT-MAPSET",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1433",
+     "expect": "SEND"
+    }
+   }
+  ],
+  "data": [],
+  "sql": [
+   {
+    "verb": "UPDATE",
+    "table": "CARDDEMO.TRANSACTION_TYPE",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1544",
+     "expect": "UPDATE"
+    }
+   },
+   {
+    "verb": "INSERT",
+    "table": "CARDDEMO.TRANSACTION_TYPE",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1597",
+     "expect": "INSERT"
+    }
+   },
+   {
+    "verb": "DELETE",
+    "table": "CARDDEMO.TRANSACTION_TYPE",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1627",
+     "expect": "DELETE"
+    }
+   }
+  ],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [],
+  "calls_dynamic": [],
+  "xctl": [
+   "COADM01C"
+  ],
+  "link": [],
+  "start": [],
+  "return_transid": [
+   "CTTU"
+  ],
+  "other_cics_commands": {
+   "ABEND": 1,
+   "HANDLE": 2,
+   "RETURN": 1,
+   "SEND": 1,
+   "SYNCPOINT": 4,
+   "XCTL": 1
+  }
+ },
+ "copybooks": [
+  {
+   "name": "COCOM01Y",
+   "path": "app/cpy/COCOM01Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:292",
+    "expect": "COCOM01Y"
+   }
+  },
+  {
+   "name": "COTRTUP",
+   "path": "app/app-transaction-type-db2/cpy-bms/COTRTUP.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:265",
+    "expect": "COTRTUP"
+   }
+  },
+  {
+   "name": "COTTL01Y",
+   "path": "app/cpy/COTTL01Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:262",
+    "expect": "COTTL01Y"
+   }
+  },
+  {
+   "name": "CSDAT01Y",
+   "path": "app/cpy/CSDAT01Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:268",
+    "expect": "CSDAT01Y"
+   }
+  },
+  {
+   "name": "CSMSG01Y",
+   "path": "app/cpy/CSMSG01Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:271",
+    "expect": "CSMSG01Y"
+   }
+  },
+  {
+   "name": "CSMSG02Y",
+   "path": "app/cpy/CSMSG02Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:274",
+    "expect": "CSMSG02Y"
+   }
+  },
+  {
+   "name": "CSSETATY",
+   "path": "app/cpy/CSSETATY.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1358",
+    "expect": "CSSETATY"
+   }
+  },
+  {
+   "name": "CSSTRPFY",
+   "path": "app/cpy/CSSTRPFY.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1671",
+    "expect": "CSSTRPFY"
+   }
+  },
+  {
+   "name": "CSUSR01Y",
+   "path": "app/cpy/CSUSR01Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:277",
+    "expect": "CSUSR01Y"
+   }
+  },
+  {
+   "name": "CSUTLDWY",
+   "path": "app/cpy/CSUTLDWY.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:76",
+    "expect": "CSUTLDWY"
+   }
+  },
+  {
+   "name": "CVCRD01Y",
+   "path": "app/cpy/CVCRD01Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:241",
+    "expect": "CVCRD01Y"
+   }
+  },
+  {
+   "name": "DCLTRCAT",
+   "path": null,
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:288",
+    "expect": "DCLTRCAT"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "DCLTRTYP",
+   "path": null,
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:286",
+    "expect": "DCLTRTYP"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "DFHAID",
+   "path": null,
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:258",
+    "expect": "DFHAID"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "DFHBMSCA",
+   "path": null,
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:257",
+    "expect": "DFHBMSCA"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "SQLCA",
+   "path": null,
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:282",
+    "expect": "SQLCA"
+   },
+   "in_tree": false
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

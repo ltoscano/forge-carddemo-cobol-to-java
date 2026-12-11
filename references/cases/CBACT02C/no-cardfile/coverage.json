@@ -1,0 +1,238 @@
+{
+ "case": "CBACT02C/no-cardfile",
+ "origin": "constructed",
+ "sources": {
+  "app/cbl/CBACT02C.cbl": {
+   "statements": {
+    "71": [
+     "DISPLAY"
+    ],
+    "72": [
+     "PERFORM"
+    ],
+    "74": [
+     "PERFORM"
+    ],
+    "75": [
+     "IF"
+    ],
+    "76": [
+     "PERFORM"
+    ],
+    "77": [
+     "IF"
+    ],
+    "78": [
+     "DISPLAY"
+    ],
+    "83": [
+     "PERFORM"
+    ],
+    "85": [
+     "DISPLAY"
+    ],
+    "87": [
+     "GOBACK"
+    ],
+    "93": [
+     "READ"
+    ],
+    "94": [
+     "IF"
+    ],
+    "95": [
+     "MOVE"
+    ],
+    "98": [
+     "IF"
+    ],
+    "99": [
+     "MOVE"
+    ],
+    "101": [
+     "MOVE"
+    ],
+    "104": [
+     "IF"
+    ],
+    "105": [
+     "CONTINUE"
+    ],
+    "107": [
+     "IF"
+    ],
+    "108": [
+     "MOVE"
+    ],
+    "110": [
+     "DISPLAY"
+    ],
+    "111": [
+     "MOVE"
+    ],
+    "112": [
+     "PERFORM"
+    ],
+    "113": [
+     "PERFORM"
+    ],
+    "116": [
+     "EXIT"
+    ],
+    "119": [
+     "MOVE"
+    ],
+    "120": [
+     "OPEN"
+    ],
+    "121": [
+     "IF"
+    ],
+    "122": [
+     "MOVE"
+    ],
+    "124": [
+     "MOVE"
+    ],
+    "126": [
+     "IF"
+    ],
+    "127": [
+     "CONTINUE"
+    ],
+    "129": [
+     "DISPLAY"
+    ],
+    "130": [
+     "MOVE"
+    ],
+    "131": [
+     "PERFORM"
+    ],
+    "132": [
+     "PERFORM"
+    ],
+    "134": [
+     "EXIT"
+    ],
+    "137": [
+     "ADD"
+    ],
+    "138": [
+     "CLOSE"
+    ],
+    "139": [
+     "IF"
+    ],
+    "140": [
+     "SUBTRACT"
+    ],
+    "142": [
+     "ADD"
+    ],
+    "144": [
+     "IF"
+    ],
+    "145": [
+     "CONTINUE"
+    ],
+    "147": [
+     "DISPLAY"
+    ],
+    "148": [
+     "MOVE"
+    ],
+    "149": [
+     "PERFORM"
+    ],
+    "150": [
+     "PERFORM"
+    ],
+    "152": [
+     "EXIT"
+    ],
+    "155": [
+     "DISPLAY"
+    ],
+    "156": [
+     "MOVE"
+    ],
+    "157": [
+     "MOVE"
+    ],
+    "158": [
+     "CALL"
+    ],
+    "162": [
+     "IF"
+    ],
+    "164": [
+     "MOVE"
+    ],
+    "165": [
+     "MOVE"
+    ],
+    "166": [
+     "MOVE"
+    ],
+    "167": [
+     "MOVE"
+    ],
+    "168": [
+     "DISPLAY"
+    ],
+    "170": [
+     "MOVE"
+    ],
+    "171": [
+     "MOVE"
+    ],
+    "172": [
+     "DISPLAY"
+    ],
+    "174": [
+     "EXIT"
+    ]
+   },
+   "paragraphs": {
+    "0": "Default Error Handler",
+    "92": "1000-CARDFILE-GET-NEXT",
+    "118": "0000-CARDFILE-OPEN",
+    "136": "9000-CARDFILE-CLOSE",
+    "154": "9999-ABEND-PROGRAM",
+    "161": "9910-DISPLAY-IO-STATUS"
+   },
+   "run": [
+    71,
+    72,
+    119,
+    120,
+    121,
+    124,
+    126,
+    129,
+    130,
+    131,
+    132,
+    155,
+    156,
+    157,
+    158,
+    162,
+    170,
+    171,
+    172,
+    174
+   ]
+  }
+ },
+ "verbs_traced": [
+  "CALL",
+  "DISPLAY",
+  "EXIT",
+  "IF",
+  "MOVE",
+  "OPEN",
+  "PERFORM"
+ ]
+}

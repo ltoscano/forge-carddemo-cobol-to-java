@@ -1,0 +1,96 @@
+{
+ "program": "COBSWAIT",
+ "stratum": "executed",
+ "base": "66208528479b99a6e2a48b5bbc47610168536781",
+ "breaks": [
+  {
+   "kind": "value",
+   "file": "destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java",
+   "line": 26,
+   "what": "MVSWAIT-TIME declared PIC 9(4) COMP instead of PIC 9(8) COMP: the MOVE of PARM-VALUE keeps only the four low-order digits",
+   "input_that_shows_it": "SYSIN card 00123456: the source (COBSWAIT.cbl:30, 37-38) passes 123456 to MVSWAIT; the break passes 3456",
+   "diff": "diff --git a/destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java b/destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java\nindex 73faffe..da42a07 100644\n--- a/destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java\n+++ b/destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java\n@@ -23,7 +23,7 @@ import org.carddemo.sharedcore.program.JobStep;\n public final class Cobswait implements BatchProgram {\n \n     /** MVSWAIT-TIME PIC 9(8) COMP ({@code COBSWAIT.cbl:30}). */\n-    private static final FieldType MVSWAIT_TIME = FieldType.of(\"9(8)\", Usage.COMP);\n+    private static final FieldType MVSWAIT_TIME = FieldType.of(\"9(4)\", Usage.COMP);\n \n     /** PARM-VALUE PIC X(8) ({@code COBSWAIT.cbl:31}). */\n     private static final FieldType PARM_VALUE = FieldType.alphanumeric(8, false);\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "A case whose delay has a non-zero digit among the four high-order positions of PARM-VALUE, e.g. 00123456 or 99999999 (adversarial-review/COBSWAIT/cases/large-delay, largest-delay): the legacy prints WAIT OF +0000123456 / +0099999999 (COBSWAIT.cbl:30, 37). With those cases present the break is caught (both fail with 'differences from the recording')."
+  },
+  {
+   "kind": "decision",
+   "file": "destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java",
+   "line": 50,
+   "what": "MVSWAIT is called only when the delay is at most 9999 centiseconds; above that no wait is made",
+   "input_that_shows_it": "SYSIN card 00123456 (or 00010000): the source calls MVSWAIT unconditionally (COBSWAIT.cbl:38); the break makes no call",
+   "diff": "diff --git a/destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java b/destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java\nindex 73faffe..f387201 100644\n--- a/destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java\n+++ b/destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java\n@@ -47,7 +47,8 @@ public final class Cobswait implements BatchProgram {\n         String parmValue = step.acceptFromSysin(PARM_VALUE.picture().length());  // ACCEPT PARM-VALUE FROM SYSIN.\n         BigDecimal mvswaitTime = Store.move(asNumber(parmValue), MVSWAIT_TIME,   // MOVE PARM-VALUE TO MVSWAIT-TIME.\n                 CompilerProfile.PROVISIONAL);\n-        step.platform().waitCentiseconds(mvswaitTime.longValueExact());          // CALL 'MVSWAIT' USING MVSWAIT-TIME.\n+        if (mvswaitTime.compareTo(BigDecimal.valueOf(9999)) <= 0)\n+            step.platform().waitCentiseconds(mvswaitTime.longValueExact());          // CALL 'MVSWAIT' USING MVSWAIT-TIME.\n         return 0;                                  // STOP RUN; RETURN-CODE is the 0 that MVSWAIT leaves in R15\n     }\n \n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "Same as the value break: a delay of more than four significant digits (cases large-delay, largest-delay); the legacy calls MVSWAIT with it (COBSWAIT.cbl:38). With those cases present the break is caught."
+  },
+  {
+   "kind": "data",
+   "file": "destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java",
+   "line": 47,
+   "what": "Which SYSIN record is read: the break keeps reading SYSIN and uses the last non-blank card instead of the first",
+   "input_that_shows_it": "SYSIN with two cards 00000100 and 00003600: ACCEPT (COBSWAIT.cbl:36) reads only the first, the legacy waits 100; the break waits 3600",
+   "diff": "diff --git a/destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java b/destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java\nindex 73faffe..2196aef 100644\n--- a/destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java\n+++ b/destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java\n@@ -45,6 +45,7 @@ public final class Cobswait implements BatchProgram {\n     @Override\n     public int run(JobStep step) {\n         String parmValue = step.acceptFromSysin(PARM_VALUE.picture().length());  // ACCEPT PARM-VALUE FROM SYSIN.\n+        for (String next = step.acceptFromSysin(8); !next.isBlank(); next = step.acceptFromSysin(8)) parmValue = next;\n         BigDecimal mvswaitTime = Store.move(asNumber(parmValue), MVSWAIT_TIME,   // MOVE PARM-VALUE TO MVSWAIT-TIME.\n                 CompilerProfile.PROVISIONAL);\n         step.platform().waitCentiseconds(mvswaitTime.longValueExact());          // CALL 'MVSWAIT' USING MVSWAIT-TIME.\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "A case with more than one SYSIN record (adversarial-review/COBSWAIT/cases/two-cards): the legacy prints WAIT OF +0000000100 (COBSWAIT.cbl:36 reads one record). With that case present the break is caught (two-cards fails with 'differences from the recording')."
+  }
+ ],
+ "invented": [
+  {
+   "case": "large-delay",
+   "what": "SYSIN 00123456: a delay with six significant digits",
+   "result": "same",
+   "difference": "",
+   "reason": ""
+  },
+  {
+   "case": "largest-delay",
+   "what": "SYSIN 99999999: the largest value of PIC 9(8)",
+   "result": "same",
+   "difference": "",
+   "reason": ""
+  },
+  {
+   "case": "zero-delay",
+   "what": "SYSIN 00000000: a delay of zero, MVSWAIT still called",
+   "result": "same",
+   "difference": "",
+   "reason": ""
+  },
+  {
+   "case": "two-cards",
+   "what": "SYSIN with two cards 00000100 and 00003600: only the first is read",
+   "result": "same",
+   "difference": "",
+   "reason": ""
+  },
+  {
+   "case": "trailing-spaces",
+   "what": "SYSIN '3600    ' (left-justified, four trailing spaces): not eight digits",
+   "result": "not_comparable",
+   "difference": "Legacy (GnuCOBOL 3.2): exit 0, sysout 'MVSWAIT (stub): WAIT OF +0000003600 CENTISECONDS, NOT PERFORMED'. Translation: no wait, the parity test ends in error java.lang.IllegalStateException: invalid numeric data Invalid[f3f6f0f040404040: byte 4 has zone 4] at Cobswait.asNumber (Cobswait.java:61).",
+   "reason": "MOVE of an alphanumeric field holding non-digits to a numeric field (COBSWAIT.cbl:37) is left open by the standard: the reference runtime reads '3600    ' as 3600, while z/OS Enterprise COBOL converts the low half-byte of each character (a space X'40' gives digit 0) and would pass 36000000. The legacy result is something only this compiler does. The translation refuses such a value on purpose and says so in its Javadoc (Cobswait.java:54-59)."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "test_hole",
+   "summary": "COBSWAIT has one recorded case, delay 00003600, whose four high-order digits are zero: a translation that truncates the delay to four digits, or skips the wait above 9999 centiseconds, stays green.",
+   "evidence": "Breaks 1 (value) and 2 (decision) of this review, each run alone with the recorded cases only: gate 'COBSWAIT: 1 tests, 1 passed', ci: QUICK OK. With cases large-delay and largest-delay added, the two breaks fail: 'FAIL COBSWAIT: large-delay (recording)', 'FAIL COBSWAIT: largest-delay (recording)'. On the unchanged translation both cases pass (same as the legacy).",
+   "repeat": "Apply the diff of break 1 or 2 from review.json to destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java, run tools/ci.sh --quick no-shared-data COBSWAIT (green); then copy adversarial-review/COBSWAIT/cases/large-delay and largest-delay into references/cases/COBSWAIT/ and run it again (red)."
+  },
+  {
+   "kind": "test_hole",
+   "summary": "No case of COBSWAIT has more than one SYSIN record: a translation that reads the wrong card (here the last one instead of the first) stays green.",
+   "evidence": "Break 3 (data) of this review with the recorded cases only: gate 'COBSWAIT: 1 tests, 1 passed', ci: QUICK OK. With case two-cards added: 'FAIL COBSWAIT: two-cards (recording)'. On the unchanged translation two-cards passes (same as the legacy, which waits 100).",
+   "repeat": "Apply the diff of break 3 from review.json to destination/no-shared-data/src/main/java/org/carddemo/noshareddata/programs/Cobswait.java, run tools/ci.sh --quick no-shared-data COBSWAIT (green); then copy adversarial-review/COBSWAIT/cases/two-cards into references/cases/COBSWAIT/ and run it again (red)."
+  }
+ ],
+ "not_done": [
+  "No empty-SYSIN case: what ACCEPT does at end of SYSIN differs between the reference runtime and z/OS and would only give another not_comparable case; not tried.",
+  "The job-level test of WAITSTEP (destination/batch, JobRunnerIT) was not run against the breaks: tools/ci.sh --quick no-shared-data does not build module batch, and that test uses the same delay 00003600.",
+  "Breaks 1 and 2 were checked against the invented cases together (one run), not one at a time; break 3 was checked alone with two-cards."
+ ]
+}

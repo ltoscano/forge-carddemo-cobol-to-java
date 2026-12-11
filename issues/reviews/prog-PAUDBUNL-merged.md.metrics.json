@@ -1,0 +1,80 @@
+{
+ "step": "review-unit-50",
+ "output": "issues/reviews/prog-PAUDBUNL-merged.md",
+ "duration": {
+  "started_at": "2026-12-02T04:51:27+00:00",
+  "finished_at": "2026-12-02T04:53:11+00:00",
+  "seconds": 104.9
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-12-02T04:51:31+00:00",
+   "seconds": 5.0
+  },
+  {
+   "phase": "2/5 reading",
+   "started_at": "2026-12-02T04:51:36+00:00",
+   "seconds": 40.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-02T04:52:16+00:00",
+   "seconds": 41.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-02T04:52:57+00:00",
+   "seconds": 14.9
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 20,
+    "input": 40,
+    "output": 9998,
+    "cache_read": 1581998,
+    "cache_write_5m": 84988,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 20,
+     "input": 40,
+     "output": 9998,
+     "cache_read": 1581998,
+     "cache_write_5m": 84988,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 0.9415,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.9415,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a2f3c58c8b1ad6049.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T04:51:24+00:00",
+  "last_at": "2026-12-02T04:53:19+00:00",
+  "seconds": 115.6
+ }
+}

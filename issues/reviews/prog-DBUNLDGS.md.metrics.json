@@ -1,0 +1,86 @@
+{
+ "step": "review-unit-51",
+ "output": "issues/reviews/prog-DBUNLDGS.md",
+ "duration": {
+  "started_at": "2026-12-01T23:02:19+00:00",
+  "finished_at": "2026-12-01T23:04:07+00:00",
+  "seconds": 109.0
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical checks",
+   "started_at": "2026-12-01T23:02:23+00:00",
+   "seconds": 6.0
+  },
+  {
+   "phase": "2/5 reading the pull request",
+   "started_at": "2026-12-01T23:02:29+00:00",
+   "seconds": 45.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-01T23:03:14+00:00",
+   "seconds": 41.0
+  },
+  {
+   "phase": "4/5 stop handling",
+   "started_at": "2026-12-01T23:03:55+00:00",
+   "seconds": 3.0,
+   "skipped": "no stop: pull request merged"
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-01T23:03:58+00:00",
+   "seconds": 10.0
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 18,
+    "input": 36,
+    "output": 10706,
+    "cache_read": 1426933,
+    "cache_write_5m": 85379,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 18,
+     "input": 36,
+     "output": 10706,
+     "cache_read": 1426933,
+     "cache_write_5m": 85379,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 0.9265,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.9265,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a07af54da2dfd56da.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T23:02:15+00:00",
+  "last_at": "2026-12-01T23:04:14+00:00",
+  "seconds": 118.9
+ }
+}

@@ -1,0 +1,299 @@
+{
+ "program": "COTRTLIC",
+ "path": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+ "module": "transaction-type-db2",
+ "lines": 2098,
+ "code_lines": 1597,
+ "family": "online",
+ "starts": {
+  "transactions": [
+   "CTLI"
+  ],
+  "jobs": [],
+  "called_by": [],
+  "control_from": [
+   {
+    "program": "COADM01C",
+    "kind": "XCTL"
+   }
+  ]
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [
+   {
+    "map": "LIT-THISMAP",
+    "mapset": "LIT-THISMAPSET",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:931",
+     "expect": "RECEIVE"
+    }
+   }
+  ],
+  "data": [],
+  "sql": [
+   {
+    "verb": "DECLARE",
+    "table": "CARDDEMO.TRANSACTION_TYPE",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:338",
+     "expect": "DECLARE"
+    }
+   },
+   {
+    "verb": "DECLARE",
+    "table": "CARDDEMO.TRANSACTION_TYPE",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:354",
+     "expect": "DECLARE"
+    }
+   },
+   {
+    "verb": "FETCH",
+    "table": null,
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1626",
+     "expect": "FETCH"
+    }
+   },
+   {
+    "verb": "FETCH",
+    "table": null,
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1661",
+     "expect": "FETCH"
+    }
+   },
+   {
+    "verb": "FETCH",
+    "table": null,
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1753",
+     "expect": "FETCH"
+    }
+   },
+   {
+    "verb": "SELECT",
+    "table": "CARDDEMO.TRANSACTION_TYPE",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1803",
+     "expect": "SELECT"
+    }
+   },
+   {
+    "verb": "OPEN",
+    "table": null,
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1943",
+     "expect": "OPEN"
+    }
+   },
+   {
+    "verb": "CLOSE",
+    "table": null,
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1971",
+     "expect": "CLOSE"
+    }
+   },
+   {
+    "verb": "OPEN",
+    "table": null,
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1998",
+     "expect": "OPEN"
+    }
+   },
+   {
+    "verb": "CLOSE",
+    "table": null,
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2027",
+     "expect": "CLOSE"
+    }
+   }
+  ],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [
+   {
+    "map": "LIT-THISMAP",
+    "mapset": "LIT-THISMAPSET",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1588",
+     "expect": "SEND"
+    }
+   }
+  ],
+  "data": [],
+  "sql": [
+   {
+    "verb": "UPDATE",
+    "table": "CARDDEMO.TRANSACTION_TYPE",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1846",
+     "expect": "UPDATE"
+    }
+   },
+   {
+    "verb": "DELETE",
+    "table": "CARDDEMO.TRANSACTION_TYPE",
+    "evidence": {
+     "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1900",
+     "expect": "DELETE"
+    }
+   }
+  ],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [],
+  "calls_dynamic": [],
+  "xctl": [
+   "COADM01C",
+   "COTRTUPC"
+  ],
+  "link": [],
+  "start": [],
+  "return_transid": [
+   "CTLI"
+  ],
+  "other_cics_commands": {
+   "RETURN": 3,
+   "SEND TEXT": 2,
+   "SYNCPOINT": 3,
+   "XCTL": 2
+  }
+ },
+ "copybooks": [
+  {
+   "name": "COCOM01Y",
+   "path": "app/cpy/COCOM01Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:375",
+    "expect": "COCOM01Y"
+   }
+  },
+  {
+   "name": "COTRTLI",
+   "path": "app/app-transaction-type-db2/cpy-bms/COTRTLI.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:433",
+    "expect": "COTRTLI"
+   }
+  },
+  {
+   "name": "COTTL01Y",
+   "path": "app/cpy/COTTL01Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:430",
+    "expect": "COTTL01Y"
+   }
+  },
+  {
+   "name": "CSDAT01Y",
+   "path": "app/cpy/CSDAT01Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:480",
+    "expect": "CSDAT01Y"
+   }
+  },
+  {
+   "name": "CSDB2RPY",
+   "path": "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2055",
+    "expect": "CSDB2RPY"
+   }
+  },
+  {
+   "name": "CSDB2RWY",
+   "path": "app/app-transaction-type-db2/cpy/CSDB2RWY.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:304",
+    "expect": "CSDB2RWY"
+   }
+  },
+  {
+   "name": "CSMSG01Y",
+   "path": "app/cpy/CSMSG01Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:482",
+    "expect": "CSMSG01Y"
+   }
+  },
+  {
+   "name": "CSSTRPFY",
+   "path": "app/cpy/CSSTRPFY.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2060",
+    "expect": "CSSTRPFY"
+   }
+  },
+  {
+   "name": "CSUSR01Y",
+   "path": "app/cpy/CSUSR01Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:485",
+    "expect": "CSUSR01Y"
+   }
+  },
+  {
+   "name": "CVACT02Y",
+   "path": "app/cpy/CVACT02Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:490",
+    "expect": "CVACT02Y"
+   }
+  },
+  {
+   "name": "CVCRD01Y",
+   "path": "app/cpy/CVCRD01Y.cpy",
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:327",
+    "expect": "CVCRD01Y"
+   }
+  },
+  {
+   "name": "DCLTRTYP",
+   "path": null,
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:333",
+    "expect": "DCLTRTYP"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "DFHAID",
+   "path": null,
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:426",
+    "expect": "DFHAID"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "DFHBMSCA",
+   "path": null,
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:425",
+    "expect": "DFHBMSCA"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "SQLCA",
+   "path": null,
+   "evidence": {
+    "at": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:331",
+    "expect": "SQLCA"
+   },
+   "in_tree": false
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

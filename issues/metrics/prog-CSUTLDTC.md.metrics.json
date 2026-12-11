@@ -1,0 +1,78 @@
+{
+ "step": "implement-issue-30",
+ "output": ".agents/prog-CSUTLDTC/issues/metrics/prog-CSUTLDTC.md",
+ "duration": {
+  "started_at": "2026-12-01T08:06:45+00:00",
+  "finished_at": "2026-12-01T08:37:54+00:00",
+  "seconds": 1869.0
+ },
+ "phases": [
+  {
+   "phase": "1/6 check dependencies and base",
+   "started_at": "2026-12-01T08:06:49+00:00",
+   "seconds": 703.0
+  },
+  {
+   "phase": "2/6 read the issue, contracts, source and tests",
+   "started_at": "2026-12-01T08:18:32+00:00",
+   "seconds": 50.0
+  },
+  {
+   "phase": "3/6 translate CSUTLDTC and CEEDAYS",
+   "started_at": "2026-12-01T08:19:22+00:00",
+   "seconds": 652.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-12-01T08:30:14+00:00",
+   "seconds": 460.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-01T08:37:54+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "43177d6f-e841-4db1-918f-200e0ae235e6",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 45,
+    "input": 96,
+    "output": 31548,
+    "cache_read": 5481166,
+    "cache_write_5m": 0,
+    "cache_write_1h": 134095
+   },
+   "by_scope": {
+    "main": {
+     "requests": 45,
+     "input": 96,
+     "output": 31548,
+     "cache_read": 5481166,
+     "cache_write_5m": 0,
+     "cache_write_1h": 134095
+    }
+   },
+   "cost_usd": 2.8003,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.8003,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "rule": "Two strata, because the review can do different things in each:\n  executed   the program has references recorded by running the legacy (references/cases/<PROGRAM>): the review\n             can invent new inputs and compare the legacy with the translation;\n  read       the program is judged only by scenarios derived from the source (tests/scenarios/<PROGRAM>): the\n             review can only prove that its tests are able to fail.\nIn each stratum: the largest program by lines of source (the most to get wrong), then programs in the order of\nsha256(seed + name), skipping a context already taken while another context is left. The order depends on the\nseed only, so that the sample can be drawn again and nobody chooses the easy programs.",
+ "seed": "adversarial-review",
+ "per_stratum": 4,
+ "population": {
+  "executed": 9,
+  "read": 35
+ },
+ "left_out": [],
+ "sample": [
+  {
+   "program": "CBTRN02C",
+   "context": "transactions",
+   "module": "transactions",
+   "source": "legacy/app/cbl/CBTRN02C.cbl",
+   "source_lines": 731,
+   "reference_cases": 7,
+   "scenarios": false,
+   "stratum": "executed",
+   "chosen_because": "largest of its stratum"
+  },
+  {
+   "program": "COBSWAIT",
+   "context": "no-shared-data",
+   "module": "no-shared-data",
+   "source": "legacy/app/cbl/COBSWAIT.cbl",
+   "source_lines": 41,
+   "reference_cases": 1,
+   "scenarios": false,
+   "stratum": "executed",
+   "chosen_because": "order of the seed"
+  },
+  {
+   "program": "CBACT03C",
+   "context": "cards",
+   "module": "cards",
+   "source": "legacy/app/cbl/CBACT03C.cbl",
+   "source_lines": 178,
+   "reference_cases": 2,
+   "scenarios": false,
+   "stratum": "executed",
+   "chosen_because": "order of the seed"
+  },
+  {
+   "program": "CBCUS01C",
+   "context": "accounts",
+   "module": "accounts",
+   "source": "legacy/app/cbl/CBCUS01C.cbl",
+   "source_lines": 178,
+   "reference_cases": 2,
+   "scenarios": false,
+   "stratum": "executed",
+   "chosen_because": "order of the seed"
+  },
+  {
+   "program": "COACTUPC",
+   "context": "accounts",
+   "module": "accounts",
+   "source": "legacy/app/cbl/COACTUPC.cbl",
+   "source_lines": 4236,
+   "reference_cases": 0,
+   "scenarios": true,
+   "stratum": "read",
+   "chosen_because": "largest of its stratum"
+  },
+  {
+   "program": "COTRTLIC",
+   "context": "transaction-types",
+   "module": "transaction-types",
+   "source": "legacy/app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+   "source_lines": 2098,
+   "reference_cases": 0,
+   "scenarios": true,
+   "stratum": "read",
+   "chosen_because": "order of the seed"
+  },
+  {
+   "program": "CODATE01",
+   "context": "no-shared-data",
+   "module": "no-shared-data",
+   "source": "legacy/app/app-vsam-mq/cbl/CODATE01.cbl",
+   "source_lines": 524,
+   "reference_cases": 0,
+   "scenarios": true,
+   "stratum": "read",
+   "chosen_because": "order of the seed"
+  },
+  {
+   "program": "COUSR02C",
+   "context": "users",
+   "module": "users",
+   "source": "legacy/app/cbl/COUSR02C.cbl",
+   "source_lines": 414,
+   "reference_cases": 0,
+   "scenarios": true,
+   "stratum": "read",
+   "chosen_because": "order of the seed"
+  }
+ ]
+}

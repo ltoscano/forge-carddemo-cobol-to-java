@@ -1,0 +1,276 @@
+{
+ "programs": [
+  {
+   "program": "CBACT01C",
+   "source": "app/cbl/CBACT01C.cbl",
+   "statements": 190,
+   "run_by_legacy_data": 130,
+   "paragraphs": 17,
+   "paragraphs_entered_by_legacy_data": 15,
+   "cases": [
+    {
+     "case": "CBACT01C/readacct-step05",
+     "statements_run": 130
+    }
+   ]
+  },
+  {
+   "program": "CBACT02C",
+   "source": "app/cbl/CBACT02C.cbl",
+   "statements": 63,
+   "run_by_legacy_data": 34,
+   "paragraphs": 6,
+   "paragraphs_entered_by_legacy_data": 4,
+   "cases": [
+    {
+     "case": "CBACT02C/readcard-step05",
+     "statements_run": 34
+    }
+   ]
+  },
+  {
+   "program": "CBACT03C",
+   "source": "app/cbl/CBACT03C.cbl",
+   "statements": 64,
+   "run_by_legacy_data": 35,
+   "paragraphs": 6,
+   "paragraphs_entered_by_legacy_data": 4,
+   "cases": [
+    {
+     "case": "CBACT03C/readxref-step05",
+     "statements_run": 35
+    }
+   ]
+  },
+  {
+   "program": "CBACT04C",
+   "source": "app/cbl/CBACT04C.cbl",
+   "statements": 294,
+   "run_by_legacy_data": 192,
+   "paragraphs": 23,
+   "paragraphs_entered_by_legacy_data": 21,
+   "cases": [
+    {
+     "case": "CBACT04C/intcalc-after-posttran",
+     "statements_run": 192
+    },
+    {
+     "case": "CBACT04C/intcalc-step15",
+     "statements_run": 192
+    }
+   ]
+  },
+  {
+   "program": "CBCUS01C",
+   "source": "app/cbl/CBCUS01C.cbl",
+   "statements": 64,
+   "run_by_legacy_data": 35,
+   "paragraphs": 6,
+   "paragraphs_entered_by_legacy_data": 4,
+   "cases": [
+    {
+     "case": "CBCUS01C/readcust-step05",
+     "statements_run": 35
+    }
+   ]
+  },
+  {
+   "program": "CBTRN01C",
+   "source": "app/cbl/CBTRN01C.cbl",
+   "statements": 216,
+   "run_by_legacy_data": 131,
+   "paragraphs": 19,
+   "paragraphs_entered_by_legacy_data": 16,
+   "cases": [
+    {
+     "case": "CBTRN01C/s6-contract",
+     "statements_run": 131
+    }
+   ]
+  },
+  {
+   "program": "CBTRN02C",
+   "source": "app/cbl/CBTRN02C.cbl",
+   "statements": 339,
+   "run_by_legacy_data": 226,
+   "paragraphs": 27,
+   "paragraphs_entered_by_legacy_data": 25,
+   "cases": [
+    {
+     "case": "CBTRN02C/posttran-step15",
+     "statements_run": 226
+    }
+   ]
+  },
+  {
+   "program": "CBTRN03C",
+   "source": "app/cbl/CBTRN03C.cbl",
+   "statements": 315,
+   "run_by_legacy_data": 0,
+   "paragraphs": 27,
+   "paragraphs_entered_by_legacy_data": 0,
+   "cases": []
+  },
+  {
+   "program": "COBSWAIT",
+   "source": "app/cbl/COBSWAIT.cbl",
+   "statements": 4,
+   "run_by_legacy_data": 3,
+   "paragraphs": 0,
+   "paragraphs_entered_by_legacy_data": 0,
+   "cases": [
+    {
+     "case": "COBSWAIT/waitstep-wait",
+     "statements_run": 3
+    }
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "case": "CBACT01C/readacct-step05",
+   "program": "CBACT01C",
+   "origin": "legacy-data",
+   "purpose": "Job READACCT step STEP05 on the shipped account master",
+   "targets": [],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {
+    "ARRYFILE": 50,
+    "OUTFILE": 50,
+    "VBRCFILE": "2950 bytes, as written by the runtime"
+   }
+  },
+  {
+   "case": "CBACT02C/readcard-step05",
+   "program": "CBACT02C",
+   "origin": "legacy-data",
+   "purpose": "Job READCARD step STEP05 on the shipped card master",
+   "targets": [],
+   "inputs": [
+    "CARDFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBACT03C/readxref-step05",
+   "program": "CBACT03C",
+   "origin": "legacy-data",
+   "purpose": "Job READXREF step STEP05 on the shipped card cross-reference",
+   "targets": [],
+   "inputs": [
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBACT04C/intcalc-after-posttran",
+   "program": "CBACT04C",
+   "origin": "legacy-data",
+   "purpose": "Job INTCALC step STEP15 with the job's PARM, after the posting of the daily cycle: category balances and account master as `CBTRN02C/posttran-step15` left them, shipped cross-reference and disclosure groups. All inputs come from the legacy, directly or through that legacy-data case",
+   "targets": [],
+   "inputs": [
+    "ACCTFILE = output ACCTFILE of `CBTRN02C/posttran-step15`",
+    "DISCGRP = `app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS`",
+    "TCATBALF = output TCATBALF of `CBTRN02C/posttran-step15`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {
+    "ACCTFILE": 50,
+    "TRANSACT": 50
+   }
+  },
+  {
+   "case": "CBACT04C/intcalc-step15",
+   "program": "CBACT04C",
+   "origin": "legacy-data",
+   "purpose": "Job INTCALC step STEP15 with the job's PARM, on the shipped category balances, cross-reference, account master and disclosure groups (the samples, not the state after POSTTRAN: R12)",
+   "targets": [],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DISCGRP = `app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS`",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {
+    "ACCTFILE": 50,
+    "TRANSACT": 50
+   }
+  },
+  {
+   "case": "CBCUS01C/readcust-step05",
+   "program": "CBCUS01C",
+   "origin": "legacy-data",
+   "purpose": "Job READCUST step STEP05 on the shipped customer master",
+   "targets": [],
+   "inputs": [
+    "CUSTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBTRN01C/s6-contract",
+   "program": "CBTRN01C",
+   "origin": "legacy-data",
+   "purpose": "No job runs CBTRN01C: DD names bound by the launch contract of decision S6 (an assumption), all to shipped samples",
+   "targets": [],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "CARDFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS`",
+    "CUSTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS`",
+    "DALYTRAN = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  },
+  {
+   "case": "CBTRN02C/posttran-step15",
+   "program": "CBTRN02C",
+   "origin": "legacy-data",
+   "purpose": "Job POSTTRAN step STEP15 on the shipped daily transactions and masters",
+   "targets": [],
+   "inputs": [
+    "ACCTFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS`",
+    "DALYTRAN = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS`",
+    "TCATBALF = `app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS`",
+    "TRANFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT`",
+    "XREFFILE = `app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS`"
+   ],
+   "passed": true,
+   "exit": 4,
+   "outputs": {
+    "ACCTFILE": 50,
+    "DALYREJS": 38,
+    "TCATBALF": 100,
+    "TRANFILE": 262
+   }
+  },
+  {
+   "case": "COBSWAIT/waitstep-wait",
+   "program": "COBSWAIT",
+   "origin": "legacy-data",
+   "purpose": "Job WAITSTEP step WAIT with its in-stream SYSIN (copied unchanged by make_stdin.py)",
+   "targets": [],
+   "inputs": [],
+   "passed": true,
+   "exit": 0,
+   "outputs": {}
+  }
+ ]
+}

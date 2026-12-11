@@ -1,0 +1,66 @@
+{
+ "case": "CBTRN01C/unknown-card-and-account",
+ "program": "CBTRN01C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "ACCTFILE": {
+   "sha256": "9e50b1f750ea6b3cf9525df17b6110a83939573273956604133332037775729c",
+   "bytes": 14700,
+   "records": 49,
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "written_by_the_program": false
+  },
+  "CARDFILE": {
+   "sha256": "b5d968b6865bd48fb45928ef6cacce9b6aacdaec7b51cfcc9819b9fafcaed3e5",
+   "bytes": 7500,
+   "records": 50,
+   "layout": "CVACT02Y:CARD-RECORD",
+   "written_by_the_program": false
+  },
+  "CUSTFILE": {
+   "sha256": "0435915cd35ea3077bad9d391fea1520bc7f30ec06d6e29fbe68290f3d6f27f3",
+   "bytes": 25000,
+   "records": 50,
+   "layout": "CVCUS01Y:CUSTOMER-RECORD",
+   "written_by_the_program": false
+  },
+  "DALYTRAN": {
+   "sha256": "bd95229de3cedc1c09964b3f8dc83bd5864892e624f01bc5b898582fa26f13f0",
+   "bytes": 1050,
+   "records": 3,
+   "layout": "CVTRA06Y:DALYTRAN-RECORD",
+   "written_by_the_program": false
+  },
+  "TRANFILE": {
+   "sha256": "aef36e51163a80999656487416e9edeec70b1e190fc70185c8e86c577e135073",
+   "bytes": 350,
+   "records": 1,
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "written_by_the_program": false
+  },
+  "XREFFILE": {
+   "sha256": "b07ab2e5fa2500501c1dcaffe478ee74c4562a290174020a093dfa6f0e6325d3",
+   "bytes": 2500,
+   "records": 50,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "5263a75083f1b120cf37dd64c9863a4ee527a25ed90766c9e103abf59fe947c9",
+ "sysout_lines": 23,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBTRN01C.cbl": "55c2aebd59528aa42b28878ba5ca4d17a00b3548fc25e4ce1529710d366fd576"
+ },
+ "compile_warnings": 0
+}

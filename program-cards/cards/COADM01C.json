@@ -1,0 +1,179 @@
+{
+ "program": "COADM01C",
+ "path": "app/cbl/COADM01C.cbl",
+ "module": "base",
+ "lines": 288,
+ "code_lines": 228,
+ "family": "online",
+ "starts": {
+  "transactions": [
+   "CA00"
+  ],
+  "jobs": [],
+  "called_by": [],
+  "control_from": [
+   {
+    "program": "COSGN00C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COTRTLIC",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COTRTUPC",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COUSR00C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COUSR01C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COUSR02C",
+    "kind": "XCTL"
+   },
+   {
+    "program": "COUSR03C",
+    "kind": "XCTL"
+   }
+  ]
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [
+   {
+    "map": "COADM1A",
+    "mapset": "COADM01",
+    "evidence": {
+     "at": "app/cbl/COADM01C.cbl:194",
+     "expect": "RECEIVE"
+    }
+   }
+  ],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [
+   {
+    "map": "COADM1A",
+    "mapset": "COADM01",
+    "evidence": {
+     "at": "app/cbl/COADM01C.cbl:182",
+     "expect": "SEND"
+    }
+   }
+  ],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [],
+  "calls_dynamic": [],
+  "xctl": [
+   "COSGN00C",
+   "COTRTLIC",
+   "COTRTUPC",
+   "COUSR00C",
+   "COUSR01C",
+   "COUSR02C",
+   "COUSR03C"
+  ],
+  "link": [],
+  "start": [],
+  "return_transid": [
+   "CA00"
+  ],
+  "other_cics_commands": {
+   "HANDLE": 1,
+   "RETURN": 2,
+   "XCTL": 2
+  }
+ },
+ "copybooks": [
+  {
+   "name": "COADM01",
+   "path": "app/cpy-bms/COADM01.CPY",
+   "evidence": {
+    "at": "app/cbl/COADM01C.cbl:53",
+    "expect": "COADM01"
+   }
+  },
+  {
+   "name": "COADM02Y",
+   "path": "app/cpy/COADM02Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COADM01C.cbl:51",
+    "expect": "COADM02Y"
+   }
+  },
+  {
+   "name": "COCOM01Y",
+   "path": "app/cpy/COCOM01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COADM01C.cbl:50",
+    "expect": "COCOM01Y"
+   }
+  },
+  {
+   "name": "COTTL01Y",
+   "path": "app/cpy/COTTL01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COADM01C.cbl:55",
+    "expect": "COTTL01Y"
+   }
+  },
+  {
+   "name": "CSDAT01Y",
+   "path": "app/cpy/CSDAT01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COADM01C.cbl:56",
+    "expect": "CSDAT01Y"
+   }
+  },
+  {
+   "name": "CSMSG01Y",
+   "path": "app/cpy/CSMSG01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COADM01C.cbl:57",
+    "expect": "CSMSG01Y"
+   }
+  },
+  {
+   "name": "CSUSR01Y",
+   "path": "app/cpy/CSUSR01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/COADM01C.cbl:58",
+    "expect": "CSUSR01Y"
+   }
+  },
+  {
+   "name": "DFHAID",
+   "path": null,
+   "evidence": {
+    "at": "app/cbl/COADM01C.cbl:60",
+    "expect": "DFHAID"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "DFHBMSCA",
+   "path": null,
+   "evidence": {
+    "at": "app/cbl/COADM01C.cbl:61",
+    "expect": "DFHBMSCA"
+   },
+   "in_tree": false
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

@@ -1,0 +1,94 @@
+{
+ "program": "COPAUS2C",
+ "path": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+ "module": "authorization-ims-db2-mq",
+ "lines": 244,
+ "code_lines": 219,
+ "family": "online",
+ "starts": {
+  "transactions": [],
+  "jobs": [],
+  "called_by": [],
+  "control_from": [
+   {
+    "program": "COPAUS1C",
+    "kind": "LINK"
+   }
+  ]
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [],
+  "sql": [
+   {
+    "verb": "INSERT",
+    "table": "CARDDEMO.AUTHFRDS",
+    "evidence": {
+     "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:141",
+     "expect": "INSERT"
+    }
+   },
+   {
+    "verb": "UPDATE",
+    "table": "CARDDEMO.AUTHFRDS",
+    "evidence": {
+     "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:222",
+     "expect": "UPDATE"
+    }
+   }
+  ],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {
+   "ASKTIME": 1,
+   "FORMATTIME": 1,
+   "RETURN": 1
+  }
+ },
+ "copybooks": [
+  {
+   "name": "AUTHFRDS",
+   "path": null,
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:68",
+    "expect": "AUTHFRDS"
+   },
+   "in_tree": false
+  },
+  {
+   "name": "CIPAUDTY",
+   "path": "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy",
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:78",
+    "expect": "CIPAUDTY"
+   }
+  },
+  {
+   "name": "SQLCA",
+   "path": null,
+   "evidence": {
+    "at": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:65",
+    "expect": "SQLCA"
+   },
+   "in_tree": false
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

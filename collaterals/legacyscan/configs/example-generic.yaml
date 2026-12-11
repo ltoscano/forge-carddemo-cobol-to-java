@@ -1,0 +1,52 @@
+# Generic, commented example. Copy and adapt to your own legacy repo.
+name: my-legacy-repo            # free name, ends up in deps.json
+encoding: latin-1               # source encoding (latin-1 never fails; use cp037 only for EBCDIC files)
+
+modules:                        # one entry per source root (main application, optional modules, ...)
+  - id: main                    # identifier, used in the JSON files
+    root: src                   # path relative to the repo root
+    in_scope: true              # true = the programs of this module are in the partition perimeter
+    dirs:                       # type -> list of subdirectories (relative to root). Recognised types:
+      cobol: [cobol]            #   cobol, copybook, jcl, proc, bms, csd, scheduler, data, asm, misc
+      copybook: [copy]
+      jcl: [jcl]
+      proc: [procs]
+      csd: [cics]
+      scheduler: [sched]
+  # - id: addon
+  #   root: src/addon
+  #   in_scope: false           # outside the perimeter (may be promoted by partition.messaging.only_modules)
+  #   dirs: {cobol: [cobol]}
+
+cobol:
+  extensions: [cbl, cob]              # COBOL source extensions (case-insensitive)
+  copybook_extensions: [cpy, cbl]     # copybook extensions
+  fixed_format: {indicator_col: 7, text_end_col: 72}
+  system_copybook_prefixes: [DFH, SQLCA]   # copybooks not present in the repo, not to be resolved
+  dynamic_target_tables:              # optional: XCTL/LINK with the target in a VALUE table (menu)
+    variable_regex: null              # regex on the name of the variable used as target, e.g. 'PGMNAME'
+    table_copybooks: []               # copybooks that contain the literal VALUEs of the targets
+
+jcl: {proc_suffix: '(proc)'}
+datasets:
+  prefix: 'PROD.APP.'                 # dataset prefix to strip to obtain the entity name
+  canon_suffix_regex: '(\.VSAM)?(\.(KSDS|AIX|DATA|INDEX))?$'
+
+partition:
+  params: {W_WRITE: 3, W_DELETE: 3, W_REWRITE: 1, THETA_READ_SHARE: 0.60, NAV_MIN_FANOUT: 5, KERNEL_COPYBOOK_MIN_CONTEXTS: 3}
+  labels: {}                          # cosmetic labels for anchor entities: {ENTITYNAME: label}
+  shell: {navigation: navigation, kernel: kernel, consumers: consumers}
+  messaging: {enabled: false}         # true to promote the programs that call the MQ API into a separate context
+
+nondeterminism:
+  globs: ['*.cbl', '*.cob', '*.cpy', '*.jcl']
+  patterns:
+    - {cat: N1-clock, regex: 'FUNCTION CURRENT-DATE'}
+    - {cat: N2-sequence, regex: 'ADD 1 TO .*(ID|SEQ)'}
+
+test_groups: {entry_program: null, max_path: 4}   # entry_program: online entry program (optional)
+
+golden: {}                            # see README: fixture generation with GnuCOBOL
+
+# extractors:                         # additional plugins (see README 'How to add an extractor')
+#   - {module: my_pkg.my_extractor, class: PliExtractor}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The clock of one batch run of the end-to-end test (run.sh, decision E2E2). The batch application reads the clock
+  the context gives, the system clock if none (destination/batch/.../BatchConfiguration.java, JobCommand.java); this
+  file gives one, fixed at E2E_CLOCK (an ISO-8601 instant, e.g. 2022-06-10T23:00:00Z) in UTC, as the parity harness
+  fixes COB_CURRENT_DATE of each recording (ReferenceHarness.clock). It is passed to the application by the Spring
+  Boot property spring.main.sources; nothing of the product is changed.
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
+  <bean id="endToEndClock" class="java.time.Clock" factory-method="fixed">
+    <constructor-arg>
+      <bean class="java.time.Instant" factory-method="parse">
+        <constructor-arg value="#{systemEnvironment['E2E_CLOCK']}"/>
+      </bean>
+    </constructor-arg>
+    <constructor-arg>
+      <bean class="java.time.ZoneOffset" factory-method="of">
+        <constructor-arg value="Z"/>
+      </bean>
+    </constructor-arg>
+  </bean>
+</beans>

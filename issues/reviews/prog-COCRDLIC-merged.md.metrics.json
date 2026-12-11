@@ -1,0 +1,77 @@
+{
+ "step": "review-unit-5",
+ "output": "issues/reviews/prog-COCRDLIC-merged.md",
+ "duration": {
+  "started_at": "2026-12-01T09:46:37+00:00",
+  "finished_at": "2026-12-01T10:01:53+00:00",
+  "seconds": 916.1
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical checks",
+   "started_at": "2026-12-01T09:46:37+00:00",
+   "seconds": 17.0
+  },
+  {
+   "phase": "2/5 reading the pull request",
+   "started_at": "2026-12-01T09:46:54+00:00",
+   "seconds": 877.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-01T10:01:31+00:00",
+   "seconds": 7.0
+  },
+  {
+   "phase": "4/5 an agent that stopped",
+   "started_at": "2026-12-01T10:01:38+00:00",
+   "seconds": 5.0,
+   "skipped": "pull request; the stop was settled by LR1 (merged in #95)"
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-01T10:01:43+00:00",
+   "seconds": 10.1
+  }
+ ],
+ "session_id": "4fd5a75e-2156-44d8-9db6-fe15db8ba546",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 30,
+    "input": 62,
+    "output": 18328,
+    "cache_read": 3782845,
+    "cache_write_5m": 0,
+    "cache_write_1h": 35014
+   },
+   "by_scope": {
+    "main": {
+     "requests": 30,
+     "input": 62,
+     "output": 18328,
+     "cache_read": 3782845,
+     "cache_write_5m": 0,
+     "cache_write_1h": 35014
+    }
+   },
+   "cost_usd": 1.4035,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.4035,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

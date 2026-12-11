@@ -1,0 +1,31 @@
+{
+ "case": "CBCUS01C/key-zero-and-leading-spaces",
+ "program": "CBCUS01C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "CUSTFILE": {
+   "sha256": "b8581d398d2229768f40fc69f272e520f0911803a19520a99dfaf7af04f60602",
+   "bytes": 25500,
+   "records": 51,
+   "layout": "CVCUS01Y:CUSTOMER-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "c0f0ac938e16b8d9f25e75444c83a2e00b2053679aa04aa274292016305bf841",
+ "sysout_lines": 104,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBCUS01C.cbl": "233dbc3bc33a3b9ac555922085a92be56e88d16316bff624b5723c4c36c99714"
+ },
+ "compile_warnings": 0
+}

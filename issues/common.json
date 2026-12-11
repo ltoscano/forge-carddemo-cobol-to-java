@@ -1,0 +1,1321 @@
+{
+ "families": {
+  "batch": {
+   "programs": 16,
+   "pathfinder": "DBUNLDGS",
+   "pathfinder_candidates": [
+    {
+     "program": "DBUNLDGS",
+     "shared_things_used": 20,
+     "lines": 366
+    },
+    {
+     "program": "PAUDBUNL",
+     "shared_things_used": 19,
+     "lines": 317
+    },
+    {
+     "program": "PAUDBLOD",
+     "shared_things_used": 19,
+     "lines": 369
+    },
+    {
+     "program": "CBTRN02C",
+     "shared_things_used": 15,
+     "lines": 731
+    },
+    {
+     "program": "CBPAUP0C",
+     "shared_things_used": 14,
+     "lines": 386
+    }
+   ],
+   "copybooks": {
+    "CVACT03Y": [
+     "CBACT03C",
+     "CBACT04C",
+     "CBEXPORT",
+     "CBIMPORT",
+     "CBSTM03A",
+     "CBTRN02C",
+     "CBTRN03C"
+    ],
+    "CVACT01Y": [
+     "CBACT01C",
+     "CBACT04C",
+     "CBEXPORT",
+     "CBIMPORT",
+     "CBSTM03A",
+     "CBTRN02C"
+    ],
+    "CVTRA05Y": [
+     "CBACT04C",
+     "CBEXPORT",
+     "CBIMPORT",
+     "CBTRN02C",
+     "CBTRN03C"
+    ],
+    "CIPAUDTY": [
+     "CBPAUP0C",
+     "DBUNLDGS",
+     "PAUDBLOD",
+     "PAUDBUNL"
+    ],
+    "CIPAUSMY": [
+     "CBPAUP0C",
+     "DBUNLDGS",
+     "PAUDBLOD",
+     "PAUDBUNL"
+    ],
+    "CVACT02Y": [
+     "CBACT02C",
+     "CBEXPORT",
+     "CBIMPORT"
+    ],
+    "CVCUS01Y": [
+     "CBCUS01C",
+     "CBEXPORT",
+     "CBIMPORT"
+    ],
+    "IMSFUNCS": [
+     "DBUNLDGS",
+     "PAUDBLOD",
+     "PAUDBUNL"
+    ],
+    "PAUTBPCB": [
+     "DBUNLDGS",
+     "PAUDBLOD",
+     "PAUDBUNL"
+    ],
+    "CVEXPORT": [
+     "CBEXPORT",
+     "CBIMPORT"
+    ],
+    "CVTRA01Y": [
+     "CBACT04C",
+     "CBTRN02C"
+    ]
+   },
+   "commands": {
+    "CALLS": [
+     "CBACT01C",
+     "CBACT02C",
+     "CBACT03C",
+     "CBACT04C",
+     "CBCUS01C",
+     "CBEXPORT",
+     "CBIMPORT",
+     "CBSTM03A",
+     "CBTRN02C",
+     "CBTRN03C",
+     "COBSWAIT",
+     "DBUNLDGS",
+     "PAUDBLOD",
+     "PAUDBUNL"
+    ]
+   },
+   "data_operations": {
+    "batch: READ": [
+     "CBACT01C",
+     "CBACT02C",
+     "CBACT03C",
+     "CBACT04C",
+     "CBCUS01C",
+     "CBEXPORT",
+     "CBIMPORT",
+     "CBTRN02C",
+     "CBTRN03C",
+     "COBTUPDT",
+     "PAUDBLOD"
+    ],
+    "batch: WRITE": [
+     "CBACT01C",
+     "CBACT04C",
+     "CBEXPORT",
+     "CBIMPORT",
+     "CBSTM03A",
+     "CBTRN02C",
+     "CBTRN03C",
+     "PAUDBUNL"
+    ],
+    "ims": [
+     "CBPAUP0C",
+     "DBUNLDGS",
+     "PAUDBLOD",
+     "PAUDBUNL"
+    ],
+    "batch: REWRITE": [
+     "CBACT04C",
+     "CBTRN02C"
+    ]
+   },
+   "paragraphs": {
+    "FILE-CONTROL": {
+     "programs": 15,
+     "same_text": 1
+    },
+    "9999-ABEND-PROGRAM": {
+     "programs": 9,
+     "same_text": 6
+    },
+    "1000-INITIALIZE": {
+     "programs": 6,
+     "same_text": 1
+    },
+    "9910-DISPLAY-IO-STATUS": {
+     "programs": 6,
+     "same_text": 6
+    },
+    "9999-ABEND": {
+     "programs": 5,
+     "same_text": 1
+    },
+    "1000-EXIT": {
+     "programs": 4,
+     "same_text": 4
+    },
+    "2000-EXIT": {
+     "programs": 4,
+     "same_text": 4
+    },
+    "3000-EXIT": {
+     "programs": 4,
+     "same_text": 4
+    },
+    "4000-EXIT": {
+     "programs": 4,
+     "same_text": 4
+    },
+    "9999-EXIT": {
+     "programs": 4,
+     "same_text": 4
+    },
+    "MAIN-PARA": {
+     "programs": 4,
+     "same_text": 1
+    },
+    "2000-FIND-NEXT-AUTH-SUMMARY": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "3000-FIND-NEXT-AUTH-DTL": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "4000-FILE-CLOSE": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "0000-MAIN-PROCESSING": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "1000-XREFFILE-GET-NEXT": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "1100-OPEN-FILES": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "1500-A-LOOKUP-XREF": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "3100-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "3200-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9200-XREFFILE-CLOSE": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "9400-ACCTFILE-CLOSE": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "Z-GET-DB2-FORMAT-TIMESTAMP": {
+     "programs": 2,
+     "same_text": 2
+    }
+   }
+  },
+  "batch-not-run-by-any-jcl": {
+   "programs": 1,
+   "pathfinder": "CBTRN01C",
+   "pathfinder_candidates": [
+    {
+     "program": "CBTRN01C",
+     "shared_things_used": 0,
+     "lines": 494
+    }
+   ],
+   "copybooks": {},
+   "commands": {},
+   "data_operations": {},
+   "paragraphs": {}
+  },
+  "online": {
+   "programs": 25,
+   "pathfinder": "COACTUPC",
+   "pathfinder_candidates": [
+    {
+     "program": "COACTUPC",
+     "shared_things_used": 85,
+     "lines": 4236
+    },
+    {
+     "program": "COTRTUPC",
+     "shared_things_used": 73,
+     "lines": 1702
+    },
+    {
+     "program": "COACTVWC",
+     "shared_things_used": 60,
+     "lines": 941
+    },
+    {
+     "program": "COCRDSLC",
+     "shared_things_used": 56,
+     "lines": 887
+    },
+    {
+     "program": "COCRDUPC",
+     "shared_things_used": 56,
+     "lines": 1560
+    }
+   ],
+   "copybooks": {
+    "COCOM01Y": [
+     "COACTUPC",
+     "COACTVWC",
+     "COADM01C",
+     "COBIL00C",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COMEN01C",
+     "COPAUS0C",
+     "COPAUS1C",
+     "CORPT00C",
+     "COSGN00C",
+     "COTRN00C",
+     "COTRN01C",
+     "COTRN02C",
+     "COTRTLIC",
+     "COTRTUPC",
+     "COUSR00C",
+     "COUSR01C",
+     "COUSR02C",
+     "COUSR03C"
+    ],
+    "COTTL01Y": [
+     "COACTUPC",
+     "COACTVWC",
+     "COADM01C",
+     "COBIL00C",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COMEN01C",
+     "COPAUS0C",
+     "COPAUS1C",
+     "CORPT00C",
+     "COSGN00C",
+     "COTRN00C",
+     "COTRN01C",
+     "COTRN02C",
+     "COTRTLIC",
+     "COTRTUPC",
+     "COUSR00C",
+     "COUSR01C",
+     "COUSR02C",
+     "COUSR03C"
+    ],
+    "CSDAT01Y": [
+     "COACTUPC",
+     "COACTVWC",
+     "COADM01C",
+     "COBIL00C",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COMEN01C",
+     "COPAUS0C",
+     "COPAUS1C",
+     "CORPT00C",
+     "COSGN00C",
+     "COTRN00C",
+     "COTRN01C",
+     "COTRN02C",
+     "COTRTLIC",
+     "COTRTUPC",
+     "COUSR00C",
+     "COUSR01C",
+     "COUSR02C",
+     "COUSR03C"
+    ],
+    "CSMSG01Y": [
+     "COACTUPC",
+     "COACTVWC",
+     "COADM01C",
+     "COBIL00C",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COMEN01C",
+     "COPAUS0C",
+     "COPAUS1C",
+     "CORPT00C",
+     "COSGN00C",
+     "COTRN00C",
+     "COTRN01C",
+     "COTRN02C",
+     "COTRTLIC",
+     "COTRTUPC",
+     "COUSR00C",
+     "COUSR01C",
+     "COUSR02C",
+     "COUSR03C"
+    ],
+    "DFHAID": [
+     "COACTUPC",
+     "COACTVWC",
+     "COADM01C",
+     "COBIL00C",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COMEN01C",
+     "COPAUS0C",
+     "COPAUS1C",
+     "CORPT00C",
+     "COSGN00C",
+     "COTRN00C",
+     "COTRN01C",
+     "COTRN02C",
+     "COTRTLIC",
+     "COTRTUPC",
+     "COUSR00C",
+     "COUSR01C",
+     "COUSR02C",
+     "COUSR03C"
+    ],
+    "DFHBMSCA": [
+     "COACTUPC",
+     "COACTVWC",
+     "COADM01C",
+     "COBIL00C",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COMEN01C",
+     "COPAUS0C",
+     "COPAUS1C",
+     "CORPT00C",
+     "COSGN00C",
+     "COTRN00C",
+     "COTRN01C",
+     "COTRN02C",
+     "COTRTLIC",
+     "COTRTUPC",
+     "COUSR00C",
+     "COUSR01C",
+     "COUSR02C",
+     "COUSR03C"
+    ],
+    "CSUSR01Y": [
+     "COACTUPC",
+     "COACTVWC",
+     "COADM01C",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COMEN01C",
+     "COSGN00C",
+     "COTRTLIC",
+     "COTRTUPC",
+     "COUSR00C",
+     "COUSR01C",
+     "COUSR02C",
+     "COUSR03C"
+    ],
+    "CSMSG02Y": [
+     "COACTUPC",
+     "COACTVWC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COPAUS0C",
+     "COPAUS1C",
+     "COTRTUPC"
+    ],
+    "CSSTRPFY": [
+     "COACTUPC",
+     "COACTVWC",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COTRTLIC",
+     "COTRTUPC"
+    ],
+    "CVACT01Y": [
+     "COACCT01",
+     "COACTUPC",
+     "COACTVWC",
+     "COBIL00C",
+     "COPAUA0C",
+     "COPAUS0C",
+     "COTRN02C"
+    ],
+    "CVCRD01Y": [
+     "COACTUPC",
+     "COACTVWC",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COTRTLIC",
+     "COTRTUPC"
+    ],
+    "CVACT02Y": [
+     "COACTVWC",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COPAUS0C",
+     "COTRTLIC"
+    ],
+    "CVACT03Y": [
+     "COACTUPC",
+     "COACTVWC",
+     "COBIL00C",
+     "COPAUA0C",
+     "COPAUS0C",
+     "COTRN02C"
+    ],
+    "CVCUS01Y": [
+     "COACTUPC",
+     "COACTVWC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COPAUA0C",
+     "COPAUS0C"
+    ],
+    "CVTRA05Y": [
+     "COBIL00C",
+     "CORPT00C",
+     "COTRN00C",
+     "COTRN01C",
+     "COTRN02C"
+    ],
+    "CIPAUDTY": [
+     "COPAUA0C",
+     "COPAUS0C",
+     "COPAUS1C",
+     "COPAUS2C"
+    ],
+    "CIPAUSMY": [
+     "COPAUA0C",
+     "COPAUS0C",
+     "COPAUS1C"
+    ],
+    "CMQGMOV": [
+     "COACCT01",
+     "CODATE01",
+     "COPAUA0C"
+    ],
+    "CMQMDV": [
+     "COACCT01",
+     "CODATE01",
+     "COPAUA0C"
+    ],
+    "CMQODV": [
+     "COACCT01",
+     "CODATE01",
+     "COPAUA0C"
+    ],
+    "CMQPMOV": [
+     "COACCT01",
+     "CODATE01",
+     "COPAUA0C"
+    ],
+    "CMQTML": [
+     "COACCT01",
+     "CODATE01",
+     "COPAUA0C"
+    ],
+    "CMQV": [
+     "COACCT01",
+     "CODATE01",
+     "COPAUA0C"
+    ],
+    "SQLCA": [
+     "COPAUS2C",
+     "COTRTLIC",
+     "COTRTUPC"
+    ],
+    "CSSETATY": [
+     "COACTUPC",
+     "COTRTUPC"
+    ],
+    "CSUTLDWY": [
+     "COACTUPC",
+     "COTRTUPC"
+    ],
+    "DCLTRTYP": [
+     "COTRTLIC",
+     "COTRTUPC"
+    ]
+   },
+   "commands": {
+    "RETURN": [
+     "COACCT01",
+     "COACTUPC",
+     "COACTVWC",
+     "COADM01C",
+     "COBIL00C",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "CODATE01",
+     "COMEN01C",
+     "COPAUA0C",
+     "COPAUS0C",
+     "COPAUS1C",
+     "COPAUS2C",
+     "CORPT00C",
+     "COSGN00C",
+     "COTRN00C",
+     "COTRN01C",
+     "COTRN02C",
+     "COTRTLIC",
+     "COTRTUPC",
+     "COUSR00C",
+     "COUSR01C",
+     "COUSR02C",
+     "COUSR03C"
+    ],
+    "RECEIVE MAP": [
+     "COACTUPC",
+     "COACTVWC",
+     "COADM01C",
+     "COBIL00C",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COMEN01C",
+     "COPAUS0C",
+     "COPAUS1C",
+     "CORPT00C",
+     "COSGN00C",
+     "COTRN00C",
+     "COTRN01C",
+     "COTRN02C",
+     "COTRTLIC",
+     "COTRTUPC",
+     "COUSR00C",
+     "COUSR01C",
+     "COUSR02C",
+     "COUSR03C"
+    ],
+    "SEND MAP": [
+     "COACTUPC",
+     "COACTVWC",
+     "COADM01C",
+     "COBIL00C",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COMEN01C",
+     "COPAUS0C",
+     "COPAUS1C",
+     "CORPT00C",
+     "COSGN00C",
+     "COTRN00C",
+     "COTRN01C",
+     "COTRN02C",
+     "COTRTLIC",
+     "COTRTUPC",
+     "COUSR00C",
+     "COUSR01C",
+     "COUSR02C",
+     "COUSR03C"
+    ],
+    "XCTL": [
+     "COACTUPC",
+     "COACTVWC",
+     "COADM01C",
+     "COBIL00C",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COMEN01C",
+     "COPAUS0C",
+     "COPAUS1C",
+     "CORPT00C",
+     "COSGN00C",
+     "COTRN00C",
+     "COTRN01C",
+     "COTRN02C",
+     "COTRTLIC",
+     "COTRTUPC",
+     "COUSR00C",
+     "COUSR01C",
+     "COUSR02C",
+     "COUSR03C"
+    ],
+    "SYNCPOINT": [
+     "COACCT01",
+     "COACTUPC",
+     "COCRDUPC",
+     "CODATE01",
+     "COPAUA0C",
+     "COPAUS0C",
+     "COPAUS1C",
+     "COTRTLIC",
+     "COTRTUPC"
+    ],
+    "HANDLE": [
+     "COACTUPC",
+     "COACTVWC",
+     "COADM01C",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COTRTUPC"
+    ],
+    "ABEND": [
+     "COACTUPC",
+     "COACTVWC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COTRTUPC"
+    ],
+    "CALLS": [
+     "COACCT01",
+     "CODATE01",
+     "COPAUA0C",
+     "CORPT00C",
+     "COTRN02C"
+    ],
+    "SEND": [
+     "COACTUPC",
+     "COACTVWC",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COTRTUPC"
+    ],
+    "SEND TEXT": [
+     "COACTVWC",
+     "COCRDLIC",
+     "COCRDSLC",
+     "COSGN00C",
+     "COTRTLIC"
+    ],
+    "ASKTIME": [
+     "COBIL00C",
+     "CODATE01",
+     "COPAUA0C",
+     "COPAUS2C"
+    ],
+    "FORMATTIME": [
+     "COBIL00C",
+     "CODATE01",
+     "COPAUA0C",
+     "COPAUS2C"
+    ],
+    "RETRIEVE": [
+     "COACCT01",
+     "CODATE01",
+     "COPAUA0C"
+    ],
+    "WRITEQ TD": [
+     "COPAUA0C",
+     "CORPT00C"
+    ]
+   },
+   "data_operations": {
+    "cics: READ": [
+     "COACCT01",
+     "COACTUPC",
+     "COACTVWC",
+     "COBIL00C",
+     "COCRDSLC",
+     "COCRDUPC",
+     "COPAUA0C",
+     "COPAUS0C",
+     "COSGN00C",
+     "COTRN01C",
+     "COTRN02C",
+     "COUSR02C",
+     "COUSR03C"
+    ],
+    "cics: ENDBR": [
+     "COBIL00C",
+     "COCRDLIC",
+     "COTRN00C",
+     "COTRN02C",
+     "COUSR00C"
+    ],
+    "cics: READPREV": [
+     "COBIL00C",
+     "COCRDLIC",
+     "COTRN00C",
+     "COTRN02C",
+     "COUSR00C"
+    ],
+    "cics: STARTBR": [
+     "COBIL00C",
+     "COCRDLIC",
+     "COTRN00C",
+     "COTRN02C",
+     "COUSR00C"
+    ],
+    "cics: REWRITE": [
+     "COACTUPC",
+     "COBIL00C",
+     "COCRDUPC",
+     "COUSR02C"
+    ],
+    "cics: READNEXT": [
+     "COCRDLIC",
+     "COTRN00C",
+     "COUSR00C"
+    ],
+    "cics: WRITE": [
+     "COBIL00C",
+     "COTRN02C",
+     "COUSR01C"
+    ],
+    "ims": [
+     "COPAUA0C",
+     "COPAUS0C",
+     "COPAUS1C"
+    ],
+    "messages": [
+     "COACCT01",
+     "CODATE01",
+     "COPAUA0C"
+    ],
+    "sql": [
+     "COPAUS2C",
+     "COTRTLIC",
+     "COTRTUPC"
+    ]
+   },
+   "paragraphs": {
+    "MAIN-PARA": {
+     "programs": 16,
+     "same_text": 1
+    },
+    "POPULATE-HEADER-INFO": {
+     "programs": 14,
+     "same_text": 1
+    },
+    "PROCESS-ENTER-KEY": {
+     "programs": 14,
+     "same_text": 1
+    },
+    "RETURN-TO-PREV-SCREEN": {
+     "programs": 11,
+     "same_text": 9
+    },
+    "DATE-COMPILED": {
+     "programs": 9,
+     "same_text": 1
+    },
+    "0000-MAIN": {
+     "programs": 7,
+     "same_text": 1
+    },
+    "0000-MAIN-EXIT": {
+     "programs": 7,
+     "same_text": 7
+    },
+    "COMMON-RETURN": {
+     "programs": 7,
+     "same_text": 5
+    },
+    "DATE-WRITTEN": {
+     "programs": 7,
+     "same_text": 3
+    },
+    "INITIALIZE-ALL-FIELDS": {
+     "programs": 7,
+     "same_text": 1
+    },
+    "PROGRAM-ID": {
+     "programs": 7,
+     "same_text": 1
+    },
+    "CLEAR-CURRENT-SCREEN": {
+     "programs": 6,
+     "same_text": 1
+    },
+    "ABEND-ROUTINE": {
+     "programs": 5,
+     "same_text": 2
+    },
+    "SEND-PLAIN-TEXT": {
+     "programs": 5,
+     "same_text": 3
+    },
+    "PROCESS-PF8-KEY": {
+     "programs": 4,
+     "same_text": 1
+    },
+    "SEND-LONG-TEXT": {
+     "programs": 4,
+     "same_text": 4
+    },
+    "SEND-LONG-TEXT-EXIT": {
+     "programs": 4,
+     "same_text": 3
+    },
+    "SEND-PLAIN-TEXT-EXIT": {
+     "programs": 4,
+     "same_text": 3
+    },
+    "1000-PROCESS-INPUTS": {
+     "programs": 3,
+     "same_text": 2
+    },
+    "1000-PROCESS-INPUTS-EXIT": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "1000-SEND-MAP": {
+     "programs": 3,
+     "same_text": 2
+    },
+    "1000-SEND-MAP-EXIT": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "1100-RECEIVE-MAP": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "1100-RECEIVE-MAP-EXIT": {
+     "programs": 3,
+     "same_text": 2
+    },
+    "1100-SCREEN-INIT": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "1100-SCREEN-INIT-EXIT": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "1200-EDIT-MAP-INPUTS": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "1200-EDIT-MAP-INPUTS-EXIT": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "1300-SETUP-SCREEN-ATTRS": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "1300-SETUP-SCREEN-ATTRS-EXIT": {
+     "programs": 3,
+     "same_text": 2
+    },
+    "2000-DECIDE-ACTION": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "2000-DECIDE-ACTION-EXIT": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "2210-EDIT-ACCOUNT": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "2210-EDIT-ACCOUNT-EXIT": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "3000-SEND-MAP": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "3000-SEND-MAP-EXIT": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "3100-SCREEN-INIT": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "3100-SCREEN-INIT-EXIT": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "3200-SETUP-SCREEN-VARS": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "3200-SETUP-SCREEN-VARS-EXIT": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "3250-SETUP-INFOMSG": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "3250-SETUP-INFOMSG-EXIT": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "3300-SETUP-SCREEN-ATTRS": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "3300-SETUP-SCREEN-ATTRS-EXIT": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "3400-SEND-SCREEN": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "3400-SEND-SCREEN-EXIT": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "ABEND-ROUTINE-EXIT": {
+     "programs": 3,
+     "same_text": 2
+    },
+    "ENDBR-TRANSACT-FILE": {
+     "programs": 3,
+     "same_text": 3
+    },
+    "PROCESS-PAGE-FORWARD": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "PROCESS-PF7-KEY": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "READ-USER-SEC-FILE": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "READPREV-TRANSACT-FILE": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "STARTBR-TRANSACT-FILE": {
+     "programs": 3,
+     "same_text": 1
+    },
+    "1000-CONTROL": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "1200-SETUP-SCREEN-VARS": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "1200-SETUP-SCREEN-VARS-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "1205-COMPARE-OLD-NEW": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "1205-COMPARE-OLD-NEW-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "1210-EDIT-ACCOUNT": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "1210-EDIT-ACCOUNT-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "1230-EDIT-ALPHANUM-REQD": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "1230-EDIT-ALPHANUM-REQD-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "1245-EDIT-NUM-REQD": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "1245-EDIT-NUM-REQD-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "1400-SEND-SCREEN": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "1400-SEND-SCREEN-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "2000-PROCESS-INPUTS": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "2000-PROCESS-INPUTS-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "2100-OPEN-ERROR-QUEUE": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "2100-RECEIVE-MAP": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "2100-RECEIVE-MAP-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "2200-EDIT-MAP-INPUTS": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "2200-EDIT-MAP-INPUTS-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "2220-EDIT-CARD": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "2220-EDIT-CARD-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "2300-OPEN-INPUT-QUEUE": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "2400-OPEN-OUTPUT-QUEUE": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "3000-GET-REQUEST": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "3201-SHOW-INITIAL-VALUES": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "3201-SHOW-INITIAL-VALUES-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "3202-SHOW-ORIGINAL-VALUES": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "3202-SHOW-ORIGINAL-VALUES-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "3203-SHOW-UPDATED-VALUES": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "3203-SHOW-UPDATED-VALUES-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "3310-PROTECT-ALL-ATTRS": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "3310-PROTECT-ALL-ATTRS-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "3320-UNPROTECT-FEW-ATTRS": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "3320-UNPROTECT-FEW-ATTRS-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "3390-SETUP-INFOMSG-ATTRS": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "3390-SETUP-INFOMSG-ATTRS-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "4000-MAIN-PROCESS": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "4000-PROCESS-REQUEST-REPLY": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "4100-PUT-REPLY": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "5000-CLOSE-INPUT-QUEUE": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "5100-CLOSE-OUTPUT-QUEUE": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "5200-CLOSE-ERROR-QUEUE": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "8000-TERMINATION": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9000-ERROR": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9000-READ-ACCT": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "9000-READ-ACCT-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9000-READ-DATA": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "9000-READ-DATA-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9100-GETCARD-BYACCTCARD": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9100-GETCARD-BYACCTCARD-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9200-GETCARDXREF-BYACCT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9200-GETCARDXREF-BYACCT-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9300-GETACCTDATA-BYACCT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9300-GETACCTDATA-BYACCT-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9400-GETCUSTDATA-BYCUST": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9400-GETCUSTDATA-BYCUST-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9500-STORE-FETCHED-DATA": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "9500-STORE-FETCHED-DATA-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "9600-WRITE-PROCESSING": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "9600-WRITE-PROCESSING-EXIT": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "BUILD-MENU-OPTIONS": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "PROCESS-PAGE-BACKWARD": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "READ-CXACAIX-FILE": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "RECEIVE-MENU-SCREEN": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "RETURN-TO-SIGNON-SCREEN": {
+     "programs": 2,
+     "same_text": 2
+    },
+    "SCHEDULE-PSB": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "SEND-MENU-SCREEN": {
+     "programs": 2,
+     "same_text": 1
+    },
+    "WRITE-TRANSACT-FILE": {
+     "programs": 2,
+     "same_text": 1
+    }
+   }
+  },
+  "subprogram": {
+   "programs": 2,
+   "pathfinder": "CSUTLDTC",
+   "pathfinder_candidates": [
+    {
+     "program": "CSUTLDTC",
+     "shared_things_used": 0,
+     "lines": 157
+    },
+    {
+     "program": "CBSTM03B",
+     "shared_things_used": 0,
+     "lines": 230
+    }
+   ],
+   "copybooks": {},
+   "commands": {},
+   "data_operations": {},
+   "paragraphs": {}
+  }
+ },
+ "note": "a thing used by two programs or more is written once, in a shared unit, before them"
+}

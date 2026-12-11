@@ -1,0 +1,80 @@
+{
+ "step": "method-qer1",
+ "output": "issues/metrics/method-qer1.md",
+ "duration": {
+  "started_at": "2026-12-02T14:51:19+00:00",
+  "finished_at": "2026-12-02T15:03:19+00:00",
+  "seconds": 720.9
+ },
+ "phases": [
+  {
+   "phase": "1/4 reading the shared core",
+   "started_at": "2026-12-02T14:51:23+00:00",
+   "seconds": 77.0
+  },
+  {
+   "phase": "2/4 unit of work and proofs",
+   "started_at": "2026-12-02T14:52:40+00:00",
+   "seconds": 151.0
+  },
+  {
+   "phase": "3/4 acceptance run (tools/ci.sh)",
+   "started_at": "2026-12-02T14:55:11+00:00",
+   "seconds": 459.0
+  },
+  {
+   "phase": "4/4 log row, note, push, pull request",
+   "started_at": "2026-12-02T15:02:50+00:00",
+   "seconds": 29.9
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 71,
+    "input": 152,
+    "output": 43336,
+    "cache_read": 8600877,
+    "cache_write_5m": 329539,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 71,
+     "input": 152,
+     "output": 43336,
+     "cache_read": 8600877,
+     "cache_write_5m": 329539,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 4.2352,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 4.2352,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-aa5043a65bbba2bbb.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T14:51:00+00:00",
+  "last_at": "2026-12-02T15:21:56+00:00",
+  "seconds": 1856.1
+ }
+}

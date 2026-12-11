@@ -1,0 +1,78 @@
+{
+ "step": "implement-issue-15",
+ "output": ".agents/data-users/issues/metrics/data-users.md",
+ "duration": {
+  "started_at": "2026-11-30T11:07:07+00:00",
+  "finished_at": "2026-11-30T11:18:24+00:00",
+  "seconds": 677.8
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that the issue can start",
+   "started_at": "2026-11-30T11:07:09+00:00",
+   "seconds": 18.0
+  },
+  {
+   "phase": "2/6 read before writing",
+   "started_at": "2026-11-30T11:07:27+00:00",
+   "seconds": 287.0
+  },
+  {
+   "phase": "3/6 implement the data access of USRSEC",
+   "started_at": "2026-11-30T11:12:14+00:00",
+   "seconds": 233.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-11-30T11:16:07+00:00",
+   "seconds": 137.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-11-30T11:18:24+00:00",
+   "seconds": 0.8,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "f46d31c1-47be-4e69-823b-ef18bee218eb",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 52,
+    "input": 108,
+    "output": 59953,
+    "cache_read": 6859093,
+    "cache_write_5m": 0,
+    "cache_write_1h": 171031
+   },
+   "by_scope": {
+    "main": {
+     "requests": 52,
+     "input": 108,
+     "output": 59953,
+     "cache_read": 6859093,
+     "cache_write_5m": 0,
+     "cache_write_1h": 171031
+    }
+   },
+   "cost_usd": 3.9396,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 3.9396,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "rule": "lock-manifest",
+ "what": "module online gains commons-lang3, not in the lock",
+ "command": "./conformance/check.sh lock-manifest",
+ "expect_in_output": "conformance: FAIL lock-manifest"
+}

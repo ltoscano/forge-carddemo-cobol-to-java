@@ -1,0 +1,36 @@
+normalize: CBEXPORT: nothing to rewrite
+normalize: CBIMPORT: nothing to rewrite
+normalize: CBPAUP0C: nothing to rewrite
+normalize: CBSTM03A: 1 of 1 scenarios rewritten, 0 still with a problem in `given`, 3 with a platform condition (20670 tokens, 32 s)
+normalize: CBSTM03B: nothing to rewrite
+normalize: COACCT01: 19 of 19 scenarios rewritten, 0 still with a problem in `given`, 0 with a platform condition (46909 tokens, 161 s)
+normalize: COACTUPC: nothing to rewrite
+normalize: COACTVWC: 15 of 15 scenarios rewritten, 0 still with a problem in `given`, 4 with a platform condition (52782 tokens, 142 s)
+normalize: COADM01C: nothing to rewrite
+normalize: COBIL00C: nothing to rewrite
+normalize: COBTUPDT: nothing to rewrite
+normalize: COCRDLIC: nothing to rewrite
+normalize: COCRDSLC: 4 of 4 scenarios rewritten, 0 still with a problem in `given`, 3 with a platform condition (28579 tokens, 57 s)
+normalize: COCRDUPC: nothing to rewrite
+normalize: CODATE01: 15 of 15 scenarios rewritten, 0 still with a problem in `given`, 4 with a platform condition (41819 tokens, 141 s)
+normalize: COMEN01C: nothing to rewrite
+normalize: COPAUA0C: 30 of 30 scenarios rewritten, 0 still with a problem in `given`, 1 with a platform condition (91167 tokens, 402 s)
+normalize: COPAUS0C: nothing to rewrite
+normalize: COPAUS1C: nothing to rewrite
+normalize: COPAUS2C: nothing to rewrite
+normalize: CORPT00C: nothing to rewrite
+normalize: COSGN00C: nothing to rewrite
+normalize: COTRN00C: 20 of 20 scenarios rewritten, 0 still with a problem in `given`, 2 with a platform condition (47092 tokens, 169 s)
+normalize: COTRN01C: nothing to rewrite
+normalize: COTRN02C: nothing to rewrite
+normalize: COTRTLIC: nothing to rewrite
+normalize: COTRTUPC: nothing to rewrite
+normalize: COUSR00C: nothing to rewrite
+normalize: COUSR01C: nothing to rewrite
+normalize: COUSR02C: nothing to rewrite
+normalize: COUSR03C: nothing to rewrite
+normalize: CSUTLDTC: nothing to rewrite
+normalize: DBUNLDGS: nothing to rewrite
+normalize: PAUDBLOD: nothing to rewrite
+normalize: PAUDBUNL: nothing to rewrite
+normalize: 35 programs, 0 failed; 329018 tokens and 1104 s in all (for the metrics: --external codex:<model>:329018:1104)

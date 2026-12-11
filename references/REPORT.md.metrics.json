@@ -1,0 +1,86 @@
+{
+ "step": "legacy-references",
+ "output": "references/REPORT.md",
+ "duration": {
+  "started_at": "2026-11-29T15:43:56+00:00",
+  "finished_at": "2026-11-29T15:59:05+00:00",
+  "seconds": 909.9
+ },
+ "phases": [
+  {
+   "phase": "1/7 Check what you are standing on",
+   "started_at": "2026-11-29T15:44:04+00:00",
+   "seconds": 24.0
+  },
+  {
+   "phase": "2/7 Plan: selftest and plan",
+   "started_at": "2026-11-29T15:44:28+00:00",
+   "seconds": 7.0
+  },
+  {
+   "phase": "3/7 What stands between the programs and a run",
+   "started_at": "2026-11-29T15:44:35+00:00",
+   "seconds": 206.0
+  },
+  {
+   "phase": "4/7 Cases made of legacy data",
+   "started_at": "2026-11-29T15:48:01+00:00",
+   "seconds": 85.0
+  },
+  {
+   "phase": "5/7 Coverage and constructed cases",
+   "started_at": "2026-11-29T15:49:26+00:00",
+   "seconds": 352.0
+  },
+  {
+   "phase": "6/7 Prove that the recordings mean something",
+   "started_at": "2026-11-29T15:55:18+00:00",
+   "seconds": 61.0
+  },
+  {
+   "phase": "7/7 Finish the report, write the metrics, hand over",
+   "started_at": "2026-11-29T15:56:19+00:00",
+   "seconds": 166.9
+  }
+ ],
+ "session_id": "cbff8cc6-42a1-4cda-91ef-0f5f641aa4bd",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 69,
+    "input": 138,
+    "output": 79246,
+    "cache_read": 12141732,
+    "cache_write_5m": 0,
+    "cache_write_1h": 197817
+   },
+   "by_scope": {
+    "main": {
+     "requests": 69,
+     "input": 138,
+     "output": 79246,
+     "cache_read": 12141732,
+     "cache_write_5m": 0,
+     "cache_write_1h": 197817
+    }
+   },
+   "cost_usd": 5.5964,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 5.5964,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

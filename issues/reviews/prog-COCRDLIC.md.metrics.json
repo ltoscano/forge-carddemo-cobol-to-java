@@ -1,0 +1,79 @@
+{
+ "step": "review-unit-5",
+ "output": "issues/reviews/prog-COCRDLIC.md",
+ "duration": {
+  "started_at": "2026-12-01T09:07:37+00:00",
+  "finished_at": "2026-12-01T09:09:44+00:00",
+  "seconds": 127.2
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical checks",
+   "started_at": "2026-12-01T09:07:37+00:00",
+   "seconds": 5.0
+  },
+  {
+   "phase": "2/5 reading the stop",
+   "started_at": "2026-12-01T09:07:42+00:00",
+   "seconds": 86.0
+  },
+  {
+   "phase": "3/5 decide on the stop",
+   "started_at": "2026-12-01T09:09:08+00:00",
+   "seconds": 36.0
+  },
+  {
+   "phase": "4/5 record the change of method owed",
+   "started_at": "2026-12-01T09:09:44+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-01T09:09:44+00:00",
+   "seconds": 0.2,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "b48dc686-6c30-45fb-b6db-88e89a89db39",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 14,
+    "input": 28,
+    "output": 12497,
+    "cache_read": 1859169,
+    "cache_write_5m": 0,
+    "cache_write_1h": 23335
+   },
+   "by_scope": {
+    "main": {
+     "requests": 14,
+     "input": 28,
+     "output": 12497,
+     "cache_read": 1859169,
+     "cache_write_5m": 0,
+     "cache_write_1h": 23335
+    }
+   },
+   "cost_usd": 0.8086,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.8086,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

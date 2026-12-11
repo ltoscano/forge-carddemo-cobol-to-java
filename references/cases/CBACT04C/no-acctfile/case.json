@@ -1,0 +1,44 @@
+{
+ "program": "CBACT04C",
+ "origin": "constructed",
+ "purpose": "The legacy-data case `CBACT04C/intcalc-step15` without the dataset of ACCTFILE (account master): OPEN of a file that does not exist, error display and abend",
+ "inputs": {
+  "TCATBALF": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS"
+  },
+  "XREFFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS"
+  },
+  "DISCGRP": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS"
+  }
+ },
+ "parm": "2022071800",
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "env": {
+  "COB_CURRENT_DATE": "2022/07/18 23:00:00"
+ },
+ "expect_exit": 99,
+ "volatile": {
+  "TRANSACT": [
+   {
+    "field": "TRAN-ORIG-TS",
+    "offset": 298,
+    "length": 2,
+    "why": "hundredths of a second of FUNCTION CURRENT-DATE (CBACT04C.cbl:614), which COB_CURRENT_DATE does not fix; same decision as R8 (M27)"
+   },
+   {
+    "field": "TRAN-PROC-TS",
+    "offset": 324,
+    "length": 2,
+    "why": "hundredths of a second of FUNCTION CURRENT-DATE (CBACT04C.cbl:614), which COB_CURRENT_DATE does not fix; same decision as R8 (M27)"
+   }
+  ]
+ },
+ "targets": [
+  "app/cbl/CBACT04C.cbl:300-303",
+  "app/cbl/CBACT04C.cbl:629-632"
+ ]
+}

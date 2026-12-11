@@ -1,0 +1,6 @@
+{
+ "rule": "collation-in-core",
+ "what": "a class of context users compares two keys with String.compareTo",
+ "command": "./conformance/check.sh collation-in-core",
+ "expect_in_output": "conformance: FAIL collation-in-core"
+}

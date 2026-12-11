@@ -1,0 +1,2457 @@
+[
+ {
+  "program": "COACTUPC",
+  "id": "save-account",
+  "items_compared": 4,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "ACCT-UPDATE-RECORD omits ACCT-ADDR-ZIP: the new group id overwrites ADDR-ZIP and ACCT-GROUP-ID gets uninitialized filler. fields={} read as: no key typed; every field was sent with MDT on (DFHBMPRF in the 'N' screen) so RECEIVE returns the values shown, which become ACUP-NEW-DETAILS again.",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:905-916",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1460-1468",
+   "app/cbl/COACTUPC.cbl:2602-2615",
+   "app/cbl/COACTUPC.cbl:3888-3915",
+   "app/cbl/COACTUPC.cbl:3917-3952",
+   "app/cbl/COACTUPC.cbl:3956-4104",
+   "app/cbl/COACTUPC.cbl:4109-4192",
+   "app/cbl/COACTUPC.cbl:2649-2662",
+   "app/cbl/COACTUPC.cbl:2718-2720",
+   "app/cbl/COACTUPC.cbl:2870-2949",
+   "app/cbl/COACTUPC.cbl:2968-2969",
+   "app/cbl/COACTUPC.cbl:3001-3003",
+   "app/cbl/COACTUPC.cbl:3165-3166",
+   "app/cpy/CVACT01Y.cpy:4-18",
+   "app/cbl/COACTUPC.cbl:418-433"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "save-new-invalid-status",
+  "items_compared": 4,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "In state 'N' an ENTER skips all edits (1463-1468) and 2000 keeps 'N' (2620-2621), so PF5 rewrites whatever was entered, including a status that is not Y/N. fields={} read as: no key typed; every field was sent with MDT on (DFHBMPRF in the 'N' screen) so RECEIVE returns the values shown, which become ACUP-NEW-DETAILS again.",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:905-916",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1460-1468",
+   "app/cbl/COACTUPC.cbl:2602-2615",
+   "app/cbl/COACTUPC.cbl:3888-3915",
+   "app/cbl/COACTUPC.cbl:3917-3952",
+   "app/cbl/COACTUPC.cbl:3956-4104",
+   "app/cbl/COACTUPC.cbl:4109-4192",
+   "app/cbl/COACTUPC.cbl:2649-2662",
+   "app/cbl/COACTUPC.cbl:2718-2720",
+   "app/cbl/COACTUPC.cbl:2870-2949",
+   "app/cbl/COACTUPC.cbl:2968-2969",
+   "app/cbl/COACTUPC.cbl:3001-3003",
+   "app/cbl/COACTUPC.cbl:3165-3166",
+   "app/cpy/CVACT01Y.cpy:4-18",
+   "app/cbl/COACTUPC.cbl:418-433"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "account-changed-concurrently",
+  "items_compared": 5,
+  "differences": [
+   "screen ACURBAL: reading 'ACUP-OLD-CURR-BAL-N as +ZZZ,ZZZ,ZZZ.99 (the stale fetched balance, not +101.25)', scenario '+        100.25'"
+  ],
+  "status": "differs",
+  "reader_notes": "Only valid if ACUP-OLD-CURR-BAL differs from +0000000101.25 (the given does not show the fetched balance). Old details are not refreshed, so every later PF5 fails the same way until PF12 re-reads; 9700 exits with GO TO 9600-WRITE-PROCESSING-EXIT, out of its own PERFORM range.",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:905-916",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1460-1468",
+   "app/cbl/COACTUPC.cbl:2602-2615",
+   "app/cbl/COACTUPC.cbl:3888-3915",
+   "app/cbl/COACTUPC.cbl:3917-3952",
+   "app/cbl/COACTUPC.cbl:4115-4145",
+   "app/cbl/COACTUPC.cbl:2611-2612",
+   "app/cbl/COACTUPC.cbl:2715-2716",
+   "app/cbl/COACTUPC.cbl:2787-2865",
+   "app/cbl/COACTUPC.cbl:2962-2963",
+   "app/cbl/COACTUPC.cbl:2997-3000",
+   "app/cbl/COACTUPC.cbl:3165-3166"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "account-lock-fails",
+  "items_compared": 4,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Any non-NORMAL RESP on READ UPDATE ACCTDAT gives the lock message; the next transaction goes to the reset branch (979-989). CUSTDAT is never read.",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:905-916",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1460-1468",
+   "app/cbl/COACTUPC.cbl:2602-2615",
+   "app/cbl/COACTUPC.cbl:3888-3915",
+   "app/cbl/COACTUPC.cbl:2607-2608",
+   "app/cbl/COACTUPC.cbl:2718-2720",
+   "app/cbl/COACTUPC.cbl:2971-2974",
+   "app/cbl/COACTUPC.cbl:3004-3005",
+   "app/cbl/COACTUPC.cbl:3165-3166",
+   "app/cbl/COACTUPC.cbl:3573-3576"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "account-not-found-continues",
+  "items_compared": 7,
+  "differences": [
+   "commarea CDEMO-ACCT-ID: reading 'ACCT-ID of the ACCOUNT-RECORD area', scenario '00000000001'",
+   "commarea CDEMO-CUST-ID: reading 'XREF-CUST-ID / CUST-ID', scenario '000000001'"
+  ],
+  "status": "differs",
+  "reader_notes": "SET DID-NOT-FIND-ACCT-IN-ACCTDAT is commented out (3719), so the test at 3627 never fires: the program reads CUSTDAT and shows details from whatever the ACCOUNT-RECORD area holds. The STRING is 81 bytes and is cut at 75; RESP 13 moves into X(10) as '000000013 '. Assumes CXACAIX and CUSTDAT records exist as in fetch-account.",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1051-1062",
+   "app/cbl/COACTUPC.cbl:1433-1446",
+   "app/cbl/COACTUPC.cbl:1783-1818",
+   "app/cbl/COACTUPC.cbl:2568-2580",
+   "app/cbl/COACTUPC.cbl:3608-3644",
+   "app/cbl/COACTUPC.cbl:3654-3667",
+   "app/cbl/COACTUPC.cbl:3703-3734",
+   "app/cbl/COACTUPC.cbl:3752-3765",
+   "app/cbl/COACTUPC.cbl:3801-3884",
+   "app/cbl/COACTUPC.cbl:2700-2716",
+   "app/cbl/COACTUPC.cbl:2787-2865",
+   "app/cbl/COACTUPC.cbl:2962-2963",
+   "app/cbl/COACTUPC.cbl:3009-3015",
+   "app/cbl/COACTUPC.cbl:3176-3189"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "account-other-error-continues",
+  "items_compared": 5,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "The OTHER branch moves the 80-byte WS-FILE-ERROR-MESSAGE without checking WS-RETURN-MSG-OFF, cut to 75. Same fall-through as NOTFND: details are shown and the state becomes 'S'. Assumes CXACAIX and CUSTDAT records exist as in fetch-account.",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1051-1062",
+   "app/cbl/COACTUPC.cbl:1433-1446",
+   "app/cbl/COACTUPC.cbl:1783-1818",
+   "app/cbl/COACTUPC.cbl:2568-2580",
+   "app/cbl/COACTUPC.cbl:3608-3644",
+   "app/cbl/COACTUPC.cbl:3654-3667",
+   "app/cbl/COACTUPC.cbl:3736-3746",
+   "app/cbl/COACTUPC.cbl:389-408",
+   "app/cbl/COACTUPC.cbl:3752-3765",
+   "app/cbl/COACTUPC.cbl:3801-3884",
+   "app/cbl/COACTUPC.cbl:2700-2716",
+   "app/cbl/COACTUPC.cbl:2787-2865",
+   "app/cbl/COACTUPC.cbl:2962-2963",
+   "app/cbl/COACTUPC.cbl:3009-3015",
+   "app/cbl/COACTUPC.cbl:3176-3189"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "account-rewrite-fails",
+  "items_compared": 4,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "REWRITE ACCTDAT fails before anything is written; CUSTDAT is not rewritten and no SYNCPOINT ROLLBACK is issued on this path (only after a CUSTDAT failure, 4099-4101).",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:905-916",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1460-1468",
+   "app/cbl/COACTUPC.cbl:2602-2615",
+   "app/cbl/COACTUPC.cbl:3888-3915",
+   "app/cbl/COACTUPC.cbl:3917-3952",
+   "app/cbl/COACTUPC.cbl:4109-4192",
+   "app/cbl/COACTUPC.cbl:4065-4081",
+   "app/cbl/COACTUPC.cbl:2609-2610",
+   "app/cbl/COACTUPC.cbl:2718-2720",
+   "app/cbl/COACTUPC.cbl:2971-2974",
+   "app/cbl/COACTUPC.cbl:3004-3005",
+   "app/cbl/COACTUPC.cbl:3165-3166",
+   "app/cbl/COACTUPC.cbl:3573-3576"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "acrcycr-invalid",
+  "items_compared": 4,
+  "differences": [
+   "screen ERRMSG: reading 'Current Cycle Credit Limit is not valid                                       ', scenario 'Current Cycle Credit Limi is not valid                                        '"
+  ],
+  "status": "differs",
+  "reader_notes": "Assumes the record left by fetch-account passes every edit that runs before the one under test (status, dates via CSUTLDTC, limits, balance, SSN, DOB, FICO, names, address, state, zip). Label says 'Credit Limit' though the field is the cycle credit amount.",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1452-1470",
+   "app/cbl/COACTUPC.cbl:1114-1126",
+   "app/cbl/COACTUPC.cbl:1515-1520",
+   "app/cbl/COACTUPC.cbl:2180-2219",
+   "app/cbl/COACTUPC.cbl:2596-2597",
+   "app/cbl/COACTUPC.cbl:2870-2949",
+   "app/cbl/COACTUPC.cbl:2955-2981",
+   "app/cbl/COACTUPC.cbl:2993-3000",
+   "app/cbl/COACTUPC.cbl:3009-3167",
+   "app/cpy/CSSETATY.cpy:18-27",
+   "app/cbl/COACTUPC.cbl:3566-3581",
+   "app/cbl/COACTUPC.cbl:1007-1019"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "acrcycr-missing",
+  "items_compared": 4,
+  "differences": [
+   "screen ERRMSG: reading 'Current Cycle Credit Limit must be supplied.                                  ', scenario 'Current Cycle Credit Limi must be supplied.                                   '"
+  ],
+  "status": "differs",
+  "reader_notes": "Assumes the record left by fetch-account passes every edit that runs before the one under test (status, dates via CSUTLDTC, limits, balance, SSN, DOB, FICO, names, address, state, zip). Spaces or nulls from the terminal both end as LOW-VALUES and the blank branch; CSSETATY then writes '*' in red.",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1452-1470",
+   "app/cbl/COACTUPC.cbl:1114-1126",
+   "app/cbl/COACTUPC.cbl:1515-1520",
+   "app/cbl/COACTUPC.cbl:2180-2196",
+   "app/cbl/COACTUPC.cbl:2596-2597",
+   "app/cbl/COACTUPC.cbl:2870-2949",
+   "app/cbl/COACTUPC.cbl:2955-2981",
+   "app/cbl/COACTUPC.cbl:2993-3000",
+   "app/cbl/COACTUPC.cbl:3009-3167",
+   "app/cpy/CSSETATY.cpy:18-27",
+   "app/cbl/COACTUPC.cbl:3566-3581",
+   "app/cbl/COACTUPC.cbl:1007-1019"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "acrcydb-invalid",
+  "items_compared": 4,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Assumes the record left by fetch-account passes every edit that runs before the one under test (status, dates via CSUTLDTC, limits, balance, SSN, DOB, FICO, names, address, state, zip).",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1452-1470",
+   "app/cbl/COACTUPC.cbl:1128-1140",
+   "app/cbl/COACTUPC.cbl:1522-1527",
+   "app/cbl/COACTUPC.cbl:2180-2219",
+   "app/cbl/COACTUPC.cbl:2596-2597",
+   "app/cbl/COACTUPC.cbl:2870-2949",
+   "app/cbl/COACTUPC.cbl:2955-2981",
+   "app/cbl/COACTUPC.cbl:2993-3000",
+   "app/cbl/COACTUPC.cbl:3009-3167",
+   "app/cpy/CSSETATY.cpy:18-27",
+   "app/cbl/COACTUPC.cbl:3566-3581",
+   "app/cbl/COACTUPC.cbl:1007-1019"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "acrcydb-missing",
+  "items_compared": 4,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Assumes the record left by fetch-account passes every edit that runs before the one under test (status, dates via CSUTLDTC, limits, balance, SSN, DOB, FICO, names, address, state, zip).",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1452-1470",
+   "app/cbl/COACTUPC.cbl:1128-1140",
+   "app/cbl/COACTUPC.cbl:1522-1527",
+   "app/cbl/COACTUPC.cbl:2180-2196",
+   "app/cbl/COACTUPC.cbl:2596-2597",
+   "app/cbl/COACTUPC.cbl:2870-2949",
+   "app/cbl/COACTUPC.cbl:2955-2981",
+   "app/cbl/COACTUPC.cbl:2993-3000",
+   "app/cbl/COACTUPC.cbl:3009-3167",
+   "app/cpy/CSSETATY.cpy:18-27",
+   "app/cbl/COACTUPC.cbl:3566-3581",
+   "app/cbl/COACTUPC.cbl:1007-1019"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "acrdlim-invalid",
+  "items_compared": 4,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Assumes the record left by fetch-account passes every edit that runs before the one under test (status, dates via CSUTLDTC, limits, balance, SSN, DOB, FICO, names, address, state, zip).",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1452-1470",
+   "app/cbl/COACTUPC.cbl:1072-1084",
+   "app/cbl/COACTUPC.cbl:1484-1488",
+   "app/cbl/COACTUPC.cbl:2180-2219",
+   "app/cbl/COACTUPC.cbl:2596-2597",
+   "app/cbl/COACTUPC.cbl:2870-2949",
+   "app/cbl/COACTUPC.cbl:2955-2981",
+   "app/cbl/COACTUPC.cbl:2993-3000",
+   "app/cbl/COACTUPC.cbl:3009-3167",
+   "app/cpy/CSSETATY.cpy:18-27",
+   "app/cbl/COACTUPC.cbl:3566-3581",
+   "app/cbl/COACTUPC.cbl:1007-1019"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "acrdlim-missing",
+  "items_compared": 4,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Assumes the record left by fetch-account passes every edit that runs before the one under test (status, dates via CSUTLDTC, limits, balance, SSN, DOB, FICO, names, address, state, zip). '*' typed is treated exactly like blank (moved as LOW-VALUES).",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1452-1470",
+   "app/cbl/COACTUPC.cbl:1072-1084",
+   "app/cbl/COACTUPC.cbl:1484-1488",
+   "app/cbl/COACTUPC.cbl:2180-2196",
+   "app/cbl/COACTUPC.cbl:2596-2597",
+   "app/cbl/COACTUPC.cbl:2870-2949",
+   "app/cbl/COACTUPC.cbl:2955-2981",
+   "app/cbl/COACTUPC.cbl:2993-3000",
+   "app/cbl/COACTUPC.cbl:3009-3167",
+   "app/cpy/CSSETATY.cpy:18-27",
+   "app/cbl/COACTUPC.cbl:3566-3581",
+   "app/cbl/COACTUPC.cbl:1007-1019"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "acscity-missing",
+  "items_compared": 4,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Assumes the record left by fetch-account passes every edit that runs before the one under test (status, dates via CSUTLDTC, limits, balance, SSN, DOB, FICO, names, address, state, zip).",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1452-1470",
+   "app/cbl/COACTUPC.cbl:1329-1334",
+   "app/cbl/COACTUPC.cbl:1615-1621",
+   "app/cbl/COACTUPC.cbl:1898-1922",
+   "app/cbl/COACTUPC.cbl:2596-2597",
+   "app/cbl/COACTUPC.cbl:2870-2949",
+   "app/cbl/COACTUPC.cbl:2955-2981",
+   "app/cbl/COACTUPC.cbl:2993-3000",
+   "app/cbl/COACTUPC.cbl:3009-3167",
+   "app/cpy/CSSETATY.cpy:18-27",
+   "app/cbl/COACTUPC.cbl:3566-3581",
+   "app/cbl/COACTUPC.cbl:1007-1019"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "acscity-nonalpha",
+  "items_compared": 4,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Assumes the record left by fetch-account passes every edit that runs before the one under test (status, dates via CSUTLDTC, limits, balance, SSN, DOB, FICO, names, address, state, zip).",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1452-1470",
+   "app/cbl/COACTUPC.cbl:1329-1334",
+   "app/cbl/COACTUPC.cbl:1615-1621",
+   "app/cbl/COACTUPC.cbl:1924-1947",
+   "app/cbl/COACTUPC.cbl:2596-2597",
+   "app/cbl/COACTUPC.cbl:2870-2949",
+   "app/cbl/COACTUPC.cbl:2955-2981",
+   "app/cbl/COACTUPC.cbl:2993-3000",
+   "app/cbl/COACTUPC.cbl:3009-3167",
+   "app/cpy/CSSETATY.cpy:18-27",
+   "app/cbl/COACTUPC.cbl:3566-3581",
+   "app/cbl/COACTUPC.cbl:1007-1019"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "acsctry-missing",
+  "items_compared": 4,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Assumes the record left by fetch-account passes every edit that runs before the one under test (status, dates via CSUTLDTC, limits, balance, SSN, DOB, FICO, names, address, state, zip). ACSCTRY is sent protected (DFHBMPRF) in this state (3546-3547), so a real terminal cannot type into it.",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1452-1470",
+   "app/cbl/COACTUPC.cbl:1343-1348",
+   "app/cbl/COACTUPC.cbl:1623-1630",
+   "app/cbl/COACTUPC.cbl:1898-1922",
+   "app/cbl/COACTUPC.cbl:2596-2597",
+   "app/cbl/COACTUPC.cbl:2870-2949",
+   "app/cbl/COACTUPC.cbl:2955-2981",
+   "app/cbl/COACTUPC.cbl:2993-3000",
+   "app/cbl/COACTUPC.cbl:3009-3167",
+   "app/cpy/CSSETATY.cpy:18-27",
+   "app/cbl/COACTUPC.cbl:3566-3581",
+   "app/cbl/COACTUPC.cbl:1007-1019"
+  ]
+ },
+ {
+  "program": "COACTUPC",
+  "id": "acsctry-nonalpha",
+  "items_compared": 4,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Assumes the record left by fetch-account passes every edit that runs before the one under test (status, dates via CSUTLDTC, limits, balance, SSN, DOB, FICO, names, address, state, zip). ACSCTRY is sent protected (DFHBMPRF) in this state (3546-3547), so a real terminal cannot type into it.",
+  "reader_lines": [
+   "app/cbl/COACTUPC.cbl:880-893",
+   "app/cbl/COACTUPC.cbl:996-1003",
+   "app/cbl/COACTUPC.cbl:1039-1425",
+   "app/cbl/COACTUPC.cbl:1452-1470",
+   "app/cbl/COACTUPC.cbl:1343-1348",
+   "app/cbl/COACTUPC.cbl:1623-1630",
+   "app/cbl/COACTUPC.cbl:1924-1947",
+   "app/cbl/COACTUPC.cbl:2596-2597",
+   "app/cbl/COACTUPC.cbl:2870-2949",
+   "app/cbl/COACTUPC.cbl:2955-2981",
+   "app/cbl/COACTUPC.cbl:2993-3000",
+   "app/cbl/COACTUPC.cbl:3009-3167",
+   "app/cpy/CSSETATY.cpy:18-27",
+   "app/cbl/COACTUPC.cbl:3566-3581",
+   "app/cbl/COACTUPC.cbl:1007-1019"
+  ]
+ },
+ {
+  "program": "COTRTLIC",
+  "id": "delete-success-shows-old-row-then-clears-context",
+  "items_compared": 30,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "After the SEND the whole context, including CARDDEMO-COMMAREA, is INITIALIZEd: user id/type are blanked and ACCT-ID zeroed in the commarea returned. Assumes no TRANSACTION_TYPE_CATEGORY child rows (FK ON DELETE RESTRICT would give -532) and the priming query succeeds; rows assumed initialized although WS-CA-ALL-ROWS-OUT sits under a FILLER group.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:515-532",
+   "app/cpy/CSSTRPFY.cpy:48-49",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-678",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:931-953",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:984-1052",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:810-834",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1898-1913",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1294-1322",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1333-1373",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1386-1430",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1440-1497",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1579",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:900-914"
+  ]
+ },
+ {
+  "program": "COTRTLIC",
+  "id": "pf10-action-change-on-same-row-is-not-detected",
+  "items_compared": 11,
+  "differences": [
+   "commarea WS-CA-UPDATE-FLAG: reading 'LOW-VALUES', scenario '\\x00'"
+  ],
+  "status": "differs",
+  "reader_notes": "PF10 is accepted because the commarea delete flag is Y; the row-change test compares only the selected row number, so the U typed on the same row goes straight to 9200-UPDATE without the update-confirm step. WS-CA-DELETE-FLAG stays Y in the returned commarea. VARCHAR length is LENGTH of the 50-byte field, not of the trimmed text.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-678",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:984-1052",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1062-1090",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1183-1233",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:854-868",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1839-1860",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1604-1722",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1333-1373",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1386-1430",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1579",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:895-914"
+  ]
+ },
+ {
+  "program": "COTRTLIC",
+  "id": "update-despite-no-change-message",
+  "items_compared": 10,
+  "differences": [
+   "commarea WS-CA-UPDATE-FLAG: reading 'LOW-VALUES', scenario '\\x00'"
+  ],
+  "status": "differs",
+  "reader_notes": "1211 sets the 'No change detected' message but not INPUT-ERROR, so PF10 still updates (case-only change 'Sale'->'sale' is written) and the screen shows the success info message and the no-change error together. TRTYPD1 shows the re-read value because CHANGES-HAVE-OCCURRED is off.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1062-1073",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:854-868",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1839-1860",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1604-1722",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1386-1430",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1557",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:895-914"
+  ]
+ },
+ {
+  "program": "COTRTLIC",
+  "id": "update-trims-and-writes-fifty-characters",
+  "items_compared": 11,
+  "differences": [
+   "commarea WS-CA-UPDATE-FLAG: reading 'LOW-VALUES', scenario '\\x00'"
+  ],
+  "status": "differs",
+  "reader_notes": "Leading/trailing blanks are trimmed at RECEIVE (1100); UPDATE has no optimistic-lock predicate; DCL-TR-DESCRIPTION-LEN is always 50, so the stored VARCHAR keeps trailing blanks. Assumes FUNCTION TRIM of all spaces has length 0 (z/OS), otherwise the alphanumeric edit would fail.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:944-951",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1062-1090",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1183-1233",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:854-868",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1839-1860",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1604-1722",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1419",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1579"
+  ]
+ },
+ {
+  "program": "COTRTLIC",
+  "id": "backward-close-failure-after-full-page",
+  "items_compared": 22,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Seven fetches fill rows 7..1 and set FIRST-TR-CODE=01; the CLOSE in 8100-READ-BACKWARDS-EXIT fails, sets WS-DB2-ERROR and the message, but nobody tests WS-DB2-ERROR afterwards. Text after the SQLCODE is the DSNTIAC-formatted DB2 message area (CALL DSNTIAC, return code moved into WS-DSNTIAC-ERR-CD); INITIALIZE WS-MISC-STORAGE zeroes WS-DSNTIAC-MESG-LEN, so DSNTIAC may fail and the tail may become 'DSNTIAC CD' + 2-digit return code.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:780-790",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1729-1796",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2027-2047",
+   "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy:53-84",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1440-1497",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1550-1579"
+  ]
+ },
+ {
+  "program": "COTRTLIC",
+  "id": "backward-end-before-seven-rows",
+  "items_compared": 12,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "8100 treats SQLCODE +100 as an error (WHEN OTHER): rows are filled bottom-up (rows 6-7), rows 1-5 stay empty, FIRST-TR-CODE stays 08 and the screen number still drops to 2. Text after the SQLCODE is the DSNTIAC-formatted DB2 message area (CALL DSNTIAC, return code moved into WS-DSNTIAC-ERR-CD); INITIALIZE WS-MISC-STORAGE zeroes WS-DSNTIAC-MESG-LEN, so DSNTIAC may fail and the tail may become 'DSNTIAC CD' + 2-digit return code.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:780-790",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1729-1792",
+   "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy:53-84",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1333-1373",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1386-1430",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1550-1579"
+  ]
+ },
+ {
+  "program": "COTRTUPC",
+  "id": "confirm-delete-with-pf16",
+  "items_compared": 9,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "PF16 is mapped to PF4 by CSSTRPFY; the typed TRTYPCD 99 is never received (no RECEIVE MAP on this path); the delete key is the OLD type 01. Assumes no TRANSACTION_TYPE_CATEGORY child rows.",
+  "reader_lines": [
+   "app/cpy/CSSTRPFY.cpy:60-61",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-381",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-602",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:482-489",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1625-1637",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1142-1156",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1187-1190",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1264",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1272-1325",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1387-1403",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:560-571"
+  ]
+ },
+ {
+  "program": "COTRTUPC",
+  "id": "insert-after-update-not-found",
+  "items_compared": 7,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "9600 is an upsert: UPDATE, and on +100 INSERT. The VARCHAR length is LENGTH of the 50-byte field, so 'New 2' is stored with 45 trailing blanks.",
+  "reader_lines": [
+   "app/cpy/CSSTRPFY.cpy:62-63",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-602",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:514-520",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1538-1589",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1597-1606",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1162-1164",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1199-1200",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1239-1240",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1291-1295",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1309-1313"
+  ]
+ },
+ {
+  "program": "COTRTUPC",
+  "id": "update-existing",
+  "items_compared": 8,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Typed fields (99, 'Ignored') are not received on the PF5 save path; values come from TTUP-NEW in the commarea. DATA-WAS-CHANGED-BEFORE-UPDATE is never set anywhere, so a concurrent change is silently overwritten.",
+  "reader_lines": [
+   "app/cpy/CSSTRPFY.cpy:38-39",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:514-520",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1538-1589",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1162-1164",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1199-1200",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1239-1240",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1309-1313"
+  ]
+ },
+ {
+  "program": "COTRTUPC",
+  "id": "admin-entry",
+  "items_compared": 13,
+  "differences": [
+   "screen TRTYPCD: reading 'LOW-VALUES', scenario '  '",
+   "screen TRTYDSC: reading 'LOW-VALUES', scenario '                                                  '",
+   "commarea TTUP-CHANGE-ACTION: reading 'LOW-VALUES', scenario '\\x00'"
+  ],
+  "status": "differs",
+  "reader_notes": "Line 367 tests CDEMO-FROM-PROGRAM before the commarea is moved in (working storage, no VALUE), so in practice the ELSE branch copies the commarea; the admin-entry WHEN (465) then clears the program context and CDEMO-ACCT-ID but keeps user id/type and FROM fields.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-381",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-583",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1142-1143",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1215",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1272-1284",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1303-1313",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1342-1347",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:560-571"
+  ]
+ },
+ {
+  "program": "COTRTUPC",
+  "id": "asterisk-key",
+  "items_compared": 9,
+  "differences": [
+   "screen TRTYDSC: reading 'LOW-VALUES', scenario '                                                  '",
+   "commarea TTUP-NEW-TTYP-TYPE: reading 'LOW-VALUES', scenario '\\x00\\x00'",
+   "commarea TTUP-CHANGE-ACTION: reading 'LOW-VALUES', scenario '\\x00'"
+  ],
+  "status": "differs",
+  "reader_notes": "'* ' compares equal to '*' (space padding), so the key is stored as LOW-VALUES and edited as blank; the typed description is kept in TTUP-NEW but not redisplayed (3201 only touches TRTYPCDO, twice).",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:654-684",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:690-725",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:821-832",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:909-929",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:979-1010",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1146-1148",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1177-1178",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1216-1218",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1272-1284",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1303-1313",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1336-1347"
+  ]
+ },
+ {
+  "program": "COTRTUPC",
+  "id": "blank-description",
+  "items_compared": 9,
+  "differences": [
+   "commarea TTUP-NEW-TTYP-TYPE-DESC: reading 'LOW-VALUES', scenario '\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'"
+  ],
+  "status": "differs",
+  "reader_notes": "The create-new state 'R' is left for 'E' (changes not ok), and the info prompt becomes the update wording. TRTYDSCO shows '*' (CSSETATY) because TTUP-NEW-TTYP-TYPE-DESC is LOW-VALUES. Assumes TTUP-OLD-TTYP-TYPE (not given) differs from 99, as after a not-found read.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:663-684",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:690-714",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:741-776",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:784-811",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:851-872",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1035-1036",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1157-1164",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1226-1228",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1285-1290",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1315-1322",
+   "app/cpy/CSSETATY.cpy:18-27"
+  ]
+ },
+ {
+  "program": "COCRDSLC",
+  "id": "both-missing-overrides-account-prompt",
+  "items_compared": 15,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "'*          ' equals '*' (padded compare), so the account is blank: 'Account number not provided' is set first, then overwritten by 'No input received' when both are blank. The 99999999999/9999999999999999 commarea values are zeroed; both fields are shown as '*' in red.",
+  "reader_lines": [
+   "app/cbl/COCRDSLC.cbl:268-279",
+   "app/cbl/COCRDSLC.cbl:357-363",
+   "app/cbl/COCRDSLC.cbl:608-641",
+   "app/cbl/COCRDSLC.cbl:647-660",
+   "app/cbl/COCRDSLC.cbl:685-701",
+   "app/cbl/COCRDSLC.cbl:136-143",
+   "app/cbl/COCRDSLC.cbl:457-496",
+   "app/cbl/COCRDSLC.cbl:502-557",
+   "app/cbl/COCRDSLC.cbl:563-576",
+   "app/cbl/COCRDSLC.cbl:394-406"
+  ]
+ },
+ {
+  "program": "COCRDSLC",
+  "id": "both-nonnumeric-account-message-wins",
+  "items_compared": 15,
+  "differences": [
+   "screen ACCTSID: reading 'LOW-VALUES', scenario '           '",
+   "screen CARDSID: reading 'LOW-VALUES', scenario '                '"
+  ],
+  "status": "differs",
+  "reader_notes": "The card message is not set because WS-RETURN-MSG is no longer spaces. Both CDEMO ids are zeroed, so 1200 sends LOW-VALUES: the typed values disappear from the screen. CC-ACCT-ID-N EQUAL ZEROS on 'ABCDEFGHIJK' is a numeric compare on invalid data, but it is false on any plausible implementation.",
+  "reader_lines": [
+   "app/cbl/COCRDSLC.cbl:615-627",
+   "app/cbl/COCRDSLC.cbl:647-678",
+   "app/cbl/COCRDSLC.cbl:685-719",
+   "app/cbl/COCRDSLC.cbl:457-496",
+   "app/cbl/COCRDSLC.cbl:502-539",
+   "app/cbl/COCRDSLC.cbl:394-406"
+  ]
+ },
+ {
+  "program": "COCRDSLC",
+  "id": "card-read-other-response",
+  "items_compared": 15,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "WS-FILE-ERROR-MESSAGE is 80 bytes and is truncated to the 75 of WS-RETURN-MSG; RESP/RESP2 appear as 9 unsigned digits left-justified in X(10). Card details are not shown (FOUND-CARDS-FOR-ACCOUNT not set), so the info line falls back to the prompt.",
+  "reader_lines": [
+   "app/cbl/COCRDSLC.cbl:357-369",
+   "app/cbl/COCRDSLC.cbl:647-678",
+   "app/cbl/COCRDSLC.cbl:685-719",
+   "app/cbl/COCRDSLC.cbl:736-772",
+   "app/cbl/COCRDSLC.cbl:102-121",
+   "app/cbl/COCRDSLC.cbl:457-496",
+   "app/cbl/COCRDSLC.cbl:502-524",
+   "app/cbl/COCRDSLC.cbl:394-406"
+  ]
+ },
+ {
+  "program": "COCRDLIC",
+  "id": "account-filter-skips-other-accounts",
+  "items_compared": 19,
+  "differences": [
+   "commarea WS-CA-NEXT-PAGE-IND: reading 'LOW-VALUES', scenario '\\x00'"
+  ],
+  "status": "differs",
+  "reader_notes": "Assumes the unspecified commarea fields are zero/spaces (WS-CA-SCREEN-NUM 0, WS-CA-FIRST-CARD-NUM below every key). With no row selected I-SELECTED is 0 and VIEW-REQUESTED-ON(0) reads outside the array (last byte of WS-EDIT-SELECT-COUNTER, not 'S'/'U' unless SSRANGE abends); flow goes to WHEN OTHER. LAST key is taken from CARD-RECORD left by the last successful READNEXT (card ...03).",
+  "reader_lines": [
+   "app/cbl/COCRDLIC.cbl:357-362",
+   "app/cbl/COCRDLIC.cbl:985-1066",
+   "app/cbl/COCRDLIC.cbl:1073-1117",
+   "app/cbl/COCRDLIC.cbl:410-414",
+   "app/cbl/COCRDLIC.cbl:517-519",
+   "app/cbl/COCRDLIC.cbl:572-582",
+   "app/cbl/COCRDLIC.cbl:1123-1260",
+   "app/cbl/COCRDLIC.cbl:1382-1407",
+   "app/cbl/COCRDLIC.cbl:642-672",
+   "app/cbl/COCRDLIC.cbl:678-743",
+   "app/cbl/COCRDLIC.cbl:837-889",
+   "app/cbl/COCRDLIC.cbl:895-930",
+   "app/cbl/COCRDLIC.cbl:604-619"
+  ]
+ },
+ {
+  "program": "COCRDLIC",
+  "id": "backward-loop-endfile-leaves-bottom-aligned-row",
+  "items_compared": 17,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "The first READPREV (card ...08, the STARTBR position) is discarded; card ...07 goes to row 7 (rows fill from the bottom). ENDFILE in the loop is not special-cased: it goes to WHEN OTHER and shows a file error with RESP 20. WS-CA-FIRST-CARD-NUM is not updated because the counter never reaches 0. ENDBR assumed normal.",
+  "reader_lines": [
+   "app/cbl/COCRDLIC.cbl:410-414",
+   "app/cbl/COCRDLIC.cbl:501-513",
+   "app/cbl/COCRDLIC.cbl:1264-1380",
+   "app/cbl/COCRDLIC.cbl:153-171",
+   "app/cbl/COCRDLIC.cbl:678-743",
+   "app/cbl/COCRDLIC.cbl:748-832",
+   "app/cbl/COCRDLIC.cbl:837-889",
+   "app/cbl/COCRDLIC.cbl:895-930",
+   "app/cbl/COCRDLIC.cbl:604-619"
+  ]
+ },
+ {
+  "program": "COCRDLIC",
+  "id": "backward-page-discards-first-read-and-filters",
+  "items_compared": 36,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "DUPREC (14) is treated as NORMAL. Read order 9 (discarded), 8 (excluded, account 2), 7..1 fill rows 7..1. WS-CA-LAST-PAGE-DISPLAYED 0 is overwritten with 9 because the key is not PF8. ERRMSG is spaces.",
+  "reader_lines": [
+   "app/cbl/COCRDLIC.cbl:410-414",
+   "app/cbl/COCRDLIC.cbl:501-513",
+   "app/cbl/COCRDLIC.cbl:1264-1372",
+   "app/cbl/COCRDLIC.cbl:1382-1394",
+   "app/cbl/COCRDLIC.cbl:678-743",
+   "app/cbl/COCRDLIC.cbl:837-889",
+   "app/cbl/COCRDLIC.cbl:895-930",
+   "app/cbl/COCRDLIC.cbl:604-619"
+  ]
+ },
+ {
+  "program": "COCRDLIC",
+  "id": "backward-start-response-ignored-loop-error-reported",
+  "items_compared": 14,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "STARTBR RESP 23 is never tested. READPREV 1 (NORMAL) only decrements the counter; READPREV 2 (RESP 12) ends the loop with a file error. No rows; the info line is still shown. Whether ENDBR after a failed STARTBR raises a condition (no RESP on ENDBR) is not in the given; assumed normal.",
+  "reader_lines": [
+   "app/cbl/COCRDLIC.cbl:501-513",
+   "app/cbl/COCRDLIC.cbl:1264-1318",
+   "app/cbl/COCRDLIC.cbl:1320-1372",
+   "app/cbl/COCRDLIC.cbl:1374-1380",
+   "app/cbl/COCRDLIC.cbl:748-832",
+   "app/cbl/COCRDLIC.cbl:895-930",
+   "app/cbl/COCRDLIC.cbl:604-619"
+  ]
+ },
+ {
+  "program": "COCRDLIC",
+  "id": "both-filters-match-one-card",
+  "items_compared": 17,
+  "differences": [
+   "commarea WS-CA-NEXT-PAGE-IND: reading 'LOW-VALUES', scenario '\\x00'"
+  ],
+  "status": "differs",
+  "reader_notes": "Same assumptions on unspecified commarea fields as the first situation. CVV and expiry of card ...02 are read but not shown. WS-CA-LAST-CARD-NUM is ...03, the last record read (excluded by the card filter), not the last one shown.",
+  "reader_lines": [
+   "app/cbl/COCRDLIC.cbl:985-1066",
+   "app/cbl/COCRDLIC.cbl:572-582",
+   "app/cbl/COCRDLIC.cbl:1123-1260",
+   "app/cbl/COCRDLIC.cbl:1382-1407",
+   "app/cbl/COCRDLIC.cbl:678-743",
+   "app/cbl/COCRDLIC.cbl:837-889",
+   "app/cbl/COCRDLIC.cbl:895-930",
+   "app/cbl/COCRDLIC.cbl:604-619"
+  ]
+ },
+ {
+  "program": "COCRDUPC",
+  "id": "pf17-save-alias",
+  "items_compared": 12,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "PF17 is mapped to PFK05 by CSSTRPFY. In state 'N' 1200 skips all field edits. The name is written as typed (mixed case, not upper-cased). EXPDAY on screen is CCUP-OLD-EXPDAY. The CVV is lost: it is written from an always-blank field. READ UPDATE and REWRITE responses are not in the given; assumed NORMAL.",
+  "reader_lines": [
+   "app/cbl/COCRDUPC.cbl:406-424",
+   "app/cbl/COCRDUPC.cbl:535-542",
+   "app/cbl/COCRDUPC.cbl:578-636",
+   "app/cbl/COCRDUPC.cbl:641-693",
+   "app/cbl/COCRDUPC.cbl:988-1001",
+   "app/cbl/COCRDUPC.cbl:1420-1496",
+   "app/cbl/COCRDUPC.cbl:1498-1520",
+   "app/cbl/COCRDUPC.cbl:1082-1133",
+   "app/cbl/COCRDUPC.cbl:1138-1163",
+   "app/cbl/COCRDUPC.cbl:1168-1235",
+   "app/cbl/COCRDUPC.cbl:1285",
+   "app/cbl/COCRDUPC.cbl:1309-1313",
+   "app/cbl/COCRDUPC.cbl:546-558"
+  ]
+ },
+ {
+  "program": "COCRDUPC",
+  "id": "pf5-saves-latest-received-values",
+  "items_compared": 14,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Values typed on this PF5 are saved without any edit (state 'N' skips 1230-1260): status 'X', month 13, year 2100, day 99 are written, and CARD-ACCT-ID becomes 2 (from CC-ACCT-ID) although the record had 1; 9300 does not compare the account. The stale CCUP-NEW-CARDDATA of the commarea is discarded by INITIALIZE at 586.",
+  "reader_lines": [
+   "app/cbl/COCRDUPC.cbl:406-424",
+   "app/cbl/COCRDUPC.cbl:535-542",
+   "app/cbl/COCRDUPC.cbl:578-636",
+   "app/cbl/COCRDUPC.cbl:641-693",
+   "app/cbl/COCRDUPC.cbl:988-1001",
+   "app/cbl/COCRDUPC.cbl:1420-1496",
+   "app/cbl/COCRDUPC.cbl:1498-1520",
+   "app/cbl/COCRDUPC.cbl:1082-1133",
+   "app/cbl/COCRDUPC.cbl:1138-1163",
+   "app/cbl/COCRDUPC.cbl:1168-1235",
+   "app/cbl/COCRDUPC.cbl:1285",
+   "app/cbl/COCRDUPC.cbl:1309-1313",
+   "app/cbl/COCRDUPC.cbl:546-558"
+  ]
+ },
+ {
+  "program": "COCRDUPC",
+  "id": "save-no-change-still-rewrites",
+  "items_compared": 13,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "NO-CHANGES-DETECTED sets the error message but not INPUT-ERROR, and state 'N' with PF5 still goes to 9200: the record is rewritten with the same values except the CVV (blank source). The message stays on ERRMSG alongside 'Changes committed to database'; cursor goes to CRDNAME (protected). READ UPDATE and REWRITE responses are not in the given; assumed NORMAL.",
+  "reader_lines": [
+   "app/cbl/COCRDUPC.cbl:406-424",
+   "app/cbl/COCRDUPC.cbl:535-542",
+   "app/cbl/COCRDUPC.cbl:578-636",
+   "app/cbl/COCRDUPC.cbl:641-693",
+   "app/cbl/COCRDUPC.cbl:988-1001",
+   "app/cbl/COCRDUPC.cbl:1420-1496",
+   "app/cbl/COCRDUPC.cbl:1498-1520",
+   "app/cbl/COCRDUPC.cbl:1082-1133",
+   "app/cbl/COCRDUPC.cbl:1138-1163",
+   "app/cbl/COCRDUPC.cbl:1168-1235",
+   "app/cbl/COCRDUPC.cbl:1285",
+   "app/cbl/COCRDUPC.cbl:1309-1313",
+   "app/cbl/COCRDUPC.cbl:546-558",
+   "app/cbl/COCRDUPC.cbl:680-683",
+   "app/cbl/COCRDUPC.cbl:1211-1214"
+  ]
+ },
+ {
+  "program": "COCRDUPC",
+  "id": "account-not-numeric",
+  "items_compared": 9,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "No read is done (account not valid). ACCTSIDO shows the typed '12A00000001' because 3200 tests CC-ACCT-ID-N = 0 on the raw input (numeric compare of invalid data; non-zero on any plausible implementation).",
+  "reader_lines": [
+   "app/cbl/COCRDUPC.cbl:578-605",
+   "app/cbl/COCRDUPC.cbl:641-661",
+   "app/cbl/COCRDUPC.cbl:721-756",
+   "app/cbl/COCRDUPC.cbl:762-800",
+   "app/cbl/COCRDUPC.cbl:954-966",
+   "app/cbl/COCRDUPC.cbl:1082-1106",
+   "app/cbl/COCRDUPC.cbl:1138-1144",
+   "app/cbl/COCRDUPC.cbl:1163",
+   "app/cbl/COCRDUPC.cbl:1168-1180",
+   "app/cbl/COCRDUPC.cbl:1211-1217",
+   "app/cbl/COCRDUPC.cbl:1243-1245"
+  ]
+ },
+ {
+  "program": "COCRDUPC",
+  "id": "blank-name-and-other-invalid-details",
+  "items_compared": 13,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "'*' in CRDNAME and ' ' in CRDSTCD become LOW-VALUES; '00' and '0000' equal ZEROS, so month and year are 'blank' too (message stays the first one, 'Card name not provided'). All four fields are replaced by '*' in red; EXPDAY shows CCUP-OLD-EXPDAY.",
+  "reader_lines": [
+   "app/cbl/COCRDUPC.cbl:607-635",
+   "app/cbl/COCRDUPC.cbl:641-715",
+   "app/cbl/COCRDUPC.cbl:806-820",
+   "app/cbl/COCRDUPC.cbl:845-859",
+   "app/cbl/COCRDUPC.cbl:877-892",
+   "app/cbl/COCRDUPC.cbl:913-925",
+   "app/cbl/COCRDUPC.cbl:982-983",
+   "app/cbl/COCRDUPC.cbl:1113-1123",
+   "app/cbl/COCRDUPC.cbl:1147-1148",
+   "app/cbl/COCRDUPC.cbl:1181-1190",
+   "app/cbl/COCRDUPC.cbl:1221-1223",
+   "app/cbl/COCRDUPC.cbl:1268-1307"
+  ]
+ },
+ {
+  "program": "COTRN00C",
+  "id": "backward-probe-error-forces-page-one",
+  "items_compared": 18,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "READPREV calls: 1 rereads key 11 (discarded), 2-11 fill rows 10..1, 12 is the probe. Because PF7 set NEXT-PAGE-YES, a failed probe falls to MOVE 1 TO CDEMO-CT00-PAGE-NUM (line 366): page jumps from 3 to 1.",
+  "reader_lines": [
+   "app/cbl/COTRN00C.cbl:117-126",
+   "app/cbl/COTRN00C.cbl:234-252",
+   "app/cbl/COTRN00C.cbl:333-376",
+   "app/cbl/COTRN00C.cbl:381-445",
+   "app/cbl/COTRN00C.cbl:658-687"
+  ]
+ },
+ {
+  "program": "COTRN00C",
+  "id": "backward-read-error-after-one-row",
+  "items_compared": 10,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Error inside the fill loop skips the page-number block (line 359), so the page stays 3; rows 1-9 are blanked, row 10 holds key 20, and TRNID-LAST becomes 20 (lower than TRNID-FIRST 21).",
+  "reader_lines": [
+   "app/cbl/COTRN00C.cbl:234-252",
+   "app/cbl/COTRN00C.cbl:333-376",
+   "app/cbl/COTRN00C.cbl:397-401",
+   "app/cbl/COTRN00C.cbl:658-687"
+  ]
+ },
+ {
+  "program": "COTRN00C",
+  "id": "backward-startbr-not-found-still-attempts-discard",
+  "items_compared": 9,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "STARTBR NOTFND sets TRANSACT-EOF and sends, but not WS-ERR-FLG, so the discard READPREV (line 340) and ENDBR (no RESP) still run; ENDBR assumed NORMAL as the given implies a browse. EOF stops the fill loop.",
+  "reader_lines": [
+   "app/cbl/COTRN00C.cbl:333-376",
+   "app/cbl/COTRN00C.cbl:591-611"
+  ]
+ },
+ {
+  "program": "COTRN00C",
+  "id": "blank-search-with-immediate-endfile",
+  "items_compared": 12,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "ENTER resets the page to 0 and starts at LOW-VALUES; with no record read WS-IDX stays 1, so the page number is not incremented and 00000000 is shown. TRNID-FIRST/LAST keep their old values.",
+  "reader_lines": [
+   "app/cbl/COTRN00C.cbl:146-229",
+   "app/cbl/COTRN00C.cbl:279-328",
+   "app/cbl/COTRN00C.cbl:624-653"
+  ]
+ },
+ {
+  "program": "COTRN00C",
+  "id": "exactly-ten-forward-records-report-bottom",
+  "items_compared": 21,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "The look-ahead READNEXT after a full page hits ENDFILE and shows the 'bottom' message even though the page is complete; NEXT-PAGE-FLG becomes N.",
+  "reader_lines": [
+   "app/cbl/COTRN00C.cbl:146-229",
+   "app/cbl/COTRN00C.cbl:279-328",
+   "app/cbl/COTRN00C.cbl:381-445",
+   "app/cbl/COTRN00C.cbl:624-653"
+  ]
+ },
+ {
+  "program": "COTRN02C",
+  "id": "add-first-transaction-with-negative-amount",
+  "items_compared": 30,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Card path: CCXREF read by card, ACTIDIN filled with 00000000001. READPREV ENDFILE moves ZEROS to TRAN-ID, so the new id is 1. The format check accepts a negative amount; the message has two spaces after 'successfully.'.",
+  "reader_lines": [
+   "app/cbl/COTRN02C.cbl:164-188",
+   "app/cbl/COTRN02C.cbl:210-223",
+   "app/cbl/COTRN02C.cbl:339-351",
+   "app/cbl/COTRN02C.cbl:383-386",
+   "app/cbl/COTRN02C.cbl:442-466",
+   "app/cbl/COTRN02C.cbl:688-689",
+   "app/cbl/COTRN02C.cbl:723-734"
+  ]
+ },
+ {
+  "program": "COTRN02C",
+  "id": "add-transaction-after-last-id",
+  "items_compared": 33,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Account given, so the account branch wins and the typed non-numeric card number is never checked: it is overwritten by the XREF card. INITIALIZE skips FILLER, so record 42's FILLER is copied into the new record.",
+  "reader_lines": [
+   "app/cbl/COTRN02C.cbl:195-209",
+   "app/cbl/COTRN02C.cbl:442-466",
+   "app/cbl/COTRN02C.cbl:576-604",
+   "app/cbl/COTRN02C.cbl:723-734"
+  ]
+ },
+ {
+  "program": "COTRN02C",
+  "id": "pf5-with-y-immediately-adds-copy",
+  "items_compared": 31,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "PF5 copies the last record into the screen fields (truncating desc to 60, name to 30, city to 25, timestamps to 10) and goes straight to PROCESS-ENTER-KEY, so CONFIRM Y adds a copy at once; the card is the screen's 4000000000000001, not the copied 4000000000000002. CXACAIX is read twice.",
+  "reader_lines": [
+   "app/cbl/COTRN02C.cbl:146-147",
+   "app/cbl/COTRN02C.cbl:471-495",
+   "app/cbl/COTRN02C.cbl:164-188",
+   "app/cbl/COTRN02C.cbl:442-466",
+   "app/cbl/COTRN02C.cbl:723-734"
+  ]
+ },
+ {
+  "program": "COTRN02C",
+  "id": "transaction-id-overflows-sixteen-digits",
+  "items_compared": 31,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "ADD 1 TO WS-TRAN-ID-N (PIC 9(16)) has no ON SIZE ERROR: 9999999999999999+1 loses the high-order digit and gives 0000000000000000 (truncation as compilers do it; the standard calls the result undefined).",
+  "reader_lines": [
+   "app/cbl/COTRN02C.cbl:57",
+   "app/cbl/COTRN02C.cbl:442-451",
+   "app/cbl/COTRN02C.cbl:723-734"
+  ]
+ },
+ {
+  "program": "COTRN02C",
+  "id": "account-must-be-entirely-numeric",
+  "items_compared": 3,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "'1' followed by spaces fails IS NUMERIC. SEND-TRNADD-SCREEN ends with EXEC CICS RETURN, so the first error ends the task: no XREF read, no further validation.",
+  "reader_lines": [
+   "app/cbl/COTRN02C.cbl:195-203",
+   "app/cbl/COTRN02C.cbl:516-534"
+  ]
+ },
+ {
+  "program": "COTRN02C",
+  "id": "account-not-found",
+  "items_compared": 3,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "CXACAIX NOTFND sends the error and returns at once (SEND-TRNADD-SCREEN contains the RETURN); the typed card number is left as typed.",
+  "reader_lines": [
+   "app/cbl/COTRN02C.cbl:195-208",
+   "app/cbl/COTRN02C.cbl:576-596",
+   "app/cbl/COTRN02C.cbl:516-534"
+  ]
+ },
+ {
+  "program": "COBIL00C",
+  "id": "confirmed-payment-ignores-inactive-status",
+  "items_compared": 17,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "ACCT-ACTIVE-STATUS is never tested. The whole balance (123.45) is paid, balance rewritten to zero; the screen is sent twice (after WRITE and at line 242). STARTBR and REWRITE assumed NORMAL; FILLER of record 41 carries over.",
+  "reader_lines": [
+   "app/cbl/COBIL00C.cbl:154-244",
+   "app/cbl/COBIL00C.cbl:249-267",
+   "app/cbl/COBIL00C.cbl:510-532"
+  ]
+ },
+ {
+  "program": "COBIL00C",
+  "id": "lowercase-confirmation-first-transaction",
+  "items_compared": 16,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "'y' is accepted like 'Y'. READPREV ENDFILE moves ZEROS to TRAN-ID, so the first id is 1. WRITE and REWRITE assumed NORMAL (not in the given).",
+  "reader_lines": [
+   "app/cbl/COBIL00C.cbl:173-177",
+   "app/cbl/COBIL00C.cbl:208-244",
+   "app/cbl/COBIL00C.cbl:484-488",
+   "app/cbl/COBIL00C.cbl:510-532"
+  ]
+ },
+ {
+  "program": "COBIL00C",
+  "id": "startbr-not-found-continues-to-readprev",
+  "items_compared": 16,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "SEND-BILLPAY-SCREEN does not return and nothing re-tests WS-ERR-FLG inside the CONF-PAY-YES block: after the error screen the payment is still written (id 1), the balance zeroed, and the success message overwrites the error. WRITE and REWRITE assumed NORMAL.",
+  "reader_lines": [
+   "app/cbl/COBIL00C.cbl:208-244",
+   "app/cbl/COBIL00C.cbl:441-467",
+   "app/cbl/COBIL00C.cbl:484-488",
+   "app/cbl/COBIL00C.cbl:510-532"
+  ]
+ },
+ {
+  "program": "COBIL00C",
+  "id": "startbr-other-error-continues-to-readprev",
+  "items_compared": 16,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Same as NOTFND, plus a DISPLAY: the error is shown, then overwritten by 'Payment successful' with the record written and the balance zeroed. WRITE and REWRITE assumed NORMAL.",
+  "reader_lines": [
+   "app/cbl/COBIL00C.cbl:208-244",
+   "app/cbl/COBIL00C.cbl:441-467",
+   "app/cbl/COBIL00C.cbl:484-488",
+   "app/cbl/COBIL00C.cbl:510-532"
+  ]
+ },
+ {
+  "program": "COUSR00C",
+  "id": "browse-end-overwrites-invalid-selection-message",
+  "items_compared": 12,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Selection 'X' sets 'Invalid selection. Valid values are U and D' but does not set the error flag, so the browse runs and the ENDFILE message replaces it; SEL0001 'X' stays in the map buffer and is re-sent.",
+  "reader_lines": [
+   "app/cbl/COUSR00C.cbl:110-124",
+   "app/cbl/COUSR00C.cbl:149-232",
+   "app/cbl/COUSR00C.cbl:282-331",
+   "app/cbl/COUSR00C.cbl:384-392",
+   "app/cbl/COUSR00C.cbl:619-648",
+   "app/cbl/COUSR00C.cbl:522-544",
+   "app/cbl/COUSR00C.cbl:141-144"
+  ]
+ },
+ {
+  "program": "COUSR00C",
+  "id": "enter-exactly-ten-records",
+  "items_compared": 21,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Exactly ten records: the look-ahead READNEXT hits ENDFILE, so NEXT-PAGE-FLG becomes 'N' and the screen says bottom of the page although ten rows are shown.",
+  "reader_lines": [
+   "app/cbl/COUSR00C.cbl:149-232",
+   "app/cbl/COUSR00C.cbl:282-331",
+   "app/cbl/COUSR00C.cbl:384-441",
+   "app/cbl/COUSR00C.cbl:619-648"
+  ]
+ },
+ {
+  "program": "COUSR00C",
+  "id": "enter-forward-lookahead-error",
+  "items_compared": 21,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Page number is incremented to 1 before the look-ahead READNEXT, so the error does not undo it; the ten rows read stay on screen.",
+  "reader_lines": [
+   "app/cbl/COUSR00C.cbl:218-222",
+   "app/cbl/COUSR00C.cbl:282-331",
+   "app/cbl/COUSR00C.cbl:586-614",
+   "app/cbl/COUSR00C.cbl:619-648"
+  ]
+ },
+ {
+  "program": "COUSR00C",
+  "id": "enter-found-short-page-clears-old-rows",
+  "items_compared": 19,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Old selection 'D'/'OLDUSER ' is wiped to spaces (no SEL typed); USRID-LAST is only set when row 10 is filled, so 'OLDLAST ' survives.",
+  "reader_lines": [
+   "app/cbl/COUSR00C.cbl:149-232",
+   "app/cbl/COUSR00C.cbl:282-331",
+   "app/cbl/COUSR00C.cbl:384-392",
+   "app/cbl/COUSR00C.cbl:446-498",
+   "app/cbl/COUSR00C.cbl:619-648"
+  ]
+ },
+ {
+  "program": "COUSR00C",
+  "id": "enter-readnext-endfile-before-any-record",
+  "items_compared": 10,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Read assuming STARTBR returns NORMAL as the given implies (READNEXT reached). If STARTBR returned NOTFND on an empty file, the 'You are at the top of the page...' path is taken, rows are not cleared (USRID01 'OLD00001' kept) and the later ENDBR without a browse raises INVREQ with no RESP (likely ABEND AEIP); page number becomes 0 either way.",
+  "reader_lines": [
+   "app/cbl/COUSR00C.cbl:218-219",
+   "app/cbl/COUSR00C.cbl:227-228",
+   "app/cbl/COUSR00C.cbl:282-331",
+   "app/cbl/COUSR00C.cbl:619-648"
+  ]
+ },
+ {
+  "program": "COUSR01C",
+  "id": "write-admin-with-short-credentials",
+  "items_compared": 22,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "No authorization check on CDEMO-USER-TYPE and no validation of USRTYPE value, ID case or length: a regular user creates an admin with a 2-char lowercase ID and 1-char password.",
+  "reader_lines": [
+   "app/cbl/COUSR01C.cbl:82-92",
+   "app/cbl/COUSR01C.cbl:115-160",
+   "app/cbl/COUSR01C.cbl:238-259",
+   "app/cbl/COUSR01C.cbl:287-295"
+  ]
+ },
+ {
+  "program": "COUSR01C",
+  "id": "write-new-regular-user",
+  "items_compared": 20,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Values are written as typed (no case folding); after the write all input fields are blanked and the message is green.",
+  "reader_lines": [
+   "app/cbl/COUSR01C.cbl:115-160",
+   "app/cbl/COUSR01C.cbl:238-259",
+   "app/cbl/COUSR01C.cbl:287-295"
+  ]
+ },
+ {
+  "program": "COUSR02C",
+  "id": "pf3-saves-and-transfers-to-caller",
+  "items_compared": 21,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "PF3 saves first (UPDATE-USER-INFO, two screen sends) and then XCTLs to CDEMO-FROM-PROGRAM; the message screen is immediately replaced by the caller.",
+  "reader_lines": [
+   "app/cbl/COUSR02C.cbl:107-119",
+   "app/cbl/COUSR02C.cbl:177-245",
+   "app/cbl/COUSR02C.cbl:250-261",
+   "app/cbl/COUSR02C.cbl:320-339",
+   "app/cbl/COUSR02C.cbl:358-376"
+  ]
+ },
+ {
+  "program": "COUSR02C",
+  "id": "save-all-fields-with-space-in-key",
+  "items_compared": 14,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "STRING ... SEC-USR-ID DELIMITED BY SPACE cuts the ID at its first space, so the confirmation names user 'AB'.",
+  "reader_lines": [
+   "app/cbl/COUSR02C.cbl:122-123",
+   "app/cbl/COUSR02C.cbl:177-245",
+   "app/cbl/COUSR02C.cbl:320-339",
+   "app/cbl/COUSR02C.cbl:358-376"
+  ]
+ },
+ {
+  "program": "COUSR02C",
+  "id": "save-first-name-only",
+  "items_compared": 14,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Comparison is case-sensitive ('alice' vs 'Alice'), so a case-only change counts as a modification.",
+  "reader_lines": [
+   "app/cbl/COUSR02C.cbl:177-245",
+   "app/cbl/COUSR02C.cbl:320-339",
+   "app/cbl/COUSR02C.cbl:358-376"
+  ]
+ },
+ {
+  "program": "COUSR02C",
+  "id": "save-last-name-only",
+  "items_compared": 14,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Whole 80-byte record is rewritten from the record read, so the FILLER is preserved.",
+  "reader_lines": [
+   "app/cbl/COUSR02C.cbl:177-245",
+   "app/cbl/COUSR02C.cbl:320-339",
+   "app/cbl/COUSR02C.cbl:358-376"
+  ]
+ },
+ {
+  "program": "COUSR03C",
+  "id": "pf5-delete-id-containing-spaces",
+  "items_compared": 14,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Message truncates the ID at its first space ('User AB ...'); PF5 deletes directly without requiring a prior ENTER lookup.",
+  "reader_lines": [
+   "app/cbl/COUSR03C.cbl:121-122",
+   "app/cbl/COUSR03C.cbl:174-192",
+   "app/cbl/COUSR03C.cbl:267-286",
+   "app/cbl/COUSR03C.cbl:305-322",
+   "app/cbl/COUSR03C.cbl:349-356"
+  ]
+ },
+ {
+  "program": "COUSR03C",
+  "id": "pf5-delete-self-without-fetch",
+  "items_compared": 16,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "No check against CDEMO-USER-ID or CDEMO-USER-TYPE: a regular user deletes their own record with one PF5.",
+  "reader_lines": [
+   "app/cbl/COUSR03C.cbl:121-122",
+   "app/cbl/COUSR03C.cbl:174-192",
+   "app/cbl/COUSR03C.cbl:267-286",
+   "app/cbl/COUSR03C.cbl:305-322"
+  ]
+ },
+ {
+  "program": "COUSR03C",
+  "id": "enter-empty-id",
+  "items_compared": 14,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "The received FNAME/LNAME/USRTYPE are not cleared on the error path and are re-sent as they arrived.",
+  "reader_lines": [
+   "app/cbl/COUSR03C.cbl:107-110",
+   "app/cbl/COUSR03C.cbl:142-169",
+   "app/cbl/COUSR03C.cbl:213-225"
+  ]
+ },
+ {
+  "program": "COADM01C",
+  "id": "blank-option-becomes-zero-and-is-rejected",
+  "items_compared": 18,
+  "differences": [
+   "cursor: reading OPTION (IC attribute; SEND has no CURSOR option), scenario OPTION"
+  ],
+  "status": "differs",
+  "reader_notes": "Trailing-space scan stops at index 1, the single space is right-justified into WS-OPTION-X and INSPECT turns '  ' into '00'; OPTION is redisplayed as '00'. Only 6 option lines are built (count 6).",
+  "reader_lines": [
+   "app/cbl/COADM01C.cbl:96-99",
+   "app/cbl/COADM01C.cbl:119-138",
+   "app/cbl/COADM01C.cbl:175-187",
+   "app/cbl/COADM01C.cbl:229-266",
+   "app/cpy/COADM02Y.cpy:22-53"
+  ]
+ },
+ {
+  "program": "COADM01C",
+  "id": "clear-with-mapfail",
+  "items_compared": 15,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "RESP on RECEIVE swallows MAPFAIL; CLEAR falls into WHEN OTHER (invalid key). CCDA-MSG-INVALID-KEY is 50 chars with trailing spaces, padded to 78.",
+  "reader_lines": [
+   "app/cbl/COADM01C.cbl:90-107",
+   "app/cbl/COADM01C.cbl:175-200",
+   "app/cpy/CSMSG01Y.cpy:20-21"
+  ]
+ },
+ {
+  "program": "CBSTM03A",
+  "id": "literal-report",
+  "items_compared": 1,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "STRING ... DELIMITED BY ' ' cuts CUST-ADDR-LINE-3 'New York' to 'New'; ST-CURR-BAL 9(9).99- drops the 10th integer digit and keeps leading zeros; zero amount edits to '         .00 '; TRNX-DESC truncated to 49 chars; the HTML header block (DOCTYPE..) is repeated per account.",
+  "reader_lines": [
+   "app/cbl/CBSTM03A.CBL:266-342",
+   "app/cbl/CBSTM03A.CBL:416-504",
+   "app/cbl/CBSTM03A.CBL:506-723",
+   "app/cbl/CBSTM03A.CBL:730-853",
+   "app/cbl/CBSTM03A.CBL:85-147",
+   "app/cpy/COSTM01.cpy:20-36",
+   "app/cbl/CBSTM03B.CBL:114-229"
+  ]
+ },
+ {
+  "program": "CBSTM03A",
+  "id": "accept-04-on-opens-first-read-and-closes",
+  "items_compared": 2,
+  "differences": [
+   "data changes: reading 2, scenario 0: reading [\"('HTMLFILE', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('STMTFILE', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\"], scenario []"
+  ],
+  "status": "differs",
+  "reader_notes": "The first TIOT entry has TIO-LEN X'00', so the PERFORM loop body never runs, but the IF after the loop still prints that entry (UCB X'000001' is not LOW-VALUES). RC '04' is accepted on every OPEN, the first TRNX READ and every CLOSE. Assumed the unlisted second TRNXFILE read returns '10' from the one-record store.",
+  "reader_lines": [
+   "app/cbl/CBSTM03A.CBL:266-295",
+   "app/cbl/CBSTM03A.CBL:316-342",
+   "app/cbl/CBSTM03A.CBL:345-366",
+   "app/cbl/CBSTM03A.CBL:730-853",
+   "app/cbl/CBSTM03A.CBL:856-919"
+  ]
+ },
+ {
+  "program": "CBSTM03A",
+  "id": "account-close-fails",
+  "items_compared": 1,
+  "differences": [
+   "data changes: reading 2, scenario 0: reading [\"('HTMLFILE', 'OPEN OUTPUT, NO RECORD WRITTEN, NEVER CLOSED (EMPTY)', None)\", \"('STMTFILE', 'OPEN OUTPUT, NO RECORD WRITTEN, NEVER CLOSED (EMPTY)', None)\"], scenario []"
+  ],
+  "status": "differs",
+  "reader_notes": "The close failure is detected only for the last file; the other three are already closed and STMTFILE/HTMLFILE are left open when the program abends.",
+  "reader_lines": [
+   "app/cbl/CBSTM03A.CBL:293-342",
+   "app/cbl/CBSTM03A.CBL:345-366",
+   "app/cbl/CBSTM03A.CBL:905-923"
+  ]
+ },
+ {
+  "program": "CBSTM03B",
+  "id": "acctfile-close",
+  "items_compared": 2,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "CLOSE ACCT-FILE; the file status is copied to LK-M03B-RC.",
+  "reader_lines": [
+   "app/cbl/CBSTM03B.CBL:114-131",
+   "app/cbl/CBSTM03B.CBL:206-229"
+  ]
+ },
+ {
+  "program": "CBSTM03B",
+  "id": "acctfile-close-already-closed",
+  "items_compared": 2,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "No check of the status: with FILE STATUS declared there is no abend, the caller receives '42'.",
+  "reader_lines": [
+   "app/cbl/CBSTM03B.CBL:114-131",
+   "app/cbl/CBSTM03B.CBL:220-229"
+  ]
+ },
+ {
+  "program": "CBSTM03B",
+  "id": "acctfile-keyed-read-closed",
+  "items_compared": 2,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Key '99999999999' (first 11 bytes) moved to FD-ACCT-ID; failed READ leaves LK-M03B-FLDT as it was.",
+  "reader_lines": [
+   "app/cbl/CBSTM03B.CBL:114-131",
+   "app/cbl/CBSTM03B.CBL:213-229"
+  ]
+ },
+ {
+  "program": "CBSTM03B",
+  "id": "acctfile-keyed-read-found",
+  "items_compared": 3,
+  "differences": [
+   "commarea LK-M03B-FLDT: reading \"'00000000042' + 'ACCOUNT' padded with spaces to 289 bytes (the 300-byte record), then 700 spaces (field is X(1000))\", scenario '00000000042ACCOUNT                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      '"
+  ],
+  "status": "differs",
+  "reader_notes": "Only LK-M03B-KEY(1:LK-M03B-KEY-LN) is used, so 'IGNORED-SUFFIX' has no effect; READ ... INTO pads the 300-byte record to 1000.",
+  "reader_lines": [
+   "app/cbl/CBSTM03B.CBL:114-131",
+   "app/cbl/CBSTM03B.CBL:75-78",
+   "app/cbl/CBSTM03B.CBL:213-229"
+  ]
+ },
+ {
+  "program": "CBSTM03B",
+  "id": "acctfile-keyed-read-not-found",
+  "items_compared": 2,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Not found is not handled here: '23' is returned to the caller, LK-M03B-FLDT is not changed.",
+  "reader_lines": [
+   "app/cbl/CBSTM03B.CBL:114-131",
+   "app/cbl/CBSTM03B.CBL:213-229"
+  ]
+ },
+ {
+  "program": "CBSTM03B",
+  "id": "acctfile-open-input",
+  "items_compared": 2,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "OPEN INPUT ACCT-FILE (random access by key).",
+  "reader_lines": [
+   "app/cbl/CBSTM03B.CBL:114-131",
+   "app/cbl/CBSTM03B.CBL:206-211",
+   "app/cbl/CBSTM03B.CBL:225-229"
+  ]
+ },
+ {
+  "program": "CBEXPORT",
+  "id": "export-all-types-in-file-and-key-order",
+  "items_compared": 2,
+  "differences": [
+   "data changes: reading 7, scenario 6: reading ['(\\'EXPFILE\\', \\'WRITE\\', \"EXPORT-SEQUENCE-NUM 1 (binary X\\'00000001\\')\")', \"('EXPFILE', 'WRITE', 'EXPORT-SEQUENCE-NUM 2')\", \"('EXPFILE', 'WRITE', 'EXPORT-SEQUENCE-NUM 3')\", \"('EXPFILE', 'WRITE', 'EXPORT-SEQUENCE-NUM 4')\", \"('EXPFILE', 'WRITE', 'EXPORT-SEQUENCE-NUM 5')\", \"('EXPFILE', 'WRITE', 'EXPORT-SEQUENCE-NUM 6')\", \"('None', '', None)\"], scenario [\"('EXPFILE', 'WRITE', '000000001')\", \"('EXPFILE', 'WRITE', '000000002')\", \"('EXPFILE', 'WRITE', '000000003')\", \"('EXPFILE', 'WRITE', '000000004')\", \"('EXPFILE', 'WRITE', '000000005')\", \"('EXPFILE', 'WRITE', '000000006')\"]"
+  ],
+  "status": "differs",
+  "reader_notes": "Export order is by file (C, A, X, T, D) then by each file's key, so xref 0000000000000000 gets sequence 3 before 9999999999999999. The clock's hundredths are ignored: '.00' is a literal. No validation: DOB 1900-02-31, card date 'not-a-date', type 'ZZ' are copied as they are.",
+  "reader_lines": [
+   "app/cbl/CBEXPORT.cbl:149-195",
+   "app/cbl/CBEXPORT.cbl:243-573",
+   "app/cpy/CVEXPORT.cpy:9-100"
+  ]
+ },
+ {
+  "program": "CBEXPORT",
+  "id": "second-xref-write-fails-after-one-success",
+  "items_compared": 2,
+  "differences": [
+   "data changes: reading 3, scenario 1: reading [\"('EXPFILE', 'WRITE REJECTED (STATUS 21)', 'EXPORT-SEQUENCE-NUM 2')\", \"('EXPFILE', 'WRITE', 'EXPORT-SEQUENCE-NUM 1')\", \"('None', '', None)\"], scenario [\"('EXPFILE', 'WRITE', '000000001')\"]"
+  ],
+  "status": "differs",
+  "reader_notes": "Assumes CUSTFILE, ACCTFILE, TRANSACT and CARDFILE are empty (no records in the given). The first xref record stays in EXPFILE; counters are not displayed because 6000-FINALIZE is never reached.",
+  "reader_lines": [
+   "app/cbl/CBEXPORT.cbl:149-169",
+   "app/cbl/CBEXPORT.cbl:243-255",
+   "app/cbl/CBEXPORT.cbl:312-324",
+   "app/cbl/CBEXPORT.cbl:376-428",
+   "app/cbl/CBEXPORT.cbl:576-579"
+  ]
+ },
+ {
+  "program": "CBIMPORT",
+  "id": "unknown-types-write-padded-errors-and-truncate-sequence",
+  "items_compared": 1,
+  "differences": [
+   "data changes: reading 6, scenario 3: reading [\"('ACCTOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('CARDOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('CUSTOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('ERROUT', 'WRITE (132-BYTE RECORDS)', None)\", \"('TRNXOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('XREFOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\"], scenario [\"('ERROUT', 'WRITE', None)\"]"
+  ],
+  "status": "differs",
+  "reader_notes": "Only uppercase C/A/X/T/D are known, so 'c' and ' ' are errors. ERR-TIMESTAMP is the raw 21-char FUNCTION CURRENT-DATE (no separators, with '+0100') padded to 26, not the record's EXPORT-TIMESTAMP; ERR-SEQUENCE 9(7) drops the high-order digits of 123456789; the 130-byte WS record is padded to 132.",
+  "reader_lines": [
+   "app/cbl/CBIMPORT.cbl:165-193",
+   "app/cbl/CBIMPORT.cbl:248-285",
+   "app/cbl/CBIMPORT.cbl:425-446",
+   "app/cbl/CBIMPORT.cbl:152-160",
+   "app/cbl/CBIMPORT.cbl:455-478"
+  ]
+ },
+ {
+  "program": "CBIMPORT",
+  "id": "duplicate-business-key-appends-in-export-key-order",
+  "items_compared": 1,
+  "differences": [
+   "data changes: reading 7, scenario 2: reading [\"('ACCTOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('CARDOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('CUSTOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('ERROUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('None', '', None)\", \"('TRNXOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('XREFOUT', 'WRITE (SEQUENTIAL, APPENDED IN READ ORDER)', None)\"], scenario [\"('XREFOUT', 'WRITE', None)\"]"
+  ],
+  "status": "differs",
+  "reader_notes": "EXPFILE is read in EXPORT-SEQUENCE-NUM order (seq 1 = cust 111 first). XREFOUT is a plain sequential file, so the duplicate card number is simply written twice; no key check.",
+  "reader_lines": [
+   "app/cbl/CBIMPORT.cbl:248-285",
+   "app/cbl/CBIMPORT.cbl:352-369",
+   "app/cbl/CBIMPORT.cbl:37-41",
+   "app/cpy/CVACT03Y.cpy:4-8"
+  ]
+ },
+ {
+  "program": "CBIMPORT",
+  "id": "error-write-failure-counts-and-continues",
+  "items_compared": 1,
+  "differences": [
+   "data changes: reading 7, scenario 2: reading [\"('ACCTOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('CARDOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('CUSTOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('ERROUT', 'WRITE', None)\", \"('None', '', None)\", \"('TRNXOUT', 'OPEN OUTPUT, NO RECORD WRITTEN, CLOSE (EMPTY FILE)', None)\", \"('XREFOUT', 'WRITE', None)\"], scenario [\"('ERROUT', 'WRITE', None)\", \"('XREFOUT', 'WRITE', None)\"]"
+  ],
+  "status": "differs",
+  "reader_notes": "2750-WRITE-ERROR only DISPLAYs the failure, does not abend, and still adds 1 to WS-ERROR-RECORDS-WRITTEN, so 'Errors Written' counts the failed write too.",
+  "reader_lines": [
+   "app/cbl/CBIMPORT.cbl:425-446",
+   "app/cbl/CBIMPORT.cbl:352-369",
+   "app/cbl/CBIMPORT.cbl:455-478"
+  ]
+ },
+ {
+  "program": "COACCT01",
+  "id": "account-found",
+  "items_compared": 0,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Reply goes to the fixed queue CARD.DEMO.REPLY.ACCT, never to MQMD-REPLYTOQ (IGNORED.REPLY); the request suffix after the 11-digit key is ignored. Amounts are sent as raw zoned-decimal bytes without decimal point or edited sign.",
+  "reader_lines": [
+   "app/app-vsam-mq/cbl/COACCT01.cbl:191-198",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:334-375",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:390-427",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:462-499",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:130-169",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:538-550"
+  ]
+ },
+ {
+  "program": "COACCT01",
+  "id": "account-not-found",
+  "items_compared": 0,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "NOTFND is answered on the reply queue (not the error queue) with a 1000-byte space-padded text; no error message is written.",
+  "reader_lines": [
+   "app/app-vsam-mq/cbl/COACCT01.cbl:393-405",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:428-435",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:462-499"
+  ]
+ },
+ {
+  "program": "COACCT01",
+  "id": "account-read-error",
+  "items_compared": 0,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "MQ-ERROR-PARA is never set on this path, so the error text starts with 25 spaces; 'ERROR WHILE READING ACCTFILE' (28 chars) is truncated to 25; RESP 16 lands in the field named MQ-APPL-CONDITION-CODE.",
+  "reader_lines": [
+   "app/app-vsam-mq/cbl/COACCT01.cbl:185",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:437-445",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:58-67",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:501-536",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:538-619"
+  ]
+ },
+ {
+  "program": "CODATE01",
+  "id": "drain-zero-length-and-ordinary-requests",
+  "items_compared": 1,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "The request content and its length are ignored (a zero-length message gets the same reply); MQMD-REPLYTOQ is ignored, replies always go to CARD.DEMO.REPLY.DATE. Both replies use the given clock; if the clock moved between the two the time would differ.",
+  "reader_lines": [
+   "app/app-vsam-mq/cbl/CODATE01.cbl:140-147",
+   "app/app-vsam-mq/cbl/CODATE01.cbl:161-167",
+   "app/app-vsam-mq/cbl/CODATE01.cbl:274-337",
+   "app/app-vsam-mq/cbl/CODATE01.cbl:339-361",
+   "app/app-vsam-mq/cbl/CODATE01.cbl:366-403",
+   "app/app-vsam-mq/cbl/CODATE01.cbl:442-454"
+  ]
+ },
+ {
+  "program": "CODATE01",
+  "id": "error-close-failure-is-logged-and-retried",
+  "items_compared": 1,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Bug: MOVE WS-CICS-RESP2-CD TO WS-CICS-RESP2-CD (line 151) moves RESP2 onto itself, so RESP2=7 is lost and printed as 00000000; the 25-byte STRING fills MQ-APPL-RETURN-MESSAGE exactly. The failed close is retried by recursive PERFORM of 8000-TERMINATION.",
+  "reader_lines": [
+   "app/app-vsam-mq/cbl/CODATE01.cbl:136",
+   "app/app-vsam-mq/cbl/CODATE01.cbl:140-158",
+   "app/app-vsam-mq/cbl/CODATE01.cbl:150-155",
+   "app/app-vsam-mq/cbl/CODATE01.cbl:405-440",
+   "app/app-vsam-mq/cbl/CODATE01.cbl:442-454",
+   "app/app-vsam-mq/cbl/CODATE01.cbl:501-523"
+  ]
+ },
+ {
+  "program": "COPAUS2C",
+  "id": "duplicate-insert-updates-fraud-and-date-only",
+  "items_compared": 5,
+  "differences": [
+   "data changes: reading 2, scenario 1: reading [\"('CARDDEMO.AUTHFRDS', 'INSERT ATTEMPTED, SQLCODE -803 (NO ROW ADDED)', None)\", '(\\'CARDDEMO.AUTHFRDS\\', \\'UPDATE\\', \"{\\'CARD_NUM\\': \\'4000000000000001\\', \\'AUTH_TS\\': \\'2022-06-09 12:34:56.789000\\'}\")'], scenario ['(\\'CARDDEMO.AUTHFRDS\\', \\'UPDATE\\', \"{\\'CARD_NUM\\': \\'4000000000000001\\', \\'AUTH_TS\\': \\'2022-06-09 12:34:56.789000\\'}\")']"
+  ],
+  "status": "differs",
+  "reader_notes": "AUTH-TS is rebuilt as '22-06-09 12.34.56789000' from 999999999-876543210=123456789; the duplicate path updates only AUTH_FRAUD (from WS-FRD-ACTION, not PA-AUTH-FRAUD) and FRAUD_RPT_DATE (DB2 CURRENT DATE, 2022-06-11), leaving AUTH_TYPE, amounts, merchant, MATCH_STATUS, ACCT_ID, CUST_ID as they were; the commarea date comes from the CICS clock in MMDDYY with '/' (06/10/22).",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:91-101",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:103-114",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:137",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:141-204",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:221-233",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:218-219"
+  ]
+ },
+ {
+  "program": "COPAUS2C",
+  "id": "duplicate-remove-updates-exact-composite-key",
+  "items_compared": 5,
+  "differences": [
+   "data changes: reading 2, scenario 1: reading [\"('CARDDEMO.AUTHFRDS', 'INSERT ATTEMPTED, SQLCODE -803 (NO ROW ADDED)', None)\", '(\\'CARDDEMO.AUTHFRDS\\', \\'UPDATE\\', \"{\\'CARD_NUM\\': \\'4000000000000001\\', \\'AUTH_TS\\': \\'2022-06-09 12:34:56.789000\\'}\")'], scenario ['(\\'CARDDEMO.AUTHFRDS\\', \\'UPDATE\\', \"{\\'CARD_NUM\\': \\'4000000000000001\\', \\'AUTH_TS\\': \\'2022-06-09 12:34:56.789000\\'}\")']"
+  ],
+  "status": "differs",
+  "reader_notes": "WHERE uses both CARD_NUM and the full timestamp, so the rows at .788000 and for card ...0002 are untouched. WS-FRD-ACT-MSG and WS-FRD-UPDATE-STATUS are overwritten whatever they held on entry.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:103-114",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:137",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:199-204",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl:221-233"
+  ]
+ },
+ {
+  "program": "PAUDBUNL",
+  "id": "copy-roots-and-all-children",
+  "items_compared": 1,
+  "differences": [
+   "data changes: reading 2, scenario 5: reading [\"('OPFILE1 (DD OUTFIL1)', 'WRITE', None)\", \"('OPFILE2 (DD OUTFIL2)', 'WRITE', None)\"], scenario [\"('OUTFIL1', 'WRITE', None)\", \"('OUTFIL2', 'WRITE', None)\"]"
+  ],
+  "status": "differs",
+  "reader_notes": "Each OPFILE2 record is ROOT-SEG-KEY (PA-ACCT-ID as S9(11) COMP-3) + the 200-byte child; the second root has a negative packed ACCT-ID (X'...2D') which passes IS NUMERIC and is copied. OPEN OPFILE2 / CLOSE OPFILE1 statuses not given, taken as '00'. The PARM is not read (ACCEPT PRM-INFO is commented out).",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:161-170",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:176-200",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:207-247",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:253-285",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:289-304"
+  ]
+ },
+ {
+  "program": "PAUDBUNL",
+  "id": "child-gb-fails-after-one-child",
+  "items_compared": 1,
+  "differences": [
+   "exit: reading \"RETURN-CODE 16 (9999-ABEND does GOBACK, no real ABEND); 4000-FILE-CLOSE not performed, 'CLOSING THE FILE' not displayed, files left to be closed by the runtime\", scenario {\"kind\": \"GOBACK\", \"RETURN-CODE\": 16, \"PAUTBPCB\": {\"PAUT-PCB-STATUS\": \"GB\"}, \"file_operations\": [\"OPEN OUTPUT OPFILE1\", \"OPEN OUTPUT OPFILE2\", \"WRITE OPFIL1-REC\", \"WRITE OPFIL2-REC\"]}"
+  ],
+  "status": "differs",
+  "reader_notes": "GB on GNP is not treated as end of children: only GE is. 9999-ABEND sets RC 16 and returns without closing the files.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:232-236",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:253-283",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:308-314"
+  ]
+ },
+ {
+  "program": "COBTUPDT",
+  "id": "continue-after-errors-and-retain-message-tail",
+  "items_compared": 5,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "9999-ABEND only DISPLAYs and sets RETURN-CODE 4, processing continues. STRING never clears WS-RETURN-MSG, so the type error keeps the tail of the previous SQL message ('ERROR: TYPE NOT VALIDSACTION_TYPE table. SQLCODE: -803'). Open status not given, taken as '00'. No COMMIT in the program: DB2 changes rely on normal termination.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:82-99",
+   "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:100-130",
+   "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:132-164",
+   "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:166-195",
+   "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:230-233"
+  ]
+ },
+ {
+  "program": "COBTUPDT",
+  "id": "delete-existing-record",
+  "items_compared": 2,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "The description of the delete record is ignored; row 02 untouched.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:100-119",
+   "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:196-209"
+  ]
+ },
+ {
+  "program": "COBTUPDT",
+  "id": "delete-other-positive-sqlcode",
+  "items_compared": 2,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "SQLCODE +1 matches no WHEN (only 0, +100, <0), so nothing is displayed after 'DELETING RECORD' and the return code stays 0.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COBTUPDT.cbl:196-226"
+  ]
+ },
+ {
+  "program": "CSUTLDTC",
+  "id": "bad-date-value",
+  "items_compared": 4,
+  "differences": [
+   "commarea LS-RESULT: reading '0003Mesg Code: 2508 Datevalue error TstDate: \\\\x00\\\\x0A2022-02- Mask used:YYYY-MM-DD    ', scenario '0003Mesg Code: 2508 Datevalue error TstDate: \\x00\\x8e2022-02- Mask used:YYYY-MM-DD    '"
+  ],
+  "status": "differs",
+  "reader_notes": "Line 122 moves the whole varying-length group WS-DATE-TO-TEST (2-byte length + text) into the 10-byte WS-DATE, so TstDate shows X'000A' followed by only the first 8 characters of the date. Severity X'0003'=3 and message X'09CC'=2508.",
+  "reader_lines": [
+   "app/cbl/CSUTLDTC.cbl:90-100",
+   "app/cbl/CSUTLDTC.cbl:105-124",
+   "app/cbl/CSUTLDTC.cbl:128-134",
+   "app/cbl/CSUTLDTC.cbl:42-57"
+  ]
+ },
+ {
+  "program": "CSUTLDTC",
+  "id": "bad-picture-string",
+  "items_compared": 4,
+  "differences": [
+   "commarea LS-RESULT: reading '0003Mesg Code: 2518 Bad Pic String  TstDate: \\\\x00\\\\x0A2022-06- Mask used:XXXXXXXXXX    ', scenario '0003Mesg Code: 2518 Bad Pic String  TstDate: \\x00\\x8e2022-06- Mask used:XXXXXXXXXX    '"
+  ],
+  "status": "differs",
+  "reader_notes": "Message X'09D6'=2518; same truncated TstDate as above; the mask is echoed as given.",
+  "reader_lines": [
+   "app/cbl/CSUTLDTC.cbl:105-124",
+   "app/cbl/CSUTLDTC.cbl:141-142",
+   "app/cbl/CSUTLDTC.cbl:97-98"
+  ]
+ },
+ {
+  "program": "CORPT00C",
+  "id": "custom-confirmation-after-normalization",
+  "items_compared": 18,
+  "differences": [
+   "messages: reading ['PROCESS ENTER KEY (DISPLAY to the CICS region log)'], scenario []"
+  ],
+  "status": "differs",
+  "reader_notes": "Typed '6 ', '1 ', '9 ' are normalized by NUMVAL-C to '06', '01', '09' and the normalized values are echoed back (CORPT0AO redefines CORPT0AI). Both CSUTLDTC calls return 0000; no TDQ record is written because CONFIRM is empty.",
+  "reader_lines": [
+   "app/cbl/CORPT00C.cbl:172-186",
+   "app/cbl/CORPT00C.cbl:208-213",
+   "app/cbl/CORPT00C.cbl:256-327",
+   "app/cbl/CORPT00C.cbl:381-436",
+   "app/cbl/CORPT00C.cbl:462-474",
+   "app/cbl/CORPT00C.cbl:556-591"
+  ]
+ },
+ {
+  "program": "CORPT00C",
+  "id": "custom-ignores-helper-message-2513",
+  "items_compared": 20,
+  "differences": [
+   "data changes: reading 1, scenario 0: reading [\"('TDQ JOBS', 'WRITEQ TD', None)\"], scenario []"
+  ],
+  "status": "differs",
+  "reader_notes": "Severity 0003 with message 2513 is accepted for both dates, so a year-1400 range is submitted. 17 lines are written, '/*EOF' included (written before the loop test). Input fields are reset to spaces by INITIALIZE-ALL-FIELDS.",
+  "reader_lines": [
+   "app/cbl/CORPT00C.cbl:396-426",
+   "app/cbl/CORPT00C.cbl:429-436",
+   "app/cbl/CORPT00C.cbl:476-510",
+   "app/cbl/CORPT00C.cbl:515-527",
+   "app/cbl/CORPT00C.cbl:445-456",
+   "app/cbl/CORPT00C.cbl:633-646",
+   "app/cbl/CORPT00C.cbl:81-127"
+  ]
+ },
+ {
+  "program": "CORPT00C",
+  "id": "custom-normalized-reversed-range",
+  "items_compared": 20,
+  "differences": [
+   "data changes: reading 1, scenario 0: reading [\"('TDQ JOBS', 'WRITEQ TD', None)\"], scenario []"
+  ],
+  "status": "differs",
+  "reader_notes": "Any non-blank CUSTOM ('?') selects Custom; there is no check that the start date precedes the end date, so the reversed range 2022-06-09..2022-06-01 is submitted.",
+  "reader_lines": [
+   "app/cbl/CORPT00C.cbl:256",
+   "app/cbl/CORPT00C.cbl:305-327",
+   "app/cbl/CORPT00C.cbl:381-436",
+   "app/cbl/CORPT00C.cbl:476-510"
+  ]
+ },
+ {
+  "program": "CORPT00C",
+  "id": "decline-clears-entire-form",
+  "items_compared": 21,
+  "differences": [
+   "messages: reading ['PROCESS ENTER KEY (DISPLAY to the CICS region log)'], scenario []"
+  ],
+  "status": "differs",
+  "reader_notes": "MONTHLY wins over YEARLY/CUSTOM (first WHEN); the 99/99/9999 dates are never validated. Lower-case 'n' declines: all input fields and the message are blanked, nothing is written to JOBS, no message is shown (ERRMSG spaces).",
+  "reader_lines": [
+   "app/cbl/CORPT00C.cbl:212-238",
+   "app/cbl/CORPT00C.cbl:462-483",
+   "app/cbl/CORPT00C.cbl:633-646",
+   "app/cbl/CORPT00C.cbl:556-580"
+  ]
+ },
+ {
+  "program": "COPAUS0C",
+  "id": "account-not-found-continues",
+  "items_compared": 25,
+  "differences": [
+   "screen ADDR002: reading ',  ,     \\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', scenario ',  ,                     '",
+   "screen ADDR001: reading ',\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', scenario ',                        '"
+  ],
+  "status": "differs",
+  "reader_notes": "ACCT NOTFND does not set the error flag: the screen is sent twice and the stale ACCOUNT-RECORD buffer (25.00 / -5.25) is shown as limits. X'00' (\\u0000) bytes in CNAME/ADDR001/ADDR002 are left from RECEIVE MAP (STRING does not pad) and are not transmitted. Fields of records/segments not listed in the given are taken as spaces (alphanumeric) and zero (numeric); the source has no VALUE clauses for them.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:178-257",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:261-338",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:342-358",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:750-808",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:865-912",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:966-997",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:1001-1031",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:415-454",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:522-605",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:681-709"
+  ]
+ },
+ {
+  "program": "COPAUS0C",
+  "id": "account-system-error",
+  "items_compared": 21,
+  "differences": [
+   "screen ADDR002: reading ',  ,     \\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', scenario ',  ,                     '",
+   "screen ADDR001: reading ',\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', scenario ',                        '"
+  ],
+  "status": "differs",
+  "reader_notes": "The error flag set by the system error does not stop the customer read or the summary read. MOVE ZERO to the alphanumeric count/amount fields fills them with \"0\". CREDLIM/CASHLIM come from the unread ACCOUNT-RECORD buffer (given {} taken as zero).",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:896-911",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:915-963",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:966-997",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:779-807",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:342-358",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:681-709"
+  ]
+ },
+ {
+  "program": "COPAUS0C",
+  "id": "caller-entry-with-five-rows-and-lookahead",
+  "items_compared": 57,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Dates/times are reformatted without validation (00/00/00, 24:61:99). Summary credit/cash limits are ignored; limits come from ACCTDAT. Assumes EIBAID is not PF7 on entry and entry at top level (XCTL); a true LINK would make RETURN TRANSID fail with INVREQ.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:190-219",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:342-358",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:750-808",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:966-997",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:415-454",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:458-486",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:522-605",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:681-747"
+  ]
+ },
+ {
+  "program": "COPAUS0C",
+  "id": "caller-entry-with-nonnumeric-account",
+  "items_compared": 9,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "SET NEXT-PAGE-NO (line 183) runs before the commarea is copied in, so the incoming Y survives; PAGE-NUM is reset to 0 while PAUKEY-LAST stays OLDLAST1.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:181-183",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:200-219",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:342-358",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:681-709"
+  ]
+ },
+ {
+  "program": "COPAUS0C",
+  "id": "customer-not-found-continues",
+  "items_compared": 25,
+  "differences": [
+   "screen ADDR002: reading ',  ,     \\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', scenario ',  ,                     '",
+   "screen ADDR001: reading ',\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00', scenario ',                        '"
+  ],
+  "status": "differs",
+  "reader_notes": "CUSTID shows 000000002 from the stale CUSTOMER-RECORD buffer while the commarea gets CUST-ID 000000001 from XREF. X'00' (\\u0000) bytes in CNAME/ADDR001/ADDR002 are left from RECEIVE MAP (STRING does not pad) and are not transmitted. Fields of records/segments not listed in the given are taken as spaces (alphanumeric) and zero (numeric); the source has no VALUE clauses for them.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:261-338",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:750-808",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:915-946",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:966-997",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:415-454",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:522-605",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl:681-709"
+  ]
+ },
+ {
+  "program": "COPAUS1C",
+  "id": "pf5-remove-confirmed-fraud",
+  "items_compared": 31,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "The segment written is the one COPAUS2C hands back, not the one built here. X'00' (\\u0000) bytes in CNAME/ADDR001/ADDR002 are left from RECEIVE MAP (STRING does not pad) and are not transmitted. Fields of records/segments not listed in the given are taken as spaces (alphanumeric) and zero (numeric); the source has no VALUE clauses for them.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:157-205",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:230-266",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:431-491",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:520-552",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:291-358",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:373-396"
+  ]
+ },
+ {
+  "program": "COPAUS1C",
+  "id": "pf5-report-fraud-commits-returned-record",
+  "items_compared": 31,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Every byte returned by COPAUS2C (amount, merchant name, FILLER) is written back and displayed. WS-FRD-CUST-ID comes from the commarea (000000123), not from the summary (999999999).",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:230-266",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:431-491",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:520-552",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:291-358"
+  ]
+ },
+ {
+  "program": "COPAUS1C",
+  "id": "pf5-rereports-removed-fraud-and-accepts-fw",
+  "items_compared": 31,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "FW is in STATUS-OK for SCHD, GU, GNP and REPL, so every step succeeds. Only F toggles to R; R (removed) is treated like \"not fraud\" and re-marked F.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:80",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:236-242",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:431-491",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:520-552",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:574-603"
+  ]
+ },
+ {
+  "program": "COPAUS1C",
+  "id": "enter-declined-negative-amount-confirmed-fraud",
+  "items_compared": 31,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "The typed CARDNUM is discarded: PROCESS-ENTER-KEY moves LOW-VALUES to the map and refills it from the segment. X'00' (\\u0000) bytes in CNAME/ADDR001/ADDR002 are left from RECEIVE MAP (STRING does not pad) and are not transmitted. Fields of records/segments not listed in the given are taken as spaces (alphanumeric) and zero (numeric); the source has no VALUE clauses for them.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:179-183",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:208-228",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:291-358",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl:431-491"
+  ]
+ },
+ {
+  "program": "COPAUA0C",
+  "id": "account-insufficient-inserts-declined-summary",
+  "items_compared": 1,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Declined amount added to the summary is the previous message's PA-TRANSACTION-AMT (25.00), because 8500 moves the new amount only after 8400. WS-RESP-LENGTH is never reset, so the reply is appended after the previous one and its length grows to 127.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:46",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:326-344",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:354-379",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:657-731",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:738-779",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:798-847",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:857-918",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:940-977"
+  ]
+ },
+ {
+  "program": "COPAUA0C",
+  "id": "approve-account-boundary-and-insert-new-summary",
+  "items_compared": 1,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Approval when amount equals available credit (100 > 100 is false). ACCT-ACTIVE-STATUS N and the expired account/card dates are never checked.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:230-247",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:255-284",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:386-432",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:438-466",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:657-731",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:798-847",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:857-918"
+  ]
+ },
+ {
+  "program": "COPAUA0C",
+  "id": "existing-summary-wins-and-tc-is-rescheduled",
+  "items_compared": 1,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "After approval the summary credit limit is overwritten with ACCT-CREDIT-LIMIT (20.00) and the cash balance reset to 0. Milliseconds 123 give PA-AUTH-TIME-9C 899999876.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:292-318",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:616-641",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:665-671",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:798-834",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:857-875"
+  ]
+ },
+ {
+  "program": "COPAUA0C",
+  "id": "missing-account-with-summary-can-approve",
+  "items_compared": 1,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "With a summary present the missing account does not decline (reason 3100 is only chosen when already declined). The summary limits are overwritten from the stale ACCOUNT-RECORD buffer (1500.00 / 300.00).",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:535-561",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:665-671",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:685-718",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:810-811",
+   "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl:983-1011"
+  ]
+ },
+ {
+  "program": "CBPAUP0C",
+  "id": "debug-processing-across-two-summaries",
+  "items_compared": 1,
+  "differences": [
+   "data changes: reading 3, scenario 2: reading [\"('IMS', 'CHKP', None)\", '(\\'IMS\\', \\'DLET\\', \"{\\'PA-ACCT-ID\\': 1, \\'PA-AUTH-DATE-9C\\': 77843, \\'PA-AUTH-TIME-9C\\': 1}\")', '(\\'IMS\\', \\'DLET\\', \"{\\'PA-ACCT-ID\\': 1}\")'], scenario ['(\\'IMS\\', \\'DELETE\\', \"{\\'PA-ACCT-ID\\': \\'+00000000001\\', \\'PA-AUTH-DATE-9C\\': \\'+77843\\', \\'PA-AUTH-TIME-9C\\': \\'+000000001\\'}\")', '(\\'IMS\\', \\'DELETE\\', \"{\\'PA-ACCT-ID\\': \\'+00000000001\\'}\")']"
+  ],
+  "status": "differs",
+  "reader_notes": "Detail of account 1: 22161-(99999-77843)=5 >= 5, deleted; account 2 detail is -1 days old, kept. Line 156 tests PA-APPROVED-AUTH-CNT twice (declined count never checked). Counter 1/2 vs P-CHKP-FREQ \"99999\" is an alphanumeric compare, never greater, so no intermediate checkpoint. S9(8) COMP and S9(11) COMP-3 counters are shown as z/OS DISPLAY renders them, with the sign overpunched on the last digit ({=+0, A=+1, B=+2); GnuCOBOL would print e.g. +00000001 instead.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:136-180",
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:183-210",
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:216-242",
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:248-272",
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:277-298",
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:303-347",
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:352-372"
+  ]
+ },
+ {
+  "program": "CBPAUP0C",
+  "id": "delete-nonapproved-detail-and-zero-approved-summary",
+  "items_compared": 1,
+  "differences": [
+   "data changes: reading 3, scenario 2: reading [\"('IMS', 'CHKP', None)\", '(\\'IMS\\', \\'DLET\\', \"{\\'PA-ACCT-ID\\': 1, \\'PA-AUTH-DATE-9C\\': 77843, \\'PA-AUTH-TIME-9C\\': 1}\")', '(\\'IMS\\', \\'DLET\\', \"{\\'PA-ACCT-ID\\': 1}\")'], scenario ['(\\'IMS\\', \\'DELETE\\', \"{\\'PA-ACCT-ID\\': \\'+00000000001\\', \\'PA-AUTH-DATE-9C\\': \\'+77843\\', \\'PA-AUTH-TIME-9C\\': \\'+000000001\\'}\")', '(\\'IMS\\', \\'DELETE\\', \"{\\'PA-ACCT-ID\\': \\'+00000000001\\'}\")']"
+  ],
+  "status": "differs",
+  "reader_notes": "Resp code spaces is \"not 00\": declined count/amount decremented in memory only (80.00-20.25), never written back; the summary is deleted because the approved count is 0 although it still had declined history. S9(8) COMP and S9(11) COMP-3 counters are shown as z/OS DISPLAY renders them, with the sign overpunched on the last digit ({=+0, A=+1, B=+2); GnuCOBOL would print e.g. +00000001 instead.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:156-158",
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:277-298",
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:303-347"
+  ]
+ },
+ {
+  "program": "CBPAUP0C",
+  "id": "clear-delete-qualification-for-next-detail",
+  "items_compared": 1,
+  "differences": [
+   "data changes: reading 2, scenario 1: reading [\"('IMS', 'CHKP', None)\", '(\\'IMS\\', \\'DLET\\', \"{\\'PA-ACCT-ID\\': 1, \\'PA-AUTH-DATE-9C\\': 77843, \\'PA-AUTH-TIME-9C\\': 1}\")'], scenario ['(\\'IMS\\', \\'DELETE\\', \"{\\'PA-ACCT-ID\\': \\'+00000000001\\', \\'PA-AUTH-DATE-9C\\': \\'+77843\\', \\'PA-AUTH-TIME-9C\\': \\'+000000001\\'}\")']"
+  ],
+  "status": "differs",
+  "reader_notes": "Second detail is 4 days old (99999-77842=22157): NOT-QUALIFIED resets the flag, so it is kept; approved count ends at 1 in memory, summary kept and not rewritten. S9(8) COMP and S9(11) COMP-3 counters are shown as z/OS DISPLAY renders them, with the sign overpunched on the last digit ({=+0, A=+1, B=+2); GnuCOBOL would print e.g. +00000001 instead.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:142-158",
+   "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:277-298"
+  ]
+ },
+ {
+  "program": "DBUNLDGS",
+  "id": "copy-roots-and-children-verbatim",
+  "items_compared": 1,
+  "differences": [
+   "data changes: reading 2, scenario 4: reading [\"('GSAM via PADFLPCB (child file)', 'ISRT', None)\", \"('GSAM via PASFLPCB (root file)', 'ISRT', None)\"], scenario [\"('PADFILOP', 'INSERT', None)\", \"('PASFILOP', 'INSERT', None)\"]"
+  ],
+  "status": "differs",
+  "reader_notes": "Child records are written without their parent key: OPFIL2-REC (ROOT-SEG-KEY + child) is built but never written. Both roots pass IS NUMERIC (packed sign D and C are valid). INITIALIZE PAUT-PCB-STATUS after the GE keeps 2000 from abending.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:164-179",
+   "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:182-194",
+   "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:216-257",
+   "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:263-296",
+   "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:300-336",
+   "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL:338-339"
+  ]
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "load-root-then-child-verbatim",
+  "items_compared": 1,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "All roots are loaded first, then all children, each child positioned by a qualified GU on its ROOT-SEG-KEY. The OPENs sit after a lone period in 1000-INITIALIZE but are still part of that paragraph.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:169-187",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:190-215",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:222-263",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:269-339",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:341-356"
+  ]
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "child-insert-error-returns-sixteen",
+  "items_compared": 1,
+  "differences": [
+   "exit: reading \"RETURN-CODE 16 (GOBACK from 9999-ABEND; files not closed, no CLOSING THE FILE)\", scenario {\"kind\": \"GOBACK\", \"RETURN-CODE\": 16}"
+  ],
+  "status": "differs",
+  "reader_notes": "Empty INFILE1 is fine (status 10 ends the root loop). The \"ROOT GU CALL FAIL\" test is nested inside the GU-success IF (no END-IF), so it would only run after 3200 returns; here 3200 ends the program first.",
+  "reader_lines": [
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:222-237",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:269-289",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:292-314",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:318-336",
+   "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL:360-366"
+  ]
+ },
+ {
+  "program": "COACTVWC",
+  "id": "account-found-customer-not-found",
+  "items_compared": 8,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "PF16 maps to PFK04, which is not ENTER/PF03, so it is treated as ENTER. The STRING overflows WS-RETURN-MSG (78 chars into 75): RESP2 is cut to its first 7 digits. RESP/RESP2 come out as 9 digits + space. INFOMSG shows the prompt, never 'Displaying details of given Account'; account fields are still shown although the customer read failed.",
+  "reader_lines": [
+   "app/cpy/CSSTRPFY.cpy:60-61",
+   "app/cbl/COACTVWC.cbl:282-314",
+   "app/cbl/COACTVWC.cbl:361-374",
+   "app/cbl/COACTVWC.cbl:394-406",
+   "app/cbl/COACTVWC.cbl:596-681",
+   "app/cbl/COACTVWC.cbl:416-591",
+   "app/cbl/COACTVWC.cbl:687-718",
+   "app/cbl/COACTVWC.cbl:723-788",
+   "app/cbl/COACTVWC.cbl:825-857",
+   "app/cbl/COACTVWC.cbl:86-105"
+  ]
+ },
+ {
+  "program": "COACTVWC",
+  "id": "account-found-customer-other-error",
+  "items_compared": 8,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "PF17 maps to PFK05 and is treated as ENTER. WS-FILE-ERROR-MESSAGE is 80 bytes moved into 75: the trailing 5-space filler is lost. Account fields still displayed.",
+  "reader_lines": [
+   "app/cpy/CSSTRPFY.cpy:62-63",
+   "app/cbl/COACTVWC.cbl:282-314",
+   "app/cbl/COACTVWC.cbl:361-374",
+   "app/cbl/COACTVWC.cbl:394-406",
+   "app/cbl/COACTVWC.cbl:596-681",
+   "app/cbl/COACTVWC.cbl:416-591",
+   "app/cbl/COACTVWC.cbl:687-718",
+   "app/cbl/COACTVWC.cbl:723-788",
+   "app/cbl/COACTVWC.cbl:825-869",
+   "app/cbl/COACTVWC.cbl:86-105"
+  ]
+ },
+ {
+  "program": "COACTVWC",
+  "id": "account-other-error-survives-customer-not-found",
+  "items_compared": 8,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "After an ACCTDAT error 9000-READ-ACCT only tests DID-NOT-FIND-ACCT-IN-ACCTDAT (never set), so CUSTDAT is still read; its NOTFND does not overwrite the message because WS-RETURN-MSG is no longer off. ACCTSID turns red (FLG-ACCTFILTER-NOT-OK).",
+  "reader_lines": [
+   "app/cpy/CSSTRPFY.cpy:52-53",
+   "app/cbl/COACTVWC.cbl:282-314",
+   "app/cbl/COACTVWC.cbl:361-374",
+   "app/cbl/COACTVWC.cbl:394-406",
+   "app/cbl/COACTVWC.cbl:596-681",
+   "app/cbl/COACTVWC.cbl:416-591",
+   "app/cbl/COACTVWC.cbl:687-718",
+   "app/cbl/COACTVWC.cbl:774-857",
+   "app/cbl/COACTVWC.cbl:557-559"
+  ]
+ },
+ {
+  "program": "COACTVWC",
+  "id": "blank-account-overwrites-specific-prompt",
+  "items_compared": 8,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "'Account number not provided' is set in 2210 and then overwritten by 'No input received' in the cross-field edit. No file is read. CDEMO-ACCT-ID is zeroed.",
+  "reader_lines": [
+   "app/cpy/CSSTRPFY.cpy:30-31",
+   "app/cbl/COACTVWC.cbl:282-314",
+   "app/cbl/COACTVWC.cbl:361-367",
+   "app/cbl/COACTVWC.cbl:622-662",
+   "app/cbl/COACTVWC.cbl:460-535",
+   "app/cbl/COACTVWC.cbl:541-591",
+   "app/cbl/COACTVWC.cbl:394-406"
+  ]
+ },
+ {
+  "program": "COMEN01C",
+  "id": "blank-option-normalizes-to-zero",
+  "items_compared": 24,
+  "differences": [
+   "cursor: reading OPTION (IC attribute of the map; SEND has no CURSOR option), scenario OPTION"
+  ],
+  "status": "differs",
+  "reader_notes": "Backward scan stops at index 1; ' ' is right-justified into WS-OPTION-X and INSPECT turns it into '00'. Option 0 fails the check; the admin user skips the USRTYPE test, and ERR-FLG-ON skips the XCTL.",
+  "reader_lines": [
+   "app/cbl/COMEN01C.cbl:75-110",
+   "app/cbl/COMEN01C.cbl:115-145",
+   "app/cbl/COMEN01C.cbl:208-233",
+   "app/cbl/COMEN01C.cbl:238-300",
+   "app/cpy/COMEN02Y.cpy:19-98"
+  ]
+ },
+ {
+  "program": "COMEN01C",
+  "id": "entry-without-commarea",
+  "items_compared": 1,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "CDEMO-FROM-PROGRAM is set to 'COSGN00C' but no commarea is passed on the XCTL, so it is lost.",
+  "reader_lines": [
+   "app/cbl/COMEN01C.cbl:82-84",
+   "app/cbl/COMEN01C.cbl:196-203"
+  ]
+ },
+ {
+  "program": "COMEN01C",
+  "id": "entry-without-commarea-keeps-nonblank-destination",
+  "items_compared": 1,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "With EIBCALEN=0 the destination is whatever CDEMO-TO-PROGRAM holds in working storage (no VALUE clause in COCOM01Y); only spaces/low-values fall back to COSGN00C.",
+  "reader_lines": [
+   "app/cbl/COMEN01C.cbl:82-84",
+   "app/cbl/COMEN01C.cbl:196-203"
+  ]
+ },
+ {
+  "program": "COSGN00C",
+  "id": "administrator-login",
+  "items_compared": 6,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "User id and password are upper-cased before the read and the compare, so mixed case logs in. The incoming commarea ('PREVIOUS') is ignored.",
+  "reader_lines": [
+   "app/cbl/COSGN00C.cbl:80-96",
+   "app/cbl/COSGN00C.cbl:108-140",
+   "app/cbl/COSGN00C.cbl:209-240"
+  ]
+ },
+ {
+  "program": "COSGN00C",
+  "id": "both-credentials-spaces",
+  "items_compared": 12,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "Only the user-id message is shown (first WHEN wins). After the EVALUATE the blank user id is still moved to CDEMO-USER-ID; USRSEC is not read.",
+  "reader_lines": [
+   "app/cbl/COSGN00C.cbl:75-102",
+   "app/cbl/COSGN00C.cbl:108-140",
+   "app/cbl/COSGN00C.cbl:145-157",
+   "app/cbl/COSGN00C.cbl:177-204"
+  ]
+ },
+ {
+  "program": "COTRN01C",
+  "id": "amount-loses-high-order-integer-digit",
+  "items_compared": 24,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "WS-TRAN-AMT is PIC +99999999.99 (8 integer digits) for an S9(9)V99 amount: the leading 1 of 123456789.12 is dropped. READ ... UPDATE is never followed by REWRITE/UNLOCK; the lock lasts until task end. No data change.",
+  "reader_lines": [
+   "app/cbl/COTRN01C.cbl:86-139",
+   "app/cbl/COTRN01C.cbl:144-192",
+   "app/cbl/COTRN01C.cbl:213-225",
+   "app/cbl/COTRN01C.cbl:267-282",
+   "app/cbl/COTRN01C.cbl:49"
+  ]
+ },
+ {
+  "program": "COTRN01C",
+  "id": "clear-key-is-unsupported-even-after-mapfail",
+  "items_compared": 10,
+  "differences": [
+   "cursor: reading {'undecidable': 'no length field is set to -1 in this path; SEND ... CURSOR uses whatever the uninitialized length fields hold'}, scenario TRNIDIN"
+  ],
+  "status": "differs",
+  "reader_notes": "RESP on the RECEIVE suppresses the MAPFAIL condition and its code is never tested; CLEAR falls into WHEN OTHER. The 50-char message is padded into the 80-char WS-MESSAGE and sent as the first 78.",
+  "reader_lines": [
+   "app/cbl/COTRN01C.cbl:88-92",
+   "app/cbl/COTRN01C.cbl:110-132",
+   "app/cbl/COTRN01C.cbl:213-262",
+   "app/cbl/COTRN01C.cbl:230-238"
+  ]
+ },
+ {
+  "program": "COTRN01C",
+  "id": "enter-alphabetic-id-and-zero-amount",
+  "items_compared": 24,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "No numeric check on the transaction id: any non-blank value is used as the key. Zero amount is shown with sign and leading zeros ('+00000000.00').",
+  "reader_lines": [
+   "app/cbl/COTRN01C.cbl:110-114",
+   "app/cbl/COTRN01C.cbl:144-192",
+   "app/cbl/COTRN01C.cbl:213-225",
+   "app/cbl/COTRN01C.cbl:267-282"
+  ]
+ },
+ {
+  "program": "COUSR00C",
+  "id": "endbr-closes-short-first-entry-browse-between-sends",
+  "items_compared": 59,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "First entry (context 0) runs PROCESS-ENTER-KEY on a LOW-VALUES map, so the old selection 'D'/'OLDUSER' is cleared to spaces, no XCTL. The screen is sent three times in one task (the ENDFILE handler sends before ENDBR, then two more sends); USRID-LAST keeps 'OLDLAST ' because row 10 is never filled. The STARTBR has GTEQ commented out; with RESP NORMAL given, the browse proceeds.",
+  "reader_lines": [
+   "app/cbl/COUSR00C.cbl:110-119",
+   "app/cbl/COUSR00C.cbl:141-144",
+   "app/cbl/COUSR00C.cbl:149-232",
+   "app/cbl/COUSR00C.cbl:282-331",
+   "app/cbl/COUSR00C.cbl:384-392",
+   "app/cbl/COUSR00C.cbl:522-544",
+   "app/cbl/COUSR00C.cbl:586-598",
+   "app/cbl/COUSR00C.cbl:619-640",
+   "app/cbl/COUSR00C.cbl:687-691"
+  ]
+ },
+ {
+  "program": "COTRTLIC",
+  "id": "backward-fetch-negative-error",
+  "items_compared": 8,
+  "differences": [],
+  "status": "agrees",
+  "reader_notes": "After the backward fetch error the program does not test WS-DB2-ERROR: it still sends the list map (empty rows, info line 'Type U to update...' because CA-NEXT-PAGE-EXISTS was set before the fetch) and returns with WS-CA-SCREEN-NUM already decremented to 2 although no page was shown. Assumes the commarea fields not given (WS-CA-TYPE-CD, WS-CA-TYPE-DESC, WS-CA-ROW-SELECTED) are blank/zero; a non-blank filter would reset the paging variables in 1220/1230.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:527-531",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:561-566",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:657-661",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:684-691",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:780-790",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1727-1799",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1293-1323",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1329-1374",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1438-1497",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1579",
+   "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:899-914",
+   "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy:53-85"
+  ]
+ },
+ {
+  "program": "COTRTUPC",
+  "id": "blank-key",
+  "items_compared": 9,
+  "differences": [
+   "screen TRTYDSC: reading \"LOW-VALUES (not transmitted; the typed 'Unused' is not redisplayed)\", scenario '                                                  '",
+   "commarea TTUP-NEW-TTYP-TYPE: reading 'LOW-VALUES', scenario '\\x00\\x00'",
+   "commarea TTUP-CHANGE-ACTION: reading 'LOW-VALUES', scenario '\\x00'"
+  ],
+  "status": "differs",
+  "reader_notes": "The 'must be supplied.' message from 1245-EDIT-NUM-REQD wins over the later 'No input received' because the return message is no longer off. 3201-SHOW-INITIAL-VALUES moves LOW-VALUES to TRTYPCDO twice (TRTYDSCO is never cleared, but it is already LOW-VALUES), so the description typed is dropped from the screen while it stays in TTUP-NEW-TTYP-TYPE-DESC in the commarea. No DB2 access.",
+  "reader_lines": [
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-381",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-602",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:652-685",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:689-736",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:820-832",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:907-930",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-1008",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1140-1179",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1210-1264",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1269-1347",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1386-1440",
+   "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:559-571"
+  ]
+ }
+]

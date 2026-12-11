@@ -1,0 +1,434 @@
+--- a/legacyscan/cobolutil.py
++++ b/legacyscan/cobolutil.py
+@@ -22,6 +22,10 @@
+ 
+ def norm(lines): return norm_pos(lines)[0]
+ 
++def blank_literals(text):
++    """the same text with the content of every quoted literal replaced by blanks (same length, same offsets)"""
++    return re.sub(r"'[^']*'|\"[^\"]*\"", lambda m: m.group(0)[0] + ' ' * (len(m.group(0)) - 2) + m.group(0)[-1], text)
++
+ def line_of(starts, pos):
+     i = bisect.bisect_right([a for a, _ in starts], pos) - 1
+     return starts[max(i, 0)][1]
+--- a/legacyscan/extractors/cics_csd.py
++++ b/legacyscan/extractors/cics_csd.py
+@@ -1,4 +1,5 @@
+-"""CICS definitions extractor (formato DFHCSDUP LIST): DEFINE FILE / TRANSACTION / PROGRAM / TDQUEUE."""
++"""CICS definitions extractor (DFHCSDUP LIST format): DEFINE FILE / TRANSACTION / PROGRAM / TDQUEUE.
++A definition ends where the next DEFINE starts, whether that DEFINE is indented or in column 1."""
+ import os, re
+ from ..plugins import Extractor
+ from .. import config as C
+@@ -10,10 +11,10 @@
+         for mod in cfg['modules']:
+             for p in C.list_files(cfg, repo, mod, 'csd'):
+                 t = C.read(cfg, p); primary = mod.get('in_scope', False)
+-                for m in re.finditer(r'DEFINE FILE\((\w+)\)(.*?)(?=\n DEFINE |\Z)', t, re.S):
++                for m in re.finditer(r'DEFINE FILE\((\w+)\)(.*?)(?=\n[ \t]*DEFINE |\Z)', t, re.S):
+                     d = re.search(r'DSNAME\(([^)]+)\)', m.group(2))
+                     if primary: files.setdefault(m.group(1), d.group(1) if d else None)
+-                for m in re.finditer(r'DEFINE TRANSACTION\((\w+)\)(.*?)(?=\n DEFINE |\Z)', t, re.S):
++                for m in re.finditer(r'DEFINE TRANSACTION\((\w+)\)(.*?)(?=\n[ \t]*DEFINE |\Z)', t, re.S):
+                     pg = re.search(r'PROGRAM\((\w+)\)', m.group(2)); de = re.search(r'DESCRIPTION\(([^)]*)\)', m.group(2))
+                     rec = {'program': pg.group(1) if pg else None}
+                     if primary: rec['description'] = de.group(1) if de else None
+--- a/legacyscan/extractors/cobol.py
++++ b/legacyscan/extractors/cobol.py
+@@ -7,7 +7,7 @@
+ import os, re, collections
+ from ..plugins import Extractor
+ from .. import config as C
+-from ..cobolutil import cobol_lines, norm, norm_pos, line_of, values_in, opt, parse_data_items
++from ..cobolutil import cobol_lines, norm, norm_pos, line_of, values_in, opt, parse_data_items, blank_literals
+ 
+ class CobolExtractor(Extractor):
+     kind = 'program'; name = 'cobol'
+@@ -31,22 +31,28 @@
+         LN = lambda pos: line_of(STARTS, pos)
+         p = {'module': mod['id'], 'path': os.path.relpath(path, repo), 'loc': len(lines)}
+         m = re.search(r'PROGRAM-ID\.\s*([A-Z0-9-]+)', txt); p['program_id'] = m.group(1) if m else None
+-        p['copies'] = sorted(set(re.findall(r'(?<![A-Z0-9-])COPY\s+([A-Z0-9-]+)', txt)))
++        # COPY member, also written as a literal (COPY 'NAME' / COPY "NAME"), and EXEC SQL INCLUDE member,
++        # which the precompiler expands like a COPY
++        COPY_RE = r'''(?<![A-Z0-9-])(?:COPY|EXEC SQL INCLUDE)\s+['"]?([A-Z0-9-]+)['"]?'''
++        p['copies'] = sorted(set(re.findall(COPY_RE, txt)))
+         p['copies_line'] = {}
+-        for m in re.finditer(r'(?<![A-Z0-9-])COPY\s+([A-Z0-9-]+)', txt): p['copies_line'].setdefault(m.group(1), LN(m.start()))
++        for m in re.finditer(COPY_RE, txt): p['copies_line'].setdefault(m.group(1), LN(m.start()))
++        # static CALL: the target is a literal in single or double quotes
++        CALL_RE = r'''(?<![A-Z0-9-])CALL\s+['"]([A-Z0-9]+)['"]'''
+         p['calls_line'] = {}
+-        for m in re.finditer(r"(?<![A-Z0-9-])CALL\s+'([A-Z0-9]+)'", txt): p['calls_line'].setdefault(m.group(1), LN(m.start()))
++        for m in re.finditer(CALL_RE, txt): p['calls_line'].setdefault(m.group(1), LN(m.start()))
+         p['submits_proc'] = sorted(set(re.findall(r'EXEC PROC=([A-Z0-9]+)', txt)))
+         p['submits_line'] = {m.group(1): LN(m.start()) for m in re.finditer(r'EXEC PROC=([A-Z0-9]+)', txt)}
+-        p['calls'] = sorted(set(re.findall(r"(?<![A-Z0-9-])CALL\s+'([A-Z0-9]+)'", txt)))
+-        p['calls_dynamic'] = sorted(set(re.findall(r"(?<![A-Z0-9-])CALL\s+([A-Z][A-Z0-9-]+)\s", txt)))
++        p['calls'] = sorted(set(re.findall(CALL_RE, txt)))
++        # dynamic CALL: searched on the text with literals blanked, so that DISPLAY 'GU CALL FAILED' is not a call
++        p['calls_dynamic'] = sorted(set(re.findall(r"(?<![A-Z0-9-])CALL\s+([A-Z][A-Z0-9-]+)\s", blank_literals(txt))))
+         p['sql_stmts'] = []
+         for m in re.finditer(r'EXEC SQL (.*?) END-EXEC', txt):
+             st = m.group(1); v = re.match(r'(SELECT|INSERT|UPDATE|DELETE|DECLARE|OPEN|FETCH|CLOSE|INCLUDE|COMMIT|ROLLBACK|WHENEVER|SET)\b', st)
+             t = re.search(r'\b(?:FROM|INTO|UPDATE)\s+([A-Z][A-Z0-9_.]*)', st)
+             p['sql_stmts'].append({'verb': v.group(1) if v else st.split()[0], 'table': t.group(1) if t else None, 'line': LN(m.start())})
+         p['sql'] = bool(re.search(r'EXEC SQL', txt)); p['dli'] = bool(re.search(r'EXEC DLI|CBLTDLI', txt))
+-        p['mq'] = sorted(set(re.findall(r"CALL\s+'(MQ\w+)'", txt)))
++        p['mq'] = sorted(set(re.findall(r'''CALL\s+['"](MQ\w+)['"]''', txt)))
+         # WS values (also from the included copybooks)
+         vals = values_in(txt)
+         for c in p['copies']:
+@@ -130,7 +136,7 @@
+         p['file_io'] = {k: dict(sorted(v.items())) for k, v in bio.items()}
+         p['is_cics'] = bool(cics)
+         # --- messaging (API MQ): queues (literals assigned to *QUEUE* variables), options, trigger, message layouts ---
+-        mqf = {'api_calls': [{'name': m.group(1), 'line': LN(m.start())} for m in re.finditer(r"CALL '(MQ[A-Z0-9]+)'", txt)],
++        mqf = {'api_calls': [{'name': m.group(1), 'line': LN(m.start())} for m in re.finditer(r'''CALL\s+['"](MQ[A-Z0-9]+)['"]''', txt)],
+                'queue_literals': [{'target': m.group(2), 'literal': m.group(1), 'line': LN(m.start())} for m in re.finditer(r"MOVE '([A-Z0-9._]+)' TO ([A-Z0-9-]*QUEUE[A-Z0-9-]*)", txt)],
+                'options': [{'stmt': m.group(1), 'flags': re.findall(r'(MQ(?:GMO|PMO|OO)-[A-Z-]+)', m.group(2)), 'line': LN(m.start())}
+                            for m in re.finditer(r'COMPUTE (MQ[A-Z]*-OPTIONS|MQ[A-Z]+-OPTIONS) = (.*?)(?= CALL | PERFORM | MOVE | IF | EVALUATE |\.)', txt)],
+--- a/legacyscan/extractors/controlm.py
++++ b/legacyscan/extractors/controlm.py
+@@ -1,8 +1,14 @@
+-"""Control-M scheduler extractor (XML): job, folder, INCOND/OUTCOND(+)."""
++"""Control-M scheduler extractor (XML): one entry per job instance, keyed '<folder>/<job>' because the same job
++(for example a utility job) can be scheduled in several folders. Kept per instance: job name, member, folder,
++input conditions, conditions added (SIGN="+") and deleted (SIGN="-") on completion, days, rerun limit."""
+ import re
+ from ..plugins import Extractor
+ from .. import config as C
+ 
++def _attr(tag, name):
++    m = re.search(r'\b' + name + r'="([^"]*)"', tag)
++    return m.group(1) if m else None
++
+ class ControlMExtractor(Extractor):
+     kind = 'scheduler'; name = 'controlm'
+     def extract_all(self, repo, cfg, ctx):
+@@ -11,7 +17,12 @@
+             for p in C.list_files(cfg, repo, mod, 'scheduler'):
+                 if not p.endswith(tuple(cfg.get('scheduler', {}).get('controlm_extensions', ['controlm', 'xml']))): continue
+                 t = C.read(cfg, p)
+-                for m in re.finditer(r'<JOB [^>]*JOBNAME="([^"]+)"[^>]*PARENT_FOLDER="([^"]*)"[^>]*>(.*?)</JOB>', t, re.S):
+-                    jobs[m.group(1)] = {'folder': m.group(2), 'in': re.findall(r'<INCOND NAME="([^"]+)"', m.group(3)),
+-                                        'out': re.findall(r'<OUTCOND NAME="([^"]+)"[^>]*SIGN="\+"', m.group(3))}
++                for m in re.finditer(r'(<JOB [^>]*>)(.*?)</JOB>', t, re.S):
++                    tag, body = m.group(1), m.group(2)
++                    job, folder = _attr(tag, 'JOBNAME'), _attr(tag, 'PARENT_FOLDER') or ''
++                    jobs[f'{folder}/{job}'] = {'job': job, 'member': _attr(tag, 'MEMNAME'), 'folder': folder,
++                                               'in': re.findall(r'<INCOND NAME="([^"]+)"', body),
++                                               'out': re.findall(r'<OUTCOND NAME="([^"]+)"[^>]*SIGN="\+"', body),
++                                               'out_deleted': re.findall(r'<OUTCOND NAME="([^"]+)"[^>]*SIGN="-"', body),
++                                               'days': _attr(tag, 'DAYS'), 'max_rerun': _attr(tag, 'MAXRERUN')}
+         return {'scheduler_jobs': jobs}
+--- a/legacyscan/extractors/jcl.py
++++ b/legacyscan/extractors/jcl.py
+@@ -1,9 +1,49 @@
+-"""JCL/PROC extractor: job, step (EXEC PGM=/PROC=, PARM), DD (DSN, DISP), IDCAMS definitions (DEFINE CLUSTER/ALTERNATEINDEX with KEYS/RECORDSIZE/RELATE).
++"""JCL/PROC extractor: job, step (EXEC PGM=/PROC=, PARM, COND), DD (DSN, DISP, in-stream data), IDCAMS definitions
++(DEFINE CLUSTER/ALTERNATEINDEX with KEYS/RECORDSIZE/RELATE).
++
++`pgm` of a step is the program the step runs. For a step that runs a launcher rather than the application program
++it is the program the launcher starts, and `exec_pgm` keeps the literal EXEC PGM= value:
++  - IMS region controller DFSRRC00 with PARM='<region type>,<program>,<psb>,...' -> the second positional value;
++  - TSO batch (IKJEFT01/IKJEFT1A/IKJEFT1B) whose in-stream SYSTSIN holds one DSN 'RUN PROGRAM(<program>)'.
+ Schema: schemas/deps.md#jcl"""
+ import os, re
+ from ..plugins import Extractor
+ from .. import config as C
+ 
++IMS_REGION_TYPES = {'BMP', 'DLI', 'DBB', 'MPP', 'IFP', 'JBP', 'JMP'}
++TSO_BATCH = {'IKJEFT01', 'IKJEFT1A', 'IKJEFT1B'}
++
++
++def parm_of(body):
++    """full PARM value: quoted (quotes removed), parenthesised (kept), or a single word"""
++    m = re.search(r"PARM=('(?:[^']|'')*'|\([^)]*\)|[^,\s]+)", body)
++    if not m: return None
++    v = m.group(1)
++    return v[1:-1].replace("''", "'") if v.startswith("'") else v
++
++
++def _operands(text):
++    """the operand field of a JCL statement: up to the first blank outside apostrophes"""
++    q = False
++    for i, ch in enumerate(text):
++        if ch == "'": q = not q
++        elif ch == ' ' and not q: return text[:i]
++    return text
++
++
++def launched_program(step):
++    """(program, how) when the step's program is a launcher that starts another program, else (None, None)"""
++    if step['exec_pgm'] == 'DFSRRC00' and step['parm']:
++        vals = [x.strip() for x in step['parm'].strip('()').split(',')]
++        if len(vals) > 1 and vals[0] in IMS_REGION_TYPES and re.fullmatch(r'[A-Z0-9#@$]{1,8}', vals[1]):
++            return vals[1], 'DFSRRC00 PARM'
++    if step['exec_pgm'] in TSO_BATCH:
++        runs = sorted({r for d in step['dds'] if d['dd'] == 'SYSTSIN' for l in d.get('inline', []) for r in re.findall(r'\bRUN\s+PROGRAM\(([A-Z0-9#@$]+)\)', l)})
++        if len(runs) == 1:
++            return runs[0], 'DSN RUN PROGRAM in SYSTSIN'
++    return None, None
++
++
+ class JclExtractor(Extractor):
+     kind = 'jcl'; name = 'jcl'
+     def extract_all(self, repo, cfg, ctx):
+@@ -18,14 +58,25 @@
+ 
+     def _one(self, repo, cfg, path, mod):
+         raw0 = [l[:72] for l in C.read(cfg, path).splitlines()]
+-        raw = []
+-        for l in raw0:   # joins continuation lines ("//   " after a line ending with ',')
++        raw = []; cont = False
++        # Statements are joined across continuation lines. The operand field ends at the first blank outside quotes:
++        # what follows is a comment, so a statement continues when its operands end with ',' whatever the comment says.
++        for l in raw0:
+             if l.startswith('//*'): raw.append(l); continue
+-            if raw and l.startswith('//') and l[2:3] == ' ' and raw[-1].startswith('//') and not raw[-1].startswith('//*') and raw[-1].rstrip().endswith(','):
+-                raw[-1] = raw[-1].rstrip() + l[2:].strip(); continue
+-            raw.append(l)
+-        steps = []; cur = None; job = None
++            if not l.startswith('//'): raw.append(l); cont = False; continue
++            if cont and l[2:3] == ' ':
++                ops = _operands(l[2:].lstrip()); raw[-1] += ops; cont = ops.endswith(','); continue
++            m = re.match(r'(//\S*)\s+(\S+)\s*(.*)', l)
++            if not m: raw.append(l); cont = False; continue
++            ops = _operands(m.group(3)); raw.append(f'{m.group(1)} {m.group(2)} {ops}'.rstrip()); cont = ops.endswith(',')
++        steps = []; cur = None; job = None; instream = None
+         for ln in raw:
++            if instream is not None:   # in-stream data of a DD * / DD DATA, up to /* or the next statement
++                if ln.startswith('/*') or ln.startswith('//'):
++                    instream = None
++                    if ln.startswith('/*'): continue
++                else:
++                    instream.append(ln.rstrip()); continue
+             if ln.startswith('//*'): continue
+             m = re.match(r'//(\S*)\s+JOB\b', ln)
+             if m: job = m.group(1); continue
+@@ -33,20 +84,28 @@
+             if m:
+                 body = m.group(2)
+                 pg = re.search(r'PGM=([A-Z0-9#@$]+)', body); pc = re.match(r'(?:PROC=)?([A-Z0-9]+)', body)
+-                cur = {'step': m.group(1), 'pgm': pg.group(1) if pg else None, 'proc': (pc.group(1) if (not pg and pc) else None),
+-                       'parm': (re.search(r"PARM='?([^',\s]+)", body).group(1) if re.search(r'PARM=', body) else None), 'dds': []}
++                cd = re.search(r'COND=(\((?:[^()]|\([^()]*\))*\)|[^,\s]+)', body)
++                cur = {'step': m.group(1), 'pgm': pg.group(1) if pg else None, 'exec_pgm': pg.group(1) if pg else None,
++                       'proc': (pc.group(1) if (not pg and pc) else None), 'parm': parm_of(body), 'cond': cd.group(1) if cd else None, 'dds': []}
+                 steps.append(cur); continue
+             if cur is None: continue
+             m = re.match(r'//([A-Z0-9#@$]*)\s+DD\s+(.*)', ln)
+             if m:
+-                dd = m.group(1) or '(cont)'; body = m.group(2)
+-                dsn = re.search(r'DSN=([^,\s]+)', body); disp = re.search(r'DISP=(\([^)]*\)|[A-Z]+)', body)
+-                cur['dds'].append({'dd': dd, 'dsn': dsn.group(1) if dsn else ('*inline*' if body.startswith('*') else ('SYSOUT' if 'SYSOUT' in body else ('DUMMY' if body.startswith('DUMMY') else body[:50]))),
+-                                   'disp': disp.group(1) if disp else None})
++                dd = m.group(1) or '(cont)'; body = m.group(2)   # DSN= and its long form DSNAME= name the dataset
++                dsn = re.search(r'\bDSN(?:AME)?=([^,\s]+)', body); disp = re.search(r'DISP=(\([^)]*\)|[A-Z]+)', body)
++                d = {'dd': dd, 'dsn': dsn.group(1) if dsn else ('*inline*' if re.match(r'(\*|DATA\b)', body) else ('SYSOUT' if 'SYSOUT' in body else ('DUMMY' if body.startswith('DUMMY') else body[:50]))),
++                     'disp': disp.group(1) if disp else None}
++                if d['dsn'] == '*inline*':
++                    d['inline'] = instream = []
++                cur['dds'].append(d)
+         full = re.sub(r'\s+', ' ', ' '.join(l[2:] if l.startswith('//') else l for l in raw))
+         defs = []
+         for m in re.finditer(r'DEFINE (CLUSTER|ALTERNATEINDEX) \( ?NAME\(([^)]+)\)(.*?)(?=DEFINE |REPRO |LISTCAT|BLDINDEX|/\*|$)', full):
+             k = re.search(r'KEYS\(([^)]+)\)', m.group(3)); rs = re.search(r'RECORDSIZE\(([^)]+)\)', m.group(3)); rl = re.search(r'RELATE\(([^)]+)\)', m.group(3))
+             defs.append({'kind': m.group(1), 'name': m.group(2).strip(), 'keys': k.group(1) if k else None, 'recordsize': rs.group(1) if rs else None,
+                          'relate': rl.group(1).strip() if rl else None})
++        for st in steps:
++            prog, how = launched_program(st)
++            if prog:
++                st['pgm'], st['runs_via'] = prog, how
+         return {'module': mod['id'], 'path': os.path.relpath(path, repo), 'job': job, 'steps': steps, 'idcams_defs': defs}
+--- a/legacyscan/graph.py
++++ b/legacyscan/graph.py
+@@ -40,8 +40,12 @@
+     for mod in cfg['modules']:
+         for p in C.list_files(cfg, repo, mod, 'bms'):
+             bms[os.path.splitext(os.path.basename(p))[0].upper()] = os.path.relpath(p, repo)
+-    try: commit = subprocess.run(['git', '-C', repo, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+-    except Exception: commit = ''
++    commit = ''   # only when the analysed folder is itself the root of a git work tree: never the enclosing repository's commit
++    try:
++        top = subprocess.run(['git', '-C', repo, 'rev-parse', '--show-toplevel'], capture_output=True, text=True).stdout.strip()
++        if top and os.path.realpath(top) == os.path.realpath(repo):
++            commit = subprocess.run(['git', '-C', repo, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
++    except Exception: pass
+     deps.update({'commit': commit, 'config_name': cfg['name'], 'inventory': inv,
+         'xctl': {k: sorted(v) for k, v in xctl.items()}, 'link': {k: sorted(v) for k, v in link.items()},
+         'start': {k: sorted(v) for k, v in starts.items()}, 'return_transid': {k: sorted(v) for k, v in returns.items()},
+@@ -73,7 +77,7 @@
+                 if s['pgm'] in progs:
+                     for d in s['dds']: dd_dsn[s['pgm']].setdefault(d['dd'], set()).add(d['dsn'])
+     RW = {f: {n: set(v) for n, v in d.items()} for f, d in deps['cics_file_rw'].items()}
+-    cm = deps['commit'][:7]
++    cm = deps['commit'][:7] or 'unknown: the analysed folder is not the root of a git work tree'
+     with open(f'{out}/inventory.txt', 'w') as f:
+         for k, v in sorted(deps['inventory'].items()): f.write(f'## {k} ({len(v)})\n' + '\n'.join('  ' + x for x in v) + '\n')
+     with open(f'{out}/call-graph.txt', 'w') as f:
+--- a/legacyscan/partition.py
++++ b/legacyscan/partition.py
+@@ -372,7 +372,7 @@
+     L = []
+     w = L.append
+     w('## Generated output: partition (from `partition.py`)\n')
+-    w(f"> Generated by `partition.py` reading `deps.json` (commit `{D['commit'][:7]}`). Parameters: `{json.dumps(PARAMS)}`. Do not edit by hand: regenerate with `python3 -m legacyscan partition`.\n")
++    w(f"> Generated by `partition.py` reading `deps.json` (commit `{D['commit'][:7] or 'unknown'}`). Parameters: `{json.dumps(PARAMS)}`. Do not edit by hand: regenerate with `python3 -m legacyscan partition`.\n")
+     w('### VSAM data entities and owners (R1-R4, R6)\n')
+     w('| Entity (R1) | Dataset (evidence) | Writers (R3) | Readers | Absorbed into (R4) | Owner | How |\n|---|---|---|---|---|---|---|')
+     for e in entities:
+--- a/legacyscan/testgroups.py
++++ b/legacyscan/testgroups.py
+@@ -63,11 +63,12 @@
+     for r in roots:
+         for ch in chains(r):
+             if len(ch) < 2: continue
+-            pgms = [[p for p in jcl_pgm.get(j, []) if p in A] for j in ch]
+-            batch.append({'id': 'BATCH-' + '>'.join(ch), 'folder': jobs[ch[0]]['folder'], 'jobs': ch, 'cobol_programs': pgms,
++            mem = [jobs[j].get('member') or jobs[j].get('job') or j for j in ch]   # keys are '<folder>/<job>'; the JCL member runs
++            pgms = [[p for p in jcl_pgm.get(m, []) if p in A] for m in mem]
++            batch.append({'id': 'BATCH-' + '>'.join(ch), 'folder': jobs[ch[0]]['folder'], 'jobs': ch, 'members': mem, 'cobol_programs': pgms,
+                           'contexts': sorted({lab(p) for ps in pgms for p in ps}), 'source': 'scheduler (INCOND/OUTCOND)'})
+     single = [{'id': 'BATCH-' + jn, 'jobs': [jn], 'cobol_programs': [[p for p in jcl_pgm.get(jn, []) if p in A]], 'contexts': sorted({lab(p) for p in jcl_pgm.get(jn, []) if p in A})}
+-              for jn in sorted(jcl_pgm) if any(p in A for p in jcl_pgm[jn]) and jn not in {j for b in batch for j in b['jobs']}]
++              for jn in sorted(jcl_pgm) if any(p in A for p in jcl_pgm[jn]) and jn not in {m for b in batch for m in b['members']}]
+     cross = []
+     for e, ws in sorted(Pt['entity_writers'].items()):
+         for w in ws:
+--- a/tests/test_extractors.py
++++ b/tests/test_extractors.py
+@@ -0,0 +1,132 @@
++"""Tests of extractor rules on small synthetic inputs (no file of a real application).
++Each test fails on the extractor as it was before the rule was added.
++Run: python3 -m unittest discover -s tests -v   (from the root of legacyscan)"""
++import os, sys, json, tempfile, textwrap, unittest, subprocess
++sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++from legacyscan import config as C, graph
++
++CFG = """
++name: synthetic-rules
++modules:
++  - {id: main, root: src, in_scope: true, dirs: {cobol: [cbl], copybook: [cpy], jcl: [jcl], csd: [csd], scheduler: [sched]}}
++cobol: {extensions: [cbl], copybook_extensions: [cpy]}
++"""
++
++def w(path, text):
++    os.makedirs(os.path.dirname(path), exist_ok=True)
++    open(path, 'w').write(text if text.endswith('\n') else text + '\n')
++
++def cob(name, proc_lines, ws_lines=()):
++    head = ['       IDENTIFICATION DIVISION.', f'       PROGRAM-ID. {name}.', '       DATA DIVISION.', '       WORKING-STORAGE SECTION.']
++    return '\n'.join(head + list(ws_lines) + ['       PROCEDURE DIVISION.'] + list(proc_lines) + ['           GOBACK.'])
++
++class Rules(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        d = tempfile.mkdtemp(); cls.repo = os.path.join(d, 'repo')
++        w(f'{cls.repo}/src/cpy/QUOTED.cpy', '       01  Q-REC PIC X(4).')
++        w(f'{cls.repo}/src/cpy/PLAIN.cpy', '       01  P-REC PIC X(4).')
++        w(f'{cls.repo}/src/cpy/TABDCL.cpy', '       01  T-REC PIC X(4).')
++        w(f'{cls.repo}/src/cbl/PGMQ.cbl', cob('PGMQ', [
++            "           DISPLAY 'STEP CALL FAILED'.",
++            "           DISPLAY 'GU CALL TO ROOT OK'.",
++            '           CALL "DATESVC" USING Q-REC.',
++            "           CALL 'SUBPGM' USING P-REC.",
++            '           CALL WS-TARGET USING P-REC.'],
++            ["           COPY 'QUOTED'.", '           COPY PLAIN.', '           EXEC SQL', '                INCLUDE TABDCL', '           END-EXEC.',
++             '           EXEC SQL INCLUDE SQLCA END-EXEC.', "       01  WS-TARGET PIC X(8)."]))
++        w(f'{cls.repo}/src/cbl/IMSPGM.cbl', cob('IMSPGM', ['           DISPLAY "X".']))
++        w(f'{cls.repo}/src/cbl/DB2PGM.cbl', cob('DB2PGM', ['           DISPLAY "X".']))
++        w(f'{cls.repo}/src/jcl/RUNIMS.jcl', textwrap.dedent("""\
++            //RUNIMS   JOB
++            //STEP1    EXEC PGM=DFSRRC00,
++            //             PARM='BMP,IMSPGM,PSBX,,,N'
++            //INFILE   DD DSN=PRD.IN.FILE,DISP=SHR
++            //LONGF    DD DSNAME=PRD.LONG.FORM,DISP=SHR
++            //STEP2    EXEC PGM=UTIL,PARM=(A,B,C),COND=(4,LT)
++            //OUTF     DD DISP=(NEW,CATLG,DELETE),
++            //         SPACE=(CYL,(1,1),RLSE), COMMENT,TEXT=(X), AFTER.THE.BLANK
++            //         DSN=PRD.OUT.FILE
++            //SYSIN    DD *
++              SORT FIELDS=(1,4,CH,A)
++            /*
++            """))
++        w(f'{cls.repo}/src/jcl/RUNDB2.jcl', textwrap.dedent("""\
++            //RUNDB2   JOB
++            //STEP1    EXEC PGM=IKJEFT01
++            //SYSTSIN  DD *
++              DSN SYSTEM(DBX)
++                   RUN PROGRAM(DB2PGM) PLAN(PLX)
++            /*
++            //INPFILE  DD DSN=PRD.DB2.INPUT,DISP=SHR
++            """))
++        w(f'{cls.repo}/src/csd/DEFS.csd', textwrap.dedent("""\
++             DEFINE TRANSACTION(TRA1) GROUP(G)
++                    PROGRAM(PGMQ) TWASIZE(0)
++            DEFINE TRANSACTION(TRA2) GROUP(G)
++                   PROGRAM(IMSPGM) TWASIZE(0)
++            DEFINE TRANSACTION(TRA3) GROUP(G)
++                   PROGRAM(DB2PGM) TWASIZE(0)
++            DEFINE FILE(FILEB) GROUP(G)
++                   DSNAME(PRD.FILE.B)
++            """))
++        w(f'{cls.repo}/src/sched/S.controlm', textwrap.dedent("""\
++            <DEFTABLE>
++            <JOB JOBNAME="UTILJOB" MEMNAME="UTILJOB" PARENT_FOLDER="DAILY" DAYS="ALL" MAXRERUN="5">
++              <OUTCOND NAME="DAILY-UTILJOB" ODATE="ODAT" SIGN="+" />
++            </JOB>
++            <JOB JOBNAME="UTILJOB" MEMNAME="UTILJOB" PARENT_FOLDER="WEEKLY" MAXRERUN="5">
++              <INCOND NAME="WEEKLY-START" ODATE="ODAT" AND_OR="A" />
++              <OUTCOND NAME="WEEKLY-START" ODATE="ODAT" SIGN="-" />
++            </JOB>
++            </DEFTABLE>
++            """))
++        cfgp = os.path.join(d, 'c.yaml'); w(cfgp, textwrap.dedent(CFG))
++        cls.deps = graph.build(cls.repo, C.load(cfgp))
++
++    def test_copy_quoted_and_sql_include(self):
++        p = self.deps['programs']['PGMQ']
++        self.assertEqual(p['copies'], ['PLAIN', 'QUOTED', 'SQLCA', 'TABDCL'])
++
++    def test_call_double_quoted(self):
++        self.assertEqual(self.deps['programs']['PGMQ']['calls'], ['DATESVC', 'SUBPGM'])
++
++    def test_dynamic_call_not_inside_literals(self):
++        self.assertEqual(self.deps['programs']['PGMQ']['calls_dynamic'], ['WS-TARGET'])
++
++    def test_csd_definitions_in_column_one(self):
++        self.assertEqual({t: v['program'] for t, v in self.deps['csd_transactions'].items()}, {'TRA1': 'PGMQ', 'TRA2': 'IMSPGM', 'TRA3': 'DB2PGM'})
++        self.assertEqual(self.deps['csd_files'], {'FILEB': 'PRD.FILE.B'})
++
++    def test_parm_whole_and_ims_program(self):
++        s1, s2 = self.deps['jcl']['RUNIMS']['steps']
++        self.assertEqual((s1['pgm'], s1['exec_pgm'], s1['parm'], s1['runs_via']), ('IMSPGM', 'DFSRRC00', 'BMP,IMSPGM,PSBX,,,N', 'DFSRRC00 PARM'))
++        self.assertEqual([d['dsn'] for d in s1['dds']], ['PRD.IN.FILE', 'PRD.LONG.FORM'])   # DSNAME= is the long form of DSN=
++        self.assertEqual((s2['pgm'], s2['parm'], s2['cond']), ('UTIL', '(A,B,C)', '(4,LT)'))
++
++    def test_jcl_comment_after_continuation_comma(self):
++        s2 = self.deps['jcl']['RUNIMS']['steps'][1]
++        self.assertEqual([(d['dd'], d['dsn']) for d in s2['dds']], [('OUTF', 'PRD.OUT.FILE'), ('SYSIN', '*inline*')])
++        self.assertEqual(s2['dds'][1]['inline'], ['  SORT FIELDS=(1,4,CH,A)'])
++
++    def test_dsn_run_program_and_instream(self):
++        st = self.deps['jcl']['RUNDB2']['steps'][0]
++        self.assertEqual((st['pgm'], st['exec_pgm']), ('DB2PGM', 'IKJEFT01'))
++        self.assertEqual([d['dd'] for d in st['dds']], ['SYSTSIN', 'INPFILE'])
++        self.assertIn('RUN PROGRAM(DB2PGM)', ' '.join(st['dds'][0]['inline']))
++
++    def test_controlm_instances_by_folder(self):
++        j = self.deps['scheduler_jobs']
++        self.assertEqual(sorted(j), ['DAILY/UTILJOB', 'WEEKLY/UTILJOB'])
++        self.assertEqual(j['WEEKLY/UTILJOB']['out_deleted'], ['WEEKLY-START'])
++
++    def test_commit_not_taken_from_enclosing_repo(self):
++        outer = tempfile.mkdtemp(); inner = os.path.join(outer, 'legacy'); os.makedirs(inner)
++        subprocess.run(['git', 'init', '-q', outer], check=True)
++        w(os.path.join(outer, 'f.txt'), 'x')
++        subprocess.run(['git', '-C', outer, '-c', 'user.name=t', '-c', 'user.email=t@t', 'add', '.'], check=True)
++        subprocess.run(['git', '-C', outer, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'x'], check=True)
++        cfgp = os.path.join(outer, 'c.yaml'); w(cfgp, 'name: x\nmodules: [{id: m, root: ., in_scope: true, dirs: {}}]\n')
++        self.assertEqual(graph.build(inner, C.load(cfgp))['commit'], '')
++
++if __name__ == '__main__': unittest.main()

@@ -1,0 +1,21 @@
+# local state of the tools
+.metrics/
+.venv/
+__pycache__/
+.DS_Store
+
+# build outputs and downloads of the destination project
+target/
+node_modules/
+dist/
+.angular/
+destination/conformance/.out/
+
+# work folders of the reference runner (kept only when a case fails)
+references/.work/
+
+# logs of tools/ci.sh
+.ci-*.log
+
+# working copies of the agents that implement issues
+.agents/

@@ -1,0 +1,35 @@
+{
+ "case": "COBSWAIT/large-delay",
+ "origin": "constructed",
+ "sources": {
+  "app/cbl/COBSWAIT.cbl": {
+   "statements": {
+    "36": [
+     "ACCEPT"
+    ],
+    "37": [
+     "MOVE"
+    ],
+    "38": [
+     "CALL"
+    ],
+    "40": [
+     "STOP"
+    ]
+   },
+   "paragraphs": {},
+   "run": [
+    36,
+    37,
+    38
+   ]
+  }
+ },
+ "verbs_traced": [
+  "ACCEPT",
+  "CALL",
+  "DISPLAY",
+  "GOBACK",
+  "MOVE"
+ ]
+}

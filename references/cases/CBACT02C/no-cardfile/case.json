@@ -1,0 +1,13 @@
+{
+ "program": "CBACT02C",
+ "origin": "constructed",
+ "purpose": "The legacy-data case `CBACT02C/readcard-step05` without the dataset of CARDFILE: OPEN INPUT of a file that does not exist, error display and abend",
+ "targets": [
+  "app/cbl/CBACT02C.cbl: the OPEN error branch for CARDFILE, the I/O status display and the abend paragraph"
+ ],
+ "inputs": {},
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "expect_exit": 99
+}

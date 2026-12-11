@@ -1,0 +1,513 @@
+{
+  "tables": [
+    {
+      "entity": "DBPAUTP0 segment PAUTSUM0",
+      "schema": "authorizations",
+      "table": "pautsum0",
+      "layout": "CIPAUSMY:CIPAUSMY",
+      "record_length": 100,
+      "sample": null,
+      "key_columns": [],
+      "columns": [
+        {
+          "column": "pa_acct_id",
+          "field": "PA-ACCT-ID",
+          "type": "numeric(11)",
+          "offset": 0,
+          "length": 6,
+          "kind": "packed",
+          "digits": 11,
+          "scale": 0,
+          "signed": true
+        },
+        {
+          "column": "pa_cust_id",
+          "field": "PA-CUST-ID",
+          "type": "numeric(9)",
+          "offset": 6,
+          "length": 9,
+          "kind": "zoned",
+          "digits": 9,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_auth_status",
+          "field": "PA-AUTH-STATUS",
+          "type": "char(1) COLLATE \"C\"",
+          "offset": 15,
+          "length": 1,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_account_status_1",
+          "field": "PA-ACCOUNT-STATUS-1",
+          "type": "char(2) COLLATE \"C\"",
+          "offset": 16,
+          "length": 2,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_account_status_2",
+          "field": "PA-ACCOUNT-STATUS-2",
+          "type": "char(2) COLLATE \"C\"",
+          "offset": 18,
+          "length": 2,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_account_status_3",
+          "field": "PA-ACCOUNT-STATUS-3",
+          "type": "char(2) COLLATE \"C\"",
+          "offset": 20,
+          "length": 2,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_account_status_4",
+          "field": "PA-ACCOUNT-STATUS-4",
+          "type": "char(2) COLLATE \"C\"",
+          "offset": 22,
+          "length": 2,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_account_status_5",
+          "field": "PA-ACCOUNT-STATUS-5",
+          "type": "char(2) COLLATE \"C\"",
+          "offset": 24,
+          "length": 2,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_credit_limit",
+          "field": "PA-CREDIT-LIMIT",
+          "type": "numeric(11,2)",
+          "offset": 26,
+          "length": 6,
+          "kind": "packed",
+          "digits": 11,
+          "scale": 2,
+          "signed": true
+        },
+        {
+          "column": "pa_cash_limit",
+          "field": "PA-CASH-LIMIT",
+          "type": "numeric(11,2)",
+          "offset": 32,
+          "length": 6,
+          "kind": "packed",
+          "digits": 11,
+          "scale": 2,
+          "signed": true
+        },
+        {
+          "column": "pa_credit_balance",
+          "field": "PA-CREDIT-BALANCE",
+          "type": "numeric(11,2)",
+          "offset": 38,
+          "length": 6,
+          "kind": "packed",
+          "digits": 11,
+          "scale": 2,
+          "signed": true
+        },
+        {
+          "column": "pa_cash_balance",
+          "field": "PA-CASH-BALANCE",
+          "type": "numeric(11,2)",
+          "offset": 44,
+          "length": 6,
+          "kind": "packed",
+          "digits": 11,
+          "scale": 2,
+          "signed": true
+        },
+        {
+          "column": "pa_approved_auth_cnt",
+          "field": "PA-APPROVED-AUTH-CNT",
+          "type": "numeric(4)",
+          "offset": 50,
+          "length": 2,
+          "kind": "binary",
+          "digits": 4,
+          "scale": 0,
+          "signed": true
+        },
+        {
+          "column": "pa_declined_auth_cnt",
+          "field": "PA-DECLINED-AUTH-CNT",
+          "type": "numeric(4)",
+          "offset": 52,
+          "length": 2,
+          "kind": "binary",
+          "digits": 4,
+          "scale": 0,
+          "signed": true
+        },
+        {
+          "column": "pa_approved_auth_amt",
+          "field": "PA-APPROVED-AUTH-AMT",
+          "type": "numeric(11,2)",
+          "offset": 54,
+          "length": 6,
+          "kind": "packed",
+          "digits": 11,
+          "scale": 2,
+          "signed": true
+        },
+        {
+          "column": "pa_declined_auth_amt",
+          "field": "PA-DECLINED-AUTH-AMT",
+          "type": "numeric(11,2)",
+          "offset": 60,
+          "length": 6,
+          "kind": "packed",
+          "digits": 11,
+          "scale": 2,
+          "signed": true
+        }
+      ],
+      "no_column": [
+        {
+          "offset": 66,
+          "length": 34,
+          "field": "FILLER"
+        }
+      ]
+    },
+    {
+      "entity": "DBPAUTP0 segment PAUTDTL1",
+      "schema": "authorizations",
+      "table": "pautdtl1",
+      "layout": "CIPAUDTY:CIPAUDTY",
+      "record_length": 200,
+      "sample": null,
+      "key_columns": [],
+      "columns": [
+        {
+          "column": "pa_auth_date_9c",
+          "field": "PA-AUTH-DATE-9C",
+          "type": "numeric(5)",
+          "offset": 0,
+          "length": 3,
+          "kind": "packed",
+          "digits": 5,
+          "scale": 0,
+          "signed": true
+        },
+        {
+          "column": "pa_auth_time_9c",
+          "field": "PA-AUTH-TIME-9C",
+          "type": "numeric(9)",
+          "offset": 3,
+          "length": 5,
+          "kind": "packed",
+          "digits": 9,
+          "scale": 0,
+          "signed": true
+        },
+        {
+          "column": "pa_auth_orig_date",
+          "field": "PA-AUTH-ORIG-DATE",
+          "type": "char(6) COLLATE \"C\"",
+          "offset": 8,
+          "length": 6,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_auth_orig_time",
+          "field": "PA-AUTH-ORIG-TIME",
+          "type": "char(6) COLLATE \"C\"",
+          "offset": 14,
+          "length": 6,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_card_num",
+          "field": "PA-CARD-NUM",
+          "type": "char(16) COLLATE \"C\"",
+          "offset": 20,
+          "length": 16,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_auth_type",
+          "field": "PA-AUTH-TYPE",
+          "type": "char(4) COLLATE \"C\"",
+          "offset": 36,
+          "length": 4,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_card_expiry_date",
+          "field": "PA-CARD-EXPIRY-DATE",
+          "type": "char(4) COLLATE \"C\"",
+          "offset": 40,
+          "length": 4,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_message_type",
+          "field": "PA-MESSAGE-TYPE",
+          "type": "char(6) COLLATE \"C\"",
+          "offset": 44,
+          "length": 6,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_message_source",
+          "field": "PA-MESSAGE-SOURCE",
+          "type": "char(6) COLLATE \"C\"",
+          "offset": 50,
+          "length": 6,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_auth_id_code",
+          "field": "PA-AUTH-ID-CODE",
+          "type": "char(6) COLLATE \"C\"",
+          "offset": 56,
+          "length": 6,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_auth_resp_code",
+          "field": "PA-AUTH-RESP-CODE",
+          "type": "char(2) COLLATE \"C\"",
+          "offset": 62,
+          "length": 2,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_auth_resp_reason",
+          "field": "PA-AUTH-RESP-REASON",
+          "type": "char(4) COLLATE \"C\"",
+          "offset": 64,
+          "length": 4,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_processing_code",
+          "field": "PA-PROCESSING-CODE",
+          "type": "numeric(6)",
+          "offset": 68,
+          "length": 6,
+          "kind": "zoned",
+          "digits": 6,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_transaction_amt",
+          "field": "PA-TRANSACTION-AMT",
+          "type": "numeric(12,2)",
+          "offset": 74,
+          "length": 7,
+          "kind": "packed",
+          "digits": 12,
+          "scale": 2,
+          "signed": true
+        },
+        {
+          "column": "pa_approved_amt",
+          "field": "PA-APPROVED-AMT",
+          "type": "numeric(12,2)",
+          "offset": 81,
+          "length": 7,
+          "kind": "packed",
+          "digits": 12,
+          "scale": 2,
+          "signed": true
+        },
+        {
+          "column": "pa_merchant_catagory_code",
+          "field": "PA-MERCHANT-CATAGORY-CODE",
+          "type": "char(4) COLLATE \"C\"",
+          "offset": 88,
+          "length": 4,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_acqr_country_code",
+          "field": "PA-ACQR-COUNTRY-CODE",
+          "type": "char(3) COLLATE \"C\"",
+          "offset": 92,
+          "length": 3,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_pos_entry_mode",
+          "field": "PA-POS-ENTRY-MODE",
+          "type": "numeric(2)",
+          "offset": 95,
+          "length": 2,
+          "kind": "zoned",
+          "digits": 2,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_merchant_id",
+          "field": "PA-MERCHANT-ID",
+          "type": "char(15) COLLATE \"C\"",
+          "offset": 97,
+          "length": 15,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_merchant_name",
+          "field": "PA-MERCHANT-NAME",
+          "type": "char(22) COLLATE \"C\"",
+          "offset": 112,
+          "length": 22,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_merchant_city",
+          "field": "PA-MERCHANT-CITY",
+          "type": "char(13) COLLATE \"C\"",
+          "offset": 134,
+          "length": 13,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_merchant_state",
+          "field": "PA-MERCHANT-STATE",
+          "type": "char(2) COLLATE \"C\"",
+          "offset": 147,
+          "length": 2,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_merchant_zip",
+          "field": "PA-MERCHANT-ZIP",
+          "type": "char(9) COLLATE \"C\"",
+          "offset": 149,
+          "length": 9,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_transaction_id",
+          "field": "PA-TRANSACTION-ID",
+          "type": "char(15) COLLATE \"C\"",
+          "offset": 158,
+          "length": 15,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_match_status",
+          "field": "PA-MATCH-STATUS",
+          "type": "char(1) COLLATE \"C\"",
+          "offset": 173,
+          "length": 1,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_auth_fraud",
+          "field": "PA-AUTH-FRAUD",
+          "type": "char(1) COLLATE \"C\"",
+          "offset": 174,
+          "length": 1,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        },
+        {
+          "column": "pa_fraud_rpt_date",
+          "field": "PA-FRAUD-RPT-DATE",
+          "type": "char(8) COLLATE \"C\"",
+          "offset": 175,
+          "length": 8,
+          "kind": "alnum",
+          "digits": 0,
+          "scale": 0,
+          "signed": false
+        }
+      ],
+      "no_column": [
+        {
+          "offset": 183,
+          "length": 17,
+          "field": "FILLER"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+test_characterize_compare (test_synthetic.T.test_characterize_compare) ... <repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmp6e9aqgt8/repo/src/cbl/PGMA.cbl' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmp6e9aqgt8/repo/src/cbl/PGMB.cbl' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmp6e9aqgt8/repo/src/jcl/JOBA.jcl' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmp6e9aqgt8/repo/src/jcl/JOBB.jcl' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmp6e9aqgt8/c.yaml' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_determinism (test_synthetic.T.test_determinism) ... <repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/repo/src/cbl/PGMA.cbl' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/repo/src/cbl/PGMB.cbl' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/repo/src/jcl/JOBA.jcl' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/repo/src/jcl/JOBB.jcl' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/c.yaml' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/graph.py:152: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o1/deps.json' mode='w' encoding='utf-8'>
+  json.dump(deps, open(f'{out}/deps.json', 'w'), indent=1, ensure_ascii=False, default=sorted, sort_keys=True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/partition.py:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o1/deps.json' mode='r' encoding='utf-8'>
+  D = json.load(open(f'{out}/deps.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/partition.py:359: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o1/partition.json' mode='w' encoding='utf-8'>
+  json.dump(partition, open(f'{out}/partition.json', 'w'), indent=1, ensure_ascii=False, sort_keys=True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/partition.py:370: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o1/partition.json' mode='w' encoding='utf-8'>
+  json.dump(partition, open(f'{out}/partition.json', 'w'), indent=1, ensure_ascii=False, sort_keys=True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/partition.py:459: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o1/partition-report.md' mode='w' encoding='utf-8'>
+  open(f'{out}/partition-report.md', 'w').write('\n'.join(L) + '\n')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:71: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o1/deps.json'>
+  hs.append([hashlib.sha256(open(f'{o}/{f}', 'rb').read()).hexdigest() for f in ('deps.json', 'partition.json', 'partition-report.md')])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:71: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o1/partition.json'>
+  hs.append([hashlib.sha256(open(f'{o}/{f}', 'rb').read()).hexdigest() for f in ('deps.json', 'partition.json', 'partition-report.md')])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:71: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o1/partition-report.md'>
+  hs.append([hashlib.sha256(open(f'{o}/{f}', 'rb').read()).hexdigest() for f in ('deps.json', 'partition.json', 'partition-report.md')])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/graph.py:152: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o2/deps.json' mode='w' encoding='utf-8'>
+  json.dump(deps, open(f'{out}/deps.json', 'w'), indent=1, ensure_ascii=False, default=sorted, sort_keys=True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/partition.py:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o2/deps.json' mode='r' encoding='utf-8'>
+  D = json.load(open(f'{out}/deps.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/partition.py:359: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o2/partition.json' mode='w' encoding='utf-8'>
+  json.dump(partition, open(f'{out}/partition.json', 'w'), indent=1, ensure_ascii=False, sort_keys=True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/partition.py:370: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o2/partition.json' mode='w' encoding='utf-8'>
+  json.dump(partition, open(f'{out}/partition.json', 'w'), indent=1, ensure_ascii=False, sort_keys=True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/partition.py:459: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o2/partition-report.md' mode='w' encoding='utf-8'>
+  open(f'{out}/partition-report.md', 'w').write('\n'.join(L) + '\n')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:71: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o2/deps.json'>
+  hs.append([hashlib.sha256(open(f'{o}/{f}', 'rb').read()).hexdigest() for f in ('deps.json', 'partition.json', 'partition-report.md')])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:71: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o2/partition.json'>
+  hs.append([hashlib.sha256(open(f'{o}/{f}', 'rb').read()).hexdigest() for f in ('deps.json', 'partition.json', 'partition-report.md')])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:71: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o2/partition-report.md'>
+  hs.append([hashlib.sha256(open(f'{o}/{f}', 'rb').read()).hexdigest() for f in ('deps.json', 'partition.json', 'partition-report.md')])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_pipeline (test_synthetic.T.test_pipeline) ... <repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/repo/src/cbl/PGMA.cbl' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/repo/src/cbl/PGMB.cbl' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/repo/src/jcl/JOBA.jcl' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/repo/src/jcl/JOBB.jcl' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:10: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/c.yaml' mode='w' encoding='utf-8'>
+  open(path, 'w').write(text if text.endswith('\n') else text + '\n')   # no dedent: the COBOL is fixed format
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/graph.py:152: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out/deps.json' mode='w' encoding='utf-8'>
+  json.dump(deps, open(f'{out}/deps.json', 'w'), indent=1, ensure_ascii=False, default=sorted, sort_keys=True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:58: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out/deps.json' mode='r' encoding='utf-8'>
+  graph.run(self.repo, self.cfg, self.out); d = json.load(open(f'{self.out}/deps.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/partition.py:9: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out/deps.json' mode='r' encoding='utf-8'>
+  D = json.load(open(f'{out}/deps.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/partition.py:359: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out/partition.json' mode='w' encoding='utf-8'>
+  json.dump(partition, open(f'{out}/partition.json', 'w'), indent=1, ensure_ascii=False, sort_keys=True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/partition.py:370: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out/partition.json' mode='w' encoding='utf-8'>
+  json.dump(partition, open(f'{out}/partition.json', 'w'), indent=1, ensure_ascii=False, sort_keys=True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/partition.py:459: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out/partition-report.md' mode='w' encoding='utf-8'>
+  open(f'{out}/partition-report.md', 'w').write('\n'.join(L) + '\n')
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/tests/test_synthetic.py:61: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out/partition.json' mode='r' encoding='utf-8'>
+  p = json.load(open(f'{self.out}/partition.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/nondeterminism.py:35: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out/partition.json' mode='r' encoding='utf-8'>
+  if os.path.exists(pj): part = json.load(open(pj))['assignment']
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/nondeterminism.py:53: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out/nondeterminism.json' mode='w' encoding='utf-8'>
+  json.dump({'occurrences': [{'category': c, 'file': p, 'line': l, 'text': t} for c, p, l, t in rows],
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/testgroups.py:7: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out/deps.json' mode='r' encoding='utf-8'>
+  D = json.load(open(f'{out}/deps.json')); Pt = json.load(open(f'{out}/partition.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/testgroups.py:7: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out/partition.json' mode='r' encoding='utf-8'>
+  D = json.load(open(f'{out}/deps.json')); Pt = json.load(open(f'{out}/partition.json'))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<repo>/collaterals/legacyscan/legacyscan/testgroups.py:82: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out/test-groups.json' mode='w' encoding='utf-8'>
+  json.dump(res, open(f'{out}/test-groups.json', 'w'), indent=1, ensure_ascii=False, sort_keys=True)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.065s
+
+OK
+chosen: alpha
+alpha                    ['PGMA']  M=1
+beta                     ['PGMB']  M=1
+partition: ok -> /var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o1
+chosen: alpha
+alpha                    ['PGMA']  M=1
+beta                     ['PGMB']  M=1
+partition: ok -> /var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph0dvysa9/o2
+chosen: alpha
+alpha                    ['PGMA']  M=1
+beta                     ['PGMB']  M=1
+partition: ok -> /var/folders/_y/mjj6140d0934q8rnw2j29ggh0000gn/T/tmph4141k7i/out
+nondeterminism: 2 occurrences
+test-groups: components [['alpha'], ['beta']]

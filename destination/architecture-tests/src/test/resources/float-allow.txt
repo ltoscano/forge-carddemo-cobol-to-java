@@ -1,0 +1,2 @@
+# Production classes allowed to use float or double (rule floating-point-amounts): fully qualified names, one per
+# line, each with the reason. Only for named non-monetary classes. Empty: no class needs it.

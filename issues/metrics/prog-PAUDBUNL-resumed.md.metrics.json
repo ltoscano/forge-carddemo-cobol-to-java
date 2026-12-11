@@ -1,0 +1,85 @@
+{
+ "step": "implement-issue-50",
+ "output": ".agents/prog-PAUDBUNL/issues/metrics/prog-PAUDBUNL-resumed.md",
+ "duration": {
+  "started_at": "2026-12-02T03:49:53+00:00",
+  "finished_at": "2026-12-02T04:01:44+00:00",
+  "seconds": 711.4
+ },
+ "phases": [
+  {
+   "phase": "1/6 check dependencies and main",
+   "started_at": "2026-12-02T03:49:56+00:00",
+   "seconds": 24.0
+  },
+  {
+   "phase": "2/6 read source, contracts, tests, decisions",
+   "started_at": "2026-12-02T03:50:20+00:00",
+   "seconds": 130.0
+  },
+  {
+   "phase": "3/6 translate PAUDBUNL",
+   "started_at": "2026-12-02T03:52:30+00:00",
+   "seconds": 319.0
+  },
+  {
+   "phase": "4/6 prove from a clean state",
+   "started_at": "2026-12-02T03:57:49+00:00",
+   "seconds": 225.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-02T04:01:34+00:00",
+   "seconds": 10.4
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 53,
+    "input": 110,
+    "output": 36786,
+    "cache_read": 6227888,
+    "cache_write_5m": 303819,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 53,
+     "input": 110,
+     "output": 36786,
+     "cache_read": 6227888,
+     "cache_write_5m": 303819,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 3.5008,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 3.5008,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a516a54b964c1a2be.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T03:49:49+00:00",
+  "last_at": "2026-12-02T04:13:22+00:00",
+  "seconds": 1413.3
+ }
+}

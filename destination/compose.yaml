@@ -1,0 +1,190 @@
+# CardDemo destination: the topology of suggested-destination-stack.md, section 5.2.
+#   docker compose up -d --wait                      database, broker, loader (one-shot), online, ui on :8080
+#   docker compose run --rm batch [job] [params]     a batch job (profile batch)
+#   docker compose --profile test run --rm test      unit and integration tests against real PostgreSQL and Artemis
+#   docker compose --profile test run --rm test mvn -B -ntp verify -Dtest=NONE -Dsurefire.failIfNoSpecifiedTests=false -Dit.test='*Parity'
+#                                                    the parity tests (red until the programs are translated)
+#   ./conformance/check.sh                           conformance rules (uses the profile tools)
+# Every pulled image is pinned by digest and listed in lock/images.txt (rules base-images, unpinned-images).
+name: carddemo
+
+x-images:
+  postgres: &postgres-image postgres:18.7-trixie@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+  artemis: &artemis-image apache/artemis:2.57.0@sha256:e9e3b52cc887c571f5966dc4b9a5c179e2b686bedde90a687290e144ce4b02bc
+  python: &python-image python:3.15.2-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
+  # The FTP server the tests of the batch external edges send to (S15, EER1); used by no service of the product.
+  ftp: &ftp-image garethflowers/ftp-server:0.9.2@sha256:f8017bd2d99ee5d71e89a7111d61709f86a793c4597c3b84b4472a6c69d89237
+
+# Local development credentials of containers reachable only on the Compose network; not secrets.
+x-db-env: &db-env
+  DB_URL: jdbc:postgresql://postgres:5432/carddemo
+  DB_USER: carddemo
+  DB_PASSWORD: carddemo
+
+x-build-tools: &build-tools
+  build:
+    context: .
+    target: maven
+  image: carddemo-build-tools:local
+  working_dir: /workspace
+
+services:
+  postgres:
+    image: *postgres-image
+    environment:
+      POSTGRES_DB: carddemo
+      POSTGRES_USER: carddemo
+      POSTGRES_PASSWORD: carddemo
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carddemo -d carddemo"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  artemis:
+    image: *artemis-image
+    environment:
+      ARTEMIS_USER: artemis
+      ARTEMIS_PASSWORD: artemis
+    healthcheck:
+      test: ["CMD", "/var/lib/artemis-instance/bin/artemis", "check", "node", "--up", "--silent", "--user", "artemis", "--password", "artemis"]
+      interval: 10s
+      timeout: 30s
+      start_period: 20s
+      retries: 20
+
+  loader:
+    build:
+      context: .
+      target: loader
+    image: carddemo-loader:local
+    # Migrations, then the sample data of the legacy into the empty tables (data step; LoaderApplication).
+    command: ["load"]
+    environment:
+      <<: *db-env
+      LEGACY_DIR: /legacy
+    volumes:
+      - datasets:/data/datasets
+      # The legacy tree, read-only: the sample files the loader reads. Another location: LEGACY_HOST_DIR.
+      - ${LEGACY_HOST_DIR:-../legacy}:/legacy:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  online:
+    build:
+      context: .
+      target: online
+    image: carddemo-online:local
+    environment:
+      <<: *db-env
+      BROKER_URL: tcp://artemis:61616
+      BROKER_USER: artemis
+      BROKER_PASSWORD: artemis
+    volumes:
+      - datasets:/data/datasets
+    depends_on:
+      postgres:
+        condition: service_healthy
+      artemis:
+        condition: service_healthy
+      loader:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /actuator/health HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && grep -q '\"status\":\"UP\"' <&3"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 12
+
+  ui:
+    build:
+      context: ui
+    image: carddemo-ui:local
+    ports:
+      - "8080:8080"
+    depends_on:
+      online:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  batch:
+    profiles: [batch]
+    build:
+      context: .
+      target: batch
+    image: carddemo-batch:local
+    environment: *db-env
+    volumes:
+      - datasets:/data/datasets
+    depends_on:
+      postgres:
+        condition: service_healthy
+      loader:
+        condition: service_completed_successfully
+
+  test:
+    profiles: [test]
+    <<: *build-tools
+    volumes:
+      - .:/workspace
+      - m2:/root/.m2
+      - /var/run/docker.sock:/var/run/docker.sock
+      # The legacy tree, read-only, for the round trip of the sample data (RoundTripIT).
+      - ${LEGACY_HOST_DIR:-../legacy}:/legacy:ro
+      # The parity tests (module parity-tests, decision P4): the recorded references, the scenarios of the other
+      # model, and the layouts and screen inventory of the data step; all read-only.
+      - ${REFERENCES_HOST_DIR:-../references}:/references:ro
+      - ${SCENARIOS_HOST_DIR:-../tests}:/scenarios:ro
+      - ${METHOD_DATA_HOST_DIR:-../data}:/method-data:ro
+    environment:
+      LEGACY_DIR: /legacy
+      REFERENCES_DIR: /references
+      SCENARIOS_DIR: /scenarios
+      METHOD_DATA_DIR: /method-data
+      POSTGRES_IMAGE: *postgres-image
+      ARTEMIS_IMAGE: *artemis-image
+      FTP_IMAGE: *ftp-image
+      # Ryuk (Testcontainers' cleanup container) would be one more image pulled at test time; containers are
+      # stopped by the test JVM instead (decision F5).
+      TESTCONTAINERS_RYUK_DISABLED: "true"
+      # The containers started by the tests publish their ports on the Docker host; from inside this container
+      # the host is reached by name (decision F6).
+      TESTCONTAINERS_HOST_OVERRIDE: host.docker.internal
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["mvn", "-B", "-ntp", "verify"]
+
+  build-tools:
+    profiles: [tools]
+    <<: *build-tools
+    volumes:
+      - .:/workspace
+      - m2:/root/.m2
+
+  scan:
+    profiles: [tools]
+    image: *python-image
+    working_dir: /workspace
+    volumes:
+      - .:/workspace:ro
+    entrypoint: ["python3", "-I"]
+
+  cobol-reference:
+    profiles: [tools]
+    build:
+      context: tools/cobol-reference
+    image: carddemo-cobol-reference:local
+    volumes:
+      - ./tools/cobol-reference:/work
+
+volumes:
+  pgdata:
+  datasets:
+  m2:

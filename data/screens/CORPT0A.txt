@@ -1,0 +1,46 @@
+CORPT0A (map set CORPT00, app/bms/CORPT00.bms:26), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                              Transaction Reports                               |
+|                                                                                |
+|                                                                                |
+|               Monthly (Current Month)                                          |
+|                                                                                |
+|               Yearly (Current Year)                                            |
+|                                                                                |
+|               Custom (Date Range)                                              |
+|                                                                                |
+|               Start Date :     /    /        (MM/DD/YYYY)                      |
+|                 End Date :     /    /        (MM/DD/YYYY)                      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|      The Report will be submitted for printing. Please confirm:  _  (Y/N)      |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+| .............................................................................. |
+| ENTER=Continue  F3=Back                                                        |
++--------------------------------------------------------------------------------+
+
+Named fields (17):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/CORPT00.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/CORPT00.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/CORPT00.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/CORPT00.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/CORPT00.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/CORPT00.bms:70)
+MONTHLY    row  7 col 11 len   1  input   FSET,IC,NORM,UNPROT  GREEN  (app/bms/CORPT00.bms:80)
+YEARLY     row  9 col 11 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/CORPT00.bms:94)
+CUSTOM     row 11 col 11 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/CORPT00.bms:108)
+SDTMM      row 13 col 30 len   2  input   FSET,NORM,NUM,UNPROT  GREEN  (app/bms/CORPT00.bms:127)
+SDTDD      row 13 col 35 len   2  input   FSET,NORM,NUM,UNPROT  GREEN  (app/bms/CORPT00.bms:138)
+SDTYYYY    row 13 col 40 len   4  input   FSET,NORM,NUM,UNPROT  GREEN  (app/bms/CORPT00.bms:149)
+EDTMM      row 14 col 30 len   2  input   FSET,NORM,NUM,UNPROT  GREEN  (app/bms/CORPT00.bms:166)
+EDTDD      row 14 col 35 len   2  input   FSET,NORM,NUM,UNPROT  GREEN  (app/bms/CORPT00.bms:177)
+EDTYYYY    row 14 col 40 len   4  input   FSET,NORM,NUM,UNPROT  GREEN  (app/bms/CORPT00.bms:188)
+CONFIRM    row 19 col 67 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/CORPT00.bms:206)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/bms/CORPT00.bms:218)

@@ -1,0 +1,50 @@
+COTRN2A (map set COTRN02, app/bms/COTRN02.bms:26), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                              Add Transaction                                   |
+|                                                                                |
+|      Enter Acct #:   __________     (or)     Card #:  ________________         |
+|                                                                                |
+|      ----------------------------------------------------------------------    |
+|                                                                                |
+|      Type CD:  _      Category CD:  ___      Source:  _________                |
+|                                                                                |
+|      Description:  ___________________________________________________________ |
+|                                                                                |
+|      Amount:  ___________     Orig Date:  _________     Proc Date:  _________  |
+|             (-99999999.99)              (YYYY-MM-DD)              (YYYY-MM-DD) |
+|      Merchant ID:  ________     Merchant Name:  _____________________________  |
+|                                                                                |
+|      Merchant City:  ________________________       Merchant Zip:  _________   |
+|                                                                                |
+|                                                                                |
+|      You are about to add this transaction. Please confirm :  _  (Y/N)         |
+|                                                                                |
+| .............................................................................. |
+| ENTER=Continue  F3=Back  F4=Clear  F5=Copy LastTran.                           |
++--------------------------------------------------------------------------------+
+
+Named fields (21):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN02.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COTRN02.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN02.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN02.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COTRN02.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN02.bms:70)
+ACTIDIN    row  6 col 22 len  11  input   FSET,IC,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:85)
+CARDNIN    row  6 col 56 len  16  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:104)
+TTYPCD     row 10 col 16 len   2  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:122)
+TCATCD     row 10 col 37 len   4  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:135)
+TRNSRC     row 10 col 55 len  10  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:148)
+TDESC      row 12 col 20 len  60  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:161)
+TRNAMT     row 14 col 15 len  12  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:174)
+TORIGDT    row 14 col 43 len  10  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:187)
+TPROCDT    row 14 col 69 len  10  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:200)
+MID        row 16 col 20 len   9  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:228)
+MNAME      row 16 col 49 len  30  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:241)
+MCITY      row 18 col 22 len  25  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:254)
+MZIP       row 18 col 68 len  10  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:267)
+CONFIRM    row 21 col 64 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN02.bms:281)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/bms/COTRN02.bms:293)

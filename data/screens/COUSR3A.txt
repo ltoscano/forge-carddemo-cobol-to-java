@@ -1,0 +1,40 @@
+COUSR3A (map set COUSR03, app/bms/COUSR03.bms:26), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                                   Delete User                                  |
+|                                                                                |
+|      Enter User ID: ________                                                   |
+|                                                                                |
+|      **********************************************************************    |
+|                                                                                |
+|                                                                                |
+|      First Name: ....................                                          |
+|                                                                                |
+|      Last Name:  ....................                                          |
+|                                                                                |
+|      User Type: . (A=Admin, U=User)                                            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+| .............................................................................. |
+| ENTER=Fetch  F3=Back  F4=Clear  F5=Delete                                      |
++--------------------------------------------------------------------------------+
+
+Named fields (11):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/COUSR03.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COUSR03.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COUSR03.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COUSR03.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COUSR03.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COUSR03.bms:70)
+USRIDIN    row  6 col 22 len   8  input   FSET,IC,NORM,UNPROT  GREEN  (app/bms/COUSR03.bms:85)
+FNAME      row 11 col 19 len  20  output  ASKIP,FSET,NORM  BLUE  (app/bms/COUSR03.bms:103)
+LNAME      row 13 col 19 len  20  output  ASKIP,FSET,NORM  BLUE  (app/bms/COUSR03.bms:116)
+USRTYPE    row 15 col 18 len   1  output  ASKIP,FSET,NORM  BLUE  (app/bms/COUSR03.bms:130)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/bms/COUSR03.bms:140)

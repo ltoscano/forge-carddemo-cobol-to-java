@@ -1,0 +1,85 @@
+{
+ "step": "method-harness-ims",
+ "output": ".agents/method-harness-ims/issues/metrics/method-harness-ims.md",
+ "duration": {
+  "started_at": "2026-12-01T23:37:01+00:00",
+  "finished_at": "2026-12-02T00:13:40+00:00",
+  "seconds": 2199.6
+ },
+ "phases": [
+  {
+   "phase": "1/5 read the harness, data access and scenarios",
+   "started_at": "2026-12-01T23:37:14+00:00",
+   "seconds": 306.0
+  },
+  {
+   "phase": "2/5 teach the harness the hierarchical store",
+   "started_at": "2026-12-01T23:42:20+00:00",
+   "seconds": 188.0
+  },
+  {
+   "phase": "3/5 run the proofs and regenerate the list",
+   "started_at": "2026-12-01T23:45:28+00:00",
+   "seconds": 637.0
+  },
+  {
+   "phase": "4/5 full tools/ci.sh",
+   "started_at": "2026-12-01T23:56:05+00:00",
+   "seconds": 1040.0
+  },
+  {
+   "phase": "5/5 note, pull request and its checks",
+   "started_at": "2026-12-02T00:13:25+00:00",
+   "seconds": 15.6
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 109,
+    "input": 228,
+    "output": 95140,
+    "cache_read": 26342765,
+    "cache_write_5m": 296629,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 109,
+     "input": 228,
+     "output": 95140,
+     "cache_read": 26342765,
+     "cache_write_5m": 296629,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 8.6554,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 8.6554,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a747b3acd8f5b7ec9.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T23:36:58+00:00",
+  "last_at": "2026-12-02T00:28:33+00:00",
+  "seconds": 3095.2
+ }
+}

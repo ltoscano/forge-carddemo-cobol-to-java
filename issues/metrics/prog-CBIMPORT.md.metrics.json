@@ -1,0 +1,92 @@
+{
+ "step": "implement-issue-41",
+ "output": ".agents/prog-CBIMPORT/issues/metrics/prog-CBIMPORT.md",
+ "duration": {
+  "started_at": "2026-12-01T23:50:07+00:00",
+  "finished_at": "2026-12-02T00:14:18+00:00",
+  "seconds": 1451.1
+ },
+ "phases": [
+  {
+   "phase": "1/6 check dependencies and main",
+   "started_at": "2026-12-01T23:50:11+00:00",
+   "seconds": 267.0
+  },
+  {
+   "phase": "2/6 read the source, copybooks, scenarios, contracts",
+   "started_at": "2026-12-01T23:54:38+00:00",
+   "seconds": 37.0
+  },
+  {
+   "phase": "3/6 translate CBIMPORT",
+   "started_at": "2026-12-01T23:55:15+00:00",
+   "seconds": 985.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-12-02T00:11:40+00:00",
+   "seconds": 0.0,
+   "skipped": "stopped: the parity harness ignores DELETE on a sequential file (scenario first-entry-empty-input-replaces-output)"
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-02T00:11:40+00:00",
+   "seconds": 0.0,
+   "skipped": "stopped before the pull request: a protected test path must change"
+  },
+  {
+   "phase": "6/6 hand over: stop, comment, label, push",
+   "started_at": "2026-12-02T00:11:40+00:00",
+   "seconds": 158.1
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 71,
+    "input": 144,
+    "output": 65699,
+    "cache_read": 13466230,
+    "cache_write_5m": 269074,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 71,
+     "input": 144,
+     "output": 65699,
+     "cache_read": 13466230,
+     "cache_write_5m": 269074,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 5.3532,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 5.3532,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a86e7d987291b0d0b.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T23:50:03+00:00",
+  "last_at": "2026-12-02T00:14:56+00:00",
+  "seconds": 1492.7
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "program": "CBTRN03C",
+ "origin": "constructed",
+ "purpose": "The inputs of `CBTRN03C/tranrept-chain` without the dataset of TRANFILE: OPEN INPUT of a file that does not exist, error display and abend",
+ "targets": [
+  "app/cbl/CBTRN03C.cbl: the OPEN error branch for TRANFILE, the I/O status display and the abend paragraph"
+ ],
+ "inputs": {
+  "CARDXREF": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS"
+  },
+  "TRANTYPE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS"
+  },
+  "TRANCATG": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS"
+  },
+  "DATEPARM": {
+   "file": "../tranrept-chain/DATEPARM"
+  }
+ },
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "expect_exit": 99
+}

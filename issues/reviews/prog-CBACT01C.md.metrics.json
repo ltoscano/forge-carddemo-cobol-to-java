@@ -1,0 +1,80 @@
+{
+ "step": "review-unit-24",
+ "output": "issues/reviews/prog-CBACT01C.md",
+ "duration": {
+  "started_at": "2026-12-01T17:45:15+00:00",
+  "finished_at": "2026-12-01T17:46:40+00:00",
+  "seconds": 85.0
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-12-01T17:45:17+00:00",
+   "seconds": 9.0
+  },
+  {
+   "phase": "2/5 read",
+   "started_at": "2026-12-01T17:45:26+00:00",
+   "seconds": 29.0
+  },
+  {
+   "phase": "3/5 merge",
+   "started_at": "2026-12-01T17:45:55+00:00",
+   "seconds": 35.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-01T17:46:30+00:00",
+   "seconds": 10.0
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 15,
+    "input": 32,
+    "output": 8457,
+    "cache_read": 1131071,
+    "cache_write_5m": 82215,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 15,
+     "input": 32,
+     "output": 8457,
+     "cache_read": 1131071,
+     "cache_write_5m": 82215,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 0.8066,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.8066,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a1687b4ed5cc0cad2.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T17:45:10+00:00",
+  "last_at": "2026-12-01T17:46:48+00:00",
+  "seconds": 97.9
+ }
+}

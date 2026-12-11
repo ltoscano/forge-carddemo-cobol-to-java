@@ -1,0 +1,51 @@
+  PROBLEM CBPAUP0C: retain-recent-and-future-details: given.data: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM CBPAUP0C: retain-recent-and-future-details: given.data: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM CBPAUP0C: retain-recent-and-future-details: given.data: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM CBPAUP0C: delete-approved-at-exact-expiry-without-replacing-summary: given.data: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM CBPAUP0C: delete-approved-at-exact-expiry-without-replacing-summary: given.data: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM CBPAUP0C: delete-approved-at-exact-expiry-without-replacing-summary: then.data_changes: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM CBPAUP0C: delete-nonapproved-detail-and-zero-approved-summary: given.data: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM CBPAUP0C: delete-nonapproved-detail-and-zero-approved-summary: given.data: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM CBPAUP0C: ... and 39 more (scenario-check.json)
+  PROBLEM COACTVWC: pf15-exits-to-remembered-caller: then.transfer: program 'CALLER01' has no card
+  PROBLEM COACTVWC: pf3-defaults-only-blank-transaction: then.transfer: program 'CALLER01' has no card
+  PROBLEM COMEN01C: entry-without-commarea: then.transfer: program None has no card
+  PROBLEM COPAUA0C: approve-account-boundary-and-insert-new-summary: given.data: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM COPAUA0C: approve-account-boundary-and-insert-new-summary: then.data_changes: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM COPAUA0C: approve-account-boundary-and-insert-new-summary: then.data_changes: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM COPAUA0C: approve-account-boundary-and-insert-new-summary: an evidence entry is not "<path under legacy>:<line>[-<line>]" of an existing file and line: app/cpy/CVCUS01Y.cpy:4-28
+  PROBLEM COPAUA0C: existing-summary-wins-and-tc-is-rescheduled: given.data: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM COPAUA0C: existing-summary-wins-and-tc-is-rescheduled: then.data_changes: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM COPAUA0C: existing-summary-wins-and-tc-is-rescheduled: then.data_changes: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM COPAUA0C: summary-insufficient-adds-previous-detail-amount: given.data: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM COPAUA0C: ... and 28 more (scenario-check.json)
+  PROBLEM COPAUS0C: caller-entry-with-five-rows-and-lookahead: given.data: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM COPAUS0C: caller-entry-with-five-rows-and-lookahead: given.data: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM COPAUS0C: caller-entry-with-five-rows-and-lookahead: given.data: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM COPAUS0C: caller-entry-with-five-rows-and-lookahead: given.data: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM COPAUS0C: caller-entry-with-five-rows-and-lookahead: given.data: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM COPAUS0C: caller-entry-with-five-rows-and-lookahead: given.data: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM COPAUS0C: caller-entry-with-five-rows-and-lookahead: given.data: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM COPAUS0C: zero-account-and-missing-summary: given.data: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM COPAUS0C: ... and 3 more (scenario-check.json)
+  PROBLEM COSGN00C: pf3-exit: then.screen: map None is not in the screen inventory
+  PROBLEM COTRN01C: record-has-invalid-amount-bytes: "then" expects nothing
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: given.data: store 'PAUTBPCB' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: given.data: store 'PAUTBPCB' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: given.data: store 'PAUTBPCB' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: given.data: store 'PAUTBPCB' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PASFLPCB' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PADFLPCB' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PADFLPCB' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PASFLPCB' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: ... and 7 more (scenario-check.json)
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: given.data: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: given.data: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: then.data_changes: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: then.data_changes: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: duplicate-root-is-not-replaced: given.data: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: root-insert-fw-returns-sixteen: given.data: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: duplicate-child-is-not-replaced: given.data: store 'PAUTSUM0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: duplicate-child-is-not-replaced: given.data: store 'PAUTDTL1' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: ... and 7 more (scenario-check.json)
+check: 34 programs, 1082 scenarios, 129 problems

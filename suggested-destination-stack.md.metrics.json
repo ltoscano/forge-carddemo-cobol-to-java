@@ -1,0 +1,129 @@
+{
+ "step": "pre-analysis-2-java",
+ "output": "suggested-destination-stack.md",
+ "duration": {
+  "started_at": "2026-11-28T17:02:35+00:00",
+  "finished_at": "2026-11-28T17:40:14+00:00",
+  "seconds": 2260.0
+ },
+ "phases": [
+  {
+   "phase": "1/11 Take the census",
+   "started_at": "2026-11-28T17:02:38+00:00",
+   "seconds": 109.0
+  },
+  {
+   "phase": "2/11 Preselect the choices, user confirms once",
+   "started_at": "2026-11-28T17:04:27+00:00",
+   "seconds": 20.0
+  },
+  {
+   "phase": "3/11 Try the collaterals",
+   "started_at": "2026-11-28T17:04:47+00:00",
+   "seconds": 75.0
+  },
+  {
+   "phase": "4/11 Map every legacy component to its Java counterpart",
+   "started_at": "2026-11-28T17:06:02+00:00",
+   "seconds": 61.0
+  },
+  {
+   "phase": "5/11 Put the Java stack in containers",
+   "started_at": "2026-11-28T17:07:03+00:00",
+   "seconds": 333.0
+  },
+  {
+   "phase": "6/11 Check versions against current documentation",
+   "started_at": "2026-11-28T17:12:36+00:00",
+   "seconds": 41.0
+  },
+  {
+   "phase": "7/11 Hypothesize the tools to build",
+   "started_at": "2026-11-28T17:13:17+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "8/11 Write the conformance rules",
+   "started_at": "2026-11-28T17:13:17+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "9/11 Write the document, then check it",
+   "started_at": "2026-11-28T17:13:17+00:00",
+   "seconds": 10.0
+  },
+  {
+   "phase": "10/11 Adversarial review",
+   "started_at": "2026-11-28T17:13:27+00:00",
+   "seconds": 1607.0
+  },
+  {
+   "phase": "11/11 Write the metrics, then hand over",
+   "started_at": "2026-11-28T17:40:14+00:00",
+   "seconds": 1.0,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "f40b20e1-f53c-40a9-926f-3d14eeef3876",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 106,
+    "input": 220,
+    "output": 134115,
+    "cache_read": 16276633,
+    "cache_write_5m": 99852,
+    "cache_write_1h": 236901
+   },
+   "by_scope": {
+    "main": {
+     "requests": 80,
+     "input": 168,
+     "output": 114212,
+     "cache_read": 14308469,
+     "cache_write_5m": 0,
+     "cache_write_1h": 236901
+    },
+    "subagents": {
+     "requests": 26,
+     "input": 52,
+     "output": 19903,
+     "cache_read": 1968164,
+     "cache_write_5m": 99852,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 8.333,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [
+  {
+   "name": "codex",
+   "model": "gpt-6.1-sol",
+   "tokens_total": 261533,
+   "seconds": 696.0,
+   "cost_usd": null,
+   "note": "tokens as reported by the external tool; no price available: cost not computed"
+  }
+ ],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 8.333,
+  "complete": false,
+  "not_priced": [
+   "external codex (gpt-6.1-sol)"
+  ],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

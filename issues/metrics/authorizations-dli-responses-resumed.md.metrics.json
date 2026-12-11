@@ -1,0 +1,87 @@
+{
+ "step": "implement-issue-128",
+ "output": "../authorizations-dli-responses/issues/metrics/authorizations-dli-responses-resumed.md",
+ "duration": {
+  "started_at": "2026-12-02T00:59:50+00:00",
+  "finished_at": "2026-12-02T01:21:07+00:00",
+  "seconds": 1277.4
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that the unit can start (resume)",
+   "started_at": "2026-12-02T00:59:55+00:00",
+   "seconds": 17.0
+  },
+  {
+   "phase": "2/6 read the issue, the data package, Responses and DBUNLDGS",
+   "started_at": "2026-12-02T01:00:12+00:00",
+   "seconds": 223.0
+  },
+  {
+   "phase": "3/6 write the hook in the data package and move DBUNLDGS onto it",
+   "started_at": "2026-12-02T01:03:55+00:00",
+   "seconds": 516.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state: commit, full acceptance command, protected paths",
+   "started_at": "2026-12-02T01:12:31+00:00",
+   "seconds": 516.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-02T01:21:07+00:00",
+   "seconds": 0.4,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 69,
+    "input": 142,
+    "output": 77093,
+    "cache_read": 11240794,
+    "cache_write_5m": 712176,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 69,
+     "input": 142,
+     "output": 77093,
+     "cache_read": 11240794,
+     "cache_write_5m": 712176,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 7.3515,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 7.3515,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-abb57362eaf761b25.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T00:59:38+00:00",
+  "last_at": "2026-12-02T01:35:33+00:00",
+  "seconds": 2155.5
+ }
+}

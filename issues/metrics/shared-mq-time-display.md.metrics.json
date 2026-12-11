@@ -1,0 +1,92 @@
+{
+ "step": "implement-issue-108",
+ "output": ".agents/shared-mq-time-display/issues/metrics/shared-mq-time-display.md",
+ "duration": {
+  "started_at": "2026-12-01T15:12:07+00:00",
+  "finished_at": "2026-12-01T15:37:18+00:00",
+  "seconds": 1511.4
+ },
+ "phases": [
+  {
+   "phase": "0/6 take the issue",
+   "started_at": "2026-12-01T15:12:15+00:00",
+   "seconds": 9.0
+  },
+  {
+   "phase": "1/6 check that we can start",
+   "started_at": "2026-12-01T15:12:24+00:00",
+   "seconds": 8.0
+  },
+  {
+   "phase": "2/6 read before writing",
+   "started_at": "2026-12-01T15:12:32+00:00",
+   "seconds": 465.0
+  },
+  {
+   "phase": "3/6 translate: move MQ, ASKTIME/FORMATTIME, DISPLAY into the shared core",
+   "started_at": "2026-12-01T15:20:17+00:00",
+   "seconds": 415.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-12-01T15:27:12+00:00",
+   "seconds": 606.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-01T15:37:18+00:00",
+   "seconds": 0.4,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 114,
+    "input": 236,
+    "output": 101369,
+    "cache_read": 23418712,
+    "cache_write_5m": 1472089,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 114,
+     "input": 236,
+     "output": 101369,
+     "cache_read": 23418712,
+     "cache_write_5m": 1472089,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 14.0725,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 14.0725,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-aa24fc2363f4942f9.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T15:12:02+00:00",
+  "last_at": "2026-12-01T16:08:14+00:00",
+  "seconds": 3372.1
+ }
+}

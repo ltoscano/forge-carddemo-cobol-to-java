@@ -1,0 +1,31 @@
+{
+ "case": "CBCUS01C/one-record-largest-key",
+ "program": "CBCUS01C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "CUSTFILE": {
+   "sha256": "acfdc16620f4ca1f3f191ab050afd1e463e4f26ad3f859c2eb43d017a0cc6cf8",
+   "bytes": 500,
+   "records": 1,
+   "layout": "CVCUS01Y:CUSTOMER-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "f24a7a80ee32aa2463b394076c79d0d19b42a54fbc7199aea91626bb2f869ad8",
+ "sysout_lines": 4,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBCUS01C.cbl": "233dbc3bc33a3b9ac555922085a92be56e88d16316bff624b5723c4c36c99714"
+ },
+ "compile_warnings": 0
+}

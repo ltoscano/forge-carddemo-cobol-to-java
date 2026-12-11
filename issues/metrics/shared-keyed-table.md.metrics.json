@@ -1,0 +1,76 @@
+{
+ "step": "implement-issue-70",
+ "output": ".agents/shared-keyed-table/issues/metrics/shared-keyed-table.md",
+ "duration": {
+  "started_at": "2026-11-30T15:14:12+00:00",
+  "finished_at": "2026-11-30T15:29:50+00:00",
+  "seconds": 938.6
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that the issue can start",
+   "started_at": "2026-11-30T15:14:14+00:00",
+   "seconds": 182.0
+  },
+  {
+   "phase": "2/6 read the contracts, the local copies and their tests",
+   "started_at": "2026-11-30T15:17:16+00:00",
+   "seconds": 87.0
+  },
+  {
+   "phase": "3/6 move the keyed table into the shared core and refit cards and users",
+   "started_at": "2026-11-30T15:18:43+00:00",
+   "seconds": 484.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state: acceptance command and protected paths",
+   "started_at": "2026-11-30T15:26:47+00:00",
+   "seconds": 159.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-11-30T15:29:26+00:00",
+   "seconds": 24.6
+  }
+ ],
+ "session_id": "c505f887-8530-47d0-9bfc-40ddce3019de",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 59,
+    "input": 118,
+    "output": 80477,
+    "cache_read": 10666544,
+    "cache_write_5m": 0,
+    "cache_write_1h": 185869
+   },
+   "by_scope": {
+    "main": {
+     "requests": 59,
+     "input": 118,
+     "output": 80477,
+     "cache_read": 10666544,
+     "cache_write_5m": 0,
+     "cache_write_1h": 185869
+    }
+   },
+   "cost_usd": 5.2303,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 5.2303,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

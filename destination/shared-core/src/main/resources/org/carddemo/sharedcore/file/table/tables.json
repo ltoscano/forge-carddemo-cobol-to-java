@@ -1,0 +1,1301 @@
+{
+ "tables": [
+  {
+   "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "context": "accounts",
+   "schema": "accounts",
+   "table": "acctdata",
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "record_length": 300,
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+   "key_columns": [
+    "acct_id"
+   ],
+   "insertion_sequence": false,
+   "alternate_keys": [],
+   "columns": [
+    {
+     "column": "acct_id",
+     "field": "ACCT-ID",
+     "type": "numeric(11)",
+     "offset": 0,
+     "length": 11,
+     "kind": "zoned",
+     "digits": 11,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "acct_active_status",
+     "field": "ACCT-ACTIVE-STATUS",
+     "type": "char(1) COLLATE \"C\"",
+     "offset": 11,
+     "length": 1,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "acct_curr_bal",
+     "field": "ACCT-CURR-BAL",
+     "type": "numeric(12,2)",
+     "offset": 12,
+     "length": 12,
+     "kind": "zoned",
+     "digits": 12,
+     "scale": 2,
+     "signed": true,
+     "sign": "trailing"
+    },
+    {
+     "column": "acct_credit_limit",
+     "field": "ACCT-CREDIT-LIMIT",
+     "type": "numeric(12,2)",
+     "offset": 24,
+     "length": 12,
+     "kind": "zoned",
+     "digits": 12,
+     "scale": 2,
+     "signed": true,
+     "sign": "trailing"
+    },
+    {
+     "column": "acct_cash_credit_limit",
+     "field": "ACCT-CASH-CREDIT-LIMIT",
+     "type": "numeric(12,2)",
+     "offset": 36,
+     "length": 12,
+     "kind": "zoned",
+     "digits": 12,
+     "scale": 2,
+     "signed": true,
+     "sign": "trailing"
+    },
+    {
+     "column": "acct_open_date",
+     "field": "ACCT-OPEN-DATE",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 48,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "acct_expiraion_date",
+     "field": "ACCT-EXPIRAION-DATE",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 58,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "acct_reissue_date",
+     "field": "ACCT-REISSUE-DATE",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 68,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "acct_curr_cyc_credit",
+     "field": "ACCT-CURR-CYC-CREDIT",
+     "type": "numeric(12,2)",
+     "offset": 78,
+     "length": 12,
+     "kind": "zoned",
+     "digits": 12,
+     "scale": 2,
+     "signed": true,
+     "sign": "trailing"
+    },
+    {
+     "column": "acct_curr_cyc_debit",
+     "field": "ACCT-CURR-CYC-DEBIT",
+     "type": "numeric(12,2)",
+     "offset": 90,
+     "length": 12,
+     "kind": "zoned",
+     "digits": 12,
+     "scale": 2,
+     "signed": true,
+     "sign": "trailing"
+    },
+    {
+     "column": "acct_addr_zip",
+     "field": "ACCT-ADDR-ZIP",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 102,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "acct_group_id",
+     "field": "ACCT-GROUP-ID",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 112,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    }
+   ],
+   "no_column": [
+    {
+     "offset": 122,
+     "length": 178,
+     "field": "FILLER"
+    }
+   ]
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "context": "accounts",
+   "schema": "accounts",
+   "table": "custdata",
+   "layout": "CVCUS01Y:CUSTOMER-RECORD",
+   "record_length": 500,
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS",
+   "key_columns": [
+    "cust_id"
+   ],
+   "insertion_sequence": false,
+   "alternate_keys": [],
+   "columns": [
+    {
+     "column": "cust_id",
+     "field": "CUST-ID",
+     "type": "numeric(9)",
+     "offset": 0,
+     "length": 9,
+     "kind": "zoned",
+     "digits": 9,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_first_name",
+     "field": "CUST-FIRST-NAME",
+     "type": "char(25) COLLATE \"C\"",
+     "offset": 9,
+     "length": 25,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_middle_name",
+     "field": "CUST-MIDDLE-NAME",
+     "type": "char(25) COLLATE \"C\"",
+     "offset": 34,
+     "length": 25,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_last_name",
+     "field": "CUST-LAST-NAME",
+     "type": "char(25) COLLATE \"C\"",
+     "offset": 59,
+     "length": 25,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_addr_line_1",
+     "field": "CUST-ADDR-LINE-1",
+     "type": "char(50) COLLATE \"C\"",
+     "offset": 84,
+     "length": 50,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_addr_line_2",
+     "field": "CUST-ADDR-LINE-2",
+     "type": "char(50) COLLATE \"C\"",
+     "offset": 134,
+     "length": 50,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_addr_line_3",
+     "field": "CUST-ADDR-LINE-3",
+     "type": "char(50) COLLATE \"C\"",
+     "offset": 184,
+     "length": 50,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_addr_state_cd",
+     "field": "CUST-ADDR-STATE-CD",
+     "type": "char(2) COLLATE \"C\"",
+     "offset": 234,
+     "length": 2,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_addr_country_cd",
+     "field": "CUST-ADDR-COUNTRY-CD",
+     "type": "char(3) COLLATE \"C\"",
+     "offset": 236,
+     "length": 3,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_addr_zip",
+     "field": "CUST-ADDR-ZIP",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 239,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_phone_num_1",
+     "field": "CUST-PHONE-NUM-1",
+     "type": "char(15) COLLATE \"C\"",
+     "offset": 249,
+     "length": 15,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_phone_num_2",
+     "field": "CUST-PHONE-NUM-2",
+     "type": "char(15) COLLATE \"C\"",
+     "offset": 264,
+     "length": 15,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_ssn",
+     "field": "CUST-SSN",
+     "type": "numeric(9)",
+     "offset": 279,
+     "length": 9,
+     "kind": "zoned",
+     "digits": 9,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_govt_issued_id",
+     "field": "CUST-GOVT-ISSUED-ID",
+     "type": "char(20) COLLATE \"C\"",
+     "offset": 288,
+     "length": 20,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_dob_yyyy_mm_dd",
+     "field": "CUST-DOB-YYYY-MM-DD",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 308,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_eft_account_id",
+     "field": "CUST-EFT-ACCOUNT-ID",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 318,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_pri_card_holder_ind",
+     "field": "CUST-PRI-CARD-HOLDER-IND",
+     "type": "char(1) COLLATE \"C\"",
+     "offset": 328,
+     "length": 1,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "cust_fico_credit_score",
+     "field": "CUST-FICO-CREDIT-SCORE",
+     "type": "numeric(3)",
+     "offset": 329,
+     "length": 3,
+     "kind": "zoned",
+     "digits": 3,
+     "scale": 0,
+     "signed": false
+    }
+   ],
+   "no_column": [
+    {
+     "offset": 332,
+     "length": 168,
+     "field": "FILLER"
+    }
+   ]
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+   "context": "accounts",
+   "schema": "accounts",
+   "table": "trxfl",
+   "layout": "COSTM01:TRNX-RECORD",
+   "record_length": 350,
+   "sample": null,
+   "key_columns": [
+    "trnx_card_num",
+    "trnx_id"
+   ],
+   "insertion_sequence": false,
+   "alternate_keys": [],
+   "columns": [
+    {
+     "column": "trnx_card_num",
+     "field": "TRNX-CARD-NUM",
+     "type": "char(16) COLLATE \"C\"",
+     "offset": 0,
+     "length": 16,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trnx_id",
+     "field": "TRNX-ID",
+     "type": "char(16) COLLATE \"C\"",
+     "offset": 16,
+     "length": 16,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trnx_type_cd",
+     "field": "TRNX-TYPE-CD",
+     "type": "char(2) COLLATE \"C\"",
+     "offset": 32,
+     "length": 2,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trnx_cat_cd",
+     "field": "TRNX-CAT-CD",
+     "type": "numeric(4)",
+     "offset": 34,
+     "length": 4,
+     "kind": "zoned",
+     "digits": 4,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trnx_source",
+     "field": "TRNX-SOURCE",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 38,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trnx_desc",
+     "field": "TRNX-DESC",
+     "type": "char(100) COLLATE \"C\"",
+     "offset": 48,
+     "length": 100,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trnx_amt",
+     "field": "TRNX-AMT",
+     "type": "numeric(11,2)",
+     "offset": 148,
+     "length": 11,
+     "kind": "zoned",
+     "digits": 11,
+     "scale": 2,
+     "signed": true,
+     "sign": "trailing"
+    },
+    {
+     "column": "trnx_merchant_id",
+     "field": "TRNX-MERCHANT-ID",
+     "type": "numeric(9)",
+     "offset": 159,
+     "length": 9,
+     "kind": "zoned",
+     "digits": 9,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trnx_merchant_name",
+     "field": "TRNX-MERCHANT-NAME",
+     "type": "char(50) COLLATE \"C\"",
+     "offset": 168,
+     "length": 50,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trnx_merchant_city",
+     "field": "TRNX-MERCHANT-CITY",
+     "type": "char(50) COLLATE \"C\"",
+     "offset": 218,
+     "length": 50,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trnx_merchant_zip",
+     "field": "TRNX-MERCHANT-ZIP",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 268,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trnx_orig_ts",
+     "field": "TRNX-ORIG-TS",
+     "type": "char(26) COLLATE \"C\"",
+     "offset": 278,
+     "length": 26,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trnx_proc_ts",
+     "field": "TRNX-PROC-TS",
+     "type": "char(26) COLLATE \"C\"",
+     "offset": 304,
+     "length": 26,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    }
+   ],
+   "no_column": [
+    {
+     "offset": 330,
+     "length": 20,
+     "field": "FILLER"
+    }
+   ]
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "context": "cards",
+   "schema": "cards",
+   "table": "carddata",
+   "layout": "CVACT02Y:CARD-RECORD",
+   "record_length": 150,
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS",
+   "key_columns": [
+    "card_num"
+   ],
+   "insertion_sequence": true,
+   "alternate_keys": [
+    {
+     "name": "AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX",
+     "columns": [
+      "card_acct_id"
+     ],
+     "unique": false,
+     "covered": true
+    }
+   ],
+   "columns": [
+    {
+     "column": "card_num",
+     "field": "CARD-NUM",
+     "type": "char(16) COLLATE \"C\"",
+     "offset": 0,
+     "length": 16,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "card_acct_id",
+     "field": "CARD-ACCT-ID",
+     "type": "numeric(11)",
+     "offset": 16,
+     "length": 11,
+     "kind": "zoned",
+     "digits": 11,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "card_cvv_cd",
+     "field": "CARD-CVV-CD",
+     "type": "numeric(3)",
+     "offset": 27,
+     "length": 3,
+     "kind": "zoned",
+     "digits": 3,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "card_embossed_name",
+     "field": "CARD-EMBOSSED-NAME",
+     "type": "char(50) COLLATE \"C\"",
+     "offset": 30,
+     "length": 50,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "card_expiraion_date",
+     "field": "CARD-EXPIRAION-DATE",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 80,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "card_active_status",
+     "field": "CARD-ACTIVE-STATUS",
+     "type": "char(1) COLLATE \"C\"",
+     "offset": 90,
+     "length": 1,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    }
+   ],
+   "no_column": [
+    {
+     "offset": 91,
+     "length": 59,
+     "field": "FILLER"
+    }
+   ]
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "context": "cards",
+   "schema": "cards",
+   "table": "cardxref",
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "record_length": 50,
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+   "key_columns": [
+    "xref_card_num"
+   ],
+   "insertion_sequence": true,
+   "alternate_keys": [
+    {
+     "name": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX",
+     "columns": [
+      "xref_acct_id"
+     ],
+     "unique": false,
+     "covered": true
+    }
+   ],
+   "columns": [
+    {
+     "column": "xref_card_num",
+     "field": "XREF-CARD-NUM",
+     "type": "char(16) COLLATE \"C\"",
+     "offset": 0,
+     "length": 16,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "xref_cust_id",
+     "field": "XREF-CUST-ID",
+     "type": "numeric(9)",
+     "offset": 16,
+     "length": 9,
+     "kind": "zoned",
+     "digits": 9,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "xref_acct_id",
+     "field": "XREF-ACCT-ID",
+     "type": "numeric(11)",
+     "offset": 25,
+     "length": 11,
+     "kind": "zoned",
+     "digits": 11,
+     "scale": 0,
+     "signed": false
+    }
+   ],
+   "no_column": [
+    {
+     "offset": 36,
+     "length": 14,
+     "field": "FILLER"
+    }
+   ]
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.EXPORT.DATA",
+   "context": "export-import",
+   "schema": "export_import",
+   "table": "export",
+   "layout": "CVEXPORT:EXPORT-RECORD",
+   "record_length": 500,
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS",
+   "key_columns": [
+    "export_sequence_num"
+   ],
+   "insertion_sequence": false,
+   "alternate_keys": [],
+   "columns": [
+    {
+     "column": "export_rec_type",
+     "field": "EXPORT-REC-TYPE",
+     "type": "char(1) COLLATE \"C\"",
+     "offset": 0,
+     "length": 1,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "export_timestamp",
+     "field": "EXPORT-TIMESTAMP",
+     "type": "char(26) COLLATE \"C\"",
+     "offset": 1,
+     "length": 26,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "export_sequence_num",
+     "field": "EXPORT-SEQUENCE-NUM",
+     "type": "numeric(9)",
+     "offset": 27,
+     "length": 4,
+     "kind": "binary",
+     "digits": 9,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "export_branch_id",
+     "field": "EXPORT-BRANCH-ID",
+     "type": "char(4) COLLATE \"C\"",
+     "offset": 31,
+     "length": 4,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "export_region_code",
+     "field": "EXPORT-REGION-CODE",
+     "type": "char(5) COLLATE \"C\"",
+     "offset": 35,
+     "length": 5,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "export_record_data",
+     "field": "EXPORT-RECORD-DATA",
+     "type": "bytea",
+     "offset": 40,
+     "length": 460,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    }
+   ],
+   "no_column": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+   "context": "transactions",
+   "schema": "transactions",
+   "table": "discgrp",
+   "layout": "CVTRA02Y:DIS-GROUP-RECORD",
+   "record_length": 50,
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS",
+   "key_columns": [
+    "dis_acct_group_id",
+    "dis_tran_type_cd",
+    "dis_tran_cat_cd"
+   ],
+   "insertion_sequence": false,
+   "alternate_keys": [],
+   "columns": [
+    {
+     "column": "dis_acct_group_id",
+     "field": "DIS-ACCT-GROUP-ID",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 0,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "dis_tran_type_cd",
+     "field": "DIS-TRAN-TYPE-CD",
+     "type": "char(2) COLLATE \"C\"",
+     "offset": 10,
+     "length": 2,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "dis_tran_cat_cd",
+     "field": "DIS-TRAN-CAT-CD",
+     "type": "numeric(4)",
+     "offset": 12,
+     "length": 4,
+     "kind": "zoned",
+     "digits": 4,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "dis_int_rate",
+     "field": "DIS-INT-RATE",
+     "type": "numeric(6,2)",
+     "offset": 16,
+     "length": 6,
+     "kind": "zoned",
+     "digits": 6,
+     "scale": 2,
+     "signed": true,
+     "sign": "trailing"
+    }
+   ],
+   "no_column": [
+    {
+     "offset": 22,
+     "length": 28,
+     "field": "FILLER"
+    }
+   ]
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+   "context": "transactions",
+   "schema": "transactions",
+   "table": "tcatbalf",
+   "layout": "CVTRA01Y:TRAN-CAT-BAL-RECORD",
+   "record_length": 50,
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS",
+   "key_columns": [
+    "trancat_acct_id",
+    "trancat_type_cd",
+    "trancat_cd"
+   ],
+   "insertion_sequence": false,
+   "alternate_keys": [],
+   "columns": [
+    {
+     "column": "trancat_acct_id",
+     "field": "TRANCAT-ACCT-ID",
+     "type": "numeric(11)",
+     "offset": 0,
+     "length": 11,
+     "kind": "zoned",
+     "digits": 11,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trancat_type_cd",
+     "field": "TRANCAT-TYPE-CD",
+     "type": "char(2) COLLATE \"C\"",
+     "offset": 11,
+     "length": 2,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "trancat_cd",
+     "field": "TRANCAT-CD",
+     "type": "numeric(4)",
+     "offset": 13,
+     "length": 4,
+     "kind": "zoned",
+     "digits": 4,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_cat_bal",
+     "field": "TRAN-CAT-BAL",
+     "type": "numeric(11,2)",
+     "offset": 17,
+     "length": 11,
+     "kind": "zoned",
+     "digits": 11,
+     "scale": 2,
+     "signed": true,
+     "sign": "trailing"
+    }
+   ],
+   "no_column": [
+    {
+     "offset": 28,
+     "length": 22,
+     "field": "FILLER"
+    }
+   ]
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+   "context": "transactions",
+   "schema": "transactions",
+   "table": "trancatg",
+   "layout": "CVTRA04Y:TRAN-CAT-RECORD",
+   "record_length": 60,
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS",
+   "key_columns": [
+    "tran_type_cd",
+    "tran_cat_cd"
+   ],
+   "insertion_sequence": false,
+   "alternate_keys": [],
+   "columns": [
+    {
+     "column": "tran_type_cd",
+     "field": "TRAN-TYPE-CD",
+     "type": "char(2) COLLATE \"C\"",
+     "offset": 0,
+     "length": 2,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_cat_cd",
+     "field": "TRAN-CAT-CD",
+     "type": "numeric(4)",
+     "offset": 2,
+     "length": 4,
+     "kind": "zoned",
+     "digits": 4,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_cat_type_desc",
+     "field": "TRAN-CAT-TYPE-DESC",
+     "type": "char(50) COLLATE \"C\"",
+     "offset": 6,
+     "length": 50,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    }
+   ],
+   "no_column": [
+    {
+     "offset": 56,
+     "length": 4,
+     "field": "FILLER"
+    }
+   ]
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "context": "transactions",
+   "schema": "transactions",
+   "table": "transact",
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "record_length": 350,
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+   "key_columns": [
+    "tran_id"
+   ],
+   "insertion_sequence": true,
+   "alternate_keys": [
+    {
+     "name": "AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX",
+     "columns": [
+      "tran_proc_ts"
+     ],
+     "unique": false,
+     "covered": true
+    }
+   ],
+   "columns": [
+    {
+     "column": "tran_id",
+     "field": "TRAN-ID",
+     "type": "char(16) COLLATE \"C\"",
+     "offset": 0,
+     "length": 16,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_type_cd",
+     "field": "TRAN-TYPE-CD",
+     "type": "char(2) COLLATE \"C\"",
+     "offset": 16,
+     "length": 2,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_cat_cd",
+     "field": "TRAN-CAT-CD",
+     "type": "numeric(4)",
+     "offset": 18,
+     "length": 4,
+     "kind": "zoned",
+     "digits": 4,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_source",
+     "field": "TRAN-SOURCE",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 22,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_desc",
+     "field": "TRAN-DESC",
+     "type": "char(100) COLLATE \"C\"",
+     "offset": 32,
+     "length": 100,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_amt",
+     "field": "TRAN-AMT",
+     "type": "numeric(11,2)",
+     "offset": 132,
+     "length": 11,
+     "kind": "zoned",
+     "digits": 11,
+     "scale": 2,
+     "signed": true,
+     "sign": "trailing"
+    },
+    {
+     "column": "tran_merchant_id",
+     "field": "TRAN-MERCHANT-ID",
+     "type": "numeric(9)",
+     "offset": 143,
+     "length": 9,
+     "kind": "zoned",
+     "digits": 9,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_merchant_name",
+     "field": "TRAN-MERCHANT-NAME",
+     "type": "char(50) COLLATE \"C\"",
+     "offset": 152,
+     "length": 50,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_merchant_city",
+     "field": "TRAN-MERCHANT-CITY",
+     "type": "char(50) COLLATE \"C\"",
+     "offset": 202,
+     "length": 50,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_merchant_zip",
+     "field": "TRAN-MERCHANT-ZIP",
+     "type": "char(10) COLLATE \"C\"",
+     "offset": 252,
+     "length": 10,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_card_num",
+     "field": "TRAN-CARD-NUM",
+     "type": "char(16) COLLATE \"C\"",
+     "offset": 262,
+     "length": 16,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_orig_ts",
+     "field": "TRAN-ORIG-TS",
+     "type": "char(26) COLLATE \"C\"",
+     "offset": 278,
+     "length": 26,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_proc_ts",
+     "field": "TRAN-PROC-TS",
+     "type": "char(26) COLLATE \"C\"",
+     "offset": 304,
+     "length": 26,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    }
+   ],
+   "no_column": [
+    {
+     "offset": 330,
+     "length": 20,
+     "field": "FILLER"
+    }
+   ]
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+   "context": "transactions",
+   "schema": "transactions",
+   "table": "trantype",
+   "layout": "CVTRA03Y:TRAN-TYPE-RECORD",
+   "record_length": 60,
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS",
+   "key_columns": [
+    "tran_type"
+   ],
+   "insertion_sequence": false,
+   "alternate_keys": [],
+   "columns": [
+    {
+     "column": "tran_type",
+     "field": "TRAN-TYPE",
+     "type": "char(2) COLLATE \"C\"",
+     "offset": 0,
+     "length": 2,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "tran_type_desc",
+     "field": "TRAN-TYPE-DESC",
+     "type": "char(50) COLLATE \"C\"",
+     "offset": 2,
+     "length": 50,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    }
+   ],
+   "no_column": [
+    {
+     "offset": 52,
+     "length": 8,
+     "field": "FILLER"
+    }
+   ]
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "context": "users",
+   "schema": "users",
+   "table": "usrsec",
+   "layout": "CSUSR01Y:SEC-USER-DATA",
+   "record_length": 80,
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.USRSEC.PS",
+   "key_columns": [
+    "sec_usr_id"
+   ],
+   "insertion_sequence": false,
+   "alternate_keys": [],
+   "columns": [
+    {
+     "column": "sec_usr_id",
+     "field": "SEC-USR-ID",
+     "type": "char(8) COLLATE \"C\"",
+     "offset": 0,
+     "length": 8,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "sec_usr_fname",
+     "field": "SEC-USR-FNAME",
+     "type": "char(20) COLLATE \"C\"",
+     "offset": 8,
+     "length": 20,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "sec_usr_lname",
+     "field": "SEC-USR-LNAME",
+     "type": "char(20) COLLATE \"C\"",
+     "offset": 28,
+     "length": 20,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "sec_usr_pwd",
+     "field": "SEC-USR-PWD",
+     "type": "char(8) COLLATE \"C\"",
+     "offset": 48,
+     "length": 8,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "sec_usr_type",
+     "field": "SEC-USR-TYPE",
+     "type": "char(1) COLLATE \"C\"",
+     "offset": 56,
+     "length": 1,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    },
+    {
+     "column": "sec_usr_filler",
+     "field": "SEC-USR-FILLER",
+     "type": "char(23) COLLATE \"C\"",
+     "offset": 57,
+     "length": 23,
+     "kind": "alnum",
+     "digits": 0,
+     "scale": 0,
+     "signed": false
+    }
+   ],
+   "no_column": []
+  }
+ ],
+ "not_generated": []
+}

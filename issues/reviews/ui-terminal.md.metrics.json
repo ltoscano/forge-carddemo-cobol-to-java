@@ -1,0 +1,78 @@
+{
+ "step": "review-unit-63",
+ "output": "issues/reviews/ui-terminal.md",
+ "duration": {
+  "started_at": "2026-11-30T23:27:19+00:00",
+  "finished_at": "2026-11-30T23:28:47+00:00",
+  "seconds": 88.5
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-11-30T23:27:19+00:00",
+   "seconds": 11.0
+  },
+  {
+   "phase": "2/5 reading",
+   "started_at": "2026-11-30T23:27:30+00:00",
+   "seconds": 40.0
+  },
+  {
+   "phase": "3/5 merge",
+   "started_at": "2026-11-30T23:28:10+00:00",
+   "seconds": 27.0
+  },
+  {
+   "phase": "4/5 record",
+   "started_at": "2026-11-30T23:28:37+00:00",
+   "seconds": 10.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-11-30T23:28:47+00:00",
+   "seconds": 0.5,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "cd8846d4-9ec2-4520-936f-f08268d8422c",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 9,
+    "input": 18,
+    "output": 6471,
+    "cache_read": 1384635,
+    "cache_write_5m": 0,
+    "cache_write_1h": 15915
+   },
+   "by_scope": {
+    "main": {
+     "requests": 9,
+     "input": 18,
+     "output": 6471,
+     "cache_read": 1384635,
+     "cache_write_5m": 0,
+     "cache_write_1h": 15915
+    }
+   },
+   "cost_usd": 0.5337,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.5337,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

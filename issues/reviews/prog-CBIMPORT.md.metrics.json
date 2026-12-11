@@ -1,0 +1,87 @@
+{
+ "step": "review-unit-41",
+ "output": "issues/reviews/prog-CBIMPORT.md",
+ "duration": {
+  "started_at": "2026-12-02T02:48:00+00:00",
+  "finished_at": "2026-12-02T02:50:07+00:00",
+  "seconds": 127.4
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-12-02T02:48:04+00:00",
+   "seconds": 29.0
+  },
+  {
+   "phase": "2/5 read the diff",
+   "started_at": "2026-12-02T02:48:33+00:00",
+   "seconds": 50.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-02T02:49:23+00:00",
+   "seconds": 31.0
+  },
+  {
+   "phase": "4/5 issue state",
+   "started_at": "2026-12-02T02:49:54+00:00",
+   "seconds": 13.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-02T02:50:07+00:00",
+   "seconds": 0.4,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 25,
+    "input": 50,
+    "output": 12585,
+    "cache_read": 2240321,
+    "cache_write_5m": 134749,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 25,
+     "input": 50,
+     "output": 12585,
+     "cache_read": 2240321,
+     "cache_write_5m": 134749,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.3737,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.3737,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a5dcb856ad6dd54a7.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T02:47:55+00:00",
+  "last_at": "2026-12-02T02:50:20+00:00",
+  "seconds": 144.9
+ }
+}

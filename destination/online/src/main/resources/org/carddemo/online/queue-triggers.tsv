@@ -1,0 +1,6 @@
+# queue	transaction	source: the queue whose messages start the transaction (the trigger of the legacy: a CKTI trigger
+# monitor started the transaction of the process definition of the queue; neither the queues nor the process definitions
+# are under legacy/, so the names are a decision of unit online-queue-edges, stated in its pull request)
+CARD.DEMO.REQUEST.DATE	CDRD	decision of online-queue-edges: named as the reply queue CODATE01 names (app/app-vsam-mq/cbl/CODATE01.cbl:147)
+CARD.DEMO.REQUEST.ACCT	CDRA	decision of online-queue-edges: named as the reply queue COACCT01 names (app/app-vsam-mq/cbl/COACCT01.cbl:198)
+AWS.M2.CARDDEMO.PAUTH.REQUEST	CP00	app/app-authorization-ims-db2-mq/README.md:278

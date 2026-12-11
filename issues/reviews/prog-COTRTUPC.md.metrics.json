@@ -1,0 +1,82 @@
+{
+ "step": "review-unit-13",
+ "output": "issues/reviews/prog-COTRTUPC.md",
+ "duration": {
+  "started_at": "2026-12-02T01:41:16+00:00",
+  "finished_at": "2026-12-02T01:43:39+00:00",
+  "seconds": 143.8
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-12-02T01:41:20+00:00",
+   "seconds": 7.0
+  },
+  {
+   "phase": "4/5 verify stop",
+   "started_at": "2026-12-02T01:41:27+00:00",
+   "seconds": 86.0
+  },
+  {
+   "phase": "4/5 decide and record",
+   "started_at": "2026-12-02T01:42:53+00:00",
+   "seconds": 46.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-02T01:43:39+00:00",
+   "seconds": 0.8,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 25,
+    "input": 52,
+    "output": 15890,
+    "cache_read": 1811810,
+    "cache_write_5m": 79774,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 25,
+     "input": 52,
+     "output": 15890,
+     "cache_read": 1811810,
+     "cache_write_5m": 79774,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.0792,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.0792,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a903bdc5b76f08c0e.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T01:41:11+00:00",
+  "last_at": "2026-12-02T01:43:48+00:00",
+  "seconds": 156.9
+ }
+}

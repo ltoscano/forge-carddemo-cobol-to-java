@@ -1,0 +1,86 @@
+{
+ "step": "review-unit-36",
+ "output": "issues/reviews/prog-CBACT04C.md",
+ "duration": {
+  "started_at": "2026-12-02T06:43:46+00:00",
+  "finished_at": "2026-12-02T06:46:25+00:00",
+  "seconds": 159.2
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-12-02T06:43:48+00:00",
+   "seconds": 6.0
+  },
+  {
+   "phase": "2/5 read",
+   "started_at": "2026-12-02T06:43:54+00:00",
+   "seconds": 86.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-02T06:45:20+00:00",
+   "seconds": 52.0
+  },
+  {
+   "phase": "4/5 stop",
+   "started_at": "2026-12-02T06:46:12+00:00",
+   "seconds": 0.0,
+   "skipped": "no stop: the unit came as a pull request"
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-02T06:46:12+00:00",
+   "seconds": 13.2
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 28,
+    "input": 56,
+    "output": 16087,
+    "cache_read": 2453208,
+    "cache_write_5m": 90016,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 28,
+     "input": 56,
+     "output": 16087,
+     "cache_read": 2453208,
+     "cache_write_5m": 90016,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.2627,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.2627,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-aa709d9a23f3b6699.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T06:43:42+00:00",
+  "last_at": "2026-12-02T06:46:34+00:00",
+  "seconds": 172.6
+ }
+}

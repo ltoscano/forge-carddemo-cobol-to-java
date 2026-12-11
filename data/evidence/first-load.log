@@ -1,0 +1,12 @@
+loader: accounts.acctdata: 50 rows from app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS
+loader: accounts.custdata: 50 rows from app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS
+loader: accounts.trxfl: no sample data in the legacy
+loader: cards.carddata: 50 rows from app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS
+loader: cards.cardxref: 50 rows from app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS
+loader: export_import.export: 500 rows from app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS
+loader: transactions.discgrp: 51 rows from app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS
+loader: transactions.tcatbalf: 50 rows from app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS
+loader: transactions.trancatg: 18 rows from app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS
+loader: transactions.transact: 1 rows from app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT
+loader: transactions.trantype: 7 rows from app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS
+loader: users.usrsec: 10 rows from app/data/EBCDIC/AWS.M2.CARDDEMO.USRSEC.PS

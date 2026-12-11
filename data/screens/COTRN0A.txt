@@ -1,0 +1,88 @@
+COTRN0A (map set COTRN00, app/bms/COTRN00.bms:26), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                              List Transactions                  Page:  ....... |
+|                                                                                |
+|     Search Tran ID: ________________                                           |
+|                                                                                |
+|  Sel    Transaction ID      Date          Description                Amount    |
+|  ---   ----------------   --------   --------------------------   ------------ |
+|         ...............    .......    .........................    ........... |
+|         ...............    .......    .........................    ........... |
+|         ...............    .......    .........................    ........... |
+|         ...............    .......    .........................    ........... |
+|         ...............    .......    .........................    ........... |
+|         ...............    .......    .........................    ........... |
+|         ...............    .......    .........................    ........... |
+|         ...............    .......    .........................    ........... |
+|         ...............    .......    .........................    ........... |
+|         ...............    .......    .........................    ........... |
+|                                                                                |
+|            Type 'S' to View Transaction details from thelist                   |
+|                                                                                |
+| .............................................................................. |
+| ENTER=Continue  F3=Back  F7=Backward  F8=Forward                               |
++--------------------------------------------------------------------------------+
+
+Named fields (59):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COTRN00.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COTRN00.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:70)
+PAGENUM    row  4 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:85)
+TRNIDIN    row  6 col 22 len  16  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN00.bms:95)
+SEL0001    row 10 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN00.bms:153)
+TRNID01    row 10 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:162)
+TDATE01    row 10 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:167)
+TDESC01    row 10 col 39 len  26  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:172)
+TAMT001    row 10 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:177)
+SEL0002    row 11 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN00.bms:182)
+TRNID02    row 11 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:191)
+TDATE02    row 11 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:196)
+TDESC02    row 11 col 39 len  26  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:201)
+TAMT002    row 11 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:206)
+SEL0003    row 12 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN00.bms:211)
+TRNID03    row 12 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:220)
+TDATE03    row 12 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:225)
+TDESC03    row 12 col 39 len  26  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:230)
+TAMT003    row 12 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:235)
+SEL0004    row 13 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN00.bms:240)
+TRNID04    row 13 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:249)
+TDATE04    row 13 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:254)
+TDESC04    row 13 col 39 len  26  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:259)
+TAMT004    row 13 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:264)
+SEL0005    row 14 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN00.bms:269)
+TRNID05    row 14 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:278)
+TDATE05    row 14 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:283)
+TDESC05    row 14 col 39 len  26  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:288)
+TAMT005    row 14 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:293)
+SEL0006    row 15 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN00.bms:298)
+TRNID06    row 15 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:307)
+TDATE06    row 15 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:312)
+TDESC06    row 15 col 39 len  26  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:317)
+TAMT006    row 15 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:322)
+SEL0007    row 16 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN00.bms:327)
+TRNID07    row 16 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:336)
+TDATE07    row 16 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:341)
+TDESC07    row 16 col 39 len  26  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:346)
+TAMT007    row 16 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:351)
+SEL0008    row 17 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN00.bms:356)
+TRNID08    row 17 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:365)
+TDATE08    row 17 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:370)
+TDESC08    row 17 col 39 len  26  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:375)
+TAMT008    row 17 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:380)
+SEL0009    row 18 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN00.bms:385)
+TRNID09    row 18 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:394)
+TDATE09    row 18 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:399)
+TDESC09    row 18 col 39 len  26  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:404)
+TAMT009    row 18 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:409)
+SEL0010    row 19 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COTRN00.bms:414)
+TRNID10    row 19 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:423)
+TDATE10    row 19 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:428)
+TDESC10    row 19 col 39 len  26  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:433)
+TAMT010    row 19 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/bms/COTRN00.bms:438)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/bms/COTRN00.bms:450)

@@ -1,0 +1,81 @@
+{
+ "step": "implement-issue-50",
+ "output": ".agents/prog-PAUDBUNL/issues/metrics/prog-PAUDBUNL.md",
+ "duration": {
+  "started_at": "2026-12-01T22:22:52+00:00",
+  "finished_at": "2026-12-01T22:25:44+00:00",
+  "seconds": 173.0
+ },
+ "phases": [
+  {
+   "phase": "0/6 take the issue",
+   "started_at": "2026-12-01T22:22:56+00:00",
+   "seconds": 11.0
+  },
+  {
+   "phase": "1/6 check dependencies and main",
+   "started_at": "2026-12-01T22:23:07+00:00",
+   "seconds": 11.0
+  },
+  {
+   "phase": "2/6 read before writing",
+   "started_at": "2026-12-01T22:23:18+00:00",
+   "seconds": 132.0
+  },
+  {
+   "phase": "3/6 translate",
+   "started_at": "2026-12-01T22:25:30+00:00",
+   "seconds": 15.0,
+   "skipped": "stopped at step 2: DL/I calls have no test hook (Responses) in DliPcb, needed by 7 programs, DBUNLDGS in progress at the same time"
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 37,
+    "input": 76,
+    "output": 19373,
+    "cache_read": 4352091,
+    "cache_write_5m": 155231,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 37,
+     "input": 76,
+     "output": 19373,
+     "cache_read": 4352091,
+     "cache_write_5m": 155231,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 2.0343,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.0343,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-aaa7a3331cf9ae66d.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T22:22:47+00:00",
+  "last_at": "2026-12-01T22:26:21+00:00",
+  "seconds": 213.5
+ }
+}

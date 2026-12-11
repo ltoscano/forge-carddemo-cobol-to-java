@@ -1,0 +1,236 @@
+{
+ "program": "CBTRN03C",
+ "path": "app/cbl/CBTRN03C.cbl",
+ "module": "base",
+ "lines": 649,
+ "code_lines": 596,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "TRANREPT",
+    "step": "STEP10R",
+    "path": "app/jcl/TRANREPT.jcl",
+    "parm": null
+   },
+   {
+    "job": "TRANREPT(proc)",
+    "step": "STEP10R",
+    "path": "app/proc/TRANREPT.prc",
+    "parm": null
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [
+   {
+    "store": "CARDXREF",
+    "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "CARD-XREF-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN03C.cbl:485",
+      "expect": "READ"
+     }
+    ],
+    "file": "XREF-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "DATEPARM",
+    "dataset": "AWS.M2.CARDDEMO.DATEPARM",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "WS-DATEPARM-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN03C.cbl:221",
+      "expect": "READ"
+     }
+    ],
+    "file": "DATE-PARMS-FILE",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "TRANCATG",
+    "dataset": "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "TRAN-CAT-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN03C.cbl:505",
+      "expect": "READ"
+     }
+    ],
+    "file": "TRANCATG-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "TRANFILE",
+    "dataset": "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "TRAN-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN03C.cbl:249",
+      "expect": "READ"
+     }
+    ],
+    "file": "TRANSACT-FILE",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "TRANTYPE",
+    "dataset": "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "TRAN-TYPE-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN03C.cbl:495",
+      "expect": "READ"
+     }
+    ],
+    "file": "TRANTYPE-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [
+   {
+    "store": "TRANREPT",
+    "dataset": "AWS.M2.CARDDEMO.TRANREPT(+1)",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN03C.cbl:345",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "REPORT-FILE",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CEE3ABD",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/CBTRN03C.cbl:630",
+     "expect": "CEE3ABD"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "CVACT03Y",
+   "path": "app/cpy/CVACT03Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN03C.cbl:98",
+    "expect": "CVACT03Y"
+   }
+  },
+  {
+   "name": "CVTRA03Y",
+   "path": "app/cpy/CVTRA03Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN03C.cbl:103",
+    "expect": "CVTRA03Y"
+   }
+  },
+  {
+   "name": "CVTRA04Y",
+   "path": "app/cpy/CVTRA04Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN03C.cbl:108",
+    "expect": "CVTRA04Y"
+   }
+  },
+  {
+   "name": "CVTRA05Y",
+   "path": "app/cpy/CVTRA05Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN03C.cbl:93",
+    "expect": "CVTRA05Y"
+   }
+  },
+  {
+   "name": "CVTRA07Y",
+   "path": "app/cpy/CVTRA07Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN03C.cbl:113",
+    "expect": "CVTRA07Y"
+   }
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

@@ -1,0 +1,313 @@
+{
+ "rules": 22,
+ "not_enforced_yet": {
+  "manifest-completeness": "not applicable before the issues step (decision-log.md M23): no migration map exists yet; every program, copybook, map, JCL member, CSD transaction and data file of pre-analysis/inventory.json will have to map to a destination artefact, a test, or an explicit exclusion with its decision reference"
+ },
+ "fixtures_run": 30,
+ "caught": 30,
+ "missed": 0,
+ "problems": [],
+ "baseline_output_tail": "",
+ "results": [
+  {
+   "fixture": "angular-core-2220",
+   "rule": "angular",
+   "what": "@angular/core 22.2.0 in the lockfile",
+   "exit": 1,
+   "seconds": 0.6,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "artemis-old-image",
+   "rule": "artemis",
+   "what": "service artemis uses apache/activemq-artemis:2.44.0",
+   "exit": 1,
+   "seconds": 6.6,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "base-images-arg-latest",
+   "rule": "base-images",
+   "what": "the reference COBOL image is FROM ${BASE} with ARG BASE=debian:latest",
+   "exit": 1,
+   "seconds": 0.7,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "base-images-override",
+   "rule": "base-images",
+   "what": "a compose override adds a service with the untagged image busybox",
+   "exit": 1,
+   "seconds": 0.7,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "collation-string-compareto",
+   "rule": "collation-in-core",
+   "what": "a class of context users compares two keys with String.compareTo",
+   "exit": 1,
+   "seconds": 6.5,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "context-api-only-internal",
+   "rule": "context-api-only",
+   "what": "transactions uses an internal class of accounts",
+   "exit": 1,
+   "seconds": 6.4,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "embedded-broker-mode",
+   "rule": "embedded-broker-substitute",
+   "what": "a test of online with spring.artemis.mode=embedded",
+   "exit": 1,
+   "seconds": 6.5,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "floating-point-boxed-field",
+   "rule": "floating-point-amounts",
+   "what": "a class of context accounts has a boxed Double field",
+   "exit": 1,
+   "seconds": 6.5,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "floating-point-codec-double",
+   "rule": "floating-point-amounts",
+   "what": "a codec of the shared module returns double",
+   "exit": 1,
+   "seconds": 7.1,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "flyway-disabled",
+   "rule": "flyway",
+   "what": "the loader configuration sets spring.flyway.enabled: false",
+   "exit": 1,
+   "seconds": 31.9,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "flyway-no-postgresql-module",
+   "rule": "flyway",
+   "what": "module loader without flyway-database-postgresql",
+   "exit": 1,
+   "seconds": 28.0,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "in-memory-db-h2-dependency",
+   "rule": "in-memory-db",
+   "what": "module online has a test dependency on com.h2database:h2",
+   "exit": 1,
+   "seconds": 8.1,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "in-memory-db-h2-url",
+   "rule": "in-memory-db",
+   "what": "a test property spring.datasource.url=jdbc:h2:mem:",
+   "exit": 1,
+   "seconds": 6.8,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "java-lts-release-21",
+   "rule": "java-lts",
+   "what": "module online compiles with maven.compiler.release=21",
+   "exit": 1,
+   "seconds": 6.4,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "java-lts-temurin-21",
+   "rule": "java-lts",
+   "what": "the runtime stage of the Java images is FROM eclipse-temurin:21-jre",
+   "exit": 1,
+   "seconds": 6.4,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "lock-manifest-new-dependency",
+   "rule": "lock-manifest",
+   "what": "module online gains commons-lang3, not in the lock",
+   "exit": 1,
+   "seconds": 6.7,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "module-boundaries-shared-on-online",
+   "rule": "module-boundaries",
+   "what": "the shared module declares a dependency on online",
+   "exit": 1,
+   "seconds": 1.7,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "module-boundaries-transitive-use",
+   "rule": "module-boundaries",
+   "what": "transactions drops cards from its POM and still uses a cards class, reached through accounts (invisible to the POM check)",
+   "exit": 1,
+   "seconds": 6.4,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "other-brokers-spring-kafka",
+   "rule": "other-brokers",
+   "what": "module online depends on spring-kafka",
+   "exit": 1,
+   "seconds": 7.8,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "postgres-compose-alpine",
+   "rule": "postgres",
+   "what": "service postgres uses postgres:18-alpine",
+   "exit": 1,
+   "seconds": 35.4,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "postgres-testcontainers-17",
+   "rule": "postgres",
+   "what": "the tests are given postgres:17 for Testcontainers",
+   "exit": 1,
+   "seconds": 9.5,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "second-persistence-javax",
+   "rule": "second-persistence-framework",
+   "what": "module online depends on javax.persistence:javax.persistence-api",
+   "exit": 1,
+   "seconds": 7.0,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "second-web-react-lockfile",
+   "rule": "second-web-framework",
+   "what": "react in ui/package-lock.json",
+   "exit": 1,
+   "seconds": 6.4,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "second-web-vendored-vue",
+   "rule": "second-web-framework",
+   "what": "a vendored vue.min.js under ui/src/assets",
+   "exit": 1,
+   "seconds": 6.4,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "spring-batch-606",
+   "rule": "spring-batch",
+   "what": "module batch pins spring-batch-core 6.0.6",
+   "exit": 1,
+   "seconds": 6.7,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "spring-boot-override",
+   "rule": "spring-boot",
+   "what": "module online overrides spring-boot-starter-webmvc to 4.0.0",
+   "exit": 1,
+   "seconds": 6.7,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "spring-jdbc-entitymanager",
+   "rule": "spring-jdbc",
+   "what": "a repository class of online uses a JPA EntityManager",
+   "exit": 1,
+   "seconds": 6.6,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "testcontainers-disabled-it",
+   "rule": "testcontainers",
+   "what": "the integration test of online is annotated @Disabled",
+   "exit": 1,
+   "seconds": 27.3,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "testcontainers-skipits",
+   "rule": "testcontainers",
+   "what": "the command of service test has -DskipITs",
+   "exit": 1,
+   "seconds": 10.9,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  },
+  {
+   "fixture": "unpinned-postgres-no-digest",
+   "rule": "unpinned-images",
+   "what": "service postgres uses postgres:18.7-trixie without digest",
+   "exit": 1,
+   "seconds": 0.7,
+   "caught": true,
+   "why_not": "",
+   "output_tail": ""
+  }
+ ]
+}

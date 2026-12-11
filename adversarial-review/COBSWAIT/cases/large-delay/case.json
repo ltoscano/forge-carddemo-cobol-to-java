@@ -1,0 +1,1 @@
+{"program": "COBSWAIT", "origin": "constructed", "purpose": "A delay of 123456 centiseconds: more than four digits, the recorded case has 3600 (high-order digits are all zero)", "inputs": {}, "stdin": "sysin.txt", "stubs": ["stubs/MVSWAIT.cbl"], "expect_exit": 0}

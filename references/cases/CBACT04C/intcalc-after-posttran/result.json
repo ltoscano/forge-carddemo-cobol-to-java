@@ -1,0 +1,74 @@
+{
+ "case": "CBACT04C/intcalc-after-posttran",
+ "program": "CBACT04C",
+ "origin": "legacy-data",
+ "parm": "2022071800",
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {
+  "TRANSACT": [
+   {
+    "field": "TRAN-ORIG-TS",
+    "offset": 298,
+    "length": 2,
+    "why": "hundredths of a second of FUNCTION CURRENT-DATE (CBACT04C.cbl:614), which COB_CURRENT_DATE does not fix; same decision as R8 (M27)"
+   },
+   {
+    "field": "TRAN-PROC-TS",
+    "offset": 324,
+    "length": 2,
+    "why": "hundredths of a second of FUNCTION CURRENT-DATE (CBACT04C.cbl:614), which COB_CURRENT_DATE does not fix; same decision as R8 (M27)"
+   }
+  ]
+ },
+ "outputs": {
+  "ACCTFILE": {
+   "sha256": "4819bbff6cf0d81e86e50fe9bb52d5086ceb2110c11931ba350d89fcd93c714d",
+   "bytes": 15000,
+   "records": 50,
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "written_by_the_program": true
+  },
+  "DISCGRP": {
+   "sha256": "722df78926c1ac01ed8e1138d2bba72593ac21046c994685c64fc7c87a5851d3",
+   "bytes": 2550,
+   "records": 51,
+   "layout": "CVTRA02Y:DIS-GROUP-RECORD",
+   "written_by_the_program": false
+  },
+  "TCATBALF": {
+   "sha256": "68ab137fd974db15a66dff293946d14c213d7295fb2bd699682a1dc22cd30717",
+   "bytes": 5000,
+   "records": 100,
+   "layout": "CVTRA01Y:TRAN-CAT-BAL-RECORD",
+   "written_by_the_program": false
+  },
+  "TRANSACT": {
+   "sha256": "47022044f2b918d719c7613b3f441f712067e5dae1343b8d31218d80643fbd41",
+   "bytes": 17500,
+   "records": 50,
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "written_by_the_program": true
+  },
+  "XREFFILE": {
+   "sha256": "b07ab2e5fa2500501c1dcaffe478ee74c4562a290174020a093dfa6f0e6325d3",
+   "bytes": 2500,
+   "records": 50,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "86070f035b4686d7054736af147edcaf9e8fe37a142e39c0e04ebedee504a81c",
+ "sysout_lines": 302,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBACT04C.cbl": "5084bb8b0c9a0f0199f737487ae1863f12e43cabbdc459a62b6b67bedc683cc4"
+ },
+ "compile_warnings": 0
+}

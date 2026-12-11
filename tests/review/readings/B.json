@@ -1,0 +1,839 @@
+{
+ "reader": "B",
+ "readings": [
+  {
+   "program": "COTRTLIC",
+   "id": "delete-success-shows-old-row-then-clears-context",
+   "then": {
+    "screen": {
+     "map": "CTRTLIA",
+     "mapset": "COTRTLI",
+     "send": "ERASE CURSOR FREEKB",
+     "fields": {
+      "TRNNAME": "CTLI",
+      "PGMNAME": "COTRTLIC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TITLE01": "CCDA-TITLE01 (COTTL01Y)",
+      "TITLE02": "CCDA-TITLE02 (COTTL01Y)",
+      "PAGENO": "1  ",
+      "TRTYPE": "as received (nothing typed); attribute ASKIP+FSET, colour BLUE",
+      "TRDESC": "as received (nothing typed); attribute ASKIP+FSET, colour BLUE",
+      "TRTSEL1": " ",
+      "TRTTYP1": "01",
+      "TRTYPD1": "Sale                                              ",
+      "TRTSEL1_attr": "UNPROT+FSET",
+      "TRTTYP1_colour": "NEUTRAL",
+      "TRTYPD1_colour": "NEUTRAL",
+      "TRTYPD1_attr": "PROT+FSET",
+      "TRTSEL2..7": "low-values, protected (rows 2-7 empty)",
+      "INFOMSG": "HIGHLIGHTED row deleted.Hit Enter to continue",
+      "INFOMSG_colour": "NEUTRAL",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTSEL1",
+     "note": "row 1 still shows the deleted row 01/Sale: no re-read after the delete"
+    },
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "DELETE",
+      "key": "01",
+      "commit": "EXEC CICS SYNCPOINT"
+     }
+    ],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTLI",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-FROM-TRANID": "CTLI",
+     "CDEMO-FROM-PROGRAM": "COTRTLIC",
+     "CDEMO-TO-TRANID": "    ",
+     "CDEMO-TO-PROGRAM": "        ",
+     "CDEMO-USER-ID": "        ",
+     "CDEMO-USER-TYPE": " ",
+     "CDEMO-PGM-CONTEXT": "0",
+     "CDEMO-ACCT-ID": "00000000000",
+     "CDEMO-CUST-ID": "000000000",
+     "CDEMO-CARD-NUM": "0000000000000000",
+     "CDEMO-LAST-MAP": "CTRTLIA",
+     "CDEMO-LAST-MAPSET": "COTRTLI",
+     "WS-CA-TYPE-CD": "  ",
+     "WS-CA-TYPE-DESC": "                                                  ",
+     "WS-CA-ROW-TR-CODE-OUT(1..7)": "spaces",
+     "WS-CA-ROW-TR-DESC-OUT(1..7)": "spaces",
+     "WS-CA-ROW-SELECTED": 0,
+     "WS-CA-LAST-TR-CODE": "  ",
+     "WS-CA-FIRST-TR-CODE": "  ",
+     "WS-CA-SCREEN-NUM": "1",
+     "WS-CA-LAST-PAGE-DISPLAYED": "9",
+     "WS-CA-NEXT-PAGE-IND": " ",
+     "WS-CA-DELETE-FLAG": " ",
+     "WS-CA-UPDATE-FLAG": " "
+    },
+    "exit": "normal (CICS RETURN TRANSID CTLI)"
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:515-532",
+    "app/cpy/CSSTRPFY.cpy:48-49",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-678",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:931-953",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:984-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:810-834",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1898-1913",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1294-1322",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1333-1373",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1386-1430",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1440-1497",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1579",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:900-914"
+   ],
+   "notes": "After the SEND the whole context, including CARDDEMO-COMMAREA, is INITIALIZEd: user id/type are blanked and ACCT-ID zeroed in the commarea returned. Assumes no TRANSACTION_TYPE_CATEGORY child rows (FK ON DELETE RESTRICT would give -532) and the priming query succeeds; rows assumed initialized although WS-CA-ALL-ROWS-OUT sits under a FILLER group."
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "pf10-action-change-on-same-row-is-not-detected",
+   "then": {
+    "screen": {
+     "map": "CTRTLIA",
+     "mapset": "COTRTLI",
+     "fields": {
+      "TRNNAME": "CTLI",
+      "PGMNAME": "COTRTLIC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TITLE01": "CCDA-TITLE01 (COTTL01Y)",
+      "TITLE02": "CCDA-TITLE02 (COTTL01Y)",
+      "PAGENO": "1  ",
+      "TRTYPE": "as received (nothing typed); ASKIP+FSET, BLUE",
+      "TRDESC": "as received (nothing typed); ASKIP+FSET, BLUE",
+      "TRTSEL1": " ",
+      "TRTTYP1": "01",
+      "TRTYPD1": "Refund                                            ",
+      "TRTTYP1_colour": "NEUTRAL",
+      "TRTYPD1_colour": "NEUTRAL",
+      "TRTYPD1_attr": "PROT+FSET",
+      "TRTSEL1_attr": "UNPROT+FSET",
+      "TRTSEL2..7": "low-values, protected",
+      "INFOMSG": "         HIGHLIGHTED row was updated         ",
+      "INFOMSG_colour": "NEUTRAL",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTSEL1"
+    },
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "UPDATE",
+      "key": "01",
+      "fields": {
+       "TR_DESCRIPTION": "Refund                                            ",
+       "TR_DESCRIPTION length": 50
+      },
+      "commit": "EXEC CICS SYNCPOINT"
+     }
+    ],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTLI",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-FROM-TRANID": "CTLI",
+     "CDEMO-FROM-PROGRAM": "COTRTLIC",
+     "CDEMO-LAST-MAP": "CTRTLIA",
+     "CDEMO-LAST-MAPSET": "COTRTLI",
+     "WS-CA-ROW-TR-CODE-OUT(1)": "01",
+     "WS-CA-ROW-TR-DESC-OUT(1)": "Refund                                            ",
+     "WS-CA-EACH-ROW-OUT(2..7)": "low-values",
+     "WS-CA-ROW-SELECTED": 1,
+     "WS-CA-FIRST-TR-CODE": "01",
+     "WS-CA-LAST-TR-CODE": "  ",
+     "WS-CA-SCREEN-NUM": "1",
+     "WS-CA-LAST-PAGE-DISPLAYED": "9",
+     "WS-CA-NEXT-PAGE-IND": "LOW-VALUES",
+     "WS-CA-DELETE-FLAG": "Y",
+     "WS-CA-UPDATE-FLAG": "LOW-VALUES"
+    },
+    "exit": "normal (CICS RETURN TRANSID CTLI)"
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:574-587",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:666-678",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:984-1052",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1062-1090",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1183-1233",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:854-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1839-1860",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1604-1722",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1333-1373",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1386-1430",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1579",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:895-914"
+   ],
+   "notes": "PF10 is accepted because the commarea delete flag is Y; the row-change test compares only the selected row number, so the U typed on the same row goes straight to 9200-UPDATE without the update-confirm step. WS-CA-DELETE-FLAG stays Y in the returned commarea. VARCHAR length is LENGTH of the 50-byte field, not of the trimmed text."
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "update-despite-no-change-message",
+   "then": {
+    "screen": {
+     "map": "CTRTLIA",
+     "mapset": "COTRTLI",
+     "fields": {
+      "TRNNAME": "CTLI",
+      "PGMNAME": "COTRTLIC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TITLE01": "CCDA-TITLE01 (COTTL01Y)",
+      "TITLE02": "CCDA-TITLE02 (COTTL01Y)",
+      "PAGENO": "1  ",
+      "TRTYPE": "as received; ASKIP+FSET, BLUE",
+      "TRDESC": "as received; ASKIP+FSET, BLUE",
+      "TRTSEL1": " ",
+      "TRTTYP1": "01",
+      "TRTYPD1": "sale                                              ",
+      "TRTTYP1_colour": "NEUTRAL",
+      "TRTYPD1_colour": "NEUTRAL",
+      "TRTSEL2..7": "low-values, protected",
+      "INFOMSG": "         HIGHLIGHTED row was updated         ",
+      "ERRMSG": "No change detected with respect to database values.                           "
+     },
+     "cursor": "TRTSEL1"
+    },
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "UPDATE",
+      "key": "01",
+      "fields": {
+       "TR_DESCRIPTION": "sale                                              ",
+       "TR_DESCRIPTION length": 50
+      },
+      "commit": "EXEC CICS SYNCPOINT"
+     }
+    ],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTLI",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "WS-CA-ROW-TR-CODE-OUT(1)": "01",
+     "WS-CA-ROW-TR-DESC-OUT(1)": "sale                                              ",
+     "WS-CA-EACH-ROW-OUT(2..7)": "low-values",
+     "WS-CA-ROW-SELECTED": 1,
+     "WS-CA-FIRST-TR-CODE": "01",
+     "WS-CA-LAST-TR-CODE": "  ",
+     "WS-CA-SCREEN-NUM": "1",
+     "WS-CA-LAST-PAGE-DISPLAYED": "9",
+     "WS-CA-NEXT-PAGE-IND": "LOW-VALUES",
+     "WS-CA-UPDATE-FLAG": "LOW-VALUES",
+     "CDEMO-FROM-TRANID": "CTLI",
+     "CDEMO-FROM-PROGRAM": "COTRTLIC"
+    },
+    "exit": "normal (CICS RETURN TRANSID CTLI)"
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1062-1073",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:854-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1839-1860",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1604-1722",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1386-1430",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1557",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:895-914"
+   ],
+   "notes": "1211 sets the 'No change detected' message but not INPUT-ERROR, so PF10 still updates (case-only change 'Sale'->'sale' is written) and the screen shows the success info message and the no-change error together. TRTYPD1 shows the re-read value because CHANGES-HAVE-OCCURRED is off."
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "update-trims-and-writes-fifty-characters",
+   "then": {
+    "screen": {
+     "map": "CTRTLIA",
+     "mapset": "COTRTLI",
+     "fields": {
+      "TRNNAME": "CTLI",
+      "PGMNAME": "COTRTLIC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TITLE01": "CCDA-TITLE01 (COTTL01Y)",
+      "TITLE02": "CCDA-TITLE02 (COTTL01Y)",
+      "PAGENO": "1  ",
+      "TRTYPE": "as received; ASKIP+FSET, BLUE",
+      "TRDESC": "as received; ASKIP+FSET, BLUE",
+      "TRTSEL1": " ",
+      "TRTTYP1": "01",
+      "TRTYPD1": "New Sale 123                                      ",
+      "TRTTYP1_colour": "NEUTRAL",
+      "TRTYPD1_colour": "NEUTRAL",
+      "TRTSEL2..7": "low-values, protected",
+      "INFOMSG": "         HIGHLIGHTED row was updated         ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "TRTSEL1"
+    },
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "UPDATE",
+      "key": "01",
+      "fields": {
+       "TR_DESCRIPTION": "New Sale 123                                      ",
+       "TR_DESCRIPTION length": 50
+      },
+      "commit": "EXEC CICS SYNCPOINT",
+      "note": "overwrites 'Changed by another user' without any check"
+     }
+    ],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTLI",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "WS-CA-ROW-TR-CODE-OUT(1)": "01",
+     "WS-CA-ROW-TR-DESC-OUT(1)": "New Sale 123                                      ",
+     "WS-CA-EACH-ROW-OUT(2..7)": "low-values",
+     "WS-CA-ROW-SELECTED": 1,
+     "WS-CA-FIRST-TR-CODE": "01",
+     "WS-CA-LAST-TR-CODE": "  ",
+     "WS-CA-SCREEN-NUM": "1",
+     "WS-CA-NEXT-PAGE-IND": "LOW-VALUES",
+     "WS-CA-UPDATE-FLAG": "LOW-VALUES",
+     "CDEMO-FROM-TRANID": "CTLI",
+     "CDEMO-FROM-PROGRAM": "COTRTLIC"
+    },
+    "exit": "normal (CICS RETURN TRANSID CTLI)"
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:944-951",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1062-1090",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1183-1233",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:854-868",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1839-1860",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1604-1722",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1404-1419",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1506-1579"
+   ],
+   "notes": "Leading/trailing blanks are trimmed at RECEIVE (1100); UPDATE has no optimistic-lock predicate; DCL-TR-DESCRIPTION-LEN is always 50, so the stored VARCHAR keeps trailing blanks. Assumes FUNCTION TRIM of all spaces has length 0 (z/OS), otherwise the alphanumeric edit would fail."
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "backward-close-failure-after-full-page",
+   "then": {
+    "screen": {
+     "map": "CTRTLIA",
+     "mapset": "COTRTLI",
+     "fields": {
+      "TRNNAME": "CTLI",
+      "PGMNAME": "COTRTLIC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TITLE01": "CCDA-TITLE01 (COTTL01Y)",
+      "TITLE02": "CCDA-TITLE02 (COTTL01Y)",
+      "PAGENO": "2  ",
+      "TRTYPE": "LOW-VALUES",
+      "TRTYPE_attr": "UNPROT+FSET",
+      "TRDESC_attr": "UNPROT+FSET",
+      "TRTSEL1": " ",
+      "TRTTYP1": "01",
+      "TRTYPD1": "Sale                                              ",
+      "TRTSEL2": " ",
+      "TRTTYP2": "02",
+      "TRTYPD2": "Sale                                              ",
+      "TRTSEL3": " ",
+      "TRTTYP3": "03",
+      "TRTYPD3": "Sale                                              ",
+      "TRTSEL4": " ",
+      "TRTTYP4": "04",
+      "TRTYPD4": "Sale                                              ",
+      "TRTSEL5": " ",
+      "TRTTYP5": "05",
+      "TRTYPD5": "Sale                                              ",
+      "TRTSEL6": " ",
+      "TRTTYP6": "06",
+      "TRTYPD6": "Sale                                              ",
+      "TRTSEL7": " ",
+      "TRTTYP7": "07",
+      "TRTYPD7": "Sale                                              ",
+      "TRTSEL1..7_attr": "UNPROT+FSET",
+      "TRTYPD1..7_attr": "PROT+FSET",
+      "INFOMSG": "  Type U to update, D to delete any record   ",
+      "INFOMSG_colour": "NEUTRAL",
+      "ERRMSG": {
+       "first_39_chars": "C-TR-TYPE-BACKWARD close SQLCODE: -501 ",
+       "rest": {
+        "undecidable": "remaining 36 of 75 chars (padded to 78) come from DSNTIAC output, decided by DB2/the platform"
+       }
+      }
+     },
+     "cursor": "TRTYPE"
+    },
+    "data_changes": [],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTLI",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "WS-CA-SCREEN-NUM": "2",
+     "WS-CA-FIRST-TR-CODE": "01",
+     "WS-CA-LAST-TR-CODE": "08",
+     "WS-CA-NEXT-PAGE-IND": "Y",
+     "WS-CA-LAST-PAGE-DISPLAYED": "9",
+     "WS-CA-ROW-TR-CODE-OUT(1..7)": "01,02,03,04,05,06,07",
+     "WS-CA-ROW-TR-DESC-OUT(1..7)": "Sale                                               each",
+     "WS-CA-ROW-SELECTED": 0,
+     "CDEMO-FROM-TRANID": "CTLI",
+     "CDEMO-FROM-PROGRAM": "COTRTLIC"
+    },
+    "exit": "normal (CICS RETURN TRANSID CTLI); the CLOSE error does not stop the page from being sent"
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:780-790",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1729-1796",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:2027-2047",
+    "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy:53-84",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1440-1497",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1550-1579"
+   ],
+   "notes": "Seven fetches fill rows 7..1 and set FIRST-TR-CODE=01; the CLOSE in 8100-READ-BACKWARDS-EXIT fails, sets WS-DB2-ERROR and the message, but nobody tests WS-DB2-ERROR afterwards. Text after the SQLCODE is the DSNTIAC-formatted DB2 message area (CALL DSNTIAC, return code moved into WS-DSNTIAC-ERR-CD); INITIALIZE WS-MISC-STORAGE zeroes WS-DSNTIAC-MESG-LEN, so DSNTIAC may fail and the tail may become 'DSNTIAC CD' + 2-digit return code."
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "backward-end-before-seven-rows",
+   "then": {
+    "screen": {
+     "map": "CTRTLIA",
+     "mapset": "COTRTLI",
+     "fields": {
+      "TRNNAME": "CTLI",
+      "PGMNAME": "COTRTLIC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TITLE01": "CCDA-TITLE01 (COTTL01Y)",
+      "TITLE02": "CCDA-TITLE02 (COTTL01Y)",
+      "PAGENO": "2  ",
+      "TRTYPE": "LOW-VALUES",
+      "TRTYPE_attr": "UNPROT+FSET",
+      "TRDESC_attr": "UNPROT+FSET",
+      "TRTSEL1..5/TRTTYP1..5/TRTYPD1..5": "low-values, select fields protected",
+      "TRTSEL6": " ",
+      "TRTTYP6": "01",
+      "TRTYPD6": "Sale                                              ",
+      "TRTSEL7": " ",
+      "TRTTYP7": "02",
+      "TRTYPD7": "Refund                                            ",
+      "INFOMSG": "  Type U to update, D to delete any record   ",
+      "ERRMSG": {
+       "first_55_chars": "Error on fetch Cursor C-TR-TYPE-BACKWARD SQLCODE:  100 ",
+       "rest": {
+        "undecidable": "remaining 20 of 75 chars (padded to 78) come from DSNTIAC output"
+       }
+      }
+     },
+     "cursor": "TRTYPE"
+    },
+    "data_changes": [],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTLI",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "WS-CA-SCREEN-NUM": "2",
+     "WS-CA-FIRST-TR-CODE": "08",
+     "WS-CA-LAST-TR-CODE": "08",
+     "WS-CA-NEXT-PAGE-IND": "Y",
+     "WS-CA-EACH-ROW-OUT(1..5)": "low-values",
+     "WS-CA-ROW-TR-CODE-OUT(6)": "01",
+     "WS-CA-ROW-TR-DESC-OUT(6)": "Sale                                              ",
+     "WS-CA-ROW-TR-CODE-OUT(7)": "02",
+     "WS-CA-ROW-TR-DESC-OUT(7)": "Refund                                            ",
+     "CDEMO-FROM-TRANID": "CTLI",
+     "CDEMO-FROM-PROGRAM": "COTRTLIC"
+    },
+    "exit": "normal (CICS RETURN TRANSID CTLI)"
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:780-790",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1729-1792",
+    "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy:53-84",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1333-1373",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1386-1430",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1550-1579"
+   ],
+   "notes": "8100 treats SQLCODE +100 as an error (WHEN OTHER): rows are filled bottom-up (rows 6-7), rows 1-5 stay empty, FIRST-TR-CODE stays 08 and the screen number still drops to 2. Text after the SQLCODE is the DSNTIAC-formatted DB2 message area (CALL DSNTIAC, return code moved into WS-DSNTIAC-ERR-CD); INITIALIZE WS-MISC-STORAGE zeroes WS-DSNTIAC-MESG-LEN, so DSNTIAC may fail and the tail may become 'DSNTIAC CD' + 2-digit return code."
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "confirm-delete-with-pf16",
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP",
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TITLE01": "CCDA-TITLE01 (COTTL01Y)",
+      "TITLE02": "CCDA-TITLE02 (COTTL01Y)",
+      "TRTYPCD": "01",
+      "TRTYDSC": "Old                                               ",
+      "TRTYPCD_attr": "PROT (DFHBMPRF)",
+      "TRTYDSC_attr": "PROT (DFHBMPRF)",
+      "INFOMSG": "           Delete successful.                ",
+      "INFOMSG_attr": "DFHBMASB",
+      "ERRMSG": "                                                                              ",
+      "FKEYS_attr": "DFHBMASB"
+     },
+     "cursor": "TRTYPCD"
+    },
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "DELETE",
+      "key": "01",
+      "commit": "EXEC CICS SYNCPOINT"
+     }
+    ],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTTU",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "7",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "exit": "normal (CICS RETURN TRANSID CTTU)"
+   },
+   "deciding_lines": [
+    "app/cpy/CSSTRPFY.cpy:60-61",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-381",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-602",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:482-489",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1625-1637",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1142-1156",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1187-1190",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1264",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1272-1325",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1387-1403",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:560-571"
+   ],
+   "notes": "PF16 is mapped to PF4 by CSSTRPFY; the typed TRTYPCD 99 is never received (no RECEIVE MAP on this path); the delete key is the OLD type 01. Assumes no TRANSACTION_TYPE_CATEGORY child rows."
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "insert-after-update-not-found",
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP",
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TITLE01": "CCDA-TITLE01 (COTTL01Y)",
+      "TITLE02": "CCDA-TITLE02 (COTTL01Y)",
+      "TRTYPCD": "99",
+      "TRTYDSC": "New 2                                             ",
+      "TRTYPCD_attr": "PROT",
+      "TRTYDSC_attr": "PROT",
+      "INFOMSG": "     Changes committed to database           ",
+      "INFOMSG_attr": "DFHBMASB",
+      "ERRMSG": "                                                                              ",
+      "FKEYS_attr": "DFHBMASB"
+     },
+     "cursor": "TRTYPCD"
+    },
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "UPDATE (0 rows, SQLCODE +100) then INSERT",
+      "key": "99",
+      "fields": {
+       "TR_TYPE": "99",
+       "TR_DESCRIPTION": "New 2                                             ",
+       "TR_DESCRIPTION length": 50
+      },
+      "commit": "EXEC CICS SYNCPOINT"
+     }
+    ],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTTU",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "C",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             ",
+     "TTUP-OLD-DETAILS": "unchanged (as given)"
+    },
+    "exit": "normal (CICS RETURN TRANSID CTTU)"
+   },
+   "deciding_lines": [
+    "app/cpy/CSSTRPFY.cpy:62-63",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-602",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:514-520",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1538-1589",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1597-1606",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1162-1164",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1199-1200",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1239-1240",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1291-1295",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1309-1313"
+   ],
+   "notes": "9600 is an upsert: UPDATE, and on +100 INSERT. The VARCHAR length is LENGTH of the 50-byte field, so 'New 2' is stored with 45 trailing blanks."
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "update-existing",
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP",
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TITLE01": "CCDA-TITLE01 (COTTL01Y)",
+      "TITLE02": "CCDA-TITLE02 (COTTL01Y)",
+      "TRTYPCD": "01",
+      "TRTYDSC": "New 2                                             ",
+      "TRTYPCD_attr": "PROT",
+      "TRTYDSC_attr": "PROT",
+      "INFOMSG": "     Changes committed to database           ",
+      "INFOMSG_attr": "DFHBMASB",
+      "ERRMSG": "                                                                              ",
+      "FKEYS_attr": "DFHBMASB"
+     },
+     "cursor": "TRTYPCD"
+    },
+    "data_changes": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "operation": "UPDATE",
+      "key": "01",
+      "fields": {
+       "TR_DESCRIPTION": "New 2                                             ",
+       "TR_DESCRIPTION length": 50
+      },
+      "commit": "EXEC CICS SYNCPOINT",
+      "note": "overwrites 'Other writer' (no comparison with TTUP-OLD)"
+     }
+    ],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTTU",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "C",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "exit": "normal (CICS RETURN TRANSID CTTU)"
+   },
+   "deciding_lines": [
+    "app/cpy/CSSTRPFY.cpy:38-39",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:514-520",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1538-1589",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1162-1164",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1199-1200",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1239-1240",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1309-1313"
+   ],
+   "notes": "Typed fields (99, 'Ignored') are not received on the PF5 save path; values come from TTUP-NEW in the commarea. DATA-WAS-CHANGED-BEFORE-UPDATE is never set anywhere, so a concurrent change is silently overwritten."
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "admin-entry",
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP",
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TITLE01": "CCDA-TITLE01 (COTTL01Y)",
+      "TITLE02": "CCDA-TITLE02 (COTTL01Y)",
+      "TRTYPCD": "LOW-VALUES",
+      "TRTYDSC": "LOW-VALUES",
+      "TRTYPCD_attr": "UNPROT+FSET (DFHBMFSE)",
+      "TRTYDSC_attr": "PROT (DFHBMPRF)",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "INFOMSG_attr": "DFHBMASB",
+      "ERRMSG": "                                                                              ",
+      "FKEYS_attr": "DFHBMASB"
+     },
+     "cursor": "TRTYPCD"
+    },
+    "data_changes": [],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTTU",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-FROM-TRANID": "CA00",
+     "CDEMO-FROM-PROGRAM": "COADM01C",
+     "CDEMO-USER-ID": "ADMIN001",
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "TTUP-CHANGE-ACTION": "LOW-VALUES",
+     "TTUP-OLD-TTYP-TYPE": "  ",
+     "TTUP-OLD-TTYP-TYPE-DESC": "                                                  ",
+     "TTUP-NEW-TTYP-TYPE": "  ",
+     "TTUP-NEW-TTYP-TYPE-DESC": "                                                  "
+    },
+    "exit": "normal (CICS RETURN TRANSID CTTU)"
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-381",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-583",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:465-478",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1142-1143",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1213-1215",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1272-1284",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1303-1313",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1342-1347",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:560-571"
+   ],
+   "notes": "Line 367 tests CDEMO-FROM-PROGRAM before the commarea is moved in (working storage, no VALUE), so in practice the ELSE branch copies the commarea; the admin-entry WHEN (465) then clears the program context and CDEMO-ACCT-ID but keeps user id/type and FROM fields."
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "asterisk-key",
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP",
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TITLE01": "CCDA-TITLE01 (COTTL01Y)",
+      "TITLE02": "CCDA-TITLE02 (COTTL01Y)",
+      "TRTYPCD": "* ",
+      "TRTYPCD_colour": "RED",
+      "TRTYPCD_attr": "UNPROT+FSET",
+      "TRTYDSC": "LOW-VALUES",
+      "TRTYDSC_attr": "PROT",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "INFOMSG_attr": "DFHBMASB",
+      "ERRMSG": "Tran Type code must be supplied.                                              ",
+      "FKEYS_attr": "DFHBMASB"
+     },
+     "cursor": "TRTYPCD"
+    },
+    "data_changes": [],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTTU",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "LOW-VALUES",
+     "TTUP-NEW-TTYP-TYPE": "LOW-VALUES",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Unused                                            ",
+     "TTUP-OLD-DETAILS": "unchanged (as given)"
+    },
+    "exit": "normal (CICS RETURN TRANSID CTTU)"
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:654-684",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:690-725",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:821-832",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:909-929",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:979-1010",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1146-1148",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1177-1178",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1216-1218",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1272-1284",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1303-1313",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1336-1347"
+   ],
+   "notes": "'* ' compares equal to '*' (space padding), so the key is stored as LOW-VALUES and edited as blank; the typed description is kept in TTUP-NEW but not redisplayed (3201 only touches TRTYPCDO, twice)."
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "blank-description",
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP",
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TITLE01": "CCDA-TITLE01 (COTTL01Y)",
+      "TITLE02": "CCDA-TITLE02 (COTTL01Y)",
+      "TRTYPCD": "99",
+      "TRTYPCD_attr": "PROT (DFHBMPRF)",
+      "TRTYDSC": "*                                                 ",
+      "TRTYDSC_colour": "RED",
+      "TRTYDSC_attr": "UNPROT+FSET (DFHBMFSE)",
+      "INFOMSG": " Update transaction type details shown.      ",
+      "INFOMSG_attr": "DFHBMASB",
+      "ERRMSG": "Transaction Desc must be supplied.                                            ",
+      "FKEYS_attr": "DFHBMASB"
+     },
+     "cursor": "TRTYDSC"
+    },
+    "data_changes": [],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTTU",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "E",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "LOW-VALUES",
+     "TTUP-OLD-DETAILS": "unchanged (as given)"
+    },
+    "exit": "normal (CICS RETURN TRANSID CTTU)"
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:663-684",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:690-714",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:741-776",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:784-811",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:851-872",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1035-1036",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1157-1164",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1226-1228",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1285-1290",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1315-1322",
+    "app/cpy/CSSETATY.cpy:18-27"
+   ],
+   "notes": "The create-new state 'R' is left for 'E' (changes not ok), and the info prompt becomes the update wording. TRTYDSCO shows '*' (CSSETATY) because TTUP-NEW-TTYP-TYPE-DESC is LOW-VALUES. Assumes TTUP-OLD-TTYP-TYPE (not given) differs from 99, as after a not-found read."
+  }
+ ]
+}

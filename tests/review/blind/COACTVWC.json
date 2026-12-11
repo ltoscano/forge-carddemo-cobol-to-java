@@ -1,0 +1,168 @@
+{
+ "program": "COACTVWC",
+ "scenarios": [
+  {
+   "id": "account-found-customer-not-found",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4444333322221111",
+       "XREF-CUST-ID": "000000123",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "CUSTDAT",
+      "key": "000000123",
+      "absent": true
+     }
+    ],
+    "cics": [
+     {
+      "command": "READ",
+      "store": "CUSTDAT",
+      "key": "000000123",
+      "RESP": 13,
+      "RESP2": 80
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF16",
+    "map": "CACTVWA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   }
+  },
+  {
+   "id": "account-found-customer-other-error",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4444333322221111",
+       "XREF-CUST-ID": "000000123",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001"
+      },
+      "absent": false
+     }
+    ],
+    "cics": [
+     {
+      "command": "READ",
+      "store": "CUSTDAT",
+      "key": "000000123",
+      "RESP": 12,
+      "RESP2": 34
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF17",
+    "map": "CACTVWA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   }
+  },
+  {
+   "id": "account-other-error-survives-customer-not-found",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4444333322221111",
+       "XREF-CUST-ID": "000000123",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "CUSTDAT",
+      "key": "000000123",
+      "absent": true
+     }
+    ],
+    "cics": [
+     {
+      "command": "READ",
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "RESP": 12,
+      "RESP2": 34
+     },
+     {
+      "command": "READ",
+      "store": "CUSTDAT",
+      "key": "000000123",
+      "RESP": 13,
+      "RESP2": 80
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF12",
+    "map": "CACTVWA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   }
+  },
+  {
+   "id": "blank-account-overwrites-specific-prompt",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000123",
+     "CDEMO-CARD-NUM": "4444333322221111"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF1",
+    "map": "CACTVWA",
+    "fields": {
+     "ACCTSID": "           "
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "program": "CBCUS01C",
+ "path": "app/cbl/CBCUS01C.cbl",
+ "module": "base",
+ "lines": 178,
+ "code_lines": 130,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "READCUST",
+    "step": "STEP05",
+    "path": "app/jcl/READCUST.jcl",
+    "parm": null
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [
+   {
+    "store": "CUSTFILE",
+    "dataset": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "CUSTOMER-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBCUS01C.cbl:93",
+      "expect": "READ"
+     }
+    ],
+    "file": "CUSTFILE-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CEE3ABD",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/CBCUS01C.cbl:158",
+     "expect": "CEE3ABD"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "CVCUS01Y",
+   "path": "app/cpy/CVCUS01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBCUS01C.cbl:45",
+    "expect": "CVCUS01Y"
+   }
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

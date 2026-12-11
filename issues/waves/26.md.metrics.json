@@ -1,0 +1,42 @@
+{
+ "step": "next-wave-4",
+ "output": "issues/waves/26.md",
+ "duration": {
+  "started_at": "2026-12-03T03:18:53+00:00",
+  "finished_at": "2026-12-03T03:19:41+00:00",
+  "seconds": 48.2
+ },
+ "phases": [
+  {
+   "phase": "1/3 what the last wave taught",
+   "started_at": "2026-12-03T03:19:16+00:00",
+   "seconds": 5.0
+  },
+  {
+   "phase": "2/3 choose and open",
+   "started_at": "2026-12-03T03:19:21+00:00",
+   "seconds": 9.0
+  },
+  {
+   "phase": "3/3 report",
+   "started_at": "2026-12-03T03:19:30+00:00",
+   "seconds": 11.2
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {},
+ "tokens_not_measured": "run by an agent of a workflow: tokens and cost to be attached from its own transcript (run_metrics.py attach)",
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": null,
+  "complete": false,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice"
+ ]
+}

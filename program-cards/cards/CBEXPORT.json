@@ -1,0 +1,230 @@
+{
+ "program": "CBEXPORT",
+ "path": "app/cbl/CBEXPORT.cbl",
+ "module": "base",
+ "lines": 582,
+ "code_lines": 458,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "CBEXPORT",
+    "step": "STEP02",
+    "path": "app/jcl/CBEXPORT.jcl",
+    "parm": null
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [
+   {
+    "store": "ACCTFILE",
+    "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBEXPORT.cbl:329",
+      "expect": "READ"
+     }
+    ],
+    "file": "ACCOUNT-INPUT",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "CARDFILE",
+    "dataset": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBEXPORT.cbl:513",
+      "expect": "READ"
+     }
+    ],
+    "file": "CARD-INPUT",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "CUSTFILE",
+    "dataset": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBEXPORT.cbl:260",
+      "expect": "READ"
+     }
+    ],
+    "file": "CUSTOMER-INPUT",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "TRANSACT",
+    "dataset": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBEXPORT.cbl:448",
+      "expect": "READ"
+     }
+    ],
+    "file": "TRANSACTION-INPUT",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "XREFFILE",
+    "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBEXPORT.cbl:393",
+      "expect": "READ"
+     }
+    ],
+    "file": "XREF-INPUT",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [
+   {
+    "store": "EXPFILE",
+    "dataset": "AWS.M2.CARDDEMO.EXPORT.DATA",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [
+     "EXPORT-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBEXPORT.cbl:301",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "EXPORT-OUTPUT",
+    "organization": "INDEXED",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CEE3ABD",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/CBEXPORT.cbl:579",
+     "expect": "CEE3ABD"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "CVACT01Y",
+   "path": "app/cpy/CVACT01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBEXPORT.cbl:78",
+    "expect": "CVACT01Y"
+   }
+  },
+  {
+   "name": "CVACT02Y",
+   "path": "app/cpy/CVACT02Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBEXPORT.cbl:87",
+    "expect": "CVACT02Y"
+   }
+  },
+  {
+   "name": "CVACT03Y",
+   "path": "app/cpy/CVACT03Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBEXPORT.cbl:81",
+    "expect": "CVACT03Y"
+   }
+  },
+  {
+   "name": "CVCUS01Y",
+   "path": "app/cpy/CVCUS01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBEXPORT.cbl:75",
+    "expect": "CVCUS01Y"
+   }
+  },
+  {
+   "name": "CVEXPORT",
+   "path": "app/cpy/CVEXPORT.cpy",
+   "evidence": {
+    "at": "app/cbl/CBEXPORT.cbl:96",
+    "expect": "CVEXPORT"
+   }
+  },
+  {
+   "name": "CVTRA05Y",
+   "path": "app/cpy/CVTRA05Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBEXPORT.cbl:84",
+    "expect": "CVTRA05Y"
+   }
+  }
+ ],
+ "unresolved": [],
+ "notes": null
+}

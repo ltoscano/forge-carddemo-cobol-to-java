@@ -1,0 +1,139 @@
+{
+ "program": "CBSTM03B",
+ "path": "app/cbl/CBSTM03B.CBL",
+ "module": "base",
+ "lines": 230,
+ "code_lines": 162,
+ "family": "subprogram",
+ "starts": {
+  "transactions": [],
+  "jobs": [],
+  "called_by": [
+   "CBSTM03A"
+  ],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": true,
+  "screens": [],
+  "data": [
+   {
+    "store": "ACCTFILE",
+    "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "LK-M03B-FLDT"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBSTM03B.CBL:215",
+      "expect": "READ"
+     }
+    ],
+    "file": "ACCT-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ],
+    "dataset_from_job_of_caller": "CBSTM03A"
+   },
+   {
+    "store": "CUSTFILE",
+    "dataset": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "LK-M03B-FLDT"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBSTM03B.CBL:190",
+      "expect": "READ"
+     }
+    ],
+    "file": "CUST-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ],
+    "dataset_from_job_of_caller": "CBSTM03A"
+   },
+   {
+    "store": "TRNXFILE",
+    "dataset": "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "LK-M03B-FLDT"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBSTM03B.CBL:141",
+      "expect": "READ"
+     }
+    ],
+    "file": "TRNX-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ],
+    "dataset_from_job_of_caller": "CBSTM03A"
+   },
+   {
+    "store": "XREFFILE",
+    "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "LK-M03B-FLDT"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBSTM03B.CBL:165",
+      "expect": "READ"
+     }
+    ],
+    "file": "XREF-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ],
+    "dataset_from_job_of_caller": "CBSTM03A"
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [],
+ "unresolved": [],
+ "notes": {
+  "source": "written by a model, not extracted",
+  "text": "## Resolved by reading the source\n- \"DD name TRNXFILE is not resolved to a dataset: no job step that runs this program defines it\": AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS, because CBSTM03B is a subprogram whose only caller is CBSTM03A (`app/cbl/CBSTM03A.CBL:351`, and the census lists no other caller), it opens the file in its caller's job step (`SELECT TRNX-FILE ASSIGN TO TRNXFILE`, `app/cbl/CBSTM03B.CBL:31`), and the only step that runs CBSTM03A, CREASTMT STEP040 (`app/jcl/CREASTMT.JCL:79`), defines `TRNXFILE` with that dataset (`app/jcl/CREASTMT.JCL:83`).\n- \"DD name XREFFILE is not resolved ...\": AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS, same reasoning: `app/cbl/CBSTM03B.CBL:37`, `app/jcl/CREASTMT.JCL:84`.\n- \"DD name ACCTFILE is not resolved ...\": AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS, same reasoning: `app/cbl/CBSTM03B.CBL:49`, `app/jcl/CREASTMT.JCL:85`.\n- \"DD name CUSTFILE is not resolved ...\": AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS, same reasoning: `app/cbl/CBSTM03B.CBL:43`, `app/jcl/CREASTMT.JCL:86`.\n\n## Still unknown\n- Nothing for the items above. The card builder resolves DD names only through the job steps that run the program\n  itself, never through the step of a caller, so these four stay listed as unresolved on the extracted part of the card.\n"
+ }
+}

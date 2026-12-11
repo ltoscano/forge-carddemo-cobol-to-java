@@ -1,0 +1,42 @@
+{
+ "program": "CBTRN02C",
+ "origin": "constructed",
+ "purpose": "Adversarial review, invented: a daily transaction file that ends inside its third record",
+ "targets": [
+  "app/cbl/CBTRN02C.cbl:346-368"
+ ],
+ "inputs": {
+  "DALYTRAN": {
+   "file": "DALYTRAN"
+  },
+  "TRANFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT"
+  },
+  "XREFFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS"
+  },
+  "ACCTFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS"
+  },
+  "TCATBALF": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS"
+  }
+ },
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "env": {
+  "COB_CURRENT_DATE": "2022/06/10 23:00:00"
+ },
+ "expect_exit": 99,
+ "volatile": {
+  "TRANFILE": [
+   {
+    "field": "TRAN-PROC-TS (hundredths of a second)",
+    "offset": 324,
+    "length": 2,
+    "why": "set from FUNCTION CURRENT-DATE (CBTRN02C.cbl:693, :700); COB_CURRENT_DATE fixes the clock to the second, not the hundredths"
+   }
+  ]
+ }
+}

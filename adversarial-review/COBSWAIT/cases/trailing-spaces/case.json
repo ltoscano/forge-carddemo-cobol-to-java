@@ -1,0 +1,1 @@
+{"program": "COBSWAIT", "origin": "constructed", "purpose": "The delay written left-justified with trailing spaces, not as eight digits: a value the program does not expect", "inputs": {}, "stdin": "sysin.txt", "stubs": ["stubs/MVSWAIT.cbl"], "expect_exit": 0}

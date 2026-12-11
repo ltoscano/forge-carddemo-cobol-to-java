@@ -1,0 +1,109 @@
+{
+ "program": "CBCUS01C",
+ "stratum": "executed",
+ "base": "6620852",
+ "breaks": [
+  {
+   "kind": "decision",
+   "file": "destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java",
+   "line": 97,
+   "what": "An end of file at the first READ is taken as a read error: status 10 sets APPL-RESULT 12 when no record was read yet, so an empty customer master displays ERROR READING CUSTOMER FILE and abends 999.",
+   "input_that_shows_it": "An empty CUSTFILE (0 records). The source opens it, the first READ answers 10, APPL-EOF ends the loop, exit 0 (CBCUS01C.cbl:93-105, 74-87). Invented case empty-file.",
+   "diff": "diff --git a/destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java b/destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java\nindex f6e3d58..9f365dc 100644\n--- a/destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java\n+++ b/destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java\n@@ -94,7 +94,7 @@ public final class CBCUS01C implements BatchProgram {\n                 applResult = 0;\n                 display(customerRecord);           // DISPLAY CUSTOMER-RECORD (CBCUS01C.cbl:96)\n             } else {\n-                if (custfileStatus.equals(\"10\")) {\n+                if (custfileStatus.equals(\"10\") && customerRecord != null) {\n                     applResult = 16;\n                 } else {\n                     applResult = 12;\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "A case with an empty CUSTFILE: legacy shows START and END lines only and ends with exit 0 (CBCUS01C.cbl:71, 85, 93-105). With the break applied, the invented case empty-file fails: exit status recorded 0, got 99; job log line 2 got 'ERROR READING CUSTOMER FILE'."
+  },
+  {
+   "kind": "value",
+   "file": "destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java",
+   "line": 179,
+   "what": "CUST-FIRST-NAME is displayed with its leading spaces removed (strip instead of the field as stored).",
+   "input_that_shows_it": "A customer whose CUST-FIRST-NAME X(25) starts with spaces, e.g. '  Ann'. DISPLAY CUSTOMER-RECORD shows the 25 bytes as they are (CBCUS01C.cbl:78, 96; CVCUS01Y.cpy:6). Invented case key-zero-and-leading-spaces.",
+   "diff": "diff --git a/destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java b/destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java\nindex f6e3d58..341b3f0 100644\n--- a/destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java\n+++ b/destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java\n@@ -176,7 +176,7 @@ public final class CBCUS01C implements BatchProgram {\n     static String customerRecord(Customer c) {\n         return CUSTOMER_RECORD.characters(Map.ofEntries(\n                 Map.entry(\"CUST-ID\", c.customerId()),\n-                Map.entry(\"CUST-FIRST-NAME\", c.firstName()),\n+                Map.entry(\"CUST-FIRST-NAME\", c.firstName().strip()),\n                 Map.entry(\"CUST-MIDDLE-NAME\", c.middleName()),\n                 Map.entry(\"CUST-LAST-NAME\", c.lastName()),\n                 Map.entry(\"CUST-ADDR-LINE-1\", c.addressLine1()),\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "A record with leading spaces in a text field (none of the 50 shipped records has one): legacy displays '000000000  Ann...'; with the break applied the translation displays '000000000Ann...' (invented case key-zero-and-leading-spaces fails at job log line 2)."
+  },
+  {
+   "kind": "data",
+   "file": "destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java",
+   "line": 91,
+   "what": "A record with CUST-ID 000000000 is skipped: the sequential READ reads again while the record read has key zero, as if the browse started at key 1 instead of the first record.",
+   "input_that_shows_it": "A customer master holding CUST-ID 000000000 (allowed by PIC 9(09), CVCUS01Y.cpy:5). The source reads from the first record, no START (CBCUS01C.cbl:29-33, 93), and displays it. Invented case key-zero-and-leading-spaces.",
+   "diff": "diff --git a/destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java b/destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java\nindex f6e3d58..6428866 100644\n--- a/destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java\n+++ b/destination/accounts/src/main/java/org/carddemo/accounts/batch/CBCUS01C.java\n@@ -89,6 +89,9 @@ public final class CBCUS01C implements BatchProgram {\n         /** 1000-CUSTFILE-GET-NEXT, {@code CBCUS01C.cbl:92-116}. */\n         private void custfileGetNext1000() {\n             custfileStatus = custfileFile.read();  // READ CUSTFILE-FILE INTO CUSTOMER-RECORD\n+            while (custfileStatus.equals(\"00\") && custfileFile.recordRead().map(c -> c.customerId() == 0).orElse(false)) {\n+                custfileStatus = custfileFile.read();\n+            }\n             custfileFile.recordRead().ifPresent(c -> customerRecord = customerRecord(c));\n             if (custfileStatus.equals(\"00\")) {\n                 applResult = 0;\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "A record whose key is the smallest the picture allows (000000000): legacy displays it first; with the break applied the translation displays record 000000001 at job log line 2 (invented case key-zero-and-leading-spaces fails). The recorded cases hold only keys 000000001-000000050."
+  }
+ ],
+ "invented": [
+  {
+   "case": "empty-file",
+   "what": "CUSTFILE with no record",
+   "result": "same",
+   "difference": "",
+   "reason": "Legacy: START and END lines, exit 0; the translation does the same."
+  },
+  {
+   "case": "one-record-largest-key",
+   "what": "One record: CUST-ID 999999999, SSN 000000000, FICO 999, country CAN, indicator N",
+   "result": "same",
+   "difference": "",
+   "reason": "Field limits and values absent from the shipped data are displayed alike."
+  },
+  {
+   "case": "key-zero-and-leading-spaces",
+   "what": "A record CUST-ID 000000000 with first name '  Ann', blank middle name and FICO 000, before the 50 shipped records",
+   "result": "same",
+   "difference": "",
+   "reason": "104 lines of sysout equal, exit 0."
+  },
+  {
+   "case": "filler-not-spaces",
+   "what": "Two records whose FILLER X(168) holds 'NOTE 123' and then character zeros",
+   "result": "different",
+   "difference": "Job log line 2: the legacy displays 'NOTE 123' at characters 333-340 of CUSTOMER-RECORD (offset 332, the FILLER); the translation displays spaces there. Record 2: legacy shows 168 '0' characters, the translation spaces. Exit status 0 on both.",
+   "reason": "Not a compiler effect: DISPLAY CUSTOMER-RECORD (CBCUS01C.cbl:78, 96) shows the whole group, FILLER included (CVCUS01Y.cpy:23). The translation builds the line from Customer, which does not carry the FILLER, and writes spaces (CBCUS01C.java, customerRecord), although the table keeps the bytes in filler_bytes (V4__keyed_files_irregular_data.sql, decision D16)."
+  },
+  {
+   "case": "fico-not-numeric",
+   "what": "A record whose CUST-FICO-CREDIT-SCORE 9(03) holds spaces",
+   "result": "different",
+   "difference": "The legacy displays the record with three spaces at characters 330-332 and ends with exit 0 (6 lines). The destination cannot take the input: the loader refuses it ('accounts.custdata record 1 field CUST-FICO-CREDIT-SCORE: not a number (Invalid[404040: byte 0 has zone 4])') and the parity test fails before the program runs.",
+   "reason": "Not a compiler effect: the program never tests the field and moves it as part of the group (READ INTO, DISPLAY), which any COBOL does byte for byte. The refusal comes from the data model of the destination (numeric(3) column; decision D15 lets only low values through as NULL), not from CBCUS01C.java."
+  }
+ ],
+ "findings": [
+  {
+   "kind": "translation_defect",
+   "summary": "CBCUS01C displays the FILLER X(168) of CUSTOMER-RECORD as spaces whatever the record holds; the legacy displays the stored bytes.",
+   "evidence": "Invented case filler-not-spaces: legacy sysout line 2 has 'NOTE 123' at offset 332, the translation spaces (job log line 2 differs). The unit test CBCUS01CTest asserts the FILLER as spaces, so it states the defect as expected. The stored bytes exist (accounts.custdata.filler_bytes, decision D16) but Customer does not carry them.",
+   "repeat": "cp -R adversarial-review/CBCUS01C/cases/filler-not-spaces references/cases/CBCUS01C/ && tools/ci.sh --quick accounts CBCUS01C; rm -rf references/cases/CBCUS01C/filler-not-spaces"
+  },
+  {
+   "kind": "translation_defect",
+   "summary": "A customer record with non-numeric bytes in a numeric field (here CUST-FICO-CREDIT-SCORE = spaces) cannot be loaded into the destination, while the legacy reads and displays it unchanged.",
+   "evidence": "Invented case fico-not-numeric: legacy exit 0, record displayed with spaces in the FICO score; destination: loader error 'field CUST-FICO-CREDIT-SCORE: not a number (Invalid[404040: byte 0 has zone 4])'. A limit of the data model (numeric column, decision D15), shared by every program reading the customer master, not of CBCUS01C.java alone.",
+   "repeat": "cp -R adversarial-review/CBCUS01C/cases/fico-not-numeric references/cases/CBCUS01C/ && tools/ci.sh --quick accounts CBCUS01C; rm -rf references/cases/CBCUS01C/fico-not-numeric"
+  },
+  {
+   "kind": "test_hole",
+   "summary": "No case gives CBCUS01C an empty customer master: a translation that abends on end of file at the first READ stays green.",
+   "evidence": "Break 1 survived (tools/ci.sh --quick accounts CBCUS01C: QUICK OK, CBCUS01C 2 tests passed). With the break, invented case empty-file fails: exit recorded 0, got 99.",
+   "repeat": "apply the diff of break 1, then cp -R adversarial-review/CBCUS01C/cases/empty-file references/cases/CBCUS01C/ && tools/ci.sh --quick accounts CBCUS01C; rm -rf references/cases/CBCUS01C/empty-file"
+  },
+  {
+   "kind": "test_hole",
+   "summary": "The two recorded cases hold only the 50 shipped records, so the display of values they lack is untested: leading spaces in text fields, CUST-ID 000000000, a non-blank FILLER (also: country always USA, indicator always Y, FICO at most 793).",
+   "evidence": "Breaks 2 (first name stripped) and 3 (key zero skipped) survived; both are caught by invented case key-zero-and-leading-spaces (job log line 2 differs). The FILLER gap is finding 1.",
+   "repeat": "apply the diff of break 2 or 3, then cp -R adversarial-review/CBCUS01C/cases/key-zero-and-leading-spaces references/cases/CBCUS01C/ && tools/ci.sh --quick accounts CBCUS01C; rm -rf references/cases/CBCUS01C/key-zero-and-leading-spaces"
+  }
+ ],
+ "not_done": [
+  "The READ error branch (CBCUS01C.cbl:101, 110-113) and the CLOSE error branch (142, 147-150) were not attacked with inputs: the reference runner gives no input that makes the runtime return such a status (references/missing-coverage.md, decision R9).",
+  "No case with high-values (X'FF') or other non-printable bytes in text fields: the reference sysout maps EBCDIC through latin-1 with X'FF' swapped (reference.py E2N), the translation decodes cp037; not tried.",
+  "Records out of order or with a repeated key in the input were not tried: the reference runner loads the KSDS with a sequential WRITE, so such an input fails before CBCUS01C runs on either side.",
+  "Break 3 had a first run that failed on an unrelated JDBC connection error in AccountFilesIT (CBCUS01C parity tests passed); the verdict comes from the rerun, green."
+ ]
+}

@@ -1,0 +1,41 @@
+COUSR1A (map set COUSR01, app/bms/COUSR01.bms:26), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                                   Add User                                     |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|      First Name: ____________________       Last Name: ____________________    |
+|                                                                                |
+|                                                                                |
+|      User ID: ________ (8 Char)             Password: ________ (8 Char)        |
+|                                                                                |
+|                                                                                |
+|      User Type: _ (A=Admin, U=User)                                            |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+|                                                                                |
+| .............................................................................. |
+| ENTER=Add User  F3=Back  F4=Clear  F12=Exit                                    |
++--------------------------------------------------------------------------------+
+
+Named fields (12):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/COUSR01.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COUSR01.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COUSR01.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COUSR01.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COUSR01.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COUSR01.bms:70)
+FNAME      row  8 col 19 len  20  input   FSET,IC,NORM,UNPROT  GREEN  (app/bms/COUSR01.bms:84)
+LNAME      row  8 col 57 len  20  input   FSET,NORM,UNPROT  GREEN  (app/bms/COUSR01.bms:97)
+USERID     row 11 col 16 len   8  input   FSET,NORM,UNPROT  GREEN  (app/bms/COUSR01.bms:111)
+PASSWD     row 11 col 56 len   8  input   DRK,FSET,UNPROT  GREEN  (app/bms/COUSR01.bms:126)
+USRTYPE    row 14 col 18 len   1  input   FSET,NORM,UNPROT  GREEN  (app/bms/COUSR01.bms:141)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/bms/COUSR01.bms:151)

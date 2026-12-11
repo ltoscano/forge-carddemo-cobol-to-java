@@ -1,0 +1,59 @@
+{
+ "case": "CBTRN03C/no-trancatg",
+ "program": "CBTRN03C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 99,
+ "expected_exit": 99,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "CARDXREF": {
+   "sha256": "b07ab2e5fa2500501c1dcaffe478ee74c4562a290174020a093dfa6f0e6325d3",
+   "bytes": 2500,
+   "records": 50,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "written_by_the_program": false
+  },
+  "DATEPARM": {
+   "sha256": "ba414f4fffc3fa3f20aadd3225dac1ad2708c44e851d7c0f73abcdfd8abfaecc",
+   "bytes": 80,
+   "records": 1,
+   "layout": "text",
+   "written_by_the_program": false
+  },
+  "TRANFILE": {
+   "sha256": "1db64dd3236e46c13954d01812fa677f435c5d78e996ca15aac40b2a4952354a",
+   "bytes": 91700,
+   "records": 262,
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "written_by_the_program": false
+  },
+  "TRANREPT": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "records": 0,
+   "layout": "text",
+   "written_by_the_program": true
+  },
+  "TRANTYPE": {
+   "sha256": "97735eb6979387143a98947a0681aed745a63c6a1f7dfbea1667dd4a6d567cf2",
+   "bytes": 420,
+   "records": 7,
+   "layout": "CVTRA03Y:TRAN-TYPE-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "f8f4d0e091ae4a9c853ad385762170581b9d93fecc6c27808ddacd8227468cf3",
+ "sysout_lines": 5,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of TRANTYPE-FILE ('TRANTYPE')\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of XREF-FILE ('CARDXREF')\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of REPORT-FILE ('TRANREPT')\nlibcob: /w/src/CEE3ABD.cbl:26: warning: implicit CLOSE of TRANSACT-FILE ('TRANFILE')\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBTRN03C.cbl": "8691e625502b7efcfd7ba4ae61797132e7b68f3fd5fedcdcc7dd6488f6871eef"
+ },
+ "compile_warnings": 0
+}

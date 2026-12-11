@@ -1,0 +1,89 @@
+{
+ "program": "COACCT01",
+ "scenarios": [
+  {
+   "id": "account-found",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "ACCTDAT",
+      "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "key": "00000000001",
+      "absent": false,
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-ACTIVE-STATUS": "N",
+       "ACCT-CURR-BAL": "0000000123.45",
+       "ACCT-CREDIT-LIMIT": "0000010000.00",
+       "ACCT-CASH-CREDIT-LIMIT": "0000000500.00",
+       "ACCT-OPEN-DATE": "2020-01-02",
+       "ACCT-EXPIRAION-DATE": "2030-03-04",
+       "ACCT-REISSUE-DATE": "2024-05-06",
+       "ACCT-CURR-CYC-CREDIT": "-0000000067.89",
+       "ACCT-CURR-CYC-DEBIT": "0000000000.00",
+       "ACCT-ADDR-ZIP": "99999     ",
+       "ACCT-GROUP-ID": "G1        "
+      }
+     }
+    ],
+    "platform": {
+     "MQTM-QNAME": "TEST.ACCT.REQUEST",
+     "MQGET descriptor": {
+      "MQMD-MSGID": "111111111111111111111111",
+      "MQMD-CORRELID": "222222222222222222222222",
+      "MQMD-REPLYTOQ": "IGNORED.REPLY"
+     }
+    }
+   },
+   "when": {
+    "message": {
+     "queue": "TEST.ACCT.REQUEST",
+     "body": "INQA00000000001IGNORED REQUEST SUFFIX"
+    }
+   }
+  },
+  {
+   "id": "account-not-found",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "ACCTDAT",
+      "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "key": "00000000001",
+      "absent": true
+     }
+    ],
+    "platform": {
+     "MQTM-QNAME": "TEST.ACCT.REQUEST"
+    }
+   },
+   "when": {
+    "message": {
+     "queue": "TEST.ACCT.REQUEST",
+     "body": "INQA00000000001"
+    }
+   }
+  },
+  {
+   "id": "account-read-error",
+   "given": {
+    "commarea": null,
+    "platform": {
+     "MQTM-QNAME": "TEST.ACCT.REQUEST",
+     "CICS READ ACCTDAT": {
+      "WS-RESP-CD": 16,
+      "WS-REAS-CD": 123
+     }
+    }
+   },
+   "when": {
+    "message": {
+     "queue": "TEST.ACCT.REQUEST",
+     "body": "INQA00000000001"
+    }
+   }
+  }
+ ]
+}

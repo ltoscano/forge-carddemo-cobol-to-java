@@ -1,0 +1,10 @@
+{
+ "program": "COPAUS1C",
+ "tool": "codex exec",
+ "sandbox": "read-only",
+ "model": [
+  "gpt-6.1-sol"
+ ],
+ "tokens": 145634,
+ "seconds": 771
+}

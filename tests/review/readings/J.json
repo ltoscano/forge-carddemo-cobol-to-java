@@ -1,0 +1,257 @@
+{
+ "reader": "J",
+ "readings": [
+  {
+   "program": "COUSR00C",
+   "id": "endbr-closes-short-first-entry-browse-between-sends",
+   "then": {
+    "screen": {
+     "map": "COUSR0A",
+     "mapset": "COUSR00",
+     "sends": 3,
+     "erase": "ERASE on all three sends",
+     "fields": {
+      "TRNNAME": "CU00",
+      "PGMNAME": "COUSR00C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ERRMSG": "You have reached the bottom of the page...                                    ",
+      "PAGENUM": "00000001",
+      "USRIDIN": "        ",
+      "USRID01": "USER0001",
+      "FNAME01": "ABCDEFGHIJKLMNOPQRST",
+      "LNAME01": "ZYXWVUTSRQPONMLKJIHG",
+      "UTYPE01": "A",
+      "USRID02": "        ",
+      "FNAME02": "                    ",
+      "LNAME02": "                    ",
+      "UTYPE02": " ",
+      "USRID03": "        ",
+      "FNAME03": "                    ",
+      "LNAME03": "                    ",
+      "UTYPE03": " ",
+      "USRID04": "        ",
+      "FNAME04": "                    ",
+      "LNAME04": "                    ",
+      "UTYPE04": " ",
+      "USRID05": "        ",
+      "FNAME05": "                    ",
+      "LNAME05": "                    ",
+      "UTYPE05": " ",
+      "USRID06": "        ",
+      "FNAME06": "                    ",
+      "LNAME06": "                    ",
+      "UTYPE06": " ",
+      "USRID07": "        ",
+      "FNAME07": "                    ",
+      "LNAME07": "                    ",
+      "UTYPE07": " ",
+      "USRID08": "        ",
+      "FNAME08": "                    ",
+      "LNAME08": "                    ",
+      "UTYPE08": " ",
+      "USRID09": "        ",
+      "FNAME09": "                    ",
+      "LNAME09": "                    ",
+      "UTYPE09": " ",
+      "USRID10": "        ",
+      "FNAME10": "                    ",
+      "LNAME10": "                    ",
+      "UTYPE10": " "
+     },
+     "cursor": "USRIDIN",
+     "send_sequence": [
+      "send 1 (inside READNEXT-USER-SEC-FILE on ENDFILE, before ENDBR): header, ERRMSG as final, row 1 filled and rows 2-10 spaces as final, PAGENUM and USRIDIN still LOW-VALUES (not transmitted), cursor USRIDIN",
+      "send 2 (end of PROCESS-PAGE-FORWARD, after ENDBR): same as final",
+      "send 3 (MAIN-PARA after PROCESS-ENTER-KEY): same as final"
+     ],
+     "not_set": "SEL0001-SEL0010 LOW-VALUES (not transmitted)"
+    },
+    "file_operations": [
+     "STARTBR USRSEC RIDFLD=LOW-VALUES (key equal, no GTEQ coded)",
+     "READNEXT -> USER0001",
+     "READNEXT -> ENDFILE",
+     "ENDBR USRSEC"
+    ],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CU00"
+    },
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COADM01C",
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CU00-USRID-FIRST": "USER0001",
+     "CDEMO-CU00-USRID-LAST": "OLDLAST ",
+     "CDEMO-CU00-PAGE-NUM": "00000001",
+     "CDEMO-CU00-NEXT-PAGE-FLG": "N",
+     "CDEMO-CU00-USR-SEL-FLG": " ",
+     "CDEMO-CU00-USR-SELECTED": "        "
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/COUSR00C.cbl:110-119",
+    "app/cbl/COUSR00C.cbl:141-144",
+    "app/cbl/COUSR00C.cbl:149-232",
+    "app/cbl/COUSR00C.cbl:282-331",
+    "app/cbl/COUSR00C.cbl:384-392",
+    "app/cbl/COUSR00C.cbl:522-544",
+    "app/cbl/COUSR00C.cbl:586-598",
+    "app/cbl/COUSR00C.cbl:619-640",
+    "app/cbl/COUSR00C.cbl:687-691"
+   ],
+   "notes": "First entry (context 0) runs PROCESS-ENTER-KEY on a LOW-VALUES map, so the old selection 'D'/'OLDUSER' is cleared to spaces, no XCTL. The screen is sent three times in one task (the ENDFILE handler sends before ENDBR, then two more sends); USRID-LAST keeps 'OLDLAST ' because row 10 is never filled. The STARTBR has GTEQ commented out; with RESP NORMAL given, the browse proceeds."
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "backward-fetch-negative-error",
+   "then": {
+    "screen": {
+     "map": "CTRTLIA",
+     "mapset": "COTRTLI",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CTLI",
+      "PGMNAME": "COTRTLIC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "PAGENO": "2  ",
+      "INFOMSG": "  Type U to update, D to delete any record   ",
+      "TRTYPE": "LOW-VALUES (not transmitted)",
+      "TRDESC": "LOW-VALUES (not transmitted)",
+      "TRTSEL1": "LOW-VALUES, attribute DFHBMPRO",
+      "TRTTYP1": "LOW-VALUES",
+      "TRTYPD1": "LOW-VALUES, attribute DFHBMPRF",
+      "TRTSEL2": "LOW-VALUES, attribute DFHBMPRO",
+      "TRTTYP2": "LOW-VALUES",
+      "TRTYPD2": "LOW-VALUES, attribute DFHBMPRF",
+      "TRTSEL3": "LOW-VALUES, attribute DFHBMPRO",
+      "TRTTYP3": "LOW-VALUES",
+      "TRTYPD3": "LOW-VALUES, attribute DFHBMPRF",
+      "TRTSEL4": "LOW-VALUES, attribute DFHBMPRO",
+      "TRTTYP4": "LOW-VALUES",
+      "TRTYPD4": "LOW-VALUES, attribute DFHBMPRF",
+      "TRTSEL5": "LOW-VALUES, attribute DFHBMPRO",
+      "TRTTYP5": "LOW-VALUES",
+      "TRTYPD5": "LOW-VALUES, attribute DFHBMPRF",
+      "TRTSEL6": "LOW-VALUES, attribute DFHBMPRO",
+      "TRTTYP6": "LOW-VALUES",
+      "TRTYPD6": "LOW-VALUES, attribute DFHBMPRF",
+      "TRTSEL7": "LOW-VALUES, attribute DFHBMPRO",
+      "TRTTYP7": "LOW-VALUES",
+      "TRTYPD7": "LOW-VALUES, attribute DFHBMPRF"
+     },
+     "ERRMSG": {
+      "undecidable": "first 55 characters are 'Error on fetch Cursor C-TR-TYPE-BACKWARD SQLCODE: -501 '; the remaining 20 characters of the 75-character WS-RETURN-MSG (then padded to 78) come from the DSNTIAC formatted SQLCA text (or 'DSNTIAC CD'+return code if DSNTIAC fails), which the platform produces"
+     },
+     "attributes": {
+      "INFOMSG color": "DFHNEUTR",
+      "TRTYPE attribute": "DFHBMFSE",
+      "TRDESC attribute": "DFHBMFSE"
+     },
+     "cursor": "TRTYPE"
+    },
+    "db2": [
+     "priming SELECT from SYSIBM.SYSDUMMY1 (assumed SQLCODE 0, not in given)",
+     "OPEN C-TR-TYPE-BACKWARD with WS-START-KEY='08' (assumed SQLCODE 0)",
+     "FETCH C-TR-TYPE-BACKWARD -> -501",
+     "CLOSE C-TR-TYPE-BACKWARD (outcome does not change what is observable)"
+    ],
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTLI",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-FROM-TRANID": "CTLI",
+     "CDEMO-FROM-PROGRAM": "COTRTLIC",
+     "CDEMO-LAST-MAPSET": "COTRTLI",
+     "CDEMO-LAST-MAP": "CTRTLIA",
+     "WS-CA-ALL-ROWS-OUT": "LOW-VALUES (364 bytes)",
+     "WS-CA-ROW-SELECTED": 0,
+     "WS-CA-LAST-TR-CODE": "08",
+     "WS-CA-FIRST-TR-CODE": "08",
+     "WS-CA-SCREEN-NUM": "2",
+     "WS-CA-LAST-PAGE-DISPLAYED": "9",
+     "WS-CA-NEXT-PAGE-IND": "Y"
+    }
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:527-531",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:561-566",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:657-661",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:684-691",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:780-790",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1727-1799",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1293-1323",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1329-1374",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1438-1497",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:1504-1579",
+    "app/app-transaction-type-db2/cbl/COTRTLIC.cbl:899-914",
+    "app/app-transaction-type-db2/cpy/CSDB2RPY.cpy:53-85"
+   ],
+   "notes": "After the backward fetch error the program does not test WS-DB2-ERROR: it still sends the list map (empty rows, info line 'Type U to update...' because CA-NEXT-PAGE-EXISTS was set before the fetch) and returns with WS-CA-SCREEN-NUM already decremented to 2 although no page was shown. Assumes the commarea fields not given (WS-CA-TYPE-CD, WS-CA-TYPE-DESC, WS-CA-ROW-SELECTED) are blank/zero; a non-blank filter would reset the paging variables in 1220/1230."
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "blank-key",
+   "then": {
+    "screen": {
+     "map": "CTRTUPA",
+     "mapset": "COTRTUP ",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CTTU",
+      "PGMNAME": "COTRTUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRTYPCD": "* ",
+      "TRTYDSC": "LOW-VALUES (not transmitted; the typed 'Unused' is not redisplayed)",
+      "INFOMSG": "Enter transaction type to be maintained      ",
+      "ERRMSG": "Tran Type code must be supplied.                                              "
+     },
+     "attributes": {
+      "TRTYPCD": "DFHBMFSE, color DFHRED",
+      "TRTYDSC": "DFHBMPRF",
+      "INFOMSG": "DFHBMASB",
+      "FKEYS": "DFHBMASB",
+      "FKEY04/FKEY05/FKEY12": "not set (map default, dark)"
+     },
+     "cursor": "TRTYPCD"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CTTU",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "LOW-VALUES",
+     "TTUP-NEW-TTYP-TYPE": "LOW-VALUES",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Unused                                            "
+    }
+   },
+   "deciding_lines": [
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:366-381",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:582-602",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:548-555",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:652-685",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:689-736",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:820-832",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:907-930",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:984-1008",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1140-1179",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1210-1264",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1269-1347",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:1386-1440",
+    "app/app-transaction-type-db2/cbl/COTRTUPC.cbl:559-571"
+   ],
+   "notes": "The 'must be supplied.' message from 1245-EDIT-NUM-REQD wins over the later 'No input received' because the return message is no longer off. 3201-SHOW-INITIAL-VALUES moves LOW-VALUES to TRTYPCDO twice (TRTYDSCO is never cleared, but it is already LOW-VALUES), so the description typed is dropped from the screen while it stays in TTUP-NEW-TTYP-TYPE-DESC in the commarea. No DB2 access."
+  }
+ ]
+}

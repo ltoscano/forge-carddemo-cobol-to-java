@@ -1,0 +1,264 @@
+{
+ "program": "COTRN00C",
+ "scenarios": [
+  {
+   "id": "backward-probe-error-forces-page-one",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CT00-PAGE-NUM": "00000003",
+     "CDEMO-CT00-NEXT-PAGE-FLG": "N",
+     "CDEMO-CT00-TRNID-FIRST": "0000000000000011"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "screen": {
+     "PAGENUM": "00000003"
+    },
+    "data": [
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000001"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000002"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000003"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000004"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000005"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000006"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000007"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000008"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000009"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000010"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000011"
+     }
+    ],
+    "platform": {
+     "file_responses": [
+      {
+       "command": "READPREV",
+       "call": 12,
+       "response": "IOERR"
+      }
+     ]
+    }
+   },
+   "when": {
+    "aid": "PF7",
+    "map": "COTRN0A",
+    "fields": {}
+   }
+  },
+  {
+   "id": "backward-read-error-after-one-row",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CT00-PAGE-NUM": "00000003",
+     "CDEMO-CT00-NEXT-PAGE-FLG": "N",
+     "CDEMO-CT00-TRNID-FIRST": "0000000000000021",
+     "CDEMO-CT00-TRNID-LAST": "0000000000000030"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "screen": {
+     "PAGENUM": "00000003",
+     "TRNID01": "0000000000000021"
+    },
+    "data": [
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000020"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000021"
+     }
+    ],
+    "platform": {
+     "file_responses": [
+      {
+       "command": "READPREV",
+       "call": 3,
+       "response": "IOERR"
+      }
+     ]
+    }
+   },
+   "when": {
+    "aid": "PF7",
+    "map": "COTRN0A",
+    "fields": {}
+   }
+  },
+  {
+   "id": "backward-startbr-not-found-still-attempts-discard",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CT00-PAGE-NUM": "00000003",
+     "CDEMO-CT00-NEXT-PAGE-FLG": "N",
+     "CDEMO-CT00-TRNID-FIRST": "0000000000000021",
+     "CDEMO-CT00-TRNID-LAST": "0000000000000030"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "screen": {
+     "PAGENUM": "00000003",
+     "TRNID01": "0000000000000021"
+    },
+    "data": [
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000021"
+     }
+    ],
+    "platform": {
+     "file_responses": [
+      {
+       "command": "STARTBR",
+       "call": 1,
+       "response": "NOTFND"
+      },
+      {
+       "command": "READPREV",
+       "call": 1,
+       "response": "NORMAL",
+       "key": "0000000000000021"
+      }
+     ]
+    }
+   },
+   "when": {
+    "aid": "PF7",
+    "map": "COTRN0A",
+    "fields": {}
+   }
+  },
+  {
+   "id": "blank-search-with-immediate-endfile",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CT00-PAGE-NUM": "00000002",
+     "CDEMO-CT00-NEXT-PAGE-FLG": "Y",
+     "CDEMO-CT00-TRNID-FIRST": "0000000000000011",
+     "CDEMO-CT00-TRNID-LAST": "0000000000000020"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "screen": {
+     "PAGENUM": "00000002",
+     "TRNID01": "0000000000000011"
+    },
+    "data": [],
+    "platform": {
+     "file_responses": [
+      {
+       "command": "STARTBR",
+       "call": 1,
+       "response": "NORMAL"
+      },
+      {
+       "command": "READNEXT",
+       "call": 1,
+       "response": "ENDFILE"
+      }
+     ]
+    }
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COTRN0A",
+    "fields": {}
+   }
+  },
+  {
+   "id": "exactly-ten-forward-records-report-bottom",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CT00-PAGE-NUM": "00000002",
+     "CDEMO-CT00-NEXT-PAGE-FLG": "Y"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "screen": {
+     "PAGENUM": "00000002"
+    },
+    "data": [
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000001"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000002"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000003"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000004"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000005"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000006"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000007"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000008"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000009"
+     },
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000010"
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COTRN0A",
+    "fields": {
+     "TRNIDIN": "0000000000000001"
+    }
+   }
+  }
+ ]
+}

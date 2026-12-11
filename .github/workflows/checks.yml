@@ -1,0 +1,43 @@
+name: checks
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+    # A push that changes only the record of the work (the decision log, the issue texts, reviews and measures)
+    # cannot change the result of the checks: running them for it costs twelve minutes and makes every agent that
+    # is about to start wait for a colour it already knows.
+    paths-ignore:
+      - 'decision-log.md'
+      - 'README.md'
+      - 'issues/**'
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  protected-paths:
+    if: github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'method')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/protected_paths.py --base origin/${{ github.base_ref }}
+  tests-conformance-parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: tools/ci.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          # the logs are dot files, which this action leaves out unless told (nothing was ever uploaded, EER5)
+          include-hidden-files: true
+          path: |
+            .ci-*.log
+            destination/parity-tests/target/failsafe-reports/*.txt
+          if-no-files-found: ignore

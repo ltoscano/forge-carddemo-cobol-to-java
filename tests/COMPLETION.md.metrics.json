@@ -1,0 +1,82 @@
+{
+ "step": "parity-tests-2-java-completion",
+ "output": "tests/COMPLETION.md",
+ "duration": {
+  "started_at": "2026-11-29T19:33:51+00:00",
+  "finished_at": "2026-11-29T20:36:38+00:00",
+  "seconds": 3767.3
+ },
+ "phases": [
+  {
+   "phase": "1/4 check the scenarios with the current script",
+   "started_at": "2026-11-29T19:34:12+00:00",
+   "seconds": 41.0
+  },
+  {
+   "phase": "2/4 rewrite the given of the programs concerned (normalize --all)",
+   "started_at": "2026-11-29T19:34:53+00:00",
+   "seconds": 3258.0
+  },
+  {
+   "phase": "3/4 extend the contract and the harness to after, screen, state, responses",
+   "started_at": "2026-11-29T20:29:11+00:00",
+   "seconds": 162.0
+  },
+  {
+   "phase": "4/4 coverage again and the clean-state run",
+   "started_at": "2026-11-29T20:31:53+00:00",
+   "seconds": 285.3
+  }
+ ],
+ "session_id": "dc928ec9-f073-4954-b36d-e7a2d98cf405",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 124,
+    "input": 274,
+    "output": 108944,
+    "cache_read": 27038225,
+    "cache_write_5m": 0,
+    "cache_write_1h": 234259
+   },
+   "by_scope": {
+    "main": {
+     "requests": 124,
+     "input": 274,
+     "output": 108944,
+     "cache_read": 27038225,
+     "cache_write_5m": 0,
+     "cache_write_1h": 234259
+    }
+   },
+   "cost_usd": 9.4617,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [
+  {
+   "name": "codex",
+   "model": "gpt-6.1-sol",
+   "tokens_total": 3154512,
+   "seconds": 20855.0,
+   "cost_usd": null,
+   "note": "tokens as reported by the external tool; no price available: cost not computed"
+  }
+ ],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 9.4617,
+  "complete": false,
+  "not_priced": [
+   "external codex (gpt-6.1-sol)"
+  ],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

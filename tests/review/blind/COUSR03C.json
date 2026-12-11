@@ -1,0 +1,148 @@
+{
+ "program": "COUSR03C",
+ "scenarios": [
+  {
+   "id": "pf5-delete-id-containing-spaces",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "AB CD   ",
+      "fields": {
+       "SEC-USR-ID": "AB CD   ",
+       "SEC-USR-FNAME": "Ada                 ",
+       "SEC-USR-LNAME": "Lovelace            ",
+       "SEC-USR-PWD": "SECRET01",
+       "SEC-USR-TYPE": "U",
+       "SEC-USR-FILLER": "                       "
+      },
+      "absent": false
+     }
+    ],
+    "clock": "2022-06-10 10:00:00",
+    "cics_responses": [
+     {
+      "command": "RECEIVE",
+      "map": "COUSR3A",
+      "resp": "NORMAL",
+      "resp2": 0
+     },
+     {
+      "command": "READ UPDATE",
+      "store": "USRSEC",
+      "key": "AB CD   ",
+      "length": 80,
+      "keylength": 8,
+      "resp": "NORMAL",
+      "resp2": 0
+     },
+     {
+      "command": "DELETE",
+      "store": "USRSEC",
+      "resp": "NORMAL",
+      "resp2": 0
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "COUSR3A",
+    "fields": {
+     "USRIDIN": "AB CD   ",
+     "FNAME": "ABCDEFGHIJKLMNOPQRST",
+     "LNAME": "UVWXYZABCDEFGHIJKLMN",
+     "USRTYPE": "X"
+    }
+   }
+  },
+  {
+   "id": "pf5-delete-self-without-fetch",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-USER-ID": "USER0001",
+     "CDEMO-USER-TYPE": "U"
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "USER0001",
+      "fields": {
+       "SEC-USR-ID": "USER0001",
+       "SEC-USR-FNAME": "Ada                 ",
+       "SEC-USR-LNAME": "Lovelace            ",
+       "SEC-USR-PWD": "SECRET01",
+       "SEC-USR-TYPE": "U",
+       "SEC-USR-FILLER": "                       "
+      },
+      "absent": false
+     }
+    ],
+    "clock": "2022-06-10 10:00:00",
+    "cics_responses": [
+     {
+      "command": "RECEIVE",
+      "map": "COUSR3A",
+      "resp": "NORMAL",
+      "resp2": 0
+     },
+     {
+      "command": "READ UPDATE",
+      "store": "USRSEC",
+      "key": "USER0001",
+      "length": 80,
+      "keylength": 8,
+      "resp": "NORMAL",
+      "resp2": 0
+     },
+     {
+      "command": "DELETE",
+      "store": "USRSEC",
+      "resp": "NORMAL",
+      "resp2": 0
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "COUSR3A",
+    "fields": {
+     "USRIDIN": "USER0001",
+     "FNAME": "ABCDEFGHIJKLMNOPQRST",
+     "LNAME": "UVWXYZABCDEFGHIJKLMN",
+     "USRTYPE": "X"
+    }
+   }
+  },
+  {
+   "id": "enter-empty-id",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "cics_responses": [
+     {
+      "command": "RECEIVE",
+      "map": "COUSR3A",
+      "resp": "NORMAL",
+      "resp2": 0
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COUSR3A",
+    "fields": {
+     "USRIDIN": "        ",
+     "FNAME": "ABCDEFGHIJKLMNOPQRST",
+     "LNAME": "UVWXYZABCDEFGHIJKLMN",
+     "USRTYPE": "X"
+    }
+   }
+  }
+ ]
+}

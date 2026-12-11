@@ -1,0 +1,979 @@
+{
+ "reader": "C",
+ "readings": [
+  {
+   "program": "COCRDSLC",
+   "id": "both-missing-overrides-account-prompt",
+   "then": {
+    "screen": {
+     "map": "CCRDSLA",
+     "mapset": "COCRDSL",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCDL",
+      "PGMNAME": "COCRDSLC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "*          ",
+      "CARDSID": "*               ",
+      "ERRMSG": "No input received                                                               ",
+      "INFOMSG": "Please enter Account and Card Number    "
+     },
+     "attributes": {
+      "ACCTSID": "attribute DFHBMFSE, colour DFHRED",
+      "CARDSID": "attribute DFHBMFSE, colour DFHRED",
+      "INFOMSG": "colour DFHNEUTR"
+     },
+     "cursor": "ACCTSID"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCDL",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "CDEMO-CARD-NUM": "0000000000000000"
+    },
+    "data_changes": []
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDSLC.cbl:268-279",
+    "app/cbl/COCRDSLC.cbl:357-363",
+    "app/cbl/COCRDSLC.cbl:608-641",
+    "app/cbl/COCRDSLC.cbl:647-660",
+    "app/cbl/COCRDSLC.cbl:685-701",
+    "app/cbl/COCRDSLC.cbl:136-143",
+    "app/cbl/COCRDSLC.cbl:457-496",
+    "app/cbl/COCRDSLC.cbl:502-557",
+    "app/cbl/COCRDSLC.cbl:563-576",
+    "app/cbl/COCRDSLC.cbl:394-406"
+   ],
+   "notes": "'*          ' equals '*' (padded compare), so the account is blank: 'Account number not provided' is set first, then overwritten by 'No input received' when both are blank. The 99999999999/9999999999999999 commarea values are zeroed; both fields are shown as '*' in red."
+  },
+  {
+   "program": "COCRDSLC",
+   "id": "both-nonnumeric-account-message-wins",
+   "then": {
+    "screen": {
+     "map": "CCRDSLA",
+     "mapset": "COCRDSL",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCDL",
+      "PGMNAME": "COCRDSLC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "LOW-VALUES",
+      "CARDSID": "LOW-VALUES",
+      "ERRMSG": "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER                            ",
+      "INFOMSG": "Please enter Account and Card Number    "
+     },
+     "attributes": {
+      "ACCTSID": "attribute DFHBMFSE, colour DFHRED",
+      "CARDSID": "attribute DFHBMFSE, colour DFHRED",
+      "INFOMSG": "colour DFHNEUTR"
+     },
+     "cursor": "ACCTSID"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCDL",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "CDEMO-CARD-NUM": "0000000000000000"
+    },
+    "data_changes": []
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDSLC.cbl:615-627",
+    "app/cbl/COCRDSLC.cbl:647-678",
+    "app/cbl/COCRDSLC.cbl:685-719",
+    "app/cbl/COCRDSLC.cbl:457-496",
+    "app/cbl/COCRDSLC.cbl:502-539",
+    "app/cbl/COCRDSLC.cbl:394-406"
+   ],
+   "notes": "The card message is not set because WS-RETURN-MSG is no longer spaces. Both CDEMO ids are zeroed, so 1200 sends LOW-VALUES: the typed values disappear from the screen. CC-ACCT-ID-N EQUAL ZEROS on 'ABCDEFGHIJK' is a numeric compare on invalid data, but it is false on any plausible implementation."
+  },
+  {
+   "program": "COCRDSLC",
+   "id": "card-read-other-response",
+   "then": {
+    "screen": {
+     "map": "CCRDSLA",
+     "mapset": "COCRDSL",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCDL",
+      "PGMNAME": "COCRDSLC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "00000000001",
+      "CARDSID": "4000000000000001",
+      "ERRMSG": "File Error: READ     on CARDDAT   returned RESP 000000012 ,RESP2 000000034      ",
+      "INFOMSG": "Please enter Account and Card Number    "
+     },
+     "attributes": {
+      "ACCTSID": "attribute DFHBMFSE, colour DFHRED",
+      "CARDSID": "attribute DFHBMFSE",
+      "INFOMSG": "colour DFHNEUTR"
+     },
+     "cursor": "ACCTSID"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCDL",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CARD-NUM": "4000000000000001"
+    },
+    "data_changes": []
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDSLC.cbl:357-369",
+    "app/cbl/COCRDSLC.cbl:647-678",
+    "app/cbl/COCRDSLC.cbl:685-719",
+    "app/cbl/COCRDSLC.cbl:736-772",
+    "app/cbl/COCRDSLC.cbl:102-121",
+    "app/cbl/COCRDSLC.cbl:457-496",
+    "app/cbl/COCRDSLC.cbl:502-524",
+    "app/cbl/COCRDSLC.cbl:394-406"
+   ],
+   "notes": "WS-FILE-ERROR-MESSAGE is 80 bytes and is truncated to the 75 of WS-RETURN-MSG; RESP/RESP2 appear as 9 unsigned digits left-justified in X(10). Card details are not shown (FOUND-CARDS-FOR-ACCOUNT not set), so the info line falls back to the prompt."
+  },
+  {
+   "program": "COCRDLIC",
+   "id": "account-filter-skips-other-accounts",
+   "then": {
+    "screen": {
+     "map": "CCRDLIA",
+     "mapset": "COCRDLI",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCLI",
+      "PGMNAME": "COCRDLIC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "PAGENO": "1  ",
+      "ACCTSID": "00000000001",
+      "CARDSID": "LOW-VALUES",
+      "CRDSEL1": "LOW-VALUES",
+      "ACCTNO1": "00000000001",
+      "CRDNUM1": "4000000000000001",
+      "CRDSTS1": "Y",
+      "CRDSEL2": "LOW-VALUES",
+      "ACCTNO2": "00000000001",
+      "CRDNUM2": "4000000000000003",
+      "CRDSTS2": "N",
+      "ERRMSG": "NO MORE RECORDS TO SHOW                                                       ",
+      "INFOMSG": "TYPE S FOR DETAIL, U TO UPDATE ANY RECORD    "
+     },
+     "attributes": {
+      "CRDSEL1": "DFHBMFSE",
+      "CRDSEL2": "DFHBMFSE",
+      "CRDSEL3": "DFHBMPRO",
+      "CRDSEL4": "DFHBMPRO",
+      "CRDSEL5": "DFHBMPRO",
+      "CRDSEL6": "DFHBMPRO",
+      "CRDSEL7": "DFHBMPRO",
+      "INFOMSG": "colour DFHNEUTR",
+      "ACCTSID": "DFHBMFSE"
+     },
+     "cursor": "ACCTSID",
+     "rows_not_listed": "LOW-VALUES (not sent)"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCLI",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-FROM-TRANID": "CCLI",
+     "CDEMO-FROM-PROGRAM": "COCRDLIC",
+     "CDEMO-LAST-MAPSET": "COCRDLI",
+     "CDEMO-LAST-MAP": "CCRDLIA",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CARD-NUM": "0000000000000000",
+     "WS-CA-FIRST-CARD-NUM": "4000000000000001",
+     "WS-CA-FIRST-CARD-ACCT-ID": "00000000001",
+     "WS-CA-LAST-CARD-NUM": "4000000000000003",
+     "WS-CA-LAST-CARD-ACCT-ID": "00000000001",
+     "WS-CA-SCREEN-NUM": "1",
+     "WS-CA-LAST-PAGE-DISPLAYED": "9",
+     "WS-CA-NEXT-PAGE-IND": "LOW-VALUES"
+    },
+    "data_changes": []
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDLIC.cbl:357-362",
+    "app/cbl/COCRDLIC.cbl:985-1066",
+    "app/cbl/COCRDLIC.cbl:1073-1117",
+    "app/cbl/COCRDLIC.cbl:410-414",
+    "app/cbl/COCRDLIC.cbl:517-519",
+    "app/cbl/COCRDLIC.cbl:572-582",
+    "app/cbl/COCRDLIC.cbl:1123-1260",
+    "app/cbl/COCRDLIC.cbl:1382-1407",
+    "app/cbl/COCRDLIC.cbl:642-672",
+    "app/cbl/COCRDLIC.cbl:678-743",
+    "app/cbl/COCRDLIC.cbl:837-889",
+    "app/cbl/COCRDLIC.cbl:895-930",
+    "app/cbl/COCRDLIC.cbl:604-619"
+   ],
+   "notes": "Assumes the unspecified commarea fields are zero/spaces (WS-CA-SCREEN-NUM 0, WS-CA-FIRST-CARD-NUM below every key). With no row selected I-SELECTED is 0 and VIEW-REQUESTED-ON(0) reads outside the array (last byte of WS-EDIT-SELECT-COUNTER, not 'S'/'U' unless SSRANGE abends); flow goes to WHEN OTHER. LAST key is taken from CARD-RECORD left by the last successful READNEXT (card ...03)."
+  },
+  {
+   "program": "COCRDLIC",
+   "id": "backward-loop-endfile-leaves-bottom-aligned-row",
+   "then": {
+    "screen": {
+     "map": "CCRDLIA",
+     "mapset": "COCRDLI",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCLI",
+      "PGMNAME": "COCRDLIC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "PAGENO": "2  ",
+      "ACCTSID": "LOW-VALUES",
+      "CARDSID": "LOW-VALUES",
+      "CRDSEL7": "LOW-VALUES",
+      "ACCTNO7": "00000000001",
+      "CRDNUM7": "4000000000000007",
+      "CRDSTS7": "N",
+      "ERRMSG": "File Error: READ     on CARDDAT   returned RESP 000000020 ,RESP2 000000000    ",
+      "INFOMSG": "TYPE S FOR DETAIL, U TO UPDATE ANY RECORD    "
+     },
+     "attributes": {
+      "CRDSEL1": "DFHBMPRF",
+      "CRDSEL2": "DFHBMPRO",
+      "CRDSEL3": "DFHBMPRO",
+      "CRDSEL4": "DFHBMPRO",
+      "CRDSEL5": "DFHBMPRO",
+      "CRDSEL6": "DFHBMPRO",
+      "CRDSEL7": "DFHBMFSE",
+      "INFOMSG": "colour DFHNEUTR"
+     },
+     "cursor": "ACCTSID",
+     "rows_not_listed": "LOW-VALUES (not sent)"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCLI",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-FROM-TRANID": "CCLI",
+     "CDEMO-FROM-PROGRAM": "COCRDLIC",
+     "CDEMO-LAST-MAPSET": "COCRDLI",
+     "CDEMO-LAST-MAP": "CCRDLIA",
+     "CDEMO-ACCT-ID": "00000000000",
+     "CDEMO-CARD-NUM": "0000000000000000",
+     "WS-CA-FIRST-CARD-NUM": "4000000000000008",
+     "WS-CA-FIRST-CARD-ACCT-ID": "00000000002",
+     "WS-CA-LAST-CARD-NUM": "4000000000000008",
+     "WS-CA-LAST-CARD-ACCT-ID": "00000000002",
+     "WS-CA-SCREEN-NUM": "2",
+     "WS-CA-LAST-PAGE-DISPLAYED": "9",
+     "WS-CA-NEXT-PAGE-IND": "Y"
+    },
+    "data_changes": []
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDLIC.cbl:410-414",
+    "app/cbl/COCRDLIC.cbl:501-513",
+    "app/cbl/COCRDLIC.cbl:1264-1380",
+    "app/cbl/COCRDLIC.cbl:153-171",
+    "app/cbl/COCRDLIC.cbl:678-743",
+    "app/cbl/COCRDLIC.cbl:748-832",
+    "app/cbl/COCRDLIC.cbl:837-889",
+    "app/cbl/COCRDLIC.cbl:895-930",
+    "app/cbl/COCRDLIC.cbl:604-619"
+   ],
+   "notes": "The first READPREV (card ...08, the STARTBR position) is discarded; card ...07 goes to row 7 (rows fill from the bottom). ENDFILE in the loop is not special-cased: it goes to WHEN OTHER and shows a file error with RESP 20. WS-CA-FIRST-CARD-NUM is not updated because the counter never reaches 0. ENDBR assumed normal."
+  },
+  {
+   "program": "COCRDLIC",
+   "id": "backward-page-discards-first-read-and-filters",
+   "then": {
+    "screen": {
+     "map": "CCRDLIA",
+     "mapset": "COCRDLI",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCLI",
+      "PGMNAME": "COCRDLIC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "PAGENO": "2  ",
+      "ACCTSID": "00000000001",
+      "CARDSID": "LOW-VALUES",
+      "CRDSEL1": "LOW-VALUES",
+      "ACCTNO1": "00000000001",
+      "CRDNUM1": "4000000000000001",
+      "CRDSTS1": "Y",
+      "CRDSEL2": "LOW-VALUES",
+      "ACCTNO2": "00000000001",
+      "CRDNUM2": "4000000000000002",
+      "CRDSTS2": "Y",
+      "CRDSEL3": "LOW-VALUES",
+      "ACCTNO3": "00000000001",
+      "CRDNUM3": "4000000000000003",
+      "CRDSTS3": "Y",
+      "CRDSEL4": "LOW-VALUES",
+      "ACCTNO4": "00000000001",
+      "CRDNUM4": "4000000000000004",
+      "CRDSTS4": "Y",
+      "CRDSEL5": "LOW-VALUES",
+      "ACCTNO5": "00000000001",
+      "CRDNUM5": "4000000000000005",
+      "CRDSTS5": "Y",
+      "CRDSEL6": "LOW-VALUES",
+      "ACCTNO6": "00000000001",
+      "CRDNUM6": "4000000000000006",
+      "CRDSTS6": "Y",
+      "CRDSEL7": "LOW-VALUES",
+      "ACCTNO7": "00000000001",
+      "CRDNUM7": "4000000000000007",
+      "CRDSTS7": "N",
+      "ERRMSG": "                                                                              ",
+      "INFOMSG": "TYPE S FOR DETAIL, U TO UPDATE ANY RECORD    "
+     },
+     "attributes": {
+      "CRDSEL1": "DFHBMFSE",
+      "CRDSEL2": "DFHBMFSE",
+      "CRDSEL3": "DFHBMFSE",
+      "CRDSEL4": "DFHBMFSE",
+      "CRDSEL5": "DFHBMFSE",
+      "CRDSEL6": "DFHBMFSE",
+      "CRDSEL7": "DFHBMFSE",
+      "INFOMSG": "colour DFHNEUTR",
+      "ACCTSID": "DFHBMFSE"
+     },
+     "cursor": "ACCTSID",
+     "rows_not_listed": "LOW-VALUES (not sent)"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCLI",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-FROM-TRANID": "CCLI",
+     "CDEMO-FROM-PROGRAM": "COCRDLIC",
+     "CDEMO-LAST-MAPSET": "COCRDLI",
+     "CDEMO-LAST-MAP": "CCRDLIA",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CARD-NUM": "0000000000000000",
+     "WS-CA-FIRST-CARD-NUM": "4000000000000001",
+     "WS-CA-FIRST-CARD-ACCT-ID": "00000000001",
+     "WS-CA-LAST-CARD-NUM": "4000000000000009",
+     "WS-CA-LAST-CARD-ACCT-ID": "00000000001",
+     "WS-CA-SCREEN-NUM": "2",
+     "WS-CA-LAST-PAGE-DISPLAYED": "9",
+     "WS-CA-NEXT-PAGE-IND": "Y"
+    },
+    "data_changes": []
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDLIC.cbl:410-414",
+    "app/cbl/COCRDLIC.cbl:501-513",
+    "app/cbl/COCRDLIC.cbl:1264-1372",
+    "app/cbl/COCRDLIC.cbl:1382-1394",
+    "app/cbl/COCRDLIC.cbl:678-743",
+    "app/cbl/COCRDLIC.cbl:837-889",
+    "app/cbl/COCRDLIC.cbl:895-930",
+    "app/cbl/COCRDLIC.cbl:604-619"
+   ],
+   "notes": "DUPREC (14) is treated as NORMAL. Read order 9 (discarded), 8 (excluded, account 2), 7..1 fill rows 7..1. WS-CA-LAST-PAGE-DISPLAYED 0 is overwritten with 9 because the key is not PF8. ERRMSG is spaces."
+  },
+  {
+   "program": "COCRDLIC",
+   "id": "backward-start-response-ignored-loop-error-reported",
+   "then": {
+    "screen": {
+     "map": "CCRDLIA",
+     "mapset": "COCRDLI",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCLI",
+      "PGMNAME": "COCRDLIC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "PAGENO": "2  ",
+      "ACCTSID": "LOW-VALUES",
+      "CARDSID": "LOW-VALUES",
+      "ERRMSG": "File Error: READ     on CARDDAT   returned RESP 000000012 ,RESP2 000000000    ",
+      "INFOMSG": "TYPE S FOR DETAIL, U TO UPDATE ANY RECORD    "
+     },
+     "attributes": {
+      "CRDSEL1": "DFHBMPRF",
+      "CRDSEL2": "DFHBMPRO",
+      "CRDSEL3": "DFHBMPRO",
+      "CRDSEL4": "DFHBMPRO",
+      "CRDSEL5": "DFHBMPRO",
+      "CRDSEL6": "DFHBMPRO",
+      "CRDSEL7": "DFHBMPRO",
+      "INFOMSG": "colour DFHNEUTR"
+     },
+     "cursor": "ACCTSID",
+     "rows_not_listed": "LOW-VALUES (not sent)"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCLI",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-FROM-TRANID": "CCLI",
+     "CDEMO-FROM-PROGRAM": "COCRDLIC",
+     "CDEMO-LAST-MAPSET": "COCRDLI",
+     "CDEMO-LAST-MAP": "CCRDLIA",
+     "CDEMO-ACCT-ID": "00000000000",
+     "CDEMO-CARD-NUM": "0000000000000000",
+     "WS-CA-FIRST-CARD-NUM": "4000000000000008",
+     "WS-CA-FIRST-CARD-ACCT-ID": "00000000002",
+     "WS-CA-LAST-CARD-NUM": "4000000000000008",
+     "WS-CA-LAST-CARD-ACCT-ID": "00000000002",
+     "WS-CA-SCREEN-NUM": "2",
+     "WS-CA-LAST-PAGE-DISPLAYED": "9",
+     "WS-CA-NEXT-PAGE-IND": "Y"
+    },
+    "data_changes": []
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDLIC.cbl:501-513",
+    "app/cbl/COCRDLIC.cbl:1264-1318",
+    "app/cbl/COCRDLIC.cbl:1320-1372",
+    "app/cbl/COCRDLIC.cbl:1374-1380",
+    "app/cbl/COCRDLIC.cbl:748-832",
+    "app/cbl/COCRDLIC.cbl:895-930",
+    "app/cbl/COCRDLIC.cbl:604-619"
+   ],
+   "notes": "STARTBR RESP 23 is never tested. READPREV 1 (NORMAL) only decrements the counter; READPREV 2 (RESP 12) ends the loop with a file error. No rows; the info line is still shown. Whether ENDBR after a failed STARTBR raises a condition (no RESP on ENDBR) is not in the given; assumed normal."
+  },
+  {
+   "program": "COCRDLIC",
+   "id": "both-filters-match-one-card",
+   "then": {
+    "screen": {
+     "map": "CCRDLIA",
+     "mapset": "COCRDLI",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCLI",
+      "PGMNAME": "COCRDLIC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "PAGENO": "1  ",
+      "ACCTSID": "00000000002",
+      "CARDSID": "4000000000000002",
+      "CRDSEL1": "LOW-VALUES",
+      "ACCTNO1": "00000000002",
+      "CRDNUM1": "4000000000000002",
+      "CRDSTS1": "N",
+      "ERRMSG": "NO MORE RECORDS TO SHOW                                                       ",
+      "INFOMSG": "TYPE S FOR DETAIL, U TO UPDATE ANY RECORD    "
+     },
+     "attributes": {
+      "CRDSEL1": "DFHBMFSE",
+      "CRDSEL2": "DFHBMPRO",
+      "CRDSEL3": "DFHBMPRO",
+      "CRDSEL4": "DFHBMPRO",
+      "CRDSEL5": "DFHBMPRO",
+      "CRDSEL6": "DFHBMPRO",
+      "CRDSEL7": "DFHBMPRO",
+      "INFOMSG": "colour DFHNEUTR",
+      "ACCTSID": "DFHBMFSE",
+      "CARDSID": "DFHBMFSE"
+     },
+     "cursor": "ACCTSID",
+     "rows_not_listed": "LOW-VALUES (not sent)"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCLI",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-FROM-TRANID": "CCLI",
+     "CDEMO-FROM-PROGRAM": "COCRDLIC",
+     "CDEMO-LAST-MAPSET": "COCRDLI",
+     "CDEMO-LAST-MAP": "CCRDLIA",
+     "CDEMO-ACCT-ID": "00000000002",
+     "CDEMO-CARD-NUM": "4000000000000002",
+     "WS-CA-FIRST-CARD-NUM": "4000000000000002",
+     "WS-CA-FIRST-CARD-ACCT-ID": "00000000002",
+     "WS-CA-LAST-CARD-NUM": "4000000000000003",
+     "WS-CA-LAST-CARD-ACCT-ID": "00000000002",
+     "WS-CA-SCREEN-NUM": "1",
+     "WS-CA-LAST-PAGE-DISPLAYED": "9",
+     "WS-CA-NEXT-PAGE-IND": "LOW-VALUES"
+    },
+    "data_changes": []
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDLIC.cbl:985-1066",
+    "app/cbl/COCRDLIC.cbl:572-582",
+    "app/cbl/COCRDLIC.cbl:1123-1260",
+    "app/cbl/COCRDLIC.cbl:1382-1407",
+    "app/cbl/COCRDLIC.cbl:678-743",
+    "app/cbl/COCRDLIC.cbl:837-889",
+    "app/cbl/COCRDLIC.cbl:895-930",
+    "app/cbl/COCRDLIC.cbl:604-619"
+   ],
+   "notes": "Same assumptions on unspecified commarea fields as the first situation. CVV and expiry of card ...02 are read but not shown. WS-CA-LAST-CARD-NUM is ...03, the last record read (excluded by the card filter), not the last one shown."
+  },
+  {
+   "program": "COCRDUPC",
+   "id": "pf17-save-alias",
+   "then": {
+    "screen": {
+     "map": "CCRDUPA",
+     "mapset": "COCRDUP",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCUP",
+      "PGMNAME": "COCRDUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "00000000001",
+      "CARDSID": "1111222233334444",
+      "CRDNAME": "Bob Jones                                         ",
+      "CRDSTCD": "N",
+      "EXPMON": "01",
+      "EXPYEAR": "2031",
+      "EXPDAY": "31",
+      "INFOMSG": "Changes committed to database           ",
+      "ERRMSG": "                                                                                "
+     },
+     "attributes": {
+      "ACCTSID": "DFHBMPRF",
+      "CARDSID": "DFHBMPRF",
+      "CRDNAME": "DFHBMPRF",
+      "CRDSTCD": "DFHBMPRF",
+      "EXPMON": "DFHBMPRF",
+      "EXPYEAR": "DFHBMPRF",
+      "EXPDAY": "colour DFHBMDAR",
+      "INFOMSG": "DFHBMBRY"
+     },
+     "cursor": "ACCTSID"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCUP",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CARD-NUM": "1111222233334444",
+     "CCUP-CHANGE-ACTION": "C",
+     "CCUP-NEW-ACCTID": "00000000001",
+     "CCUP-NEW-CARDID": "1111222233334444",
+     "CCUP-NEW-CVV-CD": "   ",
+     "CCUP-NEW-CRDNAME": "Bob Jones                                         ",
+     "CCUP-NEW-EXPYEAR": "2031",
+     "CCUP-NEW-EXPMON": "01",
+     "CCUP-NEW-EXPDAY": "31",
+     "CCUP-NEW-CRDSTCD": "N",
+     "CCUP-OLD-DETAILS": "unchanged"
+    },
+    "data_changes": [
+     {
+      "store": "CARDDAT",
+      "operation": "READ UPDATE then REWRITE",
+      "key": "1111222233334444",
+      "fields": {
+       "CARD-NUM": "1111222233334444",
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-CVV-CD": {
+        "undecidable": "written from CCUP-NEW-CVV-CD, which 1100-RECEIVE-MAP INITIALIZEs to spaces and nothing sets; the 9(3) value moved from '   ' depends on compiler/platform (not 123)"
+       },
+       "CARD-EMBOSSED-NAME": "Bob Jones                                         ",
+       "CARD-EXPIRAION-DATE": "2031-01-31",
+       "CARD-ACTIVE-STATUS": "N",
+       "FILLER": {
+        "undecidable": "FILLER X(59) of CARD-UPDATE-RECORD is not INITIALIZEd and comes from the commarea bytes, not given"
+       }
+      }
+     }
+    ]
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDUPC.cbl:406-424",
+    "app/cbl/COCRDUPC.cbl:535-542",
+    "app/cbl/COCRDUPC.cbl:578-636",
+    "app/cbl/COCRDUPC.cbl:641-693",
+    "app/cbl/COCRDUPC.cbl:988-1001",
+    "app/cbl/COCRDUPC.cbl:1420-1496",
+    "app/cbl/COCRDUPC.cbl:1498-1520",
+    "app/cbl/COCRDUPC.cbl:1082-1133",
+    "app/cbl/COCRDUPC.cbl:1138-1163",
+    "app/cbl/COCRDUPC.cbl:1168-1235",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1309-1313",
+    "app/cbl/COCRDUPC.cbl:546-558"
+   ],
+   "notes": "PF17 is mapped to PFK05 by CSSTRPFY. In state 'N' 1200 skips all field edits. The name is written as typed (mixed case, not upper-cased). EXPDAY on screen is CCUP-OLD-EXPDAY. The CVV is lost: it is written from an always-blank field. READ UPDATE and REWRITE responses are not in the given; assumed NORMAL."
+  },
+  {
+   "program": "COCRDUPC",
+   "id": "pf5-saves-latest-received-values",
+   "then": {
+    "screen": {
+     "map": "CCRDUPA",
+     "mapset": "COCRDUP",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCUP",
+      "PGMNAME": "COCRDUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "00000000002",
+      "CARDSID": "1111222233334444",
+      "CRDNAME": "BOB2                                              ",
+      "CRDSTCD": "X",
+      "EXPMON": "13",
+      "EXPYEAR": "2100",
+      "EXPDAY": "31",
+      "INFOMSG": "Changes committed to database           ",
+      "ERRMSG": "                                                                                "
+     },
+     "attributes": {
+      "ACCTSID": "DFHBMPRF",
+      "CARDSID": "DFHBMPRF",
+      "CRDNAME": "DFHBMPRF",
+      "CRDSTCD": "DFHBMPRF",
+      "EXPMON": "DFHBMPRF",
+      "EXPYEAR": "DFHBMPRF",
+      "EXPDAY": "colour DFHBMDAR",
+      "INFOMSG": "DFHBMBRY"
+     },
+     "cursor": "ACCTSID"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCUP",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000002",
+     "CDEMO-CARD-NUM": "1111222233334444",
+     "CCUP-CHANGE-ACTION": "C",
+     "CCUP-NEW-ACCTID": "00000000002",
+     "CCUP-NEW-CARDID": "1111222233334444",
+     "CCUP-NEW-CVV-CD": "   ",
+     "CCUP-NEW-CRDNAME": "BOB2                                              ",
+     "CCUP-NEW-EXPYEAR": "2100",
+     "CCUP-NEW-EXPMON": "13",
+     "CCUP-NEW-EXPDAY": "99",
+     "CCUP-NEW-CRDSTCD": "X",
+     "CCUP-OLD-DETAILS": "unchanged"
+    },
+    "data_changes": [
+     {
+      "store": "CARDDAT",
+      "operation": "READ UPDATE then REWRITE",
+      "key": "1111222233334444",
+      "fields": {
+       "CARD-NUM": "1111222233334444",
+       "CARD-ACCT-ID": "00000000002",
+       "CARD-CVV-CD": {
+        "undecidable": "written from CCUP-NEW-CVV-CD, which 1100-RECEIVE-MAP INITIALIZEs to spaces and nothing sets; the 9(3) value moved from '   ' depends on compiler/platform (not 123)"
+       },
+       "CARD-EMBOSSED-NAME": "BOB2                                              ",
+       "CARD-EXPIRAION-DATE": "2100-13-99",
+       "CARD-ACTIVE-STATUS": "X",
+       "FILLER": {
+        "undecidable": "FILLER X(59) of CARD-UPDATE-RECORD is not INITIALIZEd and comes from the commarea bytes, not given"
+       }
+      }
+     }
+    ]
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDUPC.cbl:406-424",
+    "app/cbl/COCRDUPC.cbl:535-542",
+    "app/cbl/COCRDUPC.cbl:578-636",
+    "app/cbl/COCRDUPC.cbl:641-693",
+    "app/cbl/COCRDUPC.cbl:988-1001",
+    "app/cbl/COCRDUPC.cbl:1420-1496",
+    "app/cbl/COCRDUPC.cbl:1498-1520",
+    "app/cbl/COCRDUPC.cbl:1082-1133",
+    "app/cbl/COCRDUPC.cbl:1138-1163",
+    "app/cbl/COCRDUPC.cbl:1168-1235",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1309-1313",
+    "app/cbl/COCRDUPC.cbl:546-558"
+   ],
+   "notes": "Values typed on this PF5 are saved without any edit (state 'N' skips 1230-1260): status 'X', month 13, year 2100, day 99 are written, and CARD-ACCT-ID becomes 2 (from CC-ACCT-ID) although the record had 1; 9300 does not compare the account. The stale CCUP-NEW-CARDDATA of the commarea is discarded by INITIALIZE at 586."
+  },
+  {
+   "program": "COCRDUPC",
+   "id": "save-no-change-still-rewrites",
+   "then": {
+    "screen": {
+     "map": "CCRDUPA",
+     "mapset": "COCRDUP",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCUP",
+      "PGMNAME": "COCRDUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "00000000001",
+      "CARDSID": "1111222233334444",
+      "CRDNAME": "ALICE SMITH                                       ",
+      "CRDSTCD": "Y",
+      "EXPMON": "12",
+      "EXPYEAR": "2030",
+      "EXPDAY": "31",
+      "INFOMSG": "Changes committed to database           ",
+      "ERRMSG": "No change detected with respect to values fetched.                              "
+     },
+     "attributes": {
+      "ACCTSID": "DFHBMPRF",
+      "CARDSID": "DFHBMPRF",
+      "CRDNAME": "DFHBMPRF",
+      "CRDSTCD": "DFHBMPRF",
+      "EXPMON": "DFHBMPRF",
+      "EXPYEAR": "DFHBMPRF",
+      "EXPDAY": "colour DFHBMDAR",
+      "INFOMSG": "DFHBMBRY"
+     },
+     "cursor": "CRDNAME"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCUP",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CARD-NUM": "1111222233334444",
+     "CCUP-CHANGE-ACTION": "C",
+     "CCUP-NEW-ACCTID": "00000000001",
+     "CCUP-NEW-CARDID": "1111222233334444",
+     "CCUP-NEW-CVV-CD": "   ",
+     "CCUP-NEW-CRDNAME": "ALICE SMITH                                       ",
+     "CCUP-NEW-EXPYEAR": "2030",
+     "CCUP-NEW-EXPMON": "12",
+     "CCUP-NEW-EXPDAY": "31",
+     "CCUP-NEW-CRDSTCD": "Y",
+     "CCUP-OLD-DETAILS": "unchanged"
+    },
+    "data_changes": [
+     {
+      "store": "CARDDAT",
+      "operation": "READ UPDATE then REWRITE",
+      "key": "1111222233334444",
+      "fields": {
+       "CARD-NUM": "1111222233334444",
+       "CARD-ACCT-ID": "00000000001",
+       "CARD-CVV-CD": {
+        "undecidable": "written from CCUP-NEW-CVV-CD, which 1100-RECEIVE-MAP INITIALIZEs to spaces and nothing sets; the 9(3) value moved from '   ' depends on compiler/platform (not 123)"
+       },
+       "CARD-EMBOSSED-NAME": "ALICE SMITH                                       ",
+       "CARD-EXPIRAION-DATE": "2030-12-31",
+       "CARD-ACTIVE-STATUS": "Y",
+       "FILLER": {
+        "undecidable": "FILLER X(59) of CARD-UPDATE-RECORD is not INITIALIZEd and comes from the commarea bytes, not given"
+       }
+      }
+     }
+    ]
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDUPC.cbl:406-424",
+    "app/cbl/COCRDUPC.cbl:535-542",
+    "app/cbl/COCRDUPC.cbl:578-636",
+    "app/cbl/COCRDUPC.cbl:641-693",
+    "app/cbl/COCRDUPC.cbl:988-1001",
+    "app/cbl/COCRDUPC.cbl:1420-1496",
+    "app/cbl/COCRDUPC.cbl:1498-1520",
+    "app/cbl/COCRDUPC.cbl:1082-1133",
+    "app/cbl/COCRDUPC.cbl:1138-1163",
+    "app/cbl/COCRDUPC.cbl:1168-1235",
+    "app/cbl/COCRDUPC.cbl:1285",
+    "app/cbl/COCRDUPC.cbl:1309-1313",
+    "app/cbl/COCRDUPC.cbl:546-558",
+    "app/cbl/COCRDUPC.cbl:680-683",
+    "app/cbl/COCRDUPC.cbl:1211-1214"
+   ],
+   "notes": "NO-CHANGES-DETECTED sets the error message but not INPUT-ERROR, and state 'N' with PF5 still goes to 9200: the record is rewritten with the same values except the CVV (blank source). The message stays on ERRMSG alongside 'Changes committed to database'; cursor goes to CRDNAME (protected). READ UPDATE and REWRITE responses are not in the given; assumed NORMAL."
+  },
+  {
+   "program": "COCRDUPC",
+   "id": "account-not-numeric",
+   "then": {
+    "screen": {
+     "map": "CCRDUPA",
+     "mapset": "COCRDUP",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCUP",
+      "PGMNAME": "COCRDUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "12A00000001",
+      "CARDSID": "1111222233334444",
+      "CRDNAME": "LOW-VALUES",
+      "CRDSTCD": "LOW-VALUES",
+      "EXPDAY": "LOW-VALUES",
+      "EXPMON": "LOW-VALUES",
+      "EXPYEAR": "LOW-VALUES",
+      "INFOMSG": "Please enter Account and Card Number    ",
+      "ERRMSG": "ACCOUNT FILTER,IF SUPPLIED MUST BE A 11 DIGIT NUMBER                            "
+     },
+     "attributes": {
+      "ACCTSID": "DFHBMFSE, colour DFHRED",
+      "CARDSID": "DFHBMFSE",
+      "CRDNAME": "DFHBMPRF",
+      "CRDSTCD": "DFHBMPRF",
+      "EXPMON": "DFHBMPRF",
+      "EXPYEAR": "DFHBMPRF",
+      "EXPDAY": "colour DFHBMDAR",
+      "INFOMSG": "DFHBMBRY"
+     },
+     "cursor": "ACCTSID"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCUP",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000000",
+     "CDEMO-CARD-NUM": "1111222233334444",
+     "CCUP-CHANGE-ACTION": " ",
+     "CCUP-NEW-ACCTID": "LOW-VALUES",
+     "CCUP-NEW-CARDID": "1111222233334444",
+     "CCUP-NEW-CARDDATA": "LOW-VALUES"
+    },
+    "data_changes": []
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDUPC.cbl:578-605",
+    "app/cbl/COCRDUPC.cbl:641-661",
+    "app/cbl/COCRDUPC.cbl:721-756",
+    "app/cbl/COCRDUPC.cbl:762-800",
+    "app/cbl/COCRDUPC.cbl:954-966",
+    "app/cbl/COCRDUPC.cbl:1082-1106",
+    "app/cbl/COCRDUPC.cbl:1138-1144",
+    "app/cbl/COCRDUPC.cbl:1163",
+    "app/cbl/COCRDUPC.cbl:1168-1180",
+    "app/cbl/COCRDUPC.cbl:1211-1217",
+    "app/cbl/COCRDUPC.cbl:1243-1245"
+   ],
+   "notes": "No read is done (account not valid). ACCTSIDO shows the typed '12A00000001' because 3200 tests CC-ACCT-ID-N = 0 on the raw input (numeric compare of invalid data; non-zero on any plausible implementation)."
+  },
+  {
+   "program": "COCRDUPC",
+   "id": "blank-name-and-other-invalid-details",
+   "then": {
+    "screen": {
+     "map": "CCRDUPA",
+     "mapset": "COCRDUP",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CCUP",
+      "PGMNAME": "COCRDUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "00000000001",
+      "CARDSID": "1111222233334444",
+      "CRDNAME": "*                                                 ",
+      "CRDSTCD": "*",
+      "EXPMON": "* ",
+      "EXPYEAR": "*   ",
+      "EXPDAY": "31",
+      "INFOMSG": "Update card details presented above.    ",
+      "ERRMSG": "Card name not provided                                                          "
+     },
+     "attributes": {
+      "ACCTSID": "DFHBMPRF",
+      "CARDSID": "DFHBMPRF",
+      "CRDNAME": "DFHBMFSE, colour DFHRED",
+      "CRDSTCD": "DFHBMFSE, colour DFHRED",
+      "EXPMON": "DFHBMFSE, colour DFHRED",
+      "EXPYEAR": "DFHBMFSE, colour DFHRED",
+      "EXPDAY": "colour DFHBMDAR",
+      "INFOMSG": "DFHBMBRY"
+     },
+     "cursor": "CRDNAME"
+    },
+    "transfer": {
+     "type": "RETURN",
+     "transid": "CCUP",
+     "commarea_length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CARD-NUM": "1111222233334444",
+     "CCUP-CHANGE-ACTION": "E",
+     "CCUP-NEW-ACCTID": "00000000001",
+     "CCUP-NEW-CARDID": "1111222233334444",
+     "CCUP-NEW-CRDNAME": "LOW-VALUES",
+     "CCUP-NEW-CRDSTCD": "LOW-VALUES",
+     "CCUP-NEW-EXPYEAR": "0000",
+     "CCUP-NEW-EXPMON": "00",
+     "CCUP-NEW-EXPDAY": "99"
+    },
+    "data_changes": []
+   },
+   "deciding_lines": [
+    "app/cbl/COCRDUPC.cbl:607-635",
+    "app/cbl/COCRDUPC.cbl:641-715",
+    "app/cbl/COCRDUPC.cbl:806-820",
+    "app/cbl/COCRDUPC.cbl:845-859",
+    "app/cbl/COCRDUPC.cbl:877-892",
+    "app/cbl/COCRDUPC.cbl:913-925",
+    "app/cbl/COCRDUPC.cbl:982-983",
+    "app/cbl/COCRDUPC.cbl:1113-1123",
+    "app/cbl/COCRDUPC.cbl:1147-1148",
+    "app/cbl/COCRDUPC.cbl:1181-1190",
+    "app/cbl/COCRDUPC.cbl:1221-1223",
+    "app/cbl/COCRDUPC.cbl:1268-1307"
+   ],
+   "notes": "'*' in CRDNAME and ' ' in CRDSTCD become LOW-VALUES; '00' and '0000' equal ZEROS, so month and year are 'blank' too (message stays the first one, 'Card name not provided'). All four fields are replaced by '*' in red; EXPDAY shows CCUP-OLD-EXPDAY."
+  }
+ ]
+}

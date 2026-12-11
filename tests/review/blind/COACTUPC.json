@@ -1,0 +1,263 @@
+{
+ "program": "COACTUPC",
+ "scenarios": [
+  {
+   "id": "save-account",
+   "given": {
+    "after": "validate-edit"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {}
+   }
+  },
+  {
+   "id": "save-new-invalid-status",
+   "given": {
+    "after": "enter-confirmation-skips-new-validation"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {}
+   }
+  },
+  {
+   "id": "account-changed-concurrently",
+   "given": {
+    "after": "validate-edit",
+    "data": [
+     {
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-CURR-BAL": "+0000000101.25"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {}
+   }
+  },
+  {
+   "id": "account-lock-fails",
+   "given": {
+    "after": "validate-edit",
+    "responses": {
+     "READ UPDATE ACCTDAT": {
+      "condition": "NOTFND",
+      "RESP": 13,
+      "RESP2": 0
+     }
+    }
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {}
+   }
+  },
+  {
+   "id": "account-not-found-continues",
+   "given": {
+    "after": "first-entry",
+    "data_from": "fetch-account",
+    "data": [
+     {
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "absent": true
+     }
+    ],
+    "responses": {
+     "READ ACCTDAT": {
+      "RESP": 13,
+      "condition": "NOTFND",
+      "RESP2": 0,
+      "INTO_from": "fetch-account.given.data[1].fields"
+     }
+    }
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   }
+  },
+  {
+   "id": "account-other-error-continues",
+   "given": {
+    "after": "first-entry",
+    "data_from": "fetch-account",
+    "responses": {
+     "READ ACCTDAT": {
+      "RESP": 19,
+      "RESP2": 1,
+      "INTO_from": "fetch-account.given.data[1].fields"
+     }
+    }
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   }
+  },
+  {
+   "id": "account-rewrite-fails",
+   "given": {
+    "after": "validate-edit",
+    "responses": {
+     "REWRITE ACCTDAT": {
+      "RESP": 19,
+      "RESP2": 1
+     }
+    }
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {}
+   }
+  },
+  {
+   "id": "acrcycr-invalid",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACRCYCR": "BAD"
+    }
+   }
+  },
+  {
+   "id": "acrcycr-missing",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACRCYCR": ""
+    }
+   }
+  },
+  {
+   "id": "acrcydb-invalid",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACRCYDB": "BAD"
+    }
+   }
+  },
+  {
+   "id": "acrcydb-missing",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACRCYDB": ""
+    }
+   }
+  },
+  {
+   "id": "acrdlim-invalid",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACRDLIM": "BAD"
+    }
+   }
+  },
+  {
+   "id": "acrdlim-missing",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACRDLIM": "*"
+    }
+   }
+  },
+  {
+   "id": "acscity-missing",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSCITY": ""
+    }
+   }
+  },
+  {
+   "id": "acscity-nonalpha",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSCITY": "A1"
+    }
+   }
+  },
+  {
+   "id": "acsctry-missing",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSCTRY": ""
+    }
+   }
+  },
+  {
+   "id": "acsctry-nonalpha",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSCTRY": "U1A"
+    }
+   }
+  }
+ ]
+}

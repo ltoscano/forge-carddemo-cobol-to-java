@@ -1,0 +1,116 @@
+{
+ "program": "CBACT03C",
+ "stratum": "executed",
+ "base": "66208528479b99a6e2a48b5bbc47610168536781",
+ "breaks": [
+  {
+   "kind": "decision",
+   "file": "destination/cards/src/main/java/org/carddemo/cards/batch/CBACT03C.java",
+   "line": 101,
+   "what": "1000-XREFFILE-GET-NEXT: a READ status other than 00 and 10 sets APPL-RESULT 16 (end of file) instead of 12, so a failed READ ends the loop quietly and the step ends with exit 0 instead of 'ERROR READING XREFFILE', the status display and abend 999",
+   "input_that_shows_it": "a sequential READ of XREFFILE that answers a status other than 00 and 10 (for example 30, or a 9x status): forced through the test hook of the step (JobStep.responses(), decision PC1), since no input file can make the reference runtime return it",
+   "diff": "diff --git a/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java b/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\nindex e8c7ae0..4ec91a0 100644\n--- a/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\n+++ b/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\n@@ -367,7 +367,7 @@ public final class CBTRN02C implements BatchProgram {\n                     wsValidationFailReasonDesc = Text.move(\"OVERLIMIT TRANSACTION\", FAIL_REASON_DESC_LENGTH);\n                 }\n                 // IF ACCT-EXPIRAION-DATE >= DALYTRAN-ORIG-TS (1:10): two X(10), compared in the collating sequence\n-                if (Comparators.characters().compare(acctExpiraionDate, text(DALYTRAN_ORIG_TS).substring(0, 10)) >= 0) {\n+                if (Comparators.characters().compare(acctExpiraionDate, text(DALYTRAN_ORIG_TS).substring(0, 10)) > 0) {\n                     // CONTINUE\n                 } else {\n                     wsValidationFailReason = 103;\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "A test that forces the READ of XREFFILE to answer a non-00/10 status (e.g. 30) through JobStep.responses() and expects, from CBACT03C.cbl:100-101 and :109-113, the lines 'ERROR READING XREFFILE', 'FILE STATUS IS: NNNN0030', 'ABENDING PROGRAM' and the abend exit (99). The recorded cases never reach :101 or :110-113 (declared under decision R9 in references/missing-coverage.md); no test of the translation reaches them either"
+  },
+  {
+   "kind": "value",
+   "file": "destination/cards/src/main/java/org/carddemo/cards/batch/CBACT03C.java",
+   "line": 181,
+   "what": "cardXrefRecord: XREF-ACCT-ID 9(11) narrowed to int before it is displayed, so an account id above 2147483647 is shown wrong",
+   "input_that_shows_it": "a cross-reference record whose XREF-ACCT-ID is 99999999999 (largest of 9(11)): the legacy displays 99999999999, the break 01215752191. Case one-record-largest-values below shows it",
+   "diff": "diff --git a/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java b/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\nindex e8c7ae0..03489fa 100644\n--- a/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\n+++ b/destination/transactions/src/main/java/org/carddemo/transactions/batch/CBTRN02C.java\n@@ -358,8 +358,7 @@ public final class CBTRN02C implements BatchProgram {\n                 });\n                 // COMPUTE WS-TEMP-BAL = ACCT-CURR-CYC-CREDIT - ACCT-CURR-CYC-DEBIT + DALYTRAN-AMT: exact, then stored in\n                 // S9(09)V99 (no ROUNDED, no ON SIZE ERROR: high-order digits beyond nine are lost)\n-                wsTempBal = Store.move(acctCurrCycCredit.subtract(acctCurrCycDebit).add(dalytranAmt()),\n-                        WS_TEMP_BAL_TYPE, CompilerProfile.PROVISIONAL);\n+                wsTempBal = acctCurrCycCredit.subtract(acctCurrCycDebit).add(dalytranAmt()).setScale(2);\n                 if (Comparators.numeric().compare(acctCreditLimit, wsTempBal) >= 0) {\n                     // CONTINUE\n                 } else {\n",
+   "result": "survived",
+   "failed_test": "",
+   "missing_test": "A recorded case with XREF-CUST-ID and XREF-ACCT-ID at the largest values of their pictures (9(09), 9(11); CVACT03Y.cpy:6-7), DISPLAYed whole at CBACT03C.cbl:78 and :96. The shipped data has account ids 1 to 50 and customer ids 1 to 50 only, and the unit test CBACT03CTest uses 50. The invented case one-record-largest-values is that test: same on the translation, and it would have caught this break"
+  },
+  {
+   "kind": "data",
+   "file": "destination/cards/src/main/java/org/carddemo/cards/batch/CBACT03C.java",
+   "line": 57,
+   "what": "XREFFILE read through the alternate index CXACAIX (account id order) from the lowest account id, instead of the primary key XREF-CARD-NUM from the first record",
+   "input_that_shows_it": "the shipped cross-reference: card 0500024453765740 has account 50, card 0683586198171516 account 27, so the order differs from the second record on",
+   "diff": "diff --git a/destination/cards/src/main/java/org/carddemo/cards/batch/CBACT03C.java b/destination/cards/src/main/java/org/carddemo/cards/batch/CBACT03C.java\nindex fab9395..7402dd4 100644\n--- a/destination/cards/src/main/java/org/carddemo/cards/batch/CBACT03C.java\n+++ b/destination/cards/src/main/java/org/carddemo/cards/batch/CBACT03C.java\n@@ -45,7 +45,7 @@ public final class CBACT03C implements BatchProgram {\n     private static final class Run {\n \n         private final JobStep step;\n-        private final IndexedFile<String, CardCrossReference> xreffileFile;   // XREFFILE-FILE (SELECT, CBACT03C.cbl:29-33)\n+        private final IndexedFile<?, CardCrossReference> xreffileFile;   // XREFFILE-FILE (SELECT, CBACT03C.cbl:29-33)\n         private String xreffileStatus = \"  \";      // XREFFILE-STATUS X(2)\n         private String ioStatus = \"  \";            // IO-STATUS X(2)\n         private String cardXrefRecord;              // CARD-XREF-RECORD (CVACT03Y), 50 characters\n@@ -54,8 +54,8 @@ public final class CBACT03C implements BatchProgram {\n \n         Run(JobStep step) {\n             this.step = step;\n-            this.xreffileFile = IndexedFile.of(step, CardFiles.cardXref(step.database(), DD), AccessMode.SEQUENTIAL,\n-                    CardCrossReference::cardNumber);\n+            this.xreffileFile = IndexedFile.sequentialInput(step, DD, () -> CardFiles.cardXref(step.database(), DD)\n+                    .alternatePath(DD, Long.class).startBrowse(0L, org.carddemo.sharedcore.file.StartMode.GREATER_OR_EQUAL));\n         }\n \n         private boolean applAok() {                 // 88 APPL-AOK VALUE 0\n",
+   "result": "caught",
+   "failed_test": "ReferenceCasesParity.the_translation_does_what_the_recording_shows[CBACT03C/readxref-step05] (job log line differs from the recording); the gate: 'FAIL CBACT03C: readxref-step05 (recording)'",
+   "missing_test": ""
+  }
+ ],
+ "invented": [
+  {
+   "case": "empty-file",
+   "what": "XREFFILE allocated with no record: OPEN 00, first READ 10",
+   "result": "same",
+   "difference": "",
+   "reason": ""
+  },
+  {
+   "case": "one-record-largest-values",
+   "what": "a file of one record with XREF-CUST-ID 999999999 and XREF-ACCT-ID 99999999999",
+   "result": "same",
+   "difference": "",
+   "reason": ""
+  },
+  {
+   "case": "filler-not-spaces",
+   "what": "FILLER X(14) of records 1 and 2 holds text ('FILLER-TEXT-01', 'ZZZZZZZZZZZZZZ')",
+   "result": "different",
+   "difference": "job log line 2: legacy '050002445376574000000005000000000050FILLER-TEXT-01', translation '050002445376574000000005000000000050              ' (and so on for lines 3-5). The dataset XREFFILE is equal (the loader keeps the FILLER bytes in filler_bytes, decision D16): only the DISPLAY drops them",
+   "reason": "Not compiler-specific: DISPLAY of a group shows its bytes, FILLER included (CBACT03C.cbl:78, :96; CVACT03Y.cpy:8). CBACT03C.cardXrefRecord (CBACT03C.java:170-182) builds the line from the three named fields and writes spaces for the FILLER, as its comment says"
+  },
+  {
+   "case": "card-num-collation",
+   "what": "keys '0500024453765740', 'A000000000000001', 'a000000000000001' (orders differ in EBCDIC and ASCII)",
+   "result": "not_comparable",
+   "difference": "job log line 2: legacy (reference runtime) shows the record of key '0500...' first (order 0, A, a), the translation shows 'a000000000000001' first (order a, A, 0); the unloaded XREFFILE differs in the same way at record 1 offset 0",
+   "reason": "The reference runtime orders the indexed file in native ASCII byte order although the program is compiled with -fdefault-colseq=EBCDIC; z/OS orders a KSDS key by EBCDIC bytes (a X'81' < A X'C1' < 0 X'F0'), which is the order of the translation (decision S3). A first version of the file written in EBCDIC key order could not even be loaded by the reference runner (UTLLOAD WRITE status 21). So the legacy as run here cannot judge key order for keys that mix letters and digits"
+  },
+  {
+   "case": "cust-id-not-numeric",
+   "what": "XREF-CUST-ID 9(09) of record 1 holds spaces",
+   "result": "different",
+   "difference": "legacy: exit 0, displays '0500024453765740         00000000050              ' twice then the next record; translation: the record cannot be loaded: 'cards.cardxref record 1 field XREF-CUST-ID: not a number (Invalid[404040404040404040: byte 0 has zone 4])', the program never runs",
+   "reason": "Not compiler-specific: the program never tests the field and only DISPLAYs the group (CBACT03C.cbl:78, :96); a KSDS holds any bytes. The destination stores XREF-CUST-ID in a numeric(9) column (loader migration V2, decision M20) and refuses the record at load: a limit of the data layer, not of the program's translation"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "translation_defect",
+   "summary": "CBACT03C displays spaces in place of the FILLER X(14) of CARD-XREF-RECORD; the legacy displays the bytes of the record, so a record whose FILLER is not spaces is shown differently",
+   "evidence": "adversarial-review/CBACT03C/cases/filler-not-spaces (legacy sysout.txt line 2 '...0050FILLER-TEXT-01'); translation job log line 2 '...0050' + 14 spaces. Source CBACT03C.cbl:78, :96, CVACT03Y.cpy:8; translation CBACT03C.java:170-182",
+   "repeat": "copy adversarial-review/CBACT03C/cases/filler-not-spaces to references/cases/CBACT03C/filler-not-spaces in a working copy, run tools/ci.sh --quick cards CBACT03C: 'FAIL CBACT03C: filler-not-spaces (recording)'"
+  },
+  {
+   "kind": "translation_defect",
+   "summary": "The destination cannot hold a cross-reference record whose XREF-CUST-ID 9(09) is not a number: the loader refuses it, where the legacy reads and displays it",
+   "evidence": "adversarial-review/CBACT03C/cases/cust-id-not-numeric: legacy exit 0 with the spaces displayed; harness: 'cards.cardxref record 1 field XREF-CUST-ID: not a number (Invalid[404040404040404040: byte 0 has zone 4])' (RecordCodec.decode via TableRecords.load). Data layer (numeric(9) column), not CBACT03C's code",
+   "repeat": "copy adversarial-review/CBACT03C/cases/cust-id-not-numeric to references/cases/CBACT03C/ in a working copy, run tools/ci.sh --quick cards CBACT03C"
+  },
+  {
+   "kind": "test_hole",
+   "summary": "No test reaches the READ error branch of 1000-XREFFILE-GET-NEXT (CBACT03C.cbl:100-101, :109-113): a translation that treats any failed READ as end of file stays green",
+   "evidence": "break 1 (decision) survived: tools/ci.sh --quick cards CBACT03C ended QUICK OK with 'gate: CBACT03C: 2 tests, 2 passed'",
+   "repeat": "apply the diff of break 1 to destination/cards/src/main/java/org/carddemo/cards/batch/CBACT03C.java and run tools/ci.sh --quick cards CBACT03C"
+  },
+  {
+   "kind": "test_hole",
+   "summary": "No test displays a cross-reference with numeric fields beyond the shipped values (ids 1 to 50): a narrowing of XREF-ACCT-ID 9(11) to int stays green",
+   "evidence": "break 2 (value) survived: QUICK OK, 'gate: CBACT03C: 2 tests, 2 passed'; the invented case one-record-largest-values is the missing test (same on the translation)",
+   "repeat": "apply the diff of break 2 and run tools/ci.sh --quick cards CBACT03C"
+  },
+  {
+   "kind": "reference_doubt",
+   "summary": "The reference runtime orders indexed files in ASCII, not EBCDIC: no recording can show the KSDS key order of keys mixing letters and digits, and a file in EBCDIC key order cannot be loaded by the runner (status 21)",
+   "evidence": "adversarial-review/CBACT03C/cases/card-num-collation: legacy order 0, A, a; translation a, A, 0 (decision S3, z/OS order). The first version of the case, in EBCDIC order, failed: 'UTLLOAD WRITE 21', exit 91",
+   "repeat": "python3 .claude/skills/legacy-references/scripts/reference.py run --legacy legacy --layouts data/layouts.json --out <copy of references with the case> --image carddemo-cobol-reference:local --case CBACT03C/card-num-collation"
+  }
+ ],
+ "not_done": [
+  "A first data break (read XREFFILE in insertion order, ORDER BY ins_seq, instead of key order) survived but was discarded: no program writes the cross-reference KSDS (only the REPRO of XREFFILE.jcl, in key order), and the reference runner refuses a file out of key order, so insertion order equals key order on every state the source can reach",
+  "Two attempts at the alternate-index break failed for mechanical reasons, not by comparison (DD CXACAIX not bound; the alternate path cannot be read from its first record); the counted break 3 browses the alternate path from account id 0",
+  "The CLOSE error branch (CBACT03C.cbl:142, :147-150) and the non-numeric branch of 9910-DISPLAY-IO-STATUS were not attacked: declared not covered (decision R9), and the READ error branch already shows the same hole",
+  "z/OS not executed: whether OPEN INPUT of an empty, never-loaded KSDS answers 00 there (as in the reference runtime, case empty-file) is not verified",
+  "Only the quick run (tools/ci.sh --quick cards) was used for each break and for the invented cases, not the full run"
+ ]
+}

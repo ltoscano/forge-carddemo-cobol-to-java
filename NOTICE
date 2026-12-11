@@ -1,0 +1,12 @@
+forge-carddemo-cobol-to-java
+Copyright 2026 the authors of forge-carddemo-cobol-to-java (github.com/ltoscano)
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository includes, unmodified, under legacy/:
+AWS CardDemo (aws-samples/aws-mainframe-modernization-carddemo, commit 59cc6c2fd7ebd7ef7925cad552a01a4b8b6e4d5e)
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved. Licensed under the Apache License, Version 2.0
+(legacy/LICENSE, legacy/NOTICE).
+
+The Java application under destination/ and the recorded data under references/, tests/ and data/ are derived
+from it.

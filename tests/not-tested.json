@@ -1,0 +1,86 @@
+{
+ "COACTUPC": [
+  {
+   "paragraph": "^9700-CHECK-CHANGE-IN-REC-EXIT$",
+   "reason": "holds only EXIT; the rest of its line range is the COPY of a procedure copybook (CSSTRPFY, CSUTLDPY or CSDB2RPY), whose paragraphs are performed by their own names: scenarios.py gives the COPY line to the EXIT paragraph (limit of its paragraph detector), no statement of the program is left without a test"
+  },
+  {
+   "paragraph": "^ABEND-ROUTINE-EXIT$",
+   "reason": "holds only EXIT; the rest of its line range is the COPY of a procedure copybook (CSSTRPFY, CSUTLDPY or CSDB2RPY), whose paragraphs are performed by their own names: scenarios.py gives the COPY line to the EXIT paragraph (limit of its paragraph detector), no statement of the program is left without a test"
+  },
+  {
+   "paragraph": "^1230-EDIT-ALPHANUM-REQD$",
+   "reason": "no PERFORM, PERFORM THRU or GO TO in the program names it from outside its own lines (only its own GO TO ...-EXIT, COACTUPC.cbl:1978, :2004, :2073, :2100): dead code; the other model says the same after being asked for scenarios on it (tests/coverage-round/scenarios/COACTUPC/codex-answer.md)"
+  },
+  {
+   "paragraph": "^1240-EDIT-ALPHANUM-OPT$",
+   "reason": "no PERFORM, PERFORM THRU or GO TO in the program names it from outside its own lines (only its own GO TO ...-EXIT, COACTUPC.cbl:1978, :2004, :2073, :2100): dead code; the other model says the same after being asked for scenarios on it (tests/coverage-round/scenarios/COACTUPC/codex-answer.md)"
+  }
+ ],
+ "COACTVWC": [
+  {
+   "paragraph": "^SEND-LONG-TEXT$",
+   "reason": "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it"
+  },
+  {
+   "paragraph": "^SEND-LONG-TEXT-EXIT$",
+   "reason": "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it; it also holds only EXIT and the COPY of CSSTRPFY"
+  }
+ ],
+ "COCRDLIC": [
+  {
+   "paragraph": "^9500-FILTER-RECORDS-EXIT$",
+   "reason": "holds only EXIT; the rest of its line range is the COPY of a procedure copybook (CSSTRPFY, CSUTLDPY or CSDB2RPY), whose paragraphs are performed by their own names: scenarios.py gives the COPY line to the EXIT paragraph (limit of its paragraph detector), no statement of the program is left without a test"
+  },
+  {
+   "paragraph": "^SEND-PLAIN-TEXT$",
+   "reason": "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it"
+  },
+  {
+   "paragraph": "^SEND-LONG-TEXT$",
+   "reason": "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it"
+  }
+ ],
+ "COCRDSLC": [
+  {
+   "paragraph": "^SEND-LONG-TEXT$",
+   "reason": "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it"
+  },
+  {
+   "paragraph": "^9150-GETCARD-BYACCT$",
+   "reason": "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it"
+  },
+  {
+   "paragraph": "^SEND-PLAIN-TEXT-EXIT$",
+   "reason": "holds only EXIT; the rest of its line range is the COPY of a procedure copybook (CSSTRPFY, CSUTLDPY or CSDB2RPY), whose paragraphs are performed by their own names: scenarios.py gives the COPY line to the EXIT paragraph (limit of its paragraph detector), no statement of the program is left without a test"
+  }
+ ],
+ "COCRDUPC": [
+  {
+   "paragraph": "^9300-CHECK-CHANGE-IN-REC-EXIT$",
+   "reason": "holds only EXIT; the rest of its line range is the COPY of a procedure copybook (CSSTRPFY, CSUTLDPY or CSDB2RPY), whose paragraphs are performed by their own names: scenarios.py gives the COPY line to the EXIT paragraph (limit of its paragraph detector), no statement of the program is left without a test"
+  }
+ ],
+ "COTRTLIC": [
+  {
+   "paragraph": "^9550-CLOSE-BACK-CURSOR-EXIT$",
+   "reason": "holds only EXIT; the rest of its line range is the COPY of a procedure copybook (CSSTRPFY, CSUTLDPY or CSDB2RPY), whose paragraphs are performed by their own names: scenarios.py gives the COPY line to the EXIT paragraph (limit of its paragraph detector), no statement of the program is left without a test"
+  },
+  {
+   "paragraph": "^SEND-PLAIN-TEXT$",
+   "reason": "no PERFORM, PERFORM THRU or GO TO in the program names it (searched in the source, comment lines excluded): dead code, no outcome passes through it"
+  }
+ ],
+ "COTRTUPC": [
+  {
+   "paragraph": "^9800-DELETE-PROCESSING-EXIT$",
+   "reason": "holds only EXIT; the rest of its line range is the COPY of a procedure copybook (CSSTRPFY, CSUTLDPY or CSDB2RPY), whose paragraphs are performed by their own names: scenarios.py gives the COPY line to the EXIT paragraph (limit of its paragraph detector), no statement of the program is left without a test"
+  }
+ ],
+ "CBPAUP0C": [
+  {
+   "paragraph": "^\\(start of the procedure division\\)$",
+   "reason": "the lines are the continuation of PROCEDURE DIVISION USING IO-PCB-MASK PGM-PCB-MASK (CBPAUP0C.cbl:132-135), no statement; scenarios.py counts the procedure division header as a paragraph"
+  }
+ ]
+}

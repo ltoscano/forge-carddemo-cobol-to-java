@@ -1,0 +1,18 @@
+{
+ "program": "CBACT03C",
+ "origin": "constructed",
+ "purpose": "Keys with a lower-case letter, an upper-case letter and digits: key order differs between EBCDIC and ASCII",
+ "targets": [
+  "app/cbl/CBACT03C.cbl:74-81",
+  "app/cbl/CBACT03C.cbl:92-116"
+ ],
+ "inputs": {
+  "XREFFILE": {
+   "file": "XREFFILE"
+  }
+ },
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "expect_exit": 0
+}

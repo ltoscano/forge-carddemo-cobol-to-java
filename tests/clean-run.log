@@ -1,0 +1,70 @@
+
+### docker compose --profile '*' down -v --remove-orphans; rm -rf */target target
+ Volume carddemo_m2 Removed 
+ Volume carddemo_pgdata Removed 
+target directories left: 0; volumes carddemo_*: 0
+--- exit 0, 1 s
+
+### docker compose build --no-cache
+ Image carddemo-loader:local Built 
+ Image carddemo-online:local Built 
+ Image carddemo-ui:local Built 
+--- exit 0, 29 s
+
+### docker compose up -d --wait
+ Container carddemo-artemis-1 Healthy 
+ Container carddemo-online-1 Healthy 
+ Container carddemo-ui-1 Healthy 
+artemis Up 23 seconds (healthy)
+loader Exited (0) 16 seconds ago
+online Up 16 seconds (healthy)
+postgres Up 23 seconds (healthy)
+ui Up 10 seconds (healthy)
+--- exit 0, 24 s
+
+### docker compose --profile test run --rm -T test   (unit and integration tests of every module, harness proofs included)
+[INFO] Tests run: 128, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 458, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Reactor Summary for destination 0.1.0-SNAPSHOT:
+[INFO] destination ........................................ SUCCESS [  0.962 s]
+[INFO] shared-core ........................................ SUCCESS [  8.093 s]
+[INFO] cards .............................................. SUCCESS [  0.092 s]
+[INFO] no-shared-data ..................................... SUCCESS [  0.046 s]
+[INFO] transaction-types .................................. SUCCESS [  0.041 s]
+[INFO] users .............................................. SUCCESS [  0.043 s]
+[INFO] accounts ........................................... SUCCESS [  0.066 s]
+[INFO] authorizations ..................................... SUCCESS [  0.043 s]
+[INFO] transactions ....................................... SUCCESS [  0.051 s]
+[INFO] export-import ...................................... SUCCESS [  0.043 s]
+[INFO] online ............................................. SUCCESS [ 20.609 s]
+[INFO] batch .............................................. SUCCESS [  4.158 s]
+[INFO] loader ............................................. SUCCESS [ 11.900 s]
+[INFO] parity-tests ....................................... SUCCESS [ 11.099 s]
+[INFO] architecture-tests ................................. SUCCESS [  2.405 s]
+[INFO] BUILD SUCCESS
+--- exit 0, 63 s
+
+### ./conformance/check.sh
+conformance: pass collation-in-core
+conformance: pass lock-manifest
+conformance: not applicable yet: manifest-completeness (see rules.yaml)
+conformance: 21 rules checked, 0 failed, 1 not applicable yet
+--- exit 0, 52 s
+
+### python3 ../.claude/skills/foundation-2-java/scripts/modules.py check (original script, original inputs)
+modules: 14 modules, 65 dependencies between them checked; failures 0
+--- exit 0, 0 s
+
+### the parity tests: mvn verify -Dtest=NONE -Dit.test='*Parity' (expected red, every test 'not translated yet')
+[ERROR] Tests run: 1187, Failures: 1187, Errors: 0, Skipped: 0
+tests 43; red: not translated yet 43
+tests 1144; red: not translated yet 1144
+--- exit 1, 9 s
+
+### docker compose down (the stack started above)
+ Network carddemo_default Removed 
+--- exit 0, 1 s

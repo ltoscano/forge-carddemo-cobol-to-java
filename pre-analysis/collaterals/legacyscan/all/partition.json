@@ -1,0 +1,2407 @@
+{
+ "absorbed": {
+  "CUSTDATA": "ACCTDATA",
+  "TCATBALF": "TRANSACT"
+ },
+ "assignment": {
+  "CBACT01C": {
+   "context": "ACCTDATA",
+   "label": "accounts",
+   "rule": "R8"
+  },
+  "CBACT02C": {
+   "context": "CARDDATA",
+   "label": "cards",
+   "rule": "R8"
+  },
+  "CBACT03C": {
+   "context": "TRANSACT",
+   "label": "transactions",
+   "rule": "R8"
+  },
+  "CBACT04C": {
+   "context": "ACCTDATA",
+   "label": "accounts",
+   "rule": "R5"
+  },
+  "CBCUS01C": {
+   "context": "ACCTDATA",
+   "label": "accounts",
+   "rule": "R8"
+  },
+  "CBEXPORT": {
+   "context": "EXPORT",
+   "label": "branch-migration",
+   "rule": "R5"
+  },
+  "CBIMPORT": {
+   "context": "EXPORT",
+   "label": "branch-migration",
+   "rule": "R8"
+  },
+  "CBSTM03A": {
+   "context": "ACCTDATA",
+   "label": "accounts",
+   "rule": "R8"
+  },
+  "CBSTM03B": {
+   "context": "ACCTDATA",
+   "label": "accounts",
+   "rule": "R12"
+  },
+  "CBTRN01C": {
+   "context": "cross-context-consumers",
+   "label": "statements-consumers",
+   "rule": "R8x"
+  },
+  "CBTRN02C": {
+   "context": "TRANSACT",
+   "label": "transactions",
+   "rule": "R5"
+  },
+  "CBTRN03C": {
+   "context": "TRANSACT",
+   "label": "transactions",
+   "rule": "R8"
+  },
+  "COACCT01": {
+   "context": "messaging",
+   "label": "messaging",
+   "rule": "R0b"
+  },
+  "COACTUPC": {
+   "context": "ACCTDATA",
+   "label": "accounts",
+   "rule": "R5"
+  },
+  "COACTVWC": {
+   "context": "ACCTDATA",
+   "label": "accounts",
+   "rule": "R8"
+  },
+  "COADM01C": {
+   "context": "navigation",
+   "label": "navigation",
+   "rule": "R7"
+  },
+  "COBIL00C": {
+   "context": "TRANSACT",
+   "label": "transactions",
+   "rule": "R5"
+  },
+  "COBSWAIT": {
+   "context": "kernel",
+   "label": "kernel",
+   "rule": "R10"
+  },
+  "COCRDLIC": {
+   "context": "CARDDATA",
+   "label": "cards",
+   "rule": "R8"
+  },
+  "COCRDSLC": {
+   "context": "CARDDATA",
+   "label": "cards",
+   "rule": "R8"
+  },
+  "COCRDUPC": {
+   "context": "CARDDATA",
+   "label": "cards",
+   "rule": "R5"
+  },
+  "CODATE01": {
+   "context": "messaging",
+   "label": "messaging",
+   "rule": "R0b"
+  },
+  "COMEN01C": {
+   "context": "navigation",
+   "label": "navigation",
+   "rule": "R7"
+  },
+  "CORPT00C": {
+   "context": "TRANSACT",
+   "label": "transactions",
+   "rule": "R9"
+  },
+  "COSGN00C": {
+   "context": "USRSEC",
+   "label": "users-security",
+   "rule": "R8"
+  },
+  "COTRN00C": {
+   "context": "TRANSACT",
+   "label": "transactions",
+   "rule": "R8"
+  },
+  "COTRN01C": {
+   "context": "TRANSACT",
+   "label": "transactions",
+   "rule": "R8"
+  },
+  "COTRN02C": {
+   "context": "TRANSACT",
+   "label": "transactions",
+   "rule": "R5"
+  },
+  "COUSR00C": {
+   "context": "USRSEC",
+   "label": "users-security",
+   "rule": "R8"
+  },
+  "COUSR01C": {
+   "context": "USRSEC",
+   "label": "users-security",
+   "rule": "R5"
+  },
+  "COUSR02C": {
+   "context": "USRSEC",
+   "label": "users-security",
+   "rule": "R5"
+  },
+  "COUSR03C": {
+   "context": "USRSEC",
+   "label": "users-security",
+   "rule": "R5"
+  },
+  "CSUTLDTC": {
+   "context": "kernel",
+   "label": "kernel",
+   "rule": "R10"
+  }
+ },
+ "chosen_anchor": "CARDDATA",
+ "chosen_for_skeleton": "cards",
+ "contexts": {
+  "accounts": {
+   "anchor": "ACCTDATA",
+   "owned_entities": [
+    "ACCTDATA",
+    "CUSTDATA",
+    "DISCGRP"
+   ],
+   "programs": [
+    "CBACT01C",
+    "CBACT04C",
+    "CBCUS01C",
+    "CBSTM03A",
+    "CBSTM03B",
+    "COACTUPC",
+    "COACTVWC"
+   ]
+  },
+  "branch-migration": {
+   "anchor": "EXPORT",
+   "owned_entities": [
+    "EXPORT"
+   ],
+   "programs": [
+    "CBEXPORT",
+    "CBIMPORT"
+   ]
+  },
+  "cards": {
+   "anchor": "CARDDATA",
+   "owned_entities": [
+    "CARDDATA"
+   ],
+   "programs": [
+    "CBACT02C",
+    "COCRDLIC",
+    "COCRDSLC",
+    "COCRDUPC"
+   ]
+  },
+  "kernel": {
+   "anchor": "kernel",
+   "owned_entities": [],
+   "programs": [
+    "COBSWAIT",
+    "CSUTLDTC"
+   ]
+  },
+  "messaging": {
+   "anchor": "messaging",
+   "owned_entities": [],
+   "programs": [
+    "COACCT01",
+    "CODATE01"
+   ]
+  },
+  "navigation": {
+   "anchor": "navigation",
+   "owned_entities": [],
+   "programs": [
+    "COADM01C",
+    "COMEN01C"
+   ]
+  },
+  "statements-consumers": {
+   "anchor": "cross-context-consumers",
+   "owned_entities": [],
+   "programs": [
+    "CBTRN01C"
+   ]
+  },
+  "transactions": {
+   "anchor": "TRANSACT",
+   "owned_entities": [
+    "CARDXREF",
+    "TCATBALF",
+    "TRANCATG",
+    "TRANSACT",
+    "TRANTYPE"
+   ],
+   "programs": [
+    "CBACT03C",
+    "CBTRN02C",
+    "CBTRN03C",
+    "COBIL00C",
+    "CORPT00C",
+    "COTRN00C",
+    "COTRN01C",
+    "COTRN02C"
+   ]
+  },
+  "users-security": {
+   "anchor": "USRSEC",
+   "owned_entities": [
+    "USRSEC"
+   ],
+   "programs": [
+    "COSGN00C",
+    "COUSR00C",
+    "COUSR01C",
+    "COUSR02C",
+    "COUSR03C"
+   ]
+  }
+ },
+ "contracts": {
+  "accounts": {
+   "consumes": [
+    {
+     "entity": "CARDXREF",
+     "owner": "TRANSACT",
+     "write": false
+    },
+    {
+     "entity": "TCATBALF",
+     "owner": "TRANSACT",
+     "write": false
+    }
+   ],
+   "publishes": [
+    {
+     "copybook": "CVACT01Y",
+     "entity": "ACCTDATA",
+     "events_from_own_writers": [
+      "Updated"
+     ],
+     "fields": [
+      "ACCT-ID PIC 9(11)",
+      "ACCT-ACTIVE-STATUS PIC X(01)",
+      "ACCT-CURR-BAL PIC S9(10)V99",
+      "ACCT-CREDIT-LIMIT PIC S9(10)V99",
+      "ACCT-CASH-CREDIT-LIMIT PIC S9(10)V99",
+      "ACCT-OPEN-DATE PIC X(10)",
+      "ACCT-EXPIRAION-DATE PIC X(10)",
+      "ACCT-REISSUE-DATE PIC X(10)",
+      "ACCT-CURR-CYC-CREDIT PIC S9(10)V99",
+      "ACCT-CURR-CYC-DEBIT PIC S9(10)V99",
+      "ACCT-ADDR-ZIP PIC X(10)",
+      "ACCT-GROUP-ID PIC X(10)",
+      "FILLER PIC X(178)"
+     ],
+     "keys": {
+      "primary": {
+       "copybook": "app/cpy/CVACT01Y.cpy",
+       "field": "ACCT-ID",
+       "len": 11,
+       "off": 0,
+       "src": "app/jcl/ACCTFILE.jcl CLUSTER AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS"
+      }
+     },
+     "read_by_foreign": [
+      [
+       "CBEXPORT",
+       "EXPORT"
+      ],
+      [
+       "CBTRN01C",
+       "cross-context-consumers"
+      ],
+      [
+       "CBTRN02C",
+       "TRANSACT"
+      ],
+      [
+       "COACCT01",
+       "messaging"
+      ],
+      [
+       "COBIL00C",
+       "TRANSACT"
+      ]
+     ],
+     "record": "ACCOUNT-RECORD",
+     "slug": "account",
+     "written_by_foreign": [
+      [
+       "CBTRN02C",
+       "TRANSACT",
+       "REWRITE",
+       "app/cbl/CBTRN02C.cbl:554"
+      ],
+      [
+       "COBIL00C",
+       "TRANSACT",
+       "REWRITE",
+       "app/cbl/COBIL00C.cbl:379"
+      ]
+     ]
+    },
+    {
+     "copybook": "CUSTREC",
+     "entity": "CUSTDATA",
+     "events_from_own_writers": [
+      "Updated"
+     ],
+     "fields": [
+      "CUST-ID PIC 9(09)",
+      "CUST-FIRST-NAME PIC X(25)",
+      "CUST-MIDDLE-NAME PIC X(25)",
+      "CUST-LAST-NAME PIC X(25)",
+      "CUST-ADDR-LINE-1 PIC X(50)",
+      "CUST-ADDR-LINE-2 PIC X(50)",
+      "CUST-ADDR-LINE-3 PIC X(50)",
+      "CUST-ADDR-STATE-CD PIC X(02)",
+      "CUST-ADDR-COUNTRY-CD PIC X(03)",
+      "CUST-ADDR-ZIP PIC X(10)",
+      "CUST-PHONE-NUM-1 PIC X(15)",
+      "CUST-PHONE-NUM-2 PIC X(15)",
+      "CUST-SSN PIC 9(09)",
+      "CUST-GOVT-ISSUED-ID PIC X(20)",
+      "CUST-DOB-YYYYMMDD PIC X(10)",
+      "CUST-EFT-ACCOUNT-ID PIC X(10)",
+      "CUST-PRI-CARD-HOLDER-IND PIC X(01)",
+      "CUST-FICO-CREDIT-SCORE PIC 9(03)",
+      "FILLER PIC X(168)"
+     ],
+     "keys": {
+      "primary": {
+       "copybook": "app/cpy/CUSTREC.cpy",
+       "field": "CUST-ID",
+       "len": 9,
+       "off": 0,
+       "src": "app/jcl/CUSTFILE.jcl CLUSTER AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS"
+      }
+     },
+     "read_by_foreign": [
+      [
+       "CBEXPORT",
+       "EXPORT"
+      ],
+      [
+       "CBTRN01C",
+       "cross-context-consumers"
+      ]
+     ],
+     "record": "CUSTOMER-RECORD",
+     "slug": "customer",
+     "written_by_foreign": []
+    },
+    {
+     "copybook": "CVTRA02Y",
+     "entity": "DISCGRP",
+     "events_from_own_writers": [],
+     "fields": [
+      "DIS-ACCT-GROUP-ID PIC X(10)",
+      "DIS-TRAN-TYPE-CD PIC X(02)",
+      "DIS-TRAN-CAT-CD PIC 9(04)",
+      "DIS-INT-RATE PIC S9(04)V99",
+      "FILLER PIC X(28)"
+     ],
+     "keys": {
+      "primary": {
+       "copybook": "app/cpy/CVTRA02Y.cpy",
+       "field": null,
+       "len": 16,
+       "off": 0,
+       "src": "app/jcl/DISCGRP.jcl CLUSTER AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS"
+      }
+     },
+     "read_by_foreign": [],
+     "record": "DIS-GROUP-RECORD",
+     "slug": "dis-group",
+     "written_by_foreign": []
+    }
+   ]
+  },
+  "branch-migration": {
+   "consumes": [
+    {
+     "entity": "ACCTDATA",
+     "owner": "ACCTDATA",
+     "write": false
+    },
+    {
+     "entity": "CUSTDATA",
+     "owner": "ACCTDATA",
+     "write": false
+    },
+    {
+     "entity": "CARDDATA",
+     "owner": "CARDDATA",
+     "write": false
+    },
+    {
+     "entity": "CARDXREF",
+     "owner": "TRANSACT",
+     "write": false
+    },
+    {
+     "entity": "TRANSACT",
+     "owner": "TRANSACT",
+     "write": false
+    }
+   ],
+   "publishes": [
+    {
+     "copybook": "CVEXPORT",
+     "entity": "EXPORT",
+     "events_from_own_writers": [
+      "Created"
+     ],
+     "fields": [
+      "EXPORT-REC-TYPE PIC X(1)",
+      "EXPORT-TIMESTAMP PIC X(26)",
+      "EXPORT-DATE PIC X(10)",
+      "EXPORT-DATE-TIME-SEP PIC X(1)",
+      "EXPORT-TIME PIC X(15)",
+      "EXPORT-SEQUENCE-NUM PIC 9(9) COMP",
+      "EXPORT-BRANCH-ID PIC X(4)",
+      "EXPORT-REGION-CODE PIC X(5)",
+      "EXPORT-RECORD-DATA PIC X(460)",
+      "EXP-CUST-ID PIC 9(09) COMP",
+      "EXP-CUST-FIRST-NAME PIC X(25)",
+      "EXP-CUST-MIDDLE-NAME PIC X(25)",
+      "EXP-CUST-LAST-NAME PIC X(25)",
+      "EXP-CUST-ADDR-LINE PIC X(50)",
+      "EXP-CUST-ADDR-STATE-CD PIC X(02)",
+      "EXP-CUST-ADDR-COUNTRY-CD PIC X(03)",
+      "EXP-CUST-ADDR-ZIP PIC X(10)",
+      "EXP-CUST-PHONE-NUM PIC X(15)",
+      "EXP-CUST-SSN PIC 9(09)",
+      "EXP-CUST-GOVT-ISSUED-ID PIC X(20)",
+      "EXP-CUST-DOB-YYYY-MM-DD PIC X(10)",
+      "EXP-CUST-EFT-ACCOUNT-ID PIC X(10)",
+      "EXP-CUST-PRI-CARD-HOLDER-IND PIC X(01)",
+      "EXP-CUST-FICO-CREDIT-SCORE PIC 9(03) COMP-3",
+      "FILLER PIC X(134)",
+      "EXP-ACCT-ID PIC 9(11)",
+      "EXP-ACCT-ACTIVE-STATUS PIC X(01)",
+      "EXP-ACCT-CURR-BAL PIC S9(10)V99 COMP-3",
+      "EXP-ACCT-CREDIT-LIMIT PIC S9(10)V99",
+      "EXP-ACCT-CASH-CREDIT-LIMIT PIC S9(10)V99 COMP-3",
+      "EXP-ACCT-OPEN-DATE PIC X(10)",
+      "EXP-ACCT-EXPIRAION-DATE PIC X(10)",
+      "EXP-ACCT-REISSUE-DATE PIC X(10)",
+      "EXP-ACCT-CURR-CYC-CREDIT PIC S9(10)V99",
+      "EXP-ACCT-CURR-CYC-DEBIT PIC S9(10)V99 COMP",
+      "EXP-ACCT-ADDR-ZIP PIC X(10)",
+      "EXP-ACCT-GROUP-ID PIC X(10)",
+      "FILLER PIC X(352)",
+      "EXP-TRAN-ID PIC X(16)",
+      "EXP-TRAN-TYPE-CD PIC X(02)",
+      "EXP-TRAN-CAT-CD PIC 9(04)",
+      "EXP-TRAN-SOURCE PIC X(10)",
+      "EXP-TRAN-DESC PIC X(100)",
+      "EXP-TRAN-AMT PIC S9(09)V99 COMP-3",
+      "EXP-TRAN-MERCHANT-ID PIC 9(09) COMP",
+      "EXP-TRAN-MERCHANT-NAME PIC X(50)",
+      "EXP-TRAN-MERCHANT-CITY PIC X(50)",
+      "EXP-TRAN-MERCHANT-ZIP PIC X(10)",
+      "EXP-TRAN-CARD-NUM PIC X(16)",
+      "EXP-TRAN-ORIG-TS PIC X(26)",
+      "EXP-TRAN-PROC-TS PIC X(26)",
+      "FILLER PIC X(140)",
+      "EXP-XREF-CARD-NUM PIC X(16)",
+      "EXP-XREF-CUST-ID PIC 9(09)",
+      "EXP-XREF-ACCT-ID PIC 9(11) COMP",
+      "FILLER PIC X(427)",
+      "EXP-CARD-NUM PIC X(16)",
+      "EXP-CARD-ACCT-ID PIC 9(11) COMP",
+      "EXP-CARD-CVV-CD PIC 9(03) COMP",
+      "EXP-CARD-EMBOSSED-NAME PIC X(50)",
+      "EXP-CARD-EXPIRAION-DATE PIC X(10)",
+      "EXP-CARD-ACTIVE-STATUS PIC X(01)",
+      "FILLER PIC X(373)"
+     ],
+     "keys": {
+      "primary": {
+       "copybook": "app/cpy/CVEXPORT.cpy",
+       "field": null,
+       "len": 4,
+       "off": 28,
+       "src": "app/jcl/CBEXPORT.jcl CLUSTER AWS.M2.CARDDEMO.EXPORT.DATA"
+      }
+     },
+     "read_by_foreign": [],
+     "record": "EXPORT-RECORD",
+     "slug": "export",
+     "written_by_foreign": []
+    }
+   ]
+  },
+  "cards": {
+   "consumes": [],
+   "publishes": [
+    {
+     "copybook": "CVACT02Y",
+     "entity": "CARDDATA",
+     "events_from_own_writers": [
+      "Updated"
+     ],
+     "fields": [
+      "CARD-NUM PIC X(16)",
+      "CARD-ACCT-ID PIC 9(11)",
+      "CARD-CVV-CD PIC 9(03)",
+      "CARD-EMBOSSED-NAME PIC X(50)",
+      "CARD-EXPIRAION-DATE PIC X(10)",
+      "CARD-ACTIVE-STATUS PIC X(01)",
+      "FILLER PIC X(59)"
+     ],
+     "keys": {
+      "aix": {
+       "copybook": "app/cpy/CVACT02Y.cpy",
+       "field": "CARD-ACCT-ID",
+       "len": 11,
+       "off": 16,
+       "src": "app/jcl/CARDFILE.jcl ALTERNATEINDEX AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX"
+      },
+      "primary": {
+       "copybook": "app/cpy/CVACT02Y.cpy",
+       "field": "CARD-NUM",
+       "len": 16,
+       "off": 0,
+       "src": "app/jcl/CARDFILE.jcl CLUSTER AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS"
+      }
+     },
+     "read_by_foreign": [
+      [
+       "CBEXPORT",
+       "EXPORT"
+      ],
+      [
+       "CBTRN01C",
+       "cross-context-consumers"
+      ]
+     ],
+     "record": "CARD-RECORD",
+     "slug": "card",
+     "written_by_foreign": []
+    }
+   ]
+  },
+  "kernel": {
+   "consumes": [],
+   "publishes": []
+  },
+  "messaging": {
+   "consumes": [
+    {
+     "entity": "ACCTDATA",
+     "owner": "ACCTDATA",
+     "write": false
+    }
+   ],
+   "publishes": []
+  },
+  "navigation": {
+   "consumes": [],
+   "publishes": []
+  },
+  "statements-consumers": {
+   "consumes": [
+    {
+     "entity": "ACCTDATA",
+     "owner": "ACCTDATA",
+     "write": false
+    },
+    {
+     "entity": "CUSTDATA",
+     "owner": "ACCTDATA",
+     "write": false
+    },
+    {
+     "entity": "CARDDATA",
+     "owner": "CARDDATA",
+     "write": false
+    },
+    {
+     "entity": "CARDXREF",
+     "owner": "TRANSACT",
+     "write": false
+    },
+    {
+     "entity": "TRANSACT",
+     "owner": "TRANSACT",
+     "write": false
+    }
+   ],
+   "publishes": []
+  },
+  "transactions": {
+   "consumes": [
+    {
+     "entity": "ACCTDATA",
+     "owner": "ACCTDATA",
+     "write": false
+    },
+    {
+     "entity": "ACCTDATA",
+     "owner": "ACCTDATA",
+     "write": true
+    }
+   ],
+   "publishes": [
+    {
+     "copybook": "CVACT03Y",
+     "entity": "CARDXREF",
+     "events_from_own_writers": [],
+     "fields": [
+      "XREF-CARD-NUM PIC X(16)",
+      "XREF-CUST-ID PIC 9(09)",
+      "XREF-ACCT-ID PIC 9(11)",
+      "FILLER PIC X(14)"
+     ],
+     "keys": {
+      "aix": {
+       "copybook": "app/cpy/CVACT03Y.cpy",
+       "field": "XREF-ACCT-ID",
+       "len": 11,
+       "off": 25,
+       "src": "app/jcl/XREFFILE.jcl ALTERNATEINDEX AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX"
+      },
+      "primary": {
+       "copybook": "app/cpy/CVACT03Y.cpy",
+       "field": "XREF-CARD-NUM",
+       "len": 16,
+       "off": 0,
+       "src": "app/jcl/XREFFILE.jcl CLUSTER AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS"
+      }
+     },
+     "read_by_foreign": [
+      [
+       "CBACT04C",
+       "ACCTDATA"
+      ],
+      [
+       "CBEXPORT",
+       "EXPORT"
+      ],
+      [
+       "CBSTM03B",
+       "ACCTDATA"
+      ],
+      [
+       "CBTRN01C",
+       "cross-context-consumers"
+      ],
+      [
+       "COACTUPC",
+       "ACCTDATA"
+      ],
+      [
+       "COACTVWC",
+       "ACCTDATA"
+      ]
+     ],
+     "record": "CARD-XREF-RECORD",
+     "slug": "card-xref",
+     "written_by_foreign": []
+    },
+    {
+     "copybook": "CVTRA01Y",
+     "entity": "TCATBALF",
+     "events_from_own_writers": [
+      "Updated",
+      "Created"
+     ],
+     "fields": [
+      "TRANCAT-ACCT-ID PIC 9(11)",
+      "TRANCAT-TYPE-CD PIC X(02)",
+      "TRANCAT-CD PIC 9(04)",
+      "TRAN-CAT-BAL PIC S9(09)V99",
+      "FILLER PIC X(22)"
+     ],
+     "keys": {
+      "primary": {
+       "copybook": "app/cpy/CVTRA01Y.cpy",
+       "field": null,
+       "len": 17,
+       "off": 0,
+       "src": "app/jcl/TCATBALF.jcl CLUSTER AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+      }
+     },
+     "read_by_foreign": [
+      [
+       "CBACT04C",
+       "ACCTDATA"
+      ]
+     ],
+     "record": "TRAN-CAT-BAL-RECORD",
+     "slug": "tran-cat-bal",
+     "written_by_foreign": []
+    },
+    {
+     "copybook": "CVTRA04Y",
+     "entity": "TRANCATG",
+     "events_from_own_writers": [],
+     "fields": [
+      "TRAN-TYPE-CD PIC X(02)",
+      "TRAN-CAT-CD PIC 9(04)",
+      "TRAN-CAT-TYPE-DESC PIC X(50)",
+      "FILLER PIC X(04)"
+     ],
+     "keys": {
+      "primary": {
+       "copybook": "app/cpy/CVTRA04Y.cpy",
+       "field": null,
+       "len": 6,
+       "off": 0,
+       "src": "app/jcl/TRANCATG.jcl CLUSTER AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS"
+      }
+     },
+     "read_by_foreign": [],
+     "record": "TRAN-CAT-RECORD",
+     "slug": "tran-cat",
+     "written_by_foreign": []
+    },
+    {
+     "copybook": "CVTRA05Y",
+     "entity": "TRANSACT",
+     "events_from_own_writers": [
+      "Created"
+     ],
+     "fields": [
+      "TRAN-ID PIC X(16)",
+      "TRAN-TYPE-CD PIC X(02)",
+      "TRAN-CAT-CD PIC 9(04)",
+      "TRAN-SOURCE PIC X(10)",
+      "TRAN-DESC PIC X(100)",
+      "TRAN-AMT PIC S9(09)V99",
+      "TRAN-MERCHANT-ID PIC 9(09)",
+      "TRAN-MERCHANT-NAME PIC X(50)",
+      "TRAN-MERCHANT-CITY PIC X(50)",
+      "TRAN-MERCHANT-ZIP PIC X(10)",
+      "TRAN-CARD-NUM PIC X(16)",
+      "TRAN-ORIG-TS PIC X(26)",
+      "TRAN-PROC-TS PIC X(26)",
+      "FILLER PIC X(20)"
+     ],
+     "keys": {
+      "aix": {
+       "copybook": "app/cpy/CVTRA05Y.cpy",
+       "field": "TRAN-PROC-TS",
+       "len": 26,
+       "off": 304,
+       "src": "app/jcl/TRANIDX.jcl ALTERNATEINDEX AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX"
+      },
+      "primary": {
+       "copybook": "app/cpy/CVTRA05Y.cpy",
+       "field": "TRAN-ID",
+       "len": 16,
+       "off": 0,
+       "src": "app/jcl/TRANFILE.jcl CLUSTER AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+      }
+     },
+     "read_by_foreign": [
+      [
+       "CBEXPORT",
+       "EXPORT"
+      ],
+      [
+       "CBTRN01C",
+       "cross-context-consumers"
+      ]
+     ],
+     "record": "TRAN-RECORD",
+     "slug": "tran",
+     "written_by_foreign": []
+    },
+    {
+     "copybook": "CVTRA03Y",
+     "entity": "TRANTYPE",
+     "events_from_own_writers": [],
+     "fields": [
+      "TRAN-TYPE PIC X(02)",
+      "TRAN-TYPE-DESC PIC X(50)",
+      "FILLER PIC X(08)"
+     ],
+     "keys": {
+      "primary": {
+       "copybook": "app/cpy/CVTRA03Y.cpy",
+       "field": "TRAN-TYPE",
+       "len": 2,
+       "off": 0,
+       "src": "app/jcl/TRANTYPE.jcl CLUSTER AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS"
+      }
+     },
+     "read_by_foreign": [],
+     "record": "TRAN-TYPE-RECORD",
+     "slug": "tran-type",
+     "written_by_foreign": []
+    }
+   ]
+  },
+  "users-security": {
+   "consumes": [],
+   "publishes": [
+    {
+     "copybook": "CSUSR01Y",
+     "entity": "USRSEC",
+     "events_from_own_writers": [
+      "Deleted",
+      "Updated",
+      "Created"
+     ],
+     "fields": [
+      "SEC-USR-ID PIC X(08)",
+      "SEC-USR-FNAME PIC X(20)",
+      "SEC-USR-LNAME PIC X(20)",
+      "SEC-USR-PWD PIC X(08)",
+      "SEC-USR-TYPE PIC X(01)",
+      "SEC-USR-FILLER PIC X(23)"
+     ],
+     "keys": {
+      "primary": {
+       "copybook": "app/cpy/CSUSR01Y.cpy",
+       "field": "SEC-USR-ID",
+       "len": 8,
+       "off": 0,
+       "src": "app/jcl/DUSRSECJ.jcl CLUSTER AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS"
+      }
+     },
+     "read_by_foreign": [],
+     "record": "SEC-USER-DATA",
+     "slug": "sec-user",
+     "written_by_foreign": []
+    }
+   ]
+  }
+ },
+ "copybook_class": {
+  "CMQGMOV": {
+   "class": "private",
+   "contexts": [
+    "messaging"
+   ]
+  },
+  "CMQMDV": {
+   "class": "private",
+   "contexts": [
+    "messaging"
+   ]
+  },
+  "CMQODV": {
+   "class": "private",
+   "contexts": [
+    "messaging"
+   ]
+  },
+  "CMQPMOV": {
+   "class": "private",
+   "contexts": [
+    "messaging"
+   ]
+  },
+  "CMQTML": {
+   "class": "private",
+   "contexts": [
+    "messaging"
+   ]
+  },
+  "CMQV": {
+   "class": "private",
+   "contexts": [
+    "messaging"
+   ]
+  },
+  "COACTUP": {
+   "class": "private",
+   "contexts": [
+    "accounts"
+   ]
+  },
+  "COACTVW": {
+   "class": "private",
+   "contexts": [
+    "accounts"
+   ]
+  },
+  "COADM01": {
+   "class": "private",
+   "contexts": [
+    "navigation"
+   ]
+  },
+  "COADM02Y": {
+   "class": "private",
+   "contexts": [
+    "navigation"
+   ]
+  },
+  "COBIL00": {
+   "class": "private",
+   "contexts": [
+    "transactions"
+   ]
+  },
+  "COCOM01Y": {
+   "class": "kernel",
+   "contexts": [
+    "accounts",
+    "cards",
+    "transactions",
+    "users-security",
+    "navigation"
+   ]
+  },
+  "COCRDLI": {
+   "class": "private",
+   "contexts": [
+    "cards"
+   ]
+  },
+  "COCRDSL": {
+   "class": "private",
+   "contexts": [
+    "cards"
+   ]
+  },
+  "COCRDUP": {
+   "class": "private",
+   "contexts": [
+    "cards"
+   ]
+  },
+  "CODATECN": {
+   "class": "private",
+   "contexts": [
+    "accounts"
+   ]
+  },
+  "COMEN01": {
+   "class": "private",
+   "contexts": [
+    "navigation"
+   ]
+  },
+  "COMEN02Y": {
+   "class": "private",
+   "contexts": [
+    "navigation"
+   ]
+  },
+  "CORPT00": {
+   "class": "private",
+   "contexts": [
+    "transactions"
+   ]
+  },
+  "COSGN00": {
+   "class": "private",
+   "contexts": [
+    "users-security"
+   ]
+  },
+  "COSTM01": {
+   "class": "private",
+   "contexts": [
+    "accounts"
+   ]
+  },
+  "COTRN00": {
+   "class": "private",
+   "contexts": [
+    "transactions"
+   ]
+  },
+  "COTRN01": {
+   "class": "private",
+   "contexts": [
+    "transactions"
+   ]
+  },
+  "COTRN02": {
+   "class": "private",
+   "contexts": [
+    "transactions"
+   ]
+  },
+  "COTTL01Y": {
+   "class": "kernel",
+   "contexts": [
+    "accounts",
+    "cards",
+    "transactions",
+    "users-security",
+    "navigation"
+   ]
+  },
+  "COUSR00": {
+   "class": "private",
+   "contexts": [
+    "users-security"
+   ]
+  },
+  "COUSR01": {
+   "class": "private",
+   "contexts": [
+    "users-security"
+   ]
+  },
+  "COUSR02": {
+   "class": "private",
+   "contexts": [
+    "users-security"
+   ]
+  },
+  "COUSR03": {
+   "class": "private",
+   "contexts": [
+    "users-security"
+   ]
+  },
+  "CSDAT01Y": {
+   "class": "kernel",
+   "contexts": [
+    "accounts",
+    "cards",
+    "transactions",
+    "users-security",
+    "navigation"
+   ]
+  },
+  "CSLKPCDY": {
+   "class": "private",
+   "contexts": [
+    "accounts"
+   ]
+  },
+  "CSMSG01Y": {
+   "class": "kernel",
+   "contexts": [
+    "accounts",
+    "cards",
+    "transactions",
+    "users-security",
+    "navigation"
+   ]
+  },
+  "CSMSG02Y": {
+   "class": "boundary",
+   "contexts": [
+    "accounts",
+    "cards"
+   ]
+  },
+  "CSSETATY": {
+   "class": "private",
+   "contexts": [
+    "accounts"
+   ]
+  },
+  "CSUSR01Y": {
+   "class": "kernel",
+   "contexts": [
+    "accounts",
+    "cards",
+    "users-security",
+    "navigation"
+   ]
+  },
+  "CSUTLDPY": {
+   "class": "private",
+   "contexts": [
+    "accounts"
+   ]
+  },
+  "CUSTREC": {
+   "class": "private",
+   "contexts": [
+    "accounts"
+   ]
+  },
+  "CVACT01Y": {
+   "class": "kernel",
+   "contexts": [
+    "accounts",
+    "branch-migration",
+    "transactions",
+    "statements-consumers",
+    "messaging"
+   ]
+  },
+  "CVACT02Y": {
+   "class": "kernel",
+   "contexts": [
+    "accounts",
+    "cards",
+    "branch-migration",
+    "statements-consumers"
+   ]
+  },
+  "CVACT03Y": {
+   "class": "kernel",
+   "contexts": [
+    "accounts",
+    "branch-migration",
+    "transactions",
+    "statements-consumers"
+   ]
+  },
+  "CVCRD01Y": {
+   "class": "boundary",
+   "contexts": [
+    "accounts",
+    "cards"
+   ]
+  },
+  "CVCUS01Y": {
+   "class": "kernel",
+   "contexts": [
+    "accounts",
+    "cards",
+    "branch-migration",
+    "statements-consumers"
+   ]
+  },
+  "CVEXPORT": {
+   "class": "private",
+   "contexts": [
+    "branch-migration"
+   ]
+  },
+  "CVTRA01Y": {
+   "class": "boundary",
+   "contexts": [
+    "accounts",
+    "transactions"
+   ]
+  },
+  "CVTRA02Y": {
+   "class": "private",
+   "contexts": [
+    "accounts"
+   ]
+  },
+  "CVTRA03Y": {
+   "class": "private",
+   "contexts": [
+    "transactions"
+   ]
+  },
+  "CVTRA04Y": {
+   "class": "private",
+   "contexts": [
+    "transactions"
+   ]
+  },
+  "CVTRA05Y": {
+   "class": "kernel",
+   "contexts": [
+    "accounts",
+    "branch-migration",
+    "transactions",
+    "statements-consumers"
+   ]
+  },
+  "CVTRA06Y": {
+   "class": "boundary",
+   "contexts": [
+    "transactions",
+    "statements-consumers"
+   ]
+  },
+  "CVTRA07Y": {
+   "class": "private",
+   "contexts": [
+    "transactions"
+   ]
+  },
+  "DFHAID": {
+   "class": "external-CICS",
+   "contexts": [
+    "accounts",
+    "cards",
+    "transactions",
+    "users-security",
+    "navigation"
+   ]
+  },
+  "DFHBMSCA": {
+   "class": "external-CICS",
+   "contexts": [
+    "accounts",
+    "cards",
+    "transactions",
+    "users-security",
+    "navigation"
+   ]
+  }
+ },
+ "cross_edges": [
+  [
+   "CALL",
+   "CORPT00C",
+   "TRANSACT",
+   "CSUTLDTC",
+   "kernel",
+   "app/cbl/CORPT00C.cbl:392"
+  ],
+  [
+   "CALL",
+   "COTRN02C",
+   "TRANSACT",
+   "CSUTLDTC",
+   "kernel",
+   "app/cbl/COTRN02C.cbl:393"
+  ],
+  [
+   "DATA-R",
+   "CBACT04C",
+   "ACCTDATA",
+   "CARDXREF",
+   "TRANSACT",
+   "app/cbl/CBACT04C.cbl:394"
+  ],
+  [
+   "DATA-R",
+   "CBACT04C",
+   "ACCTDATA",
+   "TCATBALF",
+   "TRANSACT",
+   "app/cbl/CBACT04C.cbl:326"
+  ],
+  [
+   "DATA-R",
+   "CBEXPORT",
+   "EXPORT",
+   "ACCTDATA",
+   "ACCTDATA",
+   "app/cbl/CBEXPORT.cbl:329"
+  ],
+  [
+   "DATA-R",
+   "CBEXPORT",
+   "EXPORT",
+   "CARDDATA",
+   "CARDDATA",
+   "app/cbl/CBEXPORT.cbl:513"
+  ],
+  [
+   "DATA-R",
+   "CBEXPORT",
+   "EXPORT",
+   "CARDXREF",
+   "TRANSACT",
+   "app/cbl/CBEXPORT.cbl:393"
+  ],
+  [
+   "DATA-R",
+   "CBEXPORT",
+   "EXPORT",
+   "CUSTDATA",
+   "ACCTDATA",
+   "app/cbl/CBEXPORT.cbl:260"
+  ],
+  [
+   "DATA-R",
+   "CBEXPORT",
+   "EXPORT",
+   "TRANSACT",
+   "TRANSACT",
+   "app/cbl/CBEXPORT.cbl:448"
+  ],
+  [
+   "DATA-R",
+   "CBSTM03B",
+   "ACCTDATA",
+   "CARDXREF",
+   "TRANSACT",
+   "app/cbl/CBSTM03B.CBL:165"
+  ],
+  [
+   "DATA-R",
+   "CBTRN01C",
+   "cross-context-consumers",
+   "ACCTDATA",
+   "ACCTDATA",
+   "app/cbl/CBTRN01C.cbl:243"
+  ],
+  [
+   "DATA-R",
+   "CBTRN01C",
+   "cross-context-consumers",
+   "CARDDATA",
+   "CARDDATA",
+   "app/cbl/CBTRN01C.cbl:309"
+  ],
+  [
+   "DATA-R",
+   "CBTRN01C",
+   "cross-context-consumers",
+   "CARDXREF",
+   "TRANSACT",
+   "app/cbl/CBTRN01C.cbl:229"
+  ],
+  [
+   "DATA-R",
+   "CBTRN01C",
+   "cross-context-consumers",
+   "CUSTDATA",
+   "ACCTDATA",
+   "app/cbl/CBTRN01C.cbl:273"
+  ],
+  [
+   "DATA-R",
+   "CBTRN01C",
+   "cross-context-consumers",
+   "TRANSACT",
+   "TRANSACT",
+   "app/cbl/CBTRN01C.cbl:345"
+  ],
+  [
+   "DATA-R",
+   "CBTRN02C",
+   "TRANSACT",
+   "ACCTDATA",
+   "ACCTDATA",
+   "app/cbl/CBTRN02C.cbl:395"
+  ],
+  [
+   "DATA-R",
+   "COACCT01",
+   "messaging",
+   "ACCTDATA",
+   "ACCTDATA",
+   "app/app-vsam-mq/cbl/COACCT01.cbl:396"
+  ],
+  [
+   "DATA-R",
+   "COACTUPC",
+   "ACCTDATA",
+   "CARDXREF",
+   "TRANSACT",
+   "app/cbl/COACTUPC.cbl:3654"
+  ],
+  [
+   "DATA-R",
+   "COACTVWC",
+   "ACCTDATA",
+   "CARDXREF",
+   "TRANSACT",
+   "app/cbl/COACTVWC.cbl:727"
+  ],
+  [
+   "DATA-R",
+   "COBIL00C",
+   "TRANSACT",
+   "ACCTDATA",
+   "ACCTDATA",
+   "app/cbl/COBIL00C.cbl:345"
+  ],
+  [
+   "DATA-W",
+   "CBTRN02C",
+   "TRANSACT",
+   "ACCTDATA",
+   "ACCTDATA",
+   "app/cbl/CBTRN02C.cbl:554"
+  ],
+  [
+   "DATA-W",
+   "COBIL00C",
+   "TRANSACT",
+   "ACCTDATA",
+   "ACCTDATA",
+   "app/cbl/COBIL00C.cbl:379"
+  ],
+  [
+   "XCTL",
+   "COACTUPC",
+   "ACCTDATA",
+   "COMEN01C",
+   "navigation",
+   "app/cbl/COACTUPC.cbl:956"
+  ],
+  [
+   "XCTL",
+   "COACTVWC",
+   "ACCTDATA",
+   "COMEN01C",
+   "navigation",
+   "app/cbl/COACTVWC.cbl:349"
+  ],
+  [
+   "XCTL",
+   "COADM01C",
+   "navigation",
+   "COSGN00C",
+   "USRSEC",
+   "app/cbl/COADM01C.cbl:145"
+  ],
+  [
+   "XCTL",
+   "COADM01C",
+   "navigation",
+   "COUSR00C",
+   "USRSEC",
+   "app/cbl/COADM01C.cbl:145"
+  ],
+  [
+   "XCTL",
+   "COADM01C",
+   "navigation",
+   "COUSR01C",
+   "USRSEC",
+   "app/cbl/COADM01C.cbl:145"
+  ],
+  [
+   "XCTL",
+   "COADM01C",
+   "navigation",
+   "COUSR02C",
+   "USRSEC",
+   "app/cbl/COADM01C.cbl:145"
+  ],
+  [
+   "XCTL",
+   "COADM01C",
+   "navigation",
+   "COUSR03C",
+   "USRSEC",
+   "app/cbl/COADM01C.cbl:145"
+  ],
+  [
+   "XCTL",
+   "COBIL00C",
+   "TRANSACT",
+   "COMEN01C",
+   "navigation",
+   "app/cbl/COBIL00C.cbl:281"
+  ],
+  [
+   "XCTL",
+   "COBIL00C",
+   "TRANSACT",
+   "COSGN00C",
+   "USRSEC",
+   "app/cbl/COBIL00C.cbl:281"
+  ],
+  [
+   "XCTL",
+   "COCRDLIC",
+   "CARDDATA",
+   "COMEN01C",
+   "navigation",
+   "app/cbl/COCRDLIC.cbl:402"
+  ],
+  [
+   "XCTL",
+   "COCRDSLC",
+   "CARDDATA",
+   "COMEN01C",
+   "navigation",
+   "app/cbl/COCRDSLC.cbl:331"
+  ],
+  [
+   "XCTL",
+   "COCRDUPC",
+   "CARDDATA",
+   "COMEN01C",
+   "navigation",
+   "app/cbl/COCRDUPC.cbl:473"
+  ],
+  [
+   "XCTL",
+   "COMEN01C",
+   "navigation",
+   "COACTUPC",
+   "ACCTDATA",
+   "app/cbl/COMEN01C.cbl:156"
+  ],
+  [
+   "XCTL",
+   "COMEN01C",
+   "navigation",
+   "COACTVWC",
+   "ACCTDATA",
+   "app/cbl/COMEN01C.cbl:156"
+  ],
+  [
+   "XCTL",
+   "COMEN01C",
+   "navigation",
+   "COBIL00C",
+   "TRANSACT",
+   "app/cbl/COMEN01C.cbl:156"
+  ],
+  [
+   "XCTL",
+   "COMEN01C",
+   "navigation",
+   "COCRDLIC",
+   "CARDDATA",
+   "app/cbl/COMEN01C.cbl:156"
+  ],
+  [
+   "XCTL",
+   "COMEN01C",
+   "navigation",
+   "COCRDSLC",
+   "CARDDATA",
+   "app/cbl/COMEN01C.cbl:156"
+  ],
+  [
+   "XCTL",
+   "COMEN01C",
+   "navigation",
+   "COCRDUPC",
+   "CARDDATA",
+   "app/cbl/COMEN01C.cbl:156"
+  ],
+  [
+   "XCTL",
+   "COMEN01C",
+   "navigation",
+   "CORPT00C",
+   "TRANSACT",
+   "app/cbl/COMEN01C.cbl:156"
+  ],
+  [
+   "XCTL",
+   "COMEN01C",
+   "navigation",
+   "COSGN00C",
+   "USRSEC",
+   "app/cbl/COMEN01C.cbl:156"
+  ],
+  [
+   "XCTL",
+   "COMEN01C",
+   "navigation",
+   "COTRN00C",
+   "TRANSACT",
+   "app/cbl/COMEN01C.cbl:156"
+  ],
+  [
+   "XCTL",
+   "COMEN01C",
+   "navigation",
+   "COTRN01C",
+   "TRANSACT",
+   "app/cbl/COMEN01C.cbl:156"
+  ],
+  [
+   "XCTL",
+   "COMEN01C",
+   "navigation",
+   "COTRN02C",
+   "TRANSACT",
+   "app/cbl/COMEN01C.cbl:156"
+  ],
+  [
+   "XCTL",
+   "CORPT00C",
+   "TRANSACT",
+   "COMEN01C",
+   "navigation",
+   "app/cbl/CORPT00C.cbl:548"
+  ],
+  [
+   "XCTL",
+   "CORPT00C",
+   "TRANSACT",
+   "COSGN00C",
+   "USRSEC",
+   "app/cbl/CORPT00C.cbl:548"
+  ],
+  [
+   "XCTL",
+   "COSGN00C",
+   "USRSEC",
+   "COADM01C",
+   "navigation",
+   "app/cbl/COSGN00C.cbl:231"
+  ],
+  [
+   "XCTL",
+   "COSGN00C",
+   "USRSEC",
+   "COMEN01C",
+   "navigation",
+   "app/cbl/COSGN00C.cbl:231"
+  ],
+  [
+   "XCTL",
+   "COTRN00C",
+   "TRANSACT",
+   "COMEN01C",
+   "navigation",
+   "app/cbl/COTRN00C.cbl:192"
+  ],
+  [
+   "XCTL",
+   "COTRN00C",
+   "TRANSACT",
+   "COSGN00C",
+   "USRSEC",
+   "app/cbl/COTRN00C.cbl:192"
+  ],
+  [
+   "XCTL",
+   "COTRN01C",
+   "TRANSACT",
+   "COMEN01C",
+   "navigation",
+   "app/cbl/COTRN01C.cbl:205"
+  ],
+  [
+   "XCTL",
+   "COTRN01C",
+   "TRANSACT",
+   "COSGN00C",
+   "USRSEC",
+   "app/cbl/COTRN01C.cbl:205"
+  ],
+  [
+   "XCTL",
+   "COTRN02C",
+   "TRANSACT",
+   "COMEN01C",
+   "navigation",
+   "app/cbl/COTRN02C.cbl:508"
+  ],
+  [
+   "XCTL",
+   "COTRN02C",
+   "TRANSACT",
+   "COSGN00C",
+   "USRSEC",
+   "app/cbl/COTRN02C.cbl:508"
+  ],
+  [
+   "XCTL",
+   "COUSR00C",
+   "USRSEC",
+   "COADM01C",
+   "navigation",
+   "app/cbl/COUSR00C.cbl:196"
+  ],
+  [
+   "XCTL",
+   "COUSR01C",
+   "USRSEC",
+   "COADM01C",
+   "navigation",
+   "app/cbl/COUSR01C.cbl:175"
+  ],
+  [
+   "XCTL",
+   "COUSR02C",
+   "USRSEC",
+   "COADM01C",
+   "navigation",
+   "app/cbl/COUSR02C.cbl:258"
+  ],
+  [
+   "XCTL",
+   "COUSR03C",
+   "USRSEC",
+   "COADM01C",
+   "navigation",
+   "app/cbl/COUSR03C.cbl:205"
+  ]
+ ],
+ "entity_copybook": {
+  "ACCTDATA": "CVACT01Y",
+  "CARDDATA": "CVACT02Y",
+  "CARDXREF": "CVACT03Y",
+  "CUSTDATA": "CUSTREC",
+  "DISCGRP": "CVTRA02Y",
+  "EXPORT": "CVEXPORT",
+  "TCATBALF": "CVTRA01Y",
+  "TRANCATG": "CVTRA04Y",
+  "TRANSACT": "CVTRA05Y",
+  "TRANTYPE": "CVTRA03Y",
+  "USRSEC": "CSUSR01Y"
+ },
+ "entity_owner": {
+  "ACCTDATA": "ACCTDATA",
+  "CARDDATA": "CARDDATA",
+  "CARDXREF": "TRANSACT",
+  "CUSTDATA": "ACCTDATA",
+  "DISCGRP": "ACCTDATA",
+  "EXPORT": "EXPORT",
+  "TCATBALF": "TRANSACT",
+  "TRANCATG": "TRANSACT",
+  "TRANSACT": "TRANSACT",
+  "TRANTYPE": "TRANSACT",
+  "USRSEC": "USRSEC"
+ },
+ "entity_readers": {
+  "ACCTDATA": [
+   "CBACT01C",
+   "CBACT04C",
+   "CBEXPORT",
+   "CBSTM03B",
+   "CBTRN01C",
+   "CBTRN02C",
+   "COACCT01",
+   "COACTUPC",
+   "COACTVWC",
+   "COBIL00C"
+  ],
+  "CARDDATA": [
+   "CBACT02C",
+   "CBEXPORT",
+   "CBTRN01C",
+   "COCRDLIC",
+   "COCRDSLC",
+   "COCRDUPC"
+  ],
+  "CARDXREF": [
+   "CBACT03C",
+   "CBACT04C",
+   "CBEXPORT",
+   "CBSTM03B",
+   "CBTRN01C",
+   "CBTRN02C",
+   "CBTRN03C",
+   "COACTUPC",
+   "COACTVWC",
+   "COBIL00C",
+   "COTRN02C"
+  ],
+  "CUSTDATA": [
+   "CBCUS01C",
+   "CBEXPORT",
+   "CBSTM03B",
+   "CBTRN01C",
+   "COACTUPC",
+   "COACTVWC"
+  ],
+  "DISCGRP": [
+   "CBACT04C"
+  ],
+  "EXPORT": [
+   "CBIMPORT"
+  ],
+  "TCATBALF": [
+   "CBACT04C",
+   "CBTRN02C"
+  ],
+  "TRANCATG": [
+   "CBTRN03C"
+  ],
+  "TRANSACT": [
+   "CBEXPORT",
+   "CBTRN01C",
+   "COBIL00C",
+   "COTRN00C",
+   "COTRN01C",
+   "COTRN02C"
+  ],
+  "TRANTYPE": [
+   "CBTRN03C"
+  ],
+  "TRXFL": [
+   "CBSTM03B"
+  ],
+  "USRSEC": [
+   "COSGN00C",
+   "COUSR00C",
+   "COUSR02C",
+   "COUSR03C"
+  ]
+ },
+ "entity_writers": {
+  "ACCTDATA": [
+   "CBACT04C",
+   "CBTRN02C",
+   "COACTUPC",
+   "COBIL00C"
+  ],
+  "CARDDATA": [
+   "COCRDUPC"
+  ],
+  "CARDXREF": [],
+  "CUSTDATA": [
+   "COACTUPC"
+  ],
+  "DISCGRP": [],
+  "EXPORT": [
+   "CBEXPORT"
+  ],
+  "TCATBALF": [
+   "CBTRN02C"
+  ],
+  "TRANCATG": [],
+  "TRANSACT": [
+   "CBTRN02C",
+   "COBIL00C",
+   "COTRN02C"
+  ],
+  "TRANTYPE": [],
+  "TRXFL": [],
+  "USRSEC": [
+   "COUSR01C",
+   "COUSR02C",
+   "COUSR03C"
+  ]
+ },
+ "key_fields": {
+  "ACCTDATA": {
+   "primary": {
+    "copybook": "app/cpy/CVACT01Y.cpy",
+    "field": "ACCT-ID",
+    "len": 11,
+    "off": 0,
+    "src": "app/jcl/ACCTFILE.jcl CLUSTER AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS"
+   }
+  },
+  "CARDDATA": {
+   "aix": {
+    "copybook": "app/cpy/CVACT02Y.cpy",
+    "field": "CARD-ACCT-ID",
+    "len": 11,
+    "off": 16,
+    "src": "app/jcl/CARDFILE.jcl ALTERNATEINDEX AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX"
+   },
+   "primary": {
+    "copybook": "app/cpy/CVACT02Y.cpy",
+    "field": "CARD-NUM",
+    "len": 16,
+    "off": 0,
+    "src": "app/jcl/CARDFILE.jcl CLUSTER AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS"
+   }
+  },
+  "CARDXREF": {
+   "aix": {
+    "copybook": "app/cpy/CVACT03Y.cpy",
+    "field": "XREF-ACCT-ID",
+    "len": 11,
+    "off": 25,
+    "src": "app/jcl/XREFFILE.jcl ALTERNATEINDEX AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX"
+   },
+   "primary": {
+    "copybook": "app/cpy/CVACT03Y.cpy",
+    "field": "XREF-CARD-NUM",
+    "len": 16,
+    "off": 0,
+    "src": "app/jcl/XREFFILE.jcl CLUSTER AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS"
+   }
+  },
+  "CUSTDATA": {
+   "primary": {
+    "copybook": "app/cpy/CUSTREC.cpy",
+    "field": "CUST-ID",
+    "len": 9,
+    "off": 0,
+    "src": "app/jcl/CUSTFILE.jcl CLUSTER AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS"
+   }
+  },
+  "DISCGRP": {
+   "primary": {
+    "copybook": "app/cpy/CVTRA02Y.cpy",
+    "field": null,
+    "len": 16,
+    "off": 0,
+    "src": "app/jcl/DISCGRP.jcl CLUSTER AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS"
+   }
+  },
+  "EXPORT": {
+   "primary": {
+    "copybook": "app/cpy/CVEXPORT.cpy",
+    "field": null,
+    "len": 4,
+    "off": 28,
+    "src": "app/jcl/CBEXPORT.jcl CLUSTER AWS.M2.CARDDEMO.EXPORT.DATA"
+   }
+  },
+  "TCATBALF": {
+   "primary": {
+    "copybook": "app/cpy/CVTRA01Y.cpy",
+    "field": null,
+    "len": 17,
+    "off": 0,
+    "src": "app/jcl/TCATBALF.jcl CLUSTER AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+   }
+  },
+  "TRANCATG": {
+   "primary": {
+    "copybook": "app/cpy/CVTRA04Y.cpy",
+    "field": null,
+    "len": 6,
+    "off": 0,
+    "src": "app/jcl/TRANCATG.jcl CLUSTER AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS"
+   }
+  },
+  "TRANSACT": {
+   "aix": {
+    "copybook": "app/cpy/CVTRA05Y.cpy",
+    "field": "TRAN-PROC-TS",
+    "len": 26,
+    "off": 304,
+    "src": "app/jcl/TRANIDX.jcl ALTERNATEINDEX AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX"
+   },
+   "primary": {
+    "copybook": "app/cpy/CVTRA05Y.cpy",
+    "field": "TRAN-ID",
+    "len": 16,
+    "off": 0,
+    "src": "app/jcl/TRANFILE.jcl CLUSTER AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS"
+   }
+  },
+  "TRANTYPE": {
+   "primary": {
+    "copybook": "app/cpy/CVTRA03Y.cpy",
+    "field": "TRAN-TYPE",
+    "len": 2,
+    "off": 0,
+    "src": "app/jcl/TRANTYPE.jcl CLUSTER AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS"
+   }
+  },
+  "USRSEC": {
+   "primary": {
+    "copybook": "app/cpy/CSUSR01Y.cpy",
+    "field": "SEC-USR-ID",
+    "len": 8,
+    "off": 0,
+    "src": "app/jcl/DUSRSECJ.jcl CLUSTER AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS"
+   }
+  }
+ },
+ "metrics": {
+  "accounts": {
+   "M_domain": 21,
+   "M_total": 25,
+   "in_all": 11,
+   "in_domain": 9,
+   "out_all": 7,
+   "out_domain": 5,
+   "programs": 7
+  },
+  "branch-migration": {
+   "M_domain": 7,
+   "M_total": 7,
+   "in_all": 0,
+   "in_domain": 0,
+   "out_all": 5,
+   "out_domain": 5,
+   "programs": 2
+  },
+  "cards": {
+   "M_domain": 6,
+   "M_total": 12,
+   "in_all": 5,
+   "in_domain": 2,
+   "out_all": 3,
+   "out_domain": 0,
+   "programs": 4
+  },
+  "kernel": {
+   "M_domain": 4,
+   "M_total": 4,
+   "in_all": 2,
+   "in_domain": 2,
+   "out_all": 0,
+   "out_domain": 0,
+   "programs": 2
+  },
+  "messaging": {
+   "M_domain": 3,
+   "M_total": 3,
+   "in_all": 0,
+   "in_domain": 0,
+   "out_all": 1,
+   "out_domain": 1,
+   "programs": 2
+  },
+  "navigation": {
+   "M_domain": 34,
+   "M_total": 34,
+   "in_all": 16,
+   "in_domain": 16,
+   "out_all": 16,
+   "out_domain": 16,
+   "programs": 2
+  },
+  "statements-consumers": {
+   "M_domain": 6,
+   "M_total": 6,
+   "in_all": 0,
+   "in_domain": 0,
+   "out_all": 5,
+   "out_domain": 5,
+   "programs": 1
+  },
+  "transactions": {
+   "M_domain": 26,
+   "M_total": 38,
+   "in_all": 14,
+   "in_domain": 9,
+   "out_all": 16,
+   "out_domain": 9,
+   "programs": 8
+  },
+  "users-security": {
+   "M_domain": 10,
+   "M_total": 22,
+   "in_all": 11,
+   "in_domain": 5,
+   "out_all": 6,
+   "out_domain": 0,
+   "programs": 5
+  }
+ },
+ "optional_module_programs_out_of_scope": [
+  "CBPAUP0C",
+  "COBTUPDT",
+  "COPAUA0C",
+  "COPAUS0C",
+  "COPAUS1C",
+  "COPAUS2C",
+  "COTRTLIC",
+  "COTRTUPC",
+  "DBUNLDGS",
+  "PAUDBLOD",
+  "PAUDBUNL"
+ ],
+ "orphans": [
+  "CBTRN01C"
+ ],
+ "params": {
+  "KERNEL_COPYBOOK_MIN_CONTEXTS": 3,
+  "NAV_MIN_FANOUT": 5,
+  "THETA_READ_SHARE": 0.6,
+  "W_DELETE": 3,
+  "W_REWRITE": 1,
+  "W_WRITE": 3
+ },
+ "ref_votes": {
+  "CARDXREF": [
+   "R6",
+   {
+    "ACCTDATA": 2,
+    "EXPORT": 1,
+    "TRANSACT": 3
+   }
+  ],
+  "DISCGRP": [
+   "R6",
+   {
+    "ACCTDATA": 1
+   }
+  ],
+  "TRANCATG": [
+   "R6b",
+   {
+    "TRANSACT": 1
+   }
+  ],
+  "TRANTYPE": [
+   "R6b",
+   {
+    "TRANSACT": 1
+   }
+  ]
+ },
+ "scope_programs": [
+  "CBACT01C",
+  "CBACT02C",
+  "CBACT03C",
+  "CBACT04C",
+  "CBCUS01C",
+  "CBEXPORT",
+  "CBIMPORT",
+  "CBSTM03A",
+  "CBSTM03B",
+  "CBTRN01C",
+  "CBTRN02C",
+  "CBTRN03C",
+  "COACCT01",
+  "COACTUPC",
+  "COACTVWC",
+  "COADM01C",
+  "COBIL00C",
+  "COBSWAIT",
+  "COCRDLIC",
+  "COCRDSLC",
+  "COCRDUPC",
+  "CODATE01",
+  "COMEN01C",
+  "CORPT00C",
+  "COSGN00C",
+  "COTRN00C",
+  "COTRN01C",
+  "COTRN02C",
+  "COUSR00C",
+  "COUSR01C",
+  "COUSR02C",
+  "COUSR03C",
+  "CSUTLDTC"
+ ],
+ "sensitivity": [
+  {
+   "changes": {},
+   "param": "THETA_READ_SHARE",
+   "value": "0.5"
+  },
+  {
+   "changes": {
+    "CBSTM03A": [
+     "accounts",
+     "statements-consumers"
+    ],
+    "CBSTM03B": [
+     "accounts",
+     "statements-consumers"
+    ],
+    "COACTVWC": [
+     "accounts",
+     "statements-consumers"
+    ]
+   },
+   "param": "THETA_READ_SHARE",
+   "value": "0.7"
+  },
+  {
+   "changes": {
+    "CBSTM03A": [
+     "accounts",
+     "statements-consumers"
+    ],
+    "CBSTM03B": [
+     "accounts",
+     "statements-consumers"
+    ],
+    "COACTVWC": [
+     "accounts",
+     "statements-consumers"
+    ]
+   },
+   "param": "THETA_READ_SHARE",
+   "value": "0.8"
+  },
+  {
+   "changes": {
+    "CORPT00C": [
+     "transactions",
+     "navigation"
+    ]
+   },
+   "param": "NAV_MIN_FANOUT",
+   "value": "2"
+  },
+  {
+   "changes": {
+    "COADM01C": [
+     "navigation",
+     "statements-consumers"
+    ]
+   },
+   "param": "NAV_MIN_FANOUT",
+   "value": "8"
+  },
+  {
+   "changes": {
+    "COADM01C": [
+     "navigation",
+     "statements-consumers"
+    ],
+    "COMEN01C": [
+     "navigation",
+     "statements-consumers"
+    ]
+   },
+   "param": "NAV_MIN_FANOUT",
+   "value": "13"
+  },
+  {
+   "changes": {},
+   "param": "W_REWRITE",
+   "value": "2"
+  },
+  {
+   "changes": {
+    "CBACT03C": [
+     "transactions",
+     "accounts"
+    ],
+    "CBTRN01C": [
+     "statements-consumers",
+     "accounts"
+    ],
+    "CBTRN03C": [
+     "transactions",
+     "accounts"
+    ],
+    "COBIL00C": [
+     "transactions",
+     "accounts"
+    ],
+    "CORPT00C": [
+     "transactions",
+     "accounts"
+    ]
+   },
+   "param": "W_REWRITE",
+   "value": "3"
+  },
+  {
+   "changes": {
+    "CBACT03C": [
+     "transactions",
+     "accounts"
+    ],
+    "CBTRN01C": [
+     "statements-consumers",
+     "accounts"
+    ],
+    "CBTRN03C": [
+     "transactions",
+     "accounts"
+    ],
+    "COBIL00C": [
+     "transactions",
+     "accounts"
+    ],
+    "CORPT00C": [
+     "transactions",
+     "accounts"
+    ]
+   },
+   "param": "W_REWRITE",
+   "value": "4"
+  },
+  {
+   "changes": {},
+   "param": "KERNEL_COPYBOOK_MIN_CONTEXTS",
+   "value": "2"
+  },
+  {
+   "changes": {},
+   "param": "KERNEL_COPYBOOK_MIN_CONTEXTS",
+   "value": "4"
+  }
+ ],
+ "shares": {
+  "CBACT01C": {
+   "ACCTDATA": 1.0
+  },
+  "CBACT02C": {
+   "CARDDATA": 1.0
+  },
+  "CBACT03C": {
+   "TRANSACT": 1.0
+  },
+  "CBCUS01C": {
+   "ACCTDATA": 1.0
+  },
+  "CBIMPORT": {
+   "EXPORT": 1.0
+  },
+  "CBSTM03A": {
+   "ACCTDATA": 0.667,
+   "TRANSACT": 0.333
+  },
+  "CBTRN01C": {
+   "ACCTDATA": 0.4,
+   "CARDDATA": 0.2,
+   "TRANSACT": 0.4
+  },
+  "CBTRN03C": {
+   "TRANSACT": 1.0
+  },
+  "COACTVWC": {
+   "ACCTDATA": 0.667,
+   "TRANSACT": 0.333
+  },
+  "COCRDLIC": {
+   "CARDDATA": 1.0
+  },
+  "COCRDSLC": {
+   "CARDDATA": 1.0
+  },
+  "COSGN00C": {
+   "USRSEC": 1.0
+  },
+  "COTRN00C": {
+   "TRANSACT": 1.0
+  },
+  "COTRN01C": {
+   "TRANSACT": 1.0
+  },
+  "COUSR00C": {
+   "USRSEC": 1.0
+  }
+ },
+ "vsam_entities": {
+  "ACCTDATA": [
+   "CSD:ACCTDAT=AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "app/jcl/ACCTFILE.jcl:CLUSTER AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS KEYS(11 0)"
+  ],
+  "CARDDATA": [
+   "CSD:CARDAIX=AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX.PATH",
+   "CSD:CARDDAT=AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "app/jcl/CARDFILE.jcl:CLUSTER AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS KEYS(16 0)",
+   "app/jcl/CARDFILE.jcl:ALTERNATEINDEX AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX KEYS(11 16)"
+  ],
+  "CARDXREF": [
+   "CSD:CCXREF=AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "CSD:CXACAIX=AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+   "app/jcl/XREFFILE.jcl:CLUSTER AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS KEYS(16 0)",
+   "app/jcl/XREFFILE.jcl:ALTERNATEINDEX AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX KEYS(11,25)"
+  ],
+  "CUSTDATA": [
+   "CSD:CUSTDAT=AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "app/jcl/CUSTFILE.jcl:CLUSTER AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS KEYS(9 0)"
+  ],
+  "DISCGRP": [
+   "app/jcl/DISCGRP.jcl:CLUSTER AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS KEYS(16 0)"
+  ],
+  "EXPORT": [
+   "app/jcl/CBEXPORT.jcl:CLUSTER AWS.M2.CARDDEMO.EXPORT.DATA KEYS(4 28)"
+  ],
+  "TCATBALF": [
+   "app/jcl/TCATBALF.jcl:CLUSTER AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS KEYS(17 0)"
+  ],
+  "TRANCATG": [
+   "app/jcl/TRANCATG.jcl:CLUSTER AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS KEYS(6 0)"
+  ],
+  "TRANSACT": [
+   "CSD:TRANSACT=AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "app/jcl/TRANBKP.jcl:CLUSTER AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS KEYS(16 0)",
+   "app/jcl/TRANFILE.jcl:CLUSTER AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS KEYS(16 0)",
+   "app/jcl/TRANFILE.jcl:ALTERNATEINDEX AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX KEYS(26 304)",
+   "app/jcl/TRANIDX.jcl:ALTERNATEINDEX AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX KEYS(26 304)"
+  ],
+  "TRANTYPE": [
+   "app/jcl/TRANTYPE.jcl:CLUSTER AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS KEYS(2 0)"
+  ],
+  "TRXFL": [
+   "app/jcl/CREASTMT.JCL:CLUSTER AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS KEYS(32 0)"
+  ],
+  "USRSEC": [
+   "CSD:USRSEC=AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "app/jcl/DUSRSECJ.jcl:CLUSTER AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS KEYS(8,0)",
+   "app/jcl/ESDSRRDS.jcl:CLUSTER AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS KEYS(None)",
+   "app/jcl/ESDSRRDS.jcl:CLUSTER AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS KEYS(None)"
+  ]
+ }
+}

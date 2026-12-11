@@ -1,0 +1,10 @@
+{
+ "program": "DBUNLDGS",
+ "tool": "codex exec",
+ "sandbox": "read-only",
+ "model": [
+  "gpt-6.1-sol"
+ ],
+ "tokens": 85364,
+ "seconds": 319
+}

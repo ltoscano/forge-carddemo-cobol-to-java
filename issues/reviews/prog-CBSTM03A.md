@@ -1,0 +1,9 @@
+# Review of #26 prog-CBSTM03A: pull request #139 merged
+
+- **Checked**: `tools/queue.py review 26`: protected-paths and tests-conformance-parity green on the head `4287878` (run 46785658662, 12m17s), mergeable, 6 files, 0 outside the unit; one MISSING ("not specific"), a false report of the script: the section "## Not specific to this unit" is there, the test of `MUST_SAY` is case-sensitive (STMR2).
+- **Read**: the description in full; `CBSTM03A.java` paragraph by paragraph against `CBSTM03A.CBL:59-342, 345-923` (ALTER/GO TO as a loop on WS-FL-DD, 8100's READ that keeps WS-M03B-RC and refuses 10, the MOVE after end of file at `:364`, the 4000 search); the 25 HTML literals against `:149-211` (continued lines end at column 72); the widths of ST-LINE7, 8, 14, 14A against `:105-142`.
+- **Tests**: `CBSTM03AIT` is new, 4 tests on the real database; expected values recomputed here (edited amounts, 97 HTML lines = 22 + 34 + 3 x 11 + 8). No test, scenario or protected path changed; no lock change.
+- **Found**: parity given up only where stated (STM1 job and step names, STM6 a subscript outside the table). Nothing not specific: CBSTM03A is the only caller of CBSTM03B. RAR1's condition for a shared INITIALIZE is not met (no signed zoned field initialized).
+- **Done**: merged (`19810ee`), branch deleted, #26 closed. `main` had gained #135, #137, #140 since the run: no file of `accounts`, the shared-core change additive, so no new run. Decisions STM1-STM8 (agent), STMR1-STMR2 (review) in `decision-log.md`.
+- **Owed**: a `method` pull request making the `MUST_SAY` match in `tools/queue.py` case-insensitive, with a test that fails on a heading "Not specific ..." (STMR2). Nothing owed by the unit. `main` after the merge not checked here: the loop checks it once after the wave.
+- **Agent's run**: 866.5 s (`issues/metrics/prog-CBSTM03A.md.metrics.json`); tokens and cost attached later from its transcript.

@@ -1,0 +1,116 @@
+{
+  "aliases": [
+    {
+      "store": "AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX.PATH",
+      "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+      "reason": "Alternate-index path over the card master: the path is defined over the AIX (legacy/app/jcl/CARDFILE.jcl:100-102, DEFINE PATH ... PATHENTRY(AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX)) and the AIX over the base cluster (legacy/app/jcl/CARDFILE.jcl:83-84, DEFINE ALTERNATEINDEX ... RELATE(AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS))."
+    },
+    {
+      "store": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+      "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+      "reason": "Alternate-index path over the card cross-reference: the path is defined over the AIX (legacy/app/jcl/XREFFILE.jcl:90-92, DEFINE PATH ... PATHENTRY(AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX)) and the AIX over the base cluster (legacy/app/jcl/XREFFILE.jcl:72-73, DEFINE ALTERNATEINDEX ... RELATE(AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS))."
+    },
+    {
+      "program": "CBTRN01C",
+      "store": "DALYTRAN",
+      "entity": "AWS.M2.CARDDEMO.DALYTRAN.PS",
+      "reason": "Decisions S6 and M15. No job runs CBTRN01C, so no JCL binds its DD names: the binding is an assumption of its launch contract. DALYTRAN (legacy/app/cbl/CBTRN01C.cbl:29-32) is taken as AWS.M2.CARDDEMO.DALYTRAN.PS: the same DD name is bound to it by the job of the sibling program CBTRN02C (legacy/app/jcl/POSTTRAN.jcl:30-31)."
+    },
+    {
+      "program": "CBTRN01C",
+      "store": "TRANFILE",
+      "entity": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+      "reason": "Decisions S6 and M15. No job runs CBTRN01C, so no JCL binds its DD names: the binding is an assumption of its launch contract. TRANFILE (legacy/app/cbl/CBTRN01C.cbl:58-62) is taken as AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS: the same DD name is bound to it by the job of the sibling program CBTRN02C (legacy/app/jcl/POSTTRAN.jcl:28-29)."
+    },
+    {
+      "program": "CBTRN01C",
+      "store": "XREFFILE",
+      "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+      "reason": "Decisions S6 and M15. No job runs CBTRN01C, so no JCL binds its DD names: the binding is an assumption of its launch contract. XREFFILE (legacy/app/cbl/CBTRN01C.cbl:40-44) is taken as AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS: the same DD name is bound to it by the job of the sibling program CBTRN02C (legacy/app/jcl/POSTTRAN.jcl:32-33)."
+    },
+    {
+      "program": "CBTRN01C",
+      "store": "ACCTFILE",
+      "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "reason": "Decisions S6 and M15. No job runs CBTRN01C, so no JCL binds its DD names: the binding is an assumption of its launch contract. ACCTFILE (legacy/app/cbl/CBTRN01C.cbl:52-56) is taken as AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS: the same DD name is bound to it by the job of the sibling program CBTRN02C (legacy/app/jcl/POSTTRAN.jcl:39-40)."
+    },
+    {
+      "program": "CBTRN01C",
+      "store": "CUSTFILE",
+      "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+      "reason": "Decisions S6 and M15. No job runs CBTRN01C, so no JCL binds its DD names: the binding is an assumption of its launch contract. CUSTFILE (legacy/app/cbl/CBTRN01C.cbl:34-38) is taken as AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS: no job binds this name for a sibling program; the file is indexed with the key of that master and is only opened and closed, never read."
+    },
+    {
+      "program": "CBTRN01C",
+      "store": "CARDFILE",
+      "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+      "reason": "Decisions S6 and M15. No job runs CBTRN01C, so no JCL binds its DD names: the binding is an assumption of its launch contract. CARDFILE (legacy/app/cbl/CBTRN01C.cbl:46-50) is taken as AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS: no job binds this name for a sibling program; the file is indexed with the key of that master and is only opened and closed, never read."
+    }
+  ],
+  "moves": [
+    {
+      "program": "CBACT04C",
+      "context": "transactions",
+      "reason": "Decision C2, approved by the user on 2026-11-28. Interest calculation is the only program of accounts that reads transaction data (category balances, legacy/app/cbl/CBACT04C.cbl:326) and its output is merged into the transaction master by the daily cycle (legacy/app/jcl/COMBTRAN.jcl:24-46). With C1 this removes the cycle between accounts and transactions."
+    },
+    {
+      "program": "CBTRN03C",
+      "context": "transactions",
+      "reason": "Decision C5, approved by the user on 2026-11-28. The transaction report reads a sorted copy of the transaction master made by utility steps (legacy/app/jcl/TRANREPT.jcl:27-55); the rule placed it in accounts only through reference data that no program writes."
+    },
+    {
+      "program": "CORPT00C",
+      "context": "transactions",
+      "reason": "Decision C5, approved by the user on 2026-11-28. The screen touches no data and submits job TRANREPT, which runs CBTRN03C; it goes with the report it starts."
+    },
+    {
+      "program": "CBTRN01C",
+      "context": "transactions",
+      "reason": "Decision S6 (2026-11-28, assistant by delegation, after council with Codex). No job starts it; scope is everything, so it is migrated as a job without schedule. It validates the daily transaction input that CBTRN02C posts (legacy/app/cbl/CBTRN01C.cbl:203,229,243). Its dataset bindings are an assumption, not proven by any job."
+    }
+  ],
+  "names": [
+    {
+      "context": "acctdat",
+      "name": "accounts",
+      "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+    },
+    {
+      "context": "cardaix",
+      "name": "cards",
+      "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+    },
+    {
+      "context": "tranfile",
+      "name": "transactions",
+      "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+    },
+    {
+      "context": "transaction_type",
+      "name": "transaction-types",
+      "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+    },
+    {
+      "context": "usrsec",
+      "name": "users",
+      "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+    },
+    {
+      "context": "expfile",
+      "name": "export-import",
+      "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+    },
+    {
+      "context": "hierarchical-db",
+      "name": "authorizations",
+      "reason": "Readable id in place of the generated one (decision C9, approved by the user on 2026-11-28)."
+    }
+  ],
+  "owners": [
+    {
+      "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+      "context": "cards",
+      "reason": "Decision C1, approved by the user on 2026-11-28. No program writes the card cross-reference; it maps card number to account and customer (legacy/app/cpy/CVACT03Y.cpy) and is loaded by its own job next to the card data (legacy/app/jcl/XREFFILE.jcl). The rule (vote among 12 reader programs) changes owner when one program is moved."
+    }
+  ]
+}

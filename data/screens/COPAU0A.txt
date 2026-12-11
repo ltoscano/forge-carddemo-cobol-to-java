@@ -1,0 +1,91 @@
+COPAU0A (map set COPAU00, app/app-authorization-ims-db2-mq/bms/COPAU00.bms:26), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                              View Authorizations                               |
+|                                                                                |
+|   Search Acct Id: ___________                                                  |
+|   Name:  .........................         Customer Id:  .........             |
+|          .........................         Acct Status:  .                     |
+|          .........................                                             |
+|          PH:  .............                Approval # :  ...   Decline #:  ... |
+|                                                                                |
+|      Credit Lim:   ...........    Cash Lim:   ........   Appr Amt:   ......... |
+|      Credit Bal:   ...........    Cash Bal:   ........   Decl Amt:   ......... |
+|                                                                                |
+|  Sel    Transaction ID      Date       Time     Type   A/D  STS      Amount    |
+|  ---   ----------------   --------  --------    ----   ---  ---   ------------ |
+|         ...............    .......    .......    ...               ........... |
+|         ...............    .......    .......    ...               ........... |
+|         ...............    .......    .......    ...               ........... |
+|         ...............    .......    .......    ...               ........... |
+|         ...............    .......    .......    ...               ........... |
+|                                                                                |
+|            Type 'S' to View Authorization details from the list                |
+| .............................................................................. |
+| ENTER=Continue  F3=Back  F7=Backward  F8=Forward                               |
++--------------------------------------------------------------------------------+
+
+Named fields (62):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:70)
+ACCTID     row  5 col 20 len  11  input   FSET,NORM,UNPROT  GREEN  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:84)
+CNAME      row  6 col 11 len  25  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:96)
+CUSTID     row  6 col 59 len   9  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:103)
+ADDR001    row  7 col 11 len  25  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:107)
+ACCSTAT    row  7 col 59 len   1  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:114)
+ADDR002    row  8 col 11 len  25  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:118)
+PHONE1     row  9 col 16 len  13  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:125)
+APPRCNT    row  9 col 59 len   3  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:132)
+DECLCNT    row  9 col 77 len   3  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:139)
+CREDLIM    row 11 col 20 len  12  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:147)
+CASHLIM    row 11 col 47 len   9  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:156)
+APPRAMT    row 11 col 70 len  10  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:165)
+CREDBAL    row 12 col 20 len  12  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:174)
+CASHBAL    row 12 col 47 len   9  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:183)
+DECLAMT    row 12 col 70 len  10  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:192)
+SEL0001    row 16 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:277)
+TRNID01    row 16 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:286)
+PDATE01    row 16 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:291)
+PTIME01    row 16 col 39 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:296)
+PTYPE01    row 16 col 50 len   4  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:301)
+PAPRV01    row 16 col 59 len   1  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:306)
+PSTAT01    row 16 col 64 len   1  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:311)
+PAMT001    row 16 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:316)
+SEL0002    row 17 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:321)
+TRNID02    row 17 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:330)
+PDATE02    row 17 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:335)
+PTIME02    row 17 col 39 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:340)
+PTYPE02    row 17 col 50 len   4  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:345)
+PAPRV02    row 17 col 59 len   1  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:350)
+PSTAT02    row 17 col 64 len   1  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:355)
+PAMT002    row 17 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:360)
+SEL0003    row 18 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:365)
+TRNID03    row 18 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:374)
+PDATE03    row 18 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:379)
+PTIME03    row 18 col 39 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:384)
+PTYPE03    row 18 col 50 len   4  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:389)
+PAPRV03    row 18 col 59 len   1  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:394)
+PSTAT03    row 18 col 64 len   1  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:399)
+PAMT003    row 18 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:404)
+SEL0004    row 19 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:409)
+TRNID04    row 19 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:418)
+PDATE04    row 19 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:423)
+PTIME04    row 19 col 39 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:428)
+PTYPE04    row 19 col 50 len   4  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:433)
+PAPRV04    row 19 col 59 len   1  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:438)
+PSTAT04    row 19 col 64 len   1  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:443)
+PAMT004    row 19 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:448)
+TRNID05    row 20 col  9 len  16  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:453)
+PDATE05    row 20 col 28 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:458)
+PTIME05    row 20 col 39 len   8  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:463)
+PTYPE05    row 20 col 50 len   4  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:468)
+PAPRV05    row 20 col 59 len   1  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:473)
+PSTAT05    row 20 col 64 len   1  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:478)
+PAMT005    row 20 col 68 len  12  output  ASKIP,FSET,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:483)
+SEL0005    row 20 col  4 len   1  input   FSET,NORM,UNPROT  GREEN  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:488)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/app-authorization-ims-db2-mq/bms/COPAU00.bms:503)

@@ -1,0 +1,3 @@
+{"program": "COBSWAIT", "origin": "legacy-data",
+ "purpose": "Job WAITSTEP step WAIT with its in-stream SYSIN (copied unchanged by make_stdin.py)",
+ "inputs": {}, "stdin": "sysin.txt", "stubs": ["stubs/MVSWAIT.cbl"], "expect_exit": 0}

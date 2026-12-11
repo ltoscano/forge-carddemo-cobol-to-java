@@ -1,0 +1,80 @@
+{
+ "step": "implement-issue-25",
+ "output": ".agents/prog-COACCT01/issues/metrics/prog-COACCT01.md",
+ "duration": {
+  "started_at": "2026-12-02T00:59:53+00:00",
+  "finished_at": "2026-12-02T01:06:52+00:00",
+  "seconds": 419.4
+ },
+ "phases": [
+  {
+   "phase": "1/6 check dependencies and main",
+   "started_at": "2026-12-02T01:00:05+00:00",
+   "seconds": 8.0
+  },
+  {
+   "phase": "2/6 read the issue, context, contracts, source and tests",
+   "started_at": "2026-12-02T01:00:13+00:00",
+   "seconds": 235.0
+  },
+  {
+   "phase": "3/6 translate COACCT01 and run the quick checks",
+   "started_at": "2026-12-02T01:04:08+00:00",
+   "seconds": 144.0
+  },
+  {
+   "phase": "4/6 stop: shared core MqCalls cannot read a reason code given by name",
+   "started_at": "2026-12-02T01:06:32+00:00",
+   "seconds": 20.4
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 58,
+    "input": 118,
+    "output": 37866,
+    "cache_read": 8072360,
+    "cache_write_5m": 189501,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 58,
+     "input": 118,
+     "output": 37866,
+     "cache_read": 8072360,
+     "cache_write_5m": 189501,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 3.3198,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 3.3198,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-aed6c0587ff3a610d.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T00:59:38+00:00",
+  "last_at": "2026-12-02T01:07:17+00:00",
+  "seconds": 458.5
+ }
+}

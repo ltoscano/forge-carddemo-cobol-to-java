@@ -1,0 +1,262 @@
+{
+ "program": "PAUDBLOD",
+ "scenarios": [
+  {
+   "id": "load-root-then-child-verbatim",
+   "given": {
+    "commarea": null,
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "INFILE1",
+      "key": "1",
+      "fields": {
+       "PA-ACCT-ID": "+12345678901",
+       "PA-CUST-ID": "123456789",
+       "PA-AUTH-STATUS": "A",
+       "PA-ACCOUNT-STATUS": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+       ],
+       "PA-CREDIT-LIMIT": "+000010000.25",
+       "PA-CASH-LIMIT": "+000002500.50",
+       "PA-CREDIT-BALANCE": "-000000123.45",
+       "PA-CASH-BALANCE": "+000000067.89",
+       "PA-APPROVED-AUTH-CNT": "+0007",
+       "PA-DECLINED-AUTH-CNT": "+0003",
+       "PA-APPROVED-AUTH-AMT": "+000000111.22",
+       "PA-DECLINED-AUTH-AMT": "+000000033.44",
+       "FILLER": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR"
+      },
+      "absent": false
+     },
+     {
+      "store": "INFILE2",
+      "key": "1",
+      "fields": {
+       "ROOT-SEG-KEY": "+12345678901",
+       "CHILD-SEG-REC": {
+        "PA-AUTH-DATE-9C": "+22161",
+        "PA-AUTH-TIME-9C": "+123456789",
+        "PA-AUTH-ORIG-DATE": "220610",
+        "PA-AUTH-ORIG-TIME": "101112",
+        "PA-CARD-NUM": "4111111111111111",
+        "PA-AUTH-TYPE": "AUTH",
+        "PA-CARD-EXPIRY-DATE": "2501",
+        "PA-MESSAGE-TYPE": "010000",
+        "PA-MESSAGE-SOURCE": "POS001",
+        "PA-AUTH-ID-CODE": "A12345",
+        "PA-AUTH-RESP-CODE": "05",
+        "PA-AUTH-RESP-REASON": "ABCD",
+        "PA-PROCESSING-CODE": "123456",
+        "PA-TRANSACTION-AMT": "-0000000123.45",
+        "PA-APPROVED-AMT": "+0000000000.00",
+        "PA-MERCHANT-CATAGORY-CODE": "5999",
+        "PA-ACQR-COUNTRY-CODE": "840",
+        "PA-POS-ENTRY-MODE": "07",
+        "PA-MERCHANT-ID": "MERCHANT0000001",
+        "PA-MERCHANT-NAME": "ABCDEFGHIJKLMNOPQRSTUV",
+        "PA-MERCHANT-CITY": "ABCDEFGHIJKLM",
+        "PA-MERCHANT-STATE": "NY",
+        "PA-MERCHANT-ZIP": "100010001",
+        "PA-TRANSACTION-ID": "TRANSACTION0001",
+        "PA-MATCH-STATUS": "E",
+        "PA-AUTH-FRAUD": "F",
+        "PA-FRAUD-RPT-DATE": "20220609",
+        "FILLER": "DDDDDDDDDDDDDDDDD"
+       }
+      },
+      "absent": false
+     },
+     {
+      "store": "DDPAUTP0",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+12345678901"
+      },
+      "absent": true
+     },
+     {
+      "store": "DDPAUTP0",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+12345678901",
+       "PA-AUTH-DATE-9C": "+22161",
+       "PA-AUTH-TIME-9C": "+123456789"
+      },
+      "absent": true
+     }
+    ],
+    "io": [
+     [
+      "OPEN INPUT",
+      "INFILE1",
+      "  "
+     ],
+     [
+      "OPEN INPUT",
+      "INFILE2",
+      "  "
+     ],
+     [
+      "READ",
+      "INFILE1",
+      "  ",
+      "1"
+     ],
+     [
+      "CBLTDLI",
+      "ISRT",
+      "PAUTBPCB",
+      "PENDING-AUTH-SUMMARY",
+      "PAUTSUM0 ",
+      {
+       "PAUT-PCB-STATUS": "  "
+      }
+     ],
+     [
+      "READ",
+      "INFILE1",
+      "10"
+     ],
+     [
+      "READ",
+      "INFILE2",
+      "  ",
+      "1"
+     ],
+     [
+      "CBLTDLI",
+      "GU  ",
+      "PAUTBPCB",
+      "PENDING-AUTH-SUMMARY",
+      {
+       "QUAL-SSA-SEG-NAME": "PAUTSUM0",
+       "QUAL-SSA-KEY-FIELD": "ACCNTID ",
+       "QUAL-SSA-REL-OPER": "EQ",
+       "QUAL-SSA-KEY-VALUE": "+12345678901"
+      },
+      {
+       "PAUT-PCB-STATUS": "  "
+      }
+     ],
+     [
+      "CBLTDLI",
+      "ISRT",
+      "PAUTBPCB",
+      "PENDING-AUTH-DETAILS",
+      "PAUTDTL1 ",
+      {
+       "PAUT-PCB-STATUS": "  "
+      }
+     ],
+     [
+      "READ",
+      "INFILE2",
+      "10"
+     ],
+     [
+      "CLOSE",
+      "INFILE1",
+      "  "
+     ],
+     [
+      "CLOSE",
+      "INFILE2",
+      "  "
+     ]
+    ]
+   },
+   "when": {
+    "run": true,
+    "parm": ""
+   }
+  },
+  {
+   "id": "child-insert-error-returns-sixteen",
+   "given": {
+    "commarea": null,
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "INFILE1",
+      "absent": true
+     },
+     {
+      "store": "INFILE2",
+      "key": "1",
+      "fields": {
+       "ROOT-SEG-KEY": "+00000000001",
+       "CHILD-SEG-REC": {
+        "PA-AUTH-DATE-9C": "+22161",
+        "PA-AUTH-TIME-9C": "+123456789"
+       }
+      },
+      "absent": false
+     },
+     {
+      "store": "DDPAUTP0",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "absent": false
+     }
+    ],
+    "io": [
+     [
+      "OPEN INPUT",
+      "INFILE1",
+      "00"
+     ],
+     [
+      "OPEN INPUT",
+      "INFILE2",
+      "00"
+     ],
+     [
+      "READ",
+      "INFILE1",
+      "10"
+     ],
+     [
+      "READ",
+      "INFILE2",
+      "00",
+      "1"
+     ],
+     [
+      "CBLTDLI",
+      "GU  ",
+      "PAUTBPCB",
+      "PENDING-AUTH-SUMMARY",
+      {
+       "QUAL-SSA-KEY-VALUE": "+00000000001"
+      },
+      {
+       "PAUT-PCB-STATUS": "  "
+      }
+     ],
+     [
+      "CBLTDLI",
+      "ISRT",
+      "PAUTBPCB",
+      "PENDING-AUTH-DETAILS",
+      "PAUTDTL1 ",
+      {
+       "PAUT-PCB-STATUS": "GP",
+       "PAUT-KEYFB": "0123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567890123456789ABCDE"
+      }
+     ]
+    ]
+   },
+   "when": {
+    "run": true,
+    "parm": ""
+   }
+  }
+ ]
+}

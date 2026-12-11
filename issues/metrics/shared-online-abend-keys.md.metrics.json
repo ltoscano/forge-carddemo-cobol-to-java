@@ -1,0 +1,78 @@
+{
+ "step": "implement-issue-85",
+ "output": ".agents/shared-online-abend-keys/issues/metrics/shared-online-abend-keys.md",
+ "duration": {
+  "started_at": "2026-11-30T22:25:22+00:00",
+  "finished_at": "2026-11-30T22:44:51+00:00",
+  "seconds": 1169.7
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that the unit can start",
+   "started_at": "2026-11-30T22:25:25+00:00",
+   "seconds": 16.0
+  },
+  {
+   "phase": "2/6 read the issue, the pathfinder pieces, the sources and the shared core",
+   "started_at": "2026-11-30T22:25:41+00:00",
+   "seconds": 494.0
+  },
+  {
+   "phase": "3/6 translate: functions, CSSETATY, the moved pieces, then mutations",
+   "started_at": "2026-11-30T22:33:55+00:00",
+   "seconds": 279.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state: acceptance command and protected paths",
+   "started_at": "2026-11-30T22:38:34+00:00",
+   "seconds": 377.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-11-30T22:44:51+00:00",
+   "seconds": 0.7,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "09446603-e9aa-40fb-9e0c-a19a690b873f",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 66,
+    "input": 132,
+    "output": 68946,
+    "cache_read": 11221114,
+    "cache_write_5m": 0,
+    "cache_write_1h": 170257
+   },
+   "by_scope": {
+    "main": {
+     "requests": 66,
+     "input": 132,
+     "output": 68946,
+     "cache_read": 11221114,
+     "cache_write_5m": 0,
+     "cache_write_1h": 170257
+    }
+   },
+   "cost_usd": 4.9857,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 4.9857,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

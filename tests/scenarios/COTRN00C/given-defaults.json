@@ -1,0 +1,13 @@
+{
+ "source": "tests/scenarios/COTRN00C/codex-answer.md:3 (\"Every data entry supplies TRAN-ID from its key and, unless overridden, TRAN-DESC=\\\"ABCDEFGHIJKLMNOPQRSTUVWXYZ\\\", TRAN-AMT=\\\"+000000001.00\\\", and TRAN-ORIG-TS=\\\"2022-06-09 01:02:03.123456\\\"\")",
+ "data": [
+  {
+   "store": "TRANSACT",
+   "values": {
+    "TRAN-DESC": "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+    "TRAN-AMT": "+000000001.00",
+    "TRAN-ORIG-TS": "2022-06-09 01:02:03.123456"
+   }
+  }
+ ]
+}

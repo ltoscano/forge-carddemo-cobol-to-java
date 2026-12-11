@@ -1,0 +1,150 @@
+{
+ "program": "COUSR02C",
+ "scenarios": [
+  {
+   "id": "pf3-saves-and-transfers-to-caller",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-FROM-TRANID": "CU00",
+     "CDEMO-FROM-PROGRAM": "COUSR00C",
+     "CDEMO-TO-TRANID": "CU00",
+     "CDEMO-CU02-USR-SELECTED": "USER0001",
+     "CDEMO-CU02-PAGE-NUM": "00000003"
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "USER0001",
+      "absent": false,
+      "fields": {
+       "SEC-USR-ID": "USER0001",
+       "SEC-USR-FNAME": "Alice               ",
+       "SEC-USR-LNAME": "Smith               ",
+       "SEC-USR-PWD": "Secret12",
+       "SEC-USR-TYPE": "U",
+       "SEC-USR-FILLER": "ABCDEFGHIJKLMNOPQRSTUVW"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF3",
+    "map": "COUSR2A",
+    "fields": {
+     "USRIDIN": "USER0001",
+     "FNAME": "Bob",
+     "LNAME": "Smith",
+     "PASSWD": "Secret12",
+     "USRTYPE": "U"
+    }
+   }
+  },
+  {
+   "id": "save-all-fields-with-space-in-key",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "AB CD   ",
+      "absent": false,
+      "fields": {
+       "SEC-USR-ID": "AB CD   ",
+       "SEC-USR-FNAME": "Alice               ",
+       "SEC-USR-LNAME": "Smith               ",
+       "SEC-USR-PWD": "Secret12",
+       "SEC-USR-TYPE": "U",
+       "SEC-USR-FILLER": "ABCDEFGHIJKLMNOPQRSTUVW"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "COUSR2A",
+    "fields": {
+     "USRIDIN": "AB CD   ",
+     "FNAME": "Bob",
+     "LNAME": "Brown",
+     "PASSWD": "NewPass!",
+     "USRTYPE": "A"
+    }
+   }
+  },
+  {
+   "id": "save-first-name-only",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "USER0001",
+      "absent": false,
+      "fields": {
+       "SEC-USR-ID": "USER0001",
+       "SEC-USR-FNAME": "Alice               ",
+       "SEC-USR-LNAME": "Smith               ",
+       "SEC-USR-PWD": "Secret12",
+       "SEC-USR-TYPE": "U",
+       "SEC-USR-FILLER": "ABCDEFGHIJKLMNOPQRSTUVW"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "COUSR2A",
+    "fields": {
+     "USRIDIN": "USER0001",
+     "FNAME": "alice",
+     "LNAME": "Smith",
+     "PASSWD": "Secret12",
+     "USRTYPE": "U"
+    }
+   }
+  },
+  {
+   "id": "save-last-name-only",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "USER0001",
+      "absent": false,
+      "fields": {
+       "SEC-USR-ID": "USER0001",
+       "SEC-USR-FNAME": "Alice               ",
+       "SEC-USR-LNAME": "Smith               ",
+       "SEC-USR-PWD": "Secret12",
+       "SEC-USR-TYPE": "U",
+       "SEC-USR-FILLER": "ABCDEFGHIJKLMNOPQRSTUVW"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "COUSR2A",
+    "fields": {
+     "USRIDIN": "USER0001",
+     "FNAME": "Alice",
+     "LNAME": "Jones",
+     "PASSWD": "Secret12",
+     "USRTYPE": "U"
+    }
+   }
+  }
+ ]
+}

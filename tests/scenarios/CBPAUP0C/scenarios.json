@@ -1,0 +1,2283 @@
+{
+ "program": "CBPAUP0C",
+ "scenarios": [
+  {
+   "id": "first-entry-empty-database",
+   "purpose": "Initialize from SYSIN, accept summary GB as end of database, and take a final checkpoint; normal RETURN-CODE is unspecified and omitted.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :+0000000000",
+     "# SUMMARY REC DELETED :+0000000000",
+     "# TOTAL DETAILS READ  :+0000000000",
+     "# DETAILS REC DELETED :+0000000000",
+     "*-------------------------------------*",
+     " "
+    ],
+    "exit": {
+     "kind": "GOBACK"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:75-77",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:138-180",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:186-209",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:223-241",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:355-370"
+   ]
+  },
+  {
+   "id": "retain-recent-and-future-details",
+   "purpose": "Retain details aged four days and minus one day, without changing their summary.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0002",
+       "PA-APPROVED-AUTH-AMT": "+000000100.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77837",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-APPROVED-AMT": "+0000000060.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77842",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-APPROVED-AMT": "+0000000040.00"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "repeat": 3,
+      "calls": [
+       {
+        "operation": "GNP",
+        "PCB": 2,
+        "segment": "PAUTDTL1"
+       }
+      ]
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :+0000000001",
+     "# SUMMARY REC DELETED :+0000000000",
+     "# TOTAL DETAILS READ  :+0000000002",
+     "# DETAILS REC DELETED :+0000000000",
+     "*-------------------------------------*",
+     " "
+    ],
+    "exit": {
+     "kind": "GOBACK"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:144-165",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:255-265",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:280-296",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy:19-35"
+   ]
+  },
+  {
+   "id": "delete-approved-at-exact-expiry-without-replacing-summary",
+   "purpose": "Delete an approved detail at exactly five days even when matched and fraud-confirmed; leave the stored summary count +0002 and amount +000000100.00 unchanged, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0002",
+       "PA-APPROVED-AUTH-AMT": "+000000100.00",
+       "PA-DECLINED-AUTH-CNT": "+0003",
+       "PA-DECLINED-AUTH-AMT": "+000000090.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-APPROVED-AMT": "+0000000040.00",
+       "PA-TRANSACTION-AMT": "+0000000075.00",
+       "PA-MATCH-STATUS": "M",
+       "PA-AUTH-FRAUD": "F"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     }
+    ],
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "DELETE",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      }
+     }
+    ],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :+0000000001",
+     "# SUMMARY REC DELETED :+0000000000",
+     "# TOTAL DETAILS READ  :+0000000001",
+     "# DETAILS REC DELETED :+0000000001",
+     "*-------------------------------------*",
+     " "
+    ],
+    "exit": {
+     "kind": "GOBACK"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:144-165",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:280-296",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:310-321",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy:27-30",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy:30-35",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy:45-52"
+   ]
+  },
+  {
+   "id": "delete-nonapproved-detail-and-zero-approved-summary",
+   "purpose": "Treat the blank response as nonapproved, reduce the buffered declined count to zero and amount to 59.75, and delete the expired child; the subsequent summary DLET after GNP is refused with DJ and EXEC DLI abends U1041 before returning. No checkpoint has occurred, so IMS backs out the child deletion to the initial database state; both records survive unchanged.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0000",
+       "PA-APPROVED-AUTH-AMT": "+000000000.00",
+       "PA-DECLINED-AUTH-CNT": "+0001",
+       "PA-DECLINED-AUTH-AMT": "+000000080.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "  ",
+       "PA-TRANSACTION-AMT": "+0000000020.25",
+       "PA-APPROVED-AMT": "+0000000900.00"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " "
+    ],
+    "exit": {
+     "kind": "ABEND",
+     "ABCODE": "U1041"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:138-165",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:186-194",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:255-265",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:280-296",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:310-321",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:331-346",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy:27-30",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy:30-35"
+   ]
+  },
+  {
+   "id": "delete-summary-despite-unexpired-declined-child",
+   "purpose": "Attempt to delete the zero-approved summary despite its unexpired declined child because the approved count is tested twice, as the source does; the intervening GNP makes the summary DLET fail with DJ and EXEC DLI abends U1041 before returning. No checkpoint or database change precedes the abend, so backout to the initial database state leaves both records unchanged.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0000",
+       "PA-DECLINED-AUTH-CNT": "+0001",
+       "PA-DECLINED-AUTH-AMT": "+000000012.34"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77838",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "05",
+       "PA-TRANSACTION-AMT": "+0000000012.34"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "repeat": 2,
+      "calls": [
+       {
+        "operation": "GNP",
+        "PCB": 2,
+        "segment": "PAUTDTL1"
+       }
+      ]
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " "
+    ],
+    "exit": {
+     "kind": "ABEND",
+     "ABCODE": "U1041"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:138-165",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:186-194",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:255-265",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:280-296",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:331-346",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy:27-30"
+   ]
+  },
+  {
+   "id": "debug-processing-across-two-summaries",
+   "purpose": "Display the read and delete debug lines through the first summary's DLET attempt, which fails with DJ after the intervening GNP and causes EXEC DLI to abend U1041 before returning. No checkpoint has occurred, so IMS backs out the first child's deletion to the initial database state; the second summary and the third-GN response are never reached.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001",
+       "PA-APPROVED-AUTH-AMT": "+000000010.25"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-APPROVED-AMT": "+0000000010.25"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000002"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000002",
+       "PA-AUTH-DATE-9C": "+77837",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00"
+      }
+     }
+    ],
+    "responses": [],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|Y|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|Y|",
+     "TODAYS DATE            :22161",
+     " ",
+     "DEBUG: AUTH SMRY READ : +0000000000",
+     "DEBUG: AUTH DTL READ : +0000000000",
+     "DEBUG: AUTH DTL DLET : +00000000001",
+     "DEBUG: AUTH DTL READ : +0000000001",
+     "DEBUG: AUTH SMRY DLET : +00000000001"
+    ],
+    "exit": {
+     "kind": "ABEND",
+     "ABCODE": "U1041"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:138-165",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:186-194",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:207-209",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:219-241",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:251-271",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:280-296",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:306-346",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy:19-30"
+   ]
+  },
+  {
+   "id": "clear-delete-qualification-for-next-detail",
+   "purpose": "Clear the deletion flag when an unexpired detail follows an expired one, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0002",
+       "PA-APPROVED-AUTH-AMT": "+000000100.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-APPROVED-AMT": "+0000000040.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77842",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-APPROVED-AMT": "+0000000060.00"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "repeat": 2,
+      "calls": [
+       {
+        "operation": "GNP",
+        "PCB": 2,
+        "segment": "PAUTDTL1"
+       }
+      ]
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     }
+    ],
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "DELETE",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      }
+     }
+    ],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :+0000000001",
+     "# SUMMARY REC DELETED :+0000000000",
+     "# TOTAL DETAILS READ  :+0000000002",
+     "# DETAILS REC DELETED :+0000000001",
+     "*-------------------------------------*",
+     " "
+    ],
+    "exit": {
+     "kind": "GOBACK"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:146-158",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:280-296",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:310-321"
+   ]
+  },
+  {
+   "id": "invalid-expiry-defaults-to-five-without-validation-message",
+   "purpose": "Default a nonnumeric expiry to five days, deleting the five-day detail and retaining the four-day detail without a validation diagnostic.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0002"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77842",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "A5|99999|99999|n|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "repeat": 2,
+      "calls": [
+       {
+        "operation": "GNP",
+        "PCB": 2,
+        "segment": "PAUTDTL1"
+       }
+      ]
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     }
+    ],
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "DELETE",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      }
+     }
+    ],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :A5|99999|99999|n|",
+     "TODAYS DATE            :22161",
+     " ",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :+0000000001",
+     "# SUMMARY REC DELETED :+0000000000",
+     "# TOTAL DETAILS READ  :+0000000002",
+     "# DETAILS REC DELETED :+0000000001",
+     "*-------------------------------------*",
+     " "
+    ],
+    "exit": {
+     "kind": "GOBACK"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:189-209",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:280-296",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:310-321"
+   ]
+  },
+  {
+   "id": "zero-expiry-deletes-today-but-retains-future",
+   "purpose": "Accept numeric zero as the expiry, deleting today's detail while retaining tomorrow's detail.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0002"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77837",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77838",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "00|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "repeat": 2,
+      "calls": [
+       {
+        "operation": "GNP",
+        "PCB": 2,
+        "segment": "PAUTDTL1"
+       }
+      ]
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     }
+    ],
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "DELETE",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77838",
+       "PA-AUTH-TIME-9C": "+000000001"
+      }
+     }
+    ],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :00|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :+0000000001",
+     "# SUMMARY REC DELETED :+0000000000",
+     "# TOTAL DETAILS READ  :+0000000002",
+     "# DETAILS REC DELETED :+0000000001",
+     "*-------------------------------------*",
+     " "
+    ],
+    "exit": {
+     "kind": "GOBACK"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:196-200",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:280-296",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:310-321"
+   ]
+  },
+  {
+   "id": "year-boundary-uses-raw-yyddd-subtraction",
+   "purpose": "Delete a detail from the previous calendar day because 22001 minus 21365 is 636, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0002"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+78634",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-AUTH-ORIG-DATE": "211231"
+      }
+     }
+    ],
+    "clock": "2022-01-01 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     }
+    ],
+    "data_changes": [
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "operation": "DELETE",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+78634",
+       "PA-AUTH-TIME-9C": "+000000001"
+      }
+     }
+    ],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22001",
+     " ",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :+0000000001",
+     "# SUMMARY REC DELETED :+0000000000",
+     "# TOTAL DETAILS READ  :+0000000001",
+     "# DETAILS REC DELETED :+0000000001",
+     "*-------------------------------------*",
+     " "
+    ],
+    "exit": {
+     "kind": "GOBACK"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:186-187",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:280-296",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy:19-23"
+   ]
+  },
+  {
+   "id": "blank-frequency-fields-receive-defaults",
+   "purpose": "Default blank frequencies to alphanumeric '5    ' and '10   ', suppress debug for x, and take no periodic checkpoint after six summaries, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": {
+        "first": "+00000000001",
+        "last": "+00000000006",
+        "step": "00000000001"
+       }
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|     |     |x|"
+   },
+   "then": {
+    "messages": [
+     {
+      "repeat": 6,
+      "calls": [
+       {
+        "operation": "GN",
+        "PCB": 2,
+        "segment": "PAUTSUM0"
+       },
+       {
+        "operation": "GNP",
+        "PCB": 2,
+        "segment": "PAUTDTL1"
+       }
+      ]
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|     |     |x|",
+     "TODAYS DATE            :22161",
+     " ",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :+0000000006",
+     "# SUMMARY REC DELETED :+0000000000",
+     "# TOTAL DETAILS READ  :+0000000000",
+     "# DETAILS REC DELETED :+0000000000",
+     "*-------------------------------------*",
+     " "
+    ],
+    "exit": {
+     "kind": "GOBACK"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:51-52",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:98-108",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:156-169",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:189-209",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:355-364"
+   ]
+  },
+  {
+   "id": "single-zero-frequency-fields-receive-defaults",
+   "purpose": "Recognize a single zero padded with spaces as the default-triggering zero comparison, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": {
+        "first": "+00000000001",
+        "last": "+00000000006",
+        "step": "00000000001"
+       }
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|0    |0    |N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "repeat": 6,
+      "calls": [
+       {
+        "operation": "GN",
+        "PCB": 2,
+        "segment": "PAUTSUM0"
+       },
+       {
+        "operation": "GNP",
+        "PCB": 2,
+        "segment": "PAUTDTL1"
+       }
+      ]
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|0    |0    |N|",
+     "TODAYS DATE            :22161",
+     " ",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :+0000000006",
+     "# SUMMARY REC DELETED :+0000000000",
+     "# TOTAL DETAILS READ  :+0000000000",
+     "# DETAILS REC DELETED :+0000000000",
+     "*-------------------------------------*",
+     " "
+    ],
+    "exit": {
+     "kind": "GOBACK"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:98-105",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:160-169",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:201-206"
+   ]
+  },
+  {
+   "id": "low-value-frequency-fields-receive-defaults",
+   "purpose": "Recognize five LOW-VALUES bytes in either frequency field and apply the defaults, after displaying the original SYSIN bytes.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": {
+        "first": "+00000000001",
+        "last": "+00000000006",
+        "step": "00000000001"
+       }
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|\u0000\u0000\u0000\u0000\u0000|\u0000\u0000\u0000\u0000\u0000|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "repeat": 6,
+      "calls": [
+       {
+        "operation": "GN",
+        "PCB": 2,
+        "segment": "PAUTSUM0"
+       },
+       {
+        "operation": "GNP",
+        "PCB": 2,
+        "segment": "PAUTDTL1"
+       }
+      ]
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|\u0000\u0000\u0000\u0000\u0000|\u0000\u0000\u0000\u0000\u0000|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     " ",
+     "*-------------------------------------*",
+     "# TOTAL SUMMARY READ  :+0000000006",
+     "# SUMMARY REC DELETED :+0000000000",
+     "# TOTAL DETAILS READ  :+0000000000",
+     "# DETAILS REC DELETED :+0000000000",
+     "*-------------------------------------*",
+     " "
+    ],
+    "exit": {
+     "kind": "GOBACK"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:160-169",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:189-206"
+   ]
+  },
+  {
+   "id": "nonnumeric-frequencies-are-not-validated",
+   "purpose": "Accept AAAAA without validation; EBCDIC comparisons trigger a periodic checkpoint and success display after processing root 1. IMS loses position and the next GN retrieves that root again, repeating without end; messages and output cover only the prefix through this first post-checkpoint GN.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00",
+    "platform": "Under IMS, each successful periodic CHKP loses database position, so this run repeats root 1 without end."
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|AAAAA|AAAAA|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     }
+    ],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|AAAAA|AAAAA|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     "CHKP SUCCESS: AUTH COUNT - +0000000001, APP ID - 00000000001"
+    ],
+    "exit": {
+     "kind": "does-not-return"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:49-52",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:98-105",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:144-180",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:186-206",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:223-241",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:255-265",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:355-364"
+   ]
+  },
+  {
+   "id": "checkpoint-frequency-is-an-alphanumeric-comparison",
+   "purpose": "Compare the eight-digit counter against '00001   ', taking the first periodic checkpoint after root 1000; IMS loses position, so the next GN successfully retrieves root 1 again and the run repeats without end. Messages and output cover only the prefix through that GN; no final checkpoint or totals are reached.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": {
+        "first": "+00000000001",
+        "last": "+00000001000",
+        "step": "00000000001"
+       }
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00",
+    "platform": "Under IMS, each successful periodic CHKP loses database position, so this run repeats roots 1 through 1000 without end."
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|00001|00000|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "repeat": 1000,
+      "calls": [
+       {
+        "operation": "GN",
+        "PCB": 2,
+        "segment": "PAUTSUM0"
+       },
+       {
+        "operation": "GNP",
+        "PCB": 2,
+        "segment": "PAUTDTL1"
+       }
+      ]
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     }
+    ],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|00001|00000|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     "CHKP SUCCESS: AUTH COUNT - +0000001000, APP ID - 00000001000"
+    ],
+    "exit": {
+     "kind": "does-not-return"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:51-52",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:98-105",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:144-180",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:186-206",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:223-241",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:255-265",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:355-364"
+   ]
+  },
+  {
+   "id": "checkpoint-processing-counter-resets",
+   "purpose": "Reset the processing counter after the checkpoint at root 1000, then successfully reread root 1 because IMS has lost position; subsequent cycles process roots 1 through 1000 again, never reaching roots 1001 through 2000 or the end. Messages and output stop at the first GN after the first periodic checkpoint.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": {
+        "first": "+00000000001",
+        "last": "+00000002000",
+        "step": "00000000001"
+       }
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00",
+    "platform": "Under IMS, each successful periodic CHKP loses database position, so this run repeats roots 1 through 1000 without end and never reaches roots 1001 through 2000."
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|00001|00000|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "repeat": 1000,
+      "calls": [
+       {
+        "operation": "GN",
+        "PCB": 2,
+        "segment": "PAUTSUM0"
+       },
+       {
+        "operation": "GNP",
+        "PCB": 2,
+        "segment": "PAUTDTL1"
+       }
+      ]
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     }
+    ],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|00001|00000|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     "CHKP SUCCESS: AUTH COUNT - +0000001000, APP ID - 00000001000"
+    ],
+    "exit": {
+     "kind": "does-not-return"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:51-52",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:98-105",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:144-180",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:186-206",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:223-241",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:255-265",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:355-364"
+   ]
+  },
+  {
+   "id": "checkpoint-display-frequency-and-counter-reset",
+   "purpose": "Keep the five zero characters as the processing frequency and checkpoint after processing root 1; IMS loses position and the next GN retrieves root 1 again, repeating without end. The display threshold is not reached at this first checkpoint, so the prefix through the following GN contains only startup output.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": {
+        "first": "+00000000001",
+        "last": "+00000002000",
+        "step": "00000000001"
+       }
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00",
+    "platform": "Under IMS, each successful periodic CHKP loses database position, so this run repeats root 1 without end."
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|00000|00001|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     }
+    ],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|00000|00001|N|",
+     "TODAYS DATE            :22161",
+     " "
+    ],
+    "exit": {
+     "kind": "does-not-return"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:51-52",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:75-77",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:98-105",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:144-180",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:186-206",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:223-241",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:255-265",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:355-364"
+   ]
+  },
+  {
+   "id": "first-summary-ge-is-fatal",
+   "purpose": "Treat GE on the first summary GN as a failure rather than an empty database; omit final checkpoint and totals.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [],
+    "responses": [
+     {
+      "command": "GN",
+      "resource": "PAUTSUM0",
+      "occurrence": 1,
+      "response": "GE"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     "AUTH SUMMARY READ FAILED  :GE",
+     "SUMMARY READ BEFORE ABEND :+0000000000",
+     "CBPAUP0C ABENDING ..."
+    ],
+    "exit": {
+     "kind": "GOBACK",
+     "RETURN-CODE": 16
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:138-140",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:223-241",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:377-383"
+   ]
+  },
+  {
+   "id": "summary-ge-after-one-summary-is-fatal",
+   "purpose": "Report the number of successful summary reads when a later GN returns GE, and stop without a final checkpoint or totals.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     }
+    ],
+    "responses": [
+     {
+      "command": "GN",
+      "resource": "PAUTSUM0",
+      "occurrence": 2,
+      "response": "GE"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     "AUTH SUMMARY READ FAILED  :GE",
+     "SUMMARY READ BEFORE ABEND :+0000000001",
+     "CBPAUP0C ABENDING ..."
+    ],
+    "exit": {
+     "kind": "GOBACK",
+     "RETURN-CODE": 16
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:156-169",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:228-241",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:377-383"
+   ]
+  },
+  {
+   "id": "summary-fw-is-fatal",
+   "purpose": "Reject FW on a summary read even though the unused STATUS-OK condition includes it, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [],
+    "responses": [
+     {
+      "command": "GN",
+      "resource": "PAUTSUM0",
+      "occurrence": 1,
+      "response": "FW"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     "AUTH SUMMARY READ FAILED  :FW",
+     "SUMMARY READ BEFORE ABEND :+0000000000",
+     "CBPAUP0C ABENDING ..."
+    ],
+    "exit": {
+     "kind": "GOBACK",
+     "RETURN-CODE": 16
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:83-92",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:223-241",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:377-383"
+   ]
+  },
+  {
+   "id": "detail-read-unavailable-is-fatal-without-retry",
+   "purpose": "Abort immediately on detail BA despite the unused RETRY-CONDITION definition, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     }
+    ],
+    "responses": [
+     {
+      "command": "GNP",
+      "resource": "PAUTDTL1",
+      "occurrence": 1,
+      "response": "BA"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     "AUTH DETAIL READ FAILED  :BA",
+     "SUMMARY AUTH APP ID      :+00000000001",
+     "DETAIL READ BEFORE ABEND :+0000000000",
+     "CBPAUP0C ABENDING ..."
+    ],
+    "exit": {
+     "kind": "GOBACK",
+     "RETURN-CODE": 16
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:89-92",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:144-146",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:255-271",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:377-383",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy:19"
+   ]
+  },
+  {
+   "id": "detail-read-fails-after-a-successful-detail",
+   "purpose": "Include only successful detail reads in the failure count and stop before summary deletion or checkpointing.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77838",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00"
+      }
+     }
+    ],
+    "responses": [
+     {
+      "command": "GNP",
+      "resource": "PAUTDTL1",
+      "occurrence": 2,
+      "response": "FW"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "repeat": 2,
+      "calls": [
+       {
+        "operation": "GNP",
+        "PCB": 2,
+        "segment": "PAUTDTL1"
+       }
+      ]
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     "AUTH DETAIL READ FAILED  :FW",
+     "SUMMARY AUTH APP ID      :+00000000001",
+     "DETAIL READ BEFORE ABEND :+0000000001",
+     "CBPAUP0C ABENDING ..."
+    ],
+    "exit": {
+     "kind": "GOBACK",
+     "RETURN-CODE": 16
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:146-154",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:255-271",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:280-296",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:377-383"
+   ]
+  },
+  {
+   "id": "detail-delete-nonblank-status-is-fatal",
+   "purpose": "Reject FW on detail deletion, leave the deletion unsuccessful, and stop before another detail read or summary deletion.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001",
+       "PA-APPROVED-AUTH-AMT": "+000000010.25"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-APPROVED-AMT": "+0000000010.25"
+      }
+     }
+    ],
+    "responses": [
+     {
+      "command": "DLET",
+      "resource": "PAUTDTL1",
+      "occurrence": 1,
+      "response": "FW"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     "AUTH DETAIL DELETE FAILED :FW",
+     "AUTH APP ID               :+00000000001",
+     "CBPAUP0C ABENDING ..."
+    ],
+    "exit": {
+     "kind": "GOBACK",
+     "RETURN-CODE": 16
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:147-154",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:284-293",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:310-321",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:377-383"
+   ]
+  },
+  {
+   "id": "summary-delete-fails-after-count-becomes-negative",
+   "purpose": "The expired approved detail reduces the buffered approved count to -0001 and amount to -000000010.25 and is deleted. After the next GNP ends the child loop, the nonpositive approved count triggers summary DLET. Its forced GP causes EXEC DLI to abend U1041 before the failure DISPLAY or 9999-ABEND; no checkpoint has occurred, so the child deletion is backed out and both database records survive unchanged.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0000",
+       "PA-APPROVED-AUTH-AMT": "+000000000.00",
+       "PA-DECLINED-AUTH-CNT": "+0002",
+       "PA-DECLINED-AUTH-AMT": "+000000050.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-APPROVED-AMT": "+0000000010.25"
+      }
+     }
+    ],
+    "responses": [
+     {
+      "command": "DLET",
+      "resource": "PAUTSUM0",
+      "occurrence": 1,
+      "response": "GP"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|99999|99999|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "DLET",
+      "PCB": 2,
+      "segment": "PAUTSUM0",
+      "FROM": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-APPROVED-AUTH-CNT": "-0001",
+       "PA-APPROVED-AUTH-AMT": "-000000010.25",
+       "PA-DECLINED-AUTH-CNT": "+0002",
+       "PA-DECLINED-AUTH-AMT": "+000000050.00"
+      }
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|99999|99999|N|",
+     "TODAYS DATE            :22161",
+     " "
+    ],
+    "exit": {
+     "kind": "ABEND",
+     "ABCODE": "U1041"
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:138-165",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:186-194",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:255-265",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:280-293",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:310-321",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:331-346",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy:27-30",
+    "app/app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy:35"
+   ]
+  },
+  {
+   "id": "periodic-checkpoint-failure-stops-before-next-summary",
+   "purpose": "Abort on periodic checkpoint BA before reading the second summary, without retry, final checkpoint, or totals.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000002"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     }
+    ],
+    "responses": [
+     {
+      "command": "CHKP",
+      "resource": "RMAD0000",
+      "occurrence": 1,
+      "response": "BA"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|00000|00000|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|00000|00000|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     "CHKP FAILED: DIBSTAT - BA, REC COUNT - +0000000001, APP ID - 00000000001",
+     "CBPAUP0C ABENDING ..."
+    ],
+    "exit": {
+     "kind": "GOBACK",
+     "RETURN-CODE": 16
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:160-169",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:231-233",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:355-370",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:377-383"
+   ]
+  },
+  {
+   "id": "final-checkpoint-failure-suppresses-totals",
+   "purpose": "After the first successful periodic checkpoint, IMS loses position and GN retrieves root 1 a second time; its child GNP returns GE and the second periodic checkpoint receives the injected FW. The checkpoint error branch displays a read count of two and returns through 9999-ABEND with RETURN-CODE 16 before any final checkpoint or totals.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     }
+    ],
+    "responses": [
+     {
+      "command": "CHKP",
+      "resource": "RMAD0000",
+      "occurrence": 2,
+      "response": "FW"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "sysin": "05|00000|00000|N|"
+   },
+   "then": {
+    "messages": [
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     },
+     {
+      "operation": "GN",
+      "PCB": 2,
+      "segment": "PAUTSUM0"
+     },
+     {
+      "operation": "GNP",
+      "PCB": 2,
+      "segment": "PAUTDTL1"
+     },
+     {
+      "operation": "CHKP",
+      "WK-CHKPT-ID": "RMAD0000"
+     }
+    ],
+    "data_changes": [],
+    "output_contains": [
+     "STARTING PROGRAM CBPAUP0C::",
+     "*-------------------------------------*",
+     "CBPAUP0C PARM RECEIVED :05|00000|00000|N|",
+     "TODAYS DATE            :22161",
+     " ",
+     "CHKP SUCCESS: AUTH COUNT - +0000000001, APP ID - 00000000001",
+     "CHKP FAILED: DIBSTAT - FW, REC COUNT - +0000000002, APP ID - 00000000001",
+     "CBPAUP0C ABENDING ..."
+    ],
+    "exit": {
+     "kind": "GOBACK",
+     "RETURN-CODE": 16
+    }
+   },
+   "evidence": [
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:144-180",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:186-206",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:223-241",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:255-265",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:355-370",
+    "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl:377-383"
+   ]
+  }
+ ]
+}

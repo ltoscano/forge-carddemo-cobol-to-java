@@ -1,0 +1,31 @@
+{
+ "case": "CBCUS01C/readcust-step05",
+ "program": "CBCUS01C",
+ "origin": "legacy-data",
+ "parm": null,
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "CUSTFILE": {
+   "sha256": "0435915cd35ea3077bad9d391fea1520bc7f30ec06d6e29fbe68290f3d6f27f3",
+   "bytes": 25000,
+   "records": 50,
+   "layout": "CVCUS01Y:CUSTOMER-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "4113c6194ef8bedfdba73240a97cb9ffaaec619952887c26528139b378386ad9",
+ "sysout_lines": 102,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBCUS01C.cbl": "233dbc3bc33a3b9ac555922085a92be56e88d16316bff624b5723c4c36c99714"
+ },
+ "compile_warnings": 0
+}

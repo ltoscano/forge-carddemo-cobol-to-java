@@ -1,0 +1,80 @@
+{
+ "step": "next-wave-12",
+ "output": "issues/waves/12.md",
+ "duration": {
+  "started_at": "2026-12-02T05:26:15+00:00",
+  "finished_at": "2026-12-02T05:53:35+00:00",
+  "seconds": 1640.8
+ },
+ "phases": [
+  {
+   "phase": "1/4 review the waiting method pull request #153 and release #49",
+   "started_at": "2026-12-02T05:28:07+00:00",
+   "seconds": 676.0
+  },
+  {
+   "phase": "2/4 what the last wave taught: GR3 owed to an online unit",
+   "started_at": "2026-12-02T05:39:23+00:00",
+   "seconds": 169.0
+  },
+  {
+   "phase": "3/4 choose and open: #49 released, GR3 unit #154 added",
+   "started_at": "2026-12-02T05:42:12+00:00",
+   "seconds": 668.0
+  },
+  {
+   "phase": "4/4 report: six units ready, record of the wave",
+   "started_at": "2026-12-02T05:53:20+00:00",
+   "seconds": 15.8
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 59,
+    "input": 120,
+    "output": 27079,
+    "cache_read": 5935921,
+    "cache_write_5m": 380235,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 59,
+     "input": 120,
+     "output": 27079,
+     "cache_read": 5935921,
+     "cache_write_5m": 380235,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 3.6304,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 3.6304,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a712744aa1ee73e50.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T05:25:44+00:00",
+  "last_at": "2026-12-02T05:53:52+00:00",
+  "seconds": 1687.8
+ }
+}

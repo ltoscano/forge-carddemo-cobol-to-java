@@ -1,0 +1,80 @@
+{
+ "step": "review-unit-13",
+ "output": "issues/reviews/prog-COTRTUPC-merged.md",
+ "duration": {
+  "started_at": "2026-12-02T04:42:30+00:00",
+  "finished_at": "2026-12-02T04:43:57+00:00",
+  "seconds": 87.5
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical check",
+   "started_at": "2026-12-02T04:42:34+00:00",
+   "seconds": 7.0
+  },
+  {
+   "phase": "2/5 reading the pull request",
+   "started_at": "2026-12-02T04:42:41+00:00",
+   "seconds": 28.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-02T04:43:09+00:00",
+   "seconds": 36.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-02T04:43:45+00:00",
+   "seconds": 12.5
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 17,
+    "input": 34,
+    "output": 7554,
+    "cache_read": 1127363,
+    "cache_write_5m": 87517,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 17,
+     "input": 34,
+     "output": 7554,
+     "cache_read": 1127363,
+     "cache_write_5m": 87517,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 0.8143,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.8143,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-aaa2c5696e8aade58.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T04:42:24+00:00",
+  "last_at": "2026-12-02T04:44:05+00:00",
+  "seconds": 102.0
+ }
+}

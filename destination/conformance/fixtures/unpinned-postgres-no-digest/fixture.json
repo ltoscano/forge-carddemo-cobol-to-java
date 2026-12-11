@@ -1,0 +1,6 @@
+{
+ "rule": "unpinned-images",
+ "what": "service postgres uses postgres:18.7-trixie without digest",
+ "command": "./conformance/check.sh unpinned-images",
+ "expect_in_output": "conformance: FAIL unpinned-images"
+}

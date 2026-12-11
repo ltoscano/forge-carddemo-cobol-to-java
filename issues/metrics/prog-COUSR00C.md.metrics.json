@@ -1,0 +1,85 @@
+{
+ "step": "implement-issue-20",
+ "output": ".agents/prog-COUSR00C/issues/metrics/prog-COUSR00C.md",
+ "duration": {
+  "started_at": "2026-12-01T22:22:51+00:00",
+  "finished_at": "2026-12-01T22:32:16+00:00",
+  "seconds": 565.3
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that the issue can start",
+   "started_at": "2026-12-01T22:22:55+00:00",
+   "seconds": 17.0
+  },
+  {
+   "phase": "2/6 read the issue, context, contracts, source and tests",
+   "started_at": "2026-12-01T22:23:12+00:00",
+   "seconds": 171.0
+  },
+  {
+   "phase": "3/6 translate COUSR00C",
+   "started_at": "2026-12-01T22:26:03+00:00",
+   "seconds": 234.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-12-01T22:29:57+00:00",
+   "seconds": 131.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-01T22:32:08+00:00",
+   "seconds": 8.3
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 53,
+    "input": 110,
+    "output": 43268,
+    "cache_read": 7719088,
+    "cache_write_5m": 388411,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 53,
+     "input": 110,
+     "output": 43268,
+     "cache_read": 7719088,
+     "cache_write_5m": 388411,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 4.3517,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 4.3517,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a20b7c1e7b0b80f87.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T22:22:47+00:00",
+  "last_at": "2026-12-01T22:45:18+00:00",
+  "seconds": 1350.3
+ }
+}

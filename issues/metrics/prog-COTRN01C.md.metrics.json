@@ -1,0 +1,85 @@
+{
+ "step": "implement-issue-31",
+ "output": ".agents/prog-COTRN01C/issues/metrics/prog-COTRN01C.md",
+ "duration": {
+  "started_at": "2026-12-01T22:22:51+00:00",
+  "finished_at": "2026-12-01T22:32:03+00:00",
+  "seconds": 552.2
+ },
+ "phases": [
+  {
+   "phase": "1/6 check dependencies and main",
+   "started_at": "2026-12-01T22:22:55+00:00",
+   "seconds": 15.0
+  },
+  {
+   "phase": "2/6 read source, copybooks, tests, context",
+   "started_at": "2026-12-01T22:23:10+00:00",
+   "seconds": 116.0
+  },
+  {
+   "phase": "3/6 translate COTRN01C",
+   "started_at": "2026-12-01T22:25:06+00:00",
+   "seconds": 186.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-12-01T22:28:12+00:00",
+   "seconds": 218.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-01T22:31:50+00:00",
+   "seconds": 13.2
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 50,
+    "input": 106,
+    "output": 29501,
+    "cache_read": 6035087,
+    "cache_write_5m": 294956,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 50,
+     "input": 106,
+     "output": 29501,
+     "cache_read": 6035087,
+     "cache_write_5m": 294956,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 3.2722,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 3.2722,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a8b91989383b8a6d7.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T22:22:47+00:00",
+  "last_at": "2026-12-01T22:44:46+00:00",
+  "seconds": 1319.1
+ }
+}

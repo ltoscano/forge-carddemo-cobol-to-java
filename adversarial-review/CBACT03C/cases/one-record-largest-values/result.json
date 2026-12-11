@@ -1,0 +1,31 @@
+{
+ "case": "CBACT03C/one-record-largest-values",
+ "program": "CBACT03C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "XREFFILE": {
+   "sha256": "4f0513390b4e928d00af34bb35d50d8f38912a815251b254ea81958a56849830",
+   "bytes": 50,
+   "records": 1,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "b9923239689427758bbbd77f8be90eac94ea0e97c318da004ec1761c2baf25b8",
+ "sysout_lines": 4,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBACT03C.cbl": "ee1019bc3ef7bc4e0f807b6e9b7167c9386ee7c2f647c63dfddc6fc464487855"
+ },
+ "compile_warnings": 0
+}

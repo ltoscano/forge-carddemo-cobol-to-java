@@ -1,0 +1,13 @@
+{
+ "program": "CBCUS01C",
+ "origin": "constructed",
+ "purpose": "The legacy-data case `CBCUS01C/readcust-step05` without the dataset of CUSTFILE: OPEN INPUT of a file that does not exist, error display and abend",
+ "targets": [
+  "app/cbl/CBCUS01C.cbl: the OPEN error branch for CUSTFILE, the I/O status display and the abend paragraph"
+ ],
+ "inputs": {},
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "expect_exit": 99
+}

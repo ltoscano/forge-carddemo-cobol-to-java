@@ -1,0 +1,92 @@
+{
+ "step": "issues-2-java",
+ "output": "issues/REPORT.md",
+ "duration": {
+  "started_at": "2026-11-30T09:57:52+00:00",
+  "finished_at": "2026-11-30T10:36:50+00:00",
+  "seconds": 2338.1
+ },
+ "phases": [
+  {
+   "phase": "1/6 Check what we are standing on",
+   "started_at": "2026-11-30T09:57:54+00:00",
+   "seconds": 132.0
+  },
+  {
+   "phase": "2/6 Plan units and manifest",
+   "started_at": "2026-11-30T10:00:06+00:00",
+   "seconds": 5.0
+  },
+  {
+   "phase": "3/6 Decide what the rules did not see",
+   "started_at": "2026-11-30T10:00:11+00:00",
+   "seconds": 875.0
+  },
+  {
+   "phase": "4/6 Render issues and read three as their agent",
+   "started_at": "2026-11-30T10:14:46+00:00",
+   "seconds": 48.0
+  },
+  {
+   "phase": "5/6 Publish the issues on GitHub",
+   "started_at": "2026-11-30T10:15:34+00:00",
+   "seconds": 1220.0
+  },
+  {
+   "phase": "6/6 Report, metrics, hand over",
+   "started_at": "2026-11-30T10:35:54+00:00",
+   "seconds": 56.1
+  }
+ ],
+ "session_id": "09680e16-2dc8-466f-acd6-8bd3efe45515",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 80,
+    "input": 164,
+    "output": 113602,
+    "cache_read": 16258243,
+    "cache_write_5m": 0,
+    "cache_write_1h": 229045
+   },
+   "by_scope": {
+    "main": {
+     "requests": 80,
+     "input": 164,
+     "output": 113602,
+     "cache_read": 16258243,
+     "cache_write_5m": 0,
+     "cache_write_1h": 229045
+    }
+   },
+   "cost_usd": 7.3567,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [
+  {
+   "name": "codex-council",
+   "model": "gpt-6.1-sol",
+   "tokens_total": 162484,
+   "seconds": 280.0,
+   "cost_usd": null,
+   "note": "tokens as reported by the external tool; no price available: cost not computed"
+  }
+ ],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 7.3567,
+  "complete": false,
+  "not_priced": [
+   "external codex-council (gpt-6.1-sol)"
+  ],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

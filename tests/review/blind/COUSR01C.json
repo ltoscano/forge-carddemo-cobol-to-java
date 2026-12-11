@@ -1,0 +1,63 @@
+{
+ "program": "COUSR01C",
+ "scenarios": [
+  {
+   "id": "write-admin-with-short-credentials",
+   "given": {
+    "commarea": {
+     "CDEMO-USER-ID": "REGUSER1",
+     "CDEMO-USER-TYPE": "U",
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "ab      ",
+      "absent": true
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COUSR1A",
+    "fields": {
+     "FNAME": "a                   ",
+     "LNAME": "b                   ",
+     "USERID": "ab      ",
+     "PASSWD": "x       ",
+     "USRTYPE": "A"
+    }
+   }
+  },
+  {
+   "id": "write-new-regular-user",
+   "given": {
+    "commarea": {
+     "CDEMO-USER-ID": "ADMIN001",
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "USRSEC",
+      "key": "NEWU0001",
+      "absent": true
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COUSR1A",
+    "fields": {
+     "FNAME": "ABCDEFGHIJKLMNOPQRST",
+     "LNAME": "abcdefghijklmnopqrst",
+     "USERID": "NEWU0001",
+     "PASSWD": "pAssw0rd",
+     "USRTYPE": "U"
+    }
+   }
+  }
+ ]
+}

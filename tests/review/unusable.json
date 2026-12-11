@@ -1,0 +1,127 @@
+[
+ {
+  "program": "DBUNLDGS",
+  "id": "copy-roots-and-children-verbatim",
+  "problem": "then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "DBUNLDGS",
+  "id": "copy-roots-and-children-verbatim",
+  "problem": "then.data_changes: store 'PADFILOP' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "DBUNLDGS",
+  "id": "copy-roots-and-children-verbatim",
+  "problem": "then.data_changes: store 'PADFILOP' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "DBUNLDGS",
+  "id": "copy-roots-and-children-verbatim",
+  "problem": "then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "DBUNLDGS",
+  "id": "child-gb-is-fatal",
+  "problem": "then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "DBUNLDGS",
+  "id": "child-gsam-insert-fails",
+  "problem": "then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "load-root-then-child-verbatim",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "load-root-then-child-verbatim",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "load-root-then-child-verbatim",
+  "problem": "then.data_changes: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "load-root-then-child-verbatim",
+  "problem": "then.data_changes: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "duplicate-root-is-not-replaced",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "root-insert-fw-returns-sixteen",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "duplicate-child-is-not-replaced",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "duplicate-child-is-not-replaced",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "child-insert-error-returns-sixteen",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "missing-parent-is-silently-skipped",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "missing-parent-is-silently-skipped",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "missing-parent-is-silently-skipped",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "invalid-packed-parent-key-is-silently-skipped",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "invalid-packed-parent-key-is-silently-skipped",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "negative-numeric-parent-key-is-used",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "negative-numeric-parent-key-is-used",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "root-read-error-displays-and-continues",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "child-read-error-displays-and-continues",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ },
+ {
+  "program": "PAUDBLOD",
+  "id": "child-read-error-displays-and-continues",
+  "problem": "given.data: store 'DDPAUTP0' is not a store or DD name of the legacy"
+ }
+]

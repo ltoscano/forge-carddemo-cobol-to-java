@@ -1,0 +1,2727 @@
+{
+ "repository": "ltoscano/carddemo-java-experiment-03",
+ "items": [
+  {
+   "number": 1,
+   "kind": "issue",
+   "title": "cards: data access and the interfaces offered to other contexts",
+   "state": "CLOSED",
+   "labels": [
+    "context-cards",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:19Z",
+   "closed": "2026-11-30T12:45:32Z",
+   "merged": null
+  },
+  {
+   "number": 2,
+   "kind": "issue",
+   "title": "CBACT02C: translate (batch, 178 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-cards",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:21Z",
+   "closed": "2026-11-30T14:26:51Z",
+   "merged": null
+  },
+  {
+   "number": 3,
+   "kind": "issue",
+   "title": "CBACT03C: translate (batch, 178 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-cards",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:23Z",
+   "closed": "2026-11-30T19:48:17Z",
+   "merged": null
+  },
+  {
+   "number": 4,
+   "kind": "issue",
+   "title": "COCRDSLC: translate (online, 887 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-cards",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:26Z",
+   "closed": "2026-11-30T21:43:16Z",
+   "merged": null
+  },
+  {
+   "number": 5,
+   "kind": "issue",
+   "title": "COCRDLIC: translate (online, 1459 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-cards",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:28Z",
+   "closed": "2026-12-01T10:01:36Z",
+   "merged": null
+  },
+  {
+   "number": 6,
+   "kind": "issue",
+   "title": "COCRDUPC: translate (online, 1560 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-cards",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:30Z",
+   "closed": "2026-12-01T13:52:06Z",
+   "merged": null
+  },
+  {
+   "number": 7,
+   "kind": "issue",
+   "title": "COBSWAIT: translate (batch, 41 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-no-shared-data",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:32Z",
+   "closed": "2026-12-01T11:56:33Z",
+   "merged": null
+  },
+  {
+   "number": 8,
+   "kind": "issue",
+   "title": "COADM01C: translate (online, 288 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-no-shared-data",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:34Z",
+   "closed": "2026-11-30T20:06:21Z",
+   "merged": null
+  },
+  {
+   "number": 9,
+   "kind": "issue",
+   "title": "COMEN01C: translate (online, 308 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-no-shared-data",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:36Z",
+   "closed": "2026-11-30T20:43:58Z",
+   "merged": null
+  },
+  {
+   "number": 10,
+   "kind": "issue",
+   "title": "CODATE01: translate (online, 524 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-no-shared-data",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:39Z",
+   "closed": "2026-12-01T14:55:59Z",
+   "merged": null
+  },
+  {
+   "number": 11,
+   "kind": "issue",
+   "title": "transaction-types: data access and the interfaces offered to other contexts",
+   "state": "CLOSED",
+   "labels": [
+    "context-transaction-types",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:41Z",
+   "closed": "2026-12-01T17:34:00Z",
+   "merged": null
+  },
+  {
+   "number": 12,
+   "kind": "issue",
+   "title": "COBTUPDT: translate (batch, 237 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transaction-types",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:43Z",
+   "closed": "2026-12-02T01:40:26Z",
+   "merged": null
+  },
+  {
+   "number": 13,
+   "kind": "issue",
+   "title": "COTRTUPC: translate (online, 1702 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transaction-types",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:45Z",
+   "closed": "2026-12-02T04:43:15Z",
+   "merged": null
+  },
+  {
+   "number": 14,
+   "kind": "issue",
+   "title": "COTRTLIC: translate (online, 2098 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transaction-types",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:47Z",
+   "closed": "2026-12-02T02:57:24Z",
+   "merged": null
+  },
+  {
+   "number": 15,
+   "kind": "issue",
+   "title": "users: data access and the interfaces offered to other contexts",
+   "state": "CLOSED",
+   "labels": [
+    "context-users",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:49Z",
+   "closed": "2026-11-30T12:37:34Z",
+   "merged": null
+  },
+  {
+   "number": 16,
+   "kind": "issue",
+   "title": "COSGN00C: translate (online, 260 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-users",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:52Z",
+   "closed": "2026-11-30T14:32:40Z",
+   "merged": null
+  },
+  {
+   "number": 17,
+   "kind": "issue",
+   "title": "COUSR01C: translate (online, 299 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-users",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:54Z",
+   "closed": "2026-11-30T20:06:11Z",
+   "merged": null
+  },
+  {
+   "number": 18,
+   "kind": "issue",
+   "title": "COUSR03C: translate (online, 359 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-users",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:56Z",
+   "closed": "2026-12-01T22:02:29Z",
+   "merged": null
+  },
+  {
+   "number": 19,
+   "kind": "issue",
+   "title": "COUSR02C: translate (online, 414 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-users",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:33:58Z",
+   "closed": "2026-12-01T17:44:11Z",
+   "merged": null
+  },
+  {
+   "number": 20,
+   "kind": "issue",
+   "title": "COUSR00C: translate (online, 695 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-users",
+    "in-review",
+    "stage-1"
+   ],
+   "opened": "2026-11-30T10:34:00Z",
+   "closed": "2026-12-01T23:05:35Z",
+   "merged": null
+  },
+  {
+   "number": 21,
+   "kind": "issue",
+   "title": "accounts: data access and the interfaces offered to other contexts",
+   "state": "CLOSED",
+   "labels": [
+    "context-accounts",
+    "in-review",
+    "stage-2"
+   ],
+   "opened": "2026-11-30T10:34:02Z",
+   "closed": "2026-11-30T23:24:07Z",
+   "merged": null
+  },
+  {
+   "number": 22,
+   "kind": "issue",
+   "title": "CBCUS01C: translate (batch, 178 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-accounts",
+    "in-review",
+    "stage-2"
+   ],
+   "opened": "2026-11-30T10:34:04Z",
+   "closed": "2026-12-01T16:25:56Z",
+   "merged": null
+  },
+  {
+   "number": 23,
+   "kind": "issue",
+   "title": "CBSTM03B: translate (subprogram, 230 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-accounts",
+    "in-review",
+    "stage-2"
+   ],
+   "opened": "2026-11-30T10:34:06Z",
+   "closed": "2026-12-02T00:34:15Z",
+   "merged": null
+  },
+  {
+   "number": 24,
+   "kind": "issue",
+   "title": "CBACT01C: translate (batch, 430 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-accounts",
+    "in-review",
+    "stage-2"
+   ],
+   "opened": "2026-11-30T10:34:09Z",
+   "closed": "2026-12-01T17:46:00Z",
+   "merged": null
+  },
+  {
+   "number": 25,
+   "kind": "issue",
+   "title": "COACCT01: translate (online, 620 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-accounts",
+    "in-review",
+    "stage-2"
+   ],
+   "opened": "2026-11-30T10:34:10Z",
+   "closed": "2026-12-02T04:45:11Z",
+   "merged": null
+  },
+  {
+   "number": 26,
+   "kind": "issue",
+   "title": "CBSTM03A: translate (batch, 924 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-accounts",
+    "in-review",
+    "stage-2"
+   ],
+   "opened": "2026-11-30T10:34:13Z",
+   "closed": "2026-12-02T01:49:18Z",
+   "merged": null
+  },
+  {
+   "number": 27,
+   "kind": "issue",
+   "title": "COACTVWC: translate (online, 941 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-accounts",
+    "in-review",
+    "stage-2"
+   ],
+   "opened": "2026-11-30T10:34:15Z",
+   "closed": "2026-12-02T04:46:31Z",
+   "merged": null
+  },
+  {
+   "number": 28,
+   "kind": "issue",
+   "title": "COACTUPC: translate (online, 4236 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-accounts",
+    "in-review",
+    "stage-2"
+   ],
+   "opened": "2026-11-30T10:34:17Z",
+   "closed": "2026-12-02T12:16:50Z",
+   "merged": null
+  },
+  {
+   "number": 29,
+   "kind": "issue",
+   "title": "transactions: data access and the interfaces offered to other contexts",
+   "state": "CLOSED",
+   "labels": [
+    "context-transactions",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:34:19Z",
+   "closed": "2026-11-30T23:26:25Z",
+   "merged": null
+  },
+  {
+   "number": 30,
+   "kind": "issue",
+   "title": "CSUTLDTC: translate (subprogram, 157 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transactions",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:34:21Z",
+   "closed": "2026-12-01T09:04:39Z",
+   "merged": null
+  },
+  {
+   "number": 31,
+   "kind": "issue",
+   "title": "COTRN01C: translate (online, 330 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transactions",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:34:23Z",
+   "closed": "2026-12-01T23:07:26Z",
+   "merged": null
+  },
+  {
+   "number": 32,
+   "kind": "issue",
+   "title": "CBTRN01C: translate (batch-not-run-by-any-jcl, 494 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transactions",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:34:25Z",
+   "closed": "2026-12-02T00:36:37Z",
+   "merged": null
+  },
+  {
+   "number": 33,
+   "kind": "issue",
+   "title": "COBIL00C: translate (online, 572 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transactions",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:34:27Z",
+   "closed": "2026-12-02T14:33:40Z",
+   "merged": null
+  },
+  {
+   "number": 34,
+   "kind": "issue",
+   "title": "CBTRN03C: translate (batch, 649 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transactions",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:34:29Z",
+   "closed": "2026-12-02T02:55:07Z",
+   "merged": null
+  },
+  {
+   "number": 35,
+   "kind": "issue",
+   "title": "CORPT00C: translate (online, 649 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transactions",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:34:31Z",
+   "closed": "2026-12-02T04:48:14Z",
+   "merged": null
+  },
+  {
+   "number": 36,
+   "kind": "issue",
+   "title": "CBACT04C: translate (batch, 652 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transactions",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:34:33Z",
+   "closed": "2026-12-02T06:45:27Z",
+   "merged": null
+  },
+  {
+   "number": 37,
+   "kind": "issue",
+   "title": "COTRN00C: translate (online, 699 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transactions",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:34:35Z",
+   "closed": "2026-12-01T23:48:57Z",
+   "merged": null
+  },
+  {
+   "number": 38,
+   "kind": "issue",
+   "title": "CBTRN02C: translate (batch, 731 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transactions",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:34:37Z",
+   "closed": "2026-12-02T12:14:38Z",
+   "merged": null
+  },
+  {
+   "number": 39,
+   "kind": "issue",
+   "title": "COTRN02C: translate (online, 783 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-transactions",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:34:40Z",
+   "closed": "2026-12-02T13:14:07Z",
+   "merged": null
+  },
+  {
+   "number": 40,
+   "kind": "issue",
+   "title": "export-import: data access and the interfaces offered to other contexts",
+   "state": "CLOSED",
+   "labels": [
+    "context-export-import",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:34:42Z",
+   "closed": "2026-12-01T11:31:23Z",
+   "merged": null
+  },
+  {
+   "number": 41,
+   "kind": "issue",
+   "title": "CBIMPORT: translate (batch, 487 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-export-import",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:34:44Z",
+   "closed": "2026-12-02T02:49:28Z",
+   "merged": null
+  },
+  {
+   "number": 42,
+   "kind": "issue",
+   "title": "CBEXPORT: translate (batch, 582 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-export-import",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:34:46Z",
+   "closed": "2026-12-02T07:41:33Z",
+   "merged": null
+  },
+  {
+   "number": 43,
+   "kind": "issue",
+   "title": "loader: the tables of Spring Batch, as a migration",
+   "state": "CLOSED",
+   "labels": [
+    "context-loader",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:34:48Z",
+   "closed": "2026-12-01T09:05:49Z",
+   "merged": null
+  },
+  {
+   "number": 44,
+   "kind": "issue",
+   "title": "batch: jobs as Spring Batch jobs, with the utility steps they use",
+   "state": "CLOSED",
+   "labels": [
+    "context-batch",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:34:50Z",
+   "closed": "2026-12-02T16:34:42Z",
+   "merged": null
+  },
+  {
+   "number": 45,
+   "kind": "issue",
+   "title": "batch: the file transfer and the PDF of the statements",
+   "state": "CLOSED",
+   "labels": [
+    "context-batch",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:34:52Z",
+   "closed": "2026-12-02T22:01:13Z",
+   "merged": null
+  },
+  {
+   "number": 46,
+   "kind": "issue",
+   "title": "loader: the rows the DB2 control cards insert, and a check of V3 against the DDL",
+   "state": "CLOSED",
+   "labels": [
+    "context-loader",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:34:54Z",
+   "closed": "2026-12-01T13:47:47Z",
+   "merged": null
+  },
+  {
+   "number": 47,
+   "kind": "issue",
+   "title": "loader: the tables of the IMS database and the load of its unload file",
+   "state": "CLOSED",
+   "labels": [
+    "context-loader",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:34:56Z",
+   "closed": "2026-12-01T16:24:09Z",
+   "merged": null
+  },
+  {
+   "number": 48,
+   "kind": "issue",
+   "title": "authorizations: data access and the interfaces offered to other contexts",
+   "state": "CLOSED",
+   "labels": [
+    "context-authorizations",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:34:58Z",
+   "closed": "2026-12-01T17:37:32Z",
+   "merged": null
+  },
+  {
+   "number": 49,
+   "kind": "issue",
+   "title": "COPAUS2C: translate (online, 244 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-authorizations",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:35:00Z",
+   "closed": "2026-12-02T06:33:12Z",
+   "merged": null
+  },
+  {
+   "number": 50,
+   "kind": "issue",
+   "title": "PAUDBUNL: translate (batch, 317 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-authorizations",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:35:03Z",
+   "closed": "2026-12-02T04:52:22Z",
+   "merged": null
+  },
+  {
+   "number": 51,
+   "kind": "issue",
+   "title": "DBUNLDGS: translate (batch, 366 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-authorizations",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:35:05Z",
+   "closed": "2026-12-01T23:03:19Z",
+   "merged": null
+  },
+  {
+   "number": 52,
+   "kind": "issue",
+   "title": "PAUDBLOD: translate (batch, 369 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-authorizations",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:35:07Z",
+   "closed": "2026-12-02T06:34:58Z",
+   "merged": null
+  },
+  {
+   "number": 53,
+   "kind": "issue",
+   "title": "CBPAUP0C: translate (batch, 386 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-authorizations",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:35:11Z",
+   "closed": "2026-12-02T13:16:11Z",
+   "merged": null
+  },
+  {
+   "number": 54,
+   "kind": "issue",
+   "title": "COPAUS1C: translate (online, 604 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-authorizations",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:35:13Z",
+   "closed": "2026-12-02T16:36:45Z",
+   "merged": null
+  },
+  {
+   "number": 55,
+   "kind": "issue",
+   "title": "COPAUA0C: translate (online, 1026 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-authorizations",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:35:15Z",
+   "closed": "2026-12-02T13:18:00Z",
+   "merged": null
+  },
+  {
+   "number": 56,
+   "kind": "issue",
+   "title": "COPAUS0C: translate (online, 1032 lines)",
+   "state": "CLOSED",
+   "labels": [
+    "context-authorizations",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-11-30T10:35:17Z",
+   "closed": "2026-12-02T16:39:10Z",
+   "merged": null
+  },
+  {
+   "number": 57,
+   "kind": "issue",
+   "title": "online: the CICS region of the destination (routing, pseudo-conversation, file states, HTTP API)",
+   "state": "CLOSED",
+   "labels": [
+    "context-online",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:35:19Z",
+   "closed": "2026-11-30T22:26:18Z",
+   "merged": null
+  },
+  {
+   "number": 58,
+   "kind": "issue",
+   "title": "batch: the jobs that define and refresh the datasets",
+   "state": "CLOSED",
+   "labels": [
+    "context-batch",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:35:22Z",
+   "closed": "2026-12-02T23:41:18Z",
+   "merged": null
+  },
+  {
+   "number": 59,
+   "kind": "issue",
+   "title": "batch: jobs submitted through the internal reader (the JOBS queue of CORPT00C)",
+   "state": "CLOSED",
+   "labels": [
+    "context-batch",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:35:24Z",
+   "closed": "2026-12-03T01:09:22Z",
+   "merged": null
+  },
+  {
+   "number": 60,
+   "kind": "issue",
+   "title": "batch: the jobs of the IMS and DB2 modules",
+   "state": "CLOSED",
+   "labels": [
+    "context-batch",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:35:26Z",
+   "closed": "2026-12-03T02:05:32Z",
+   "merged": null
+  },
+  {
+   "number": 61,
+   "kind": "issue",
+   "title": "batch: the job chains of the schedulers, their triggers, and the close and open of online files",
+   "state": "CLOSED",
+   "labels": [
+    "context-batch",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:35:28Z",
+   "closed": "2026-12-03T03:03:56Z",
+   "merged": null
+  },
+  {
+   "number": 62,
+   "kind": "issue",
+   "title": "online: the queues that start CODATE01, COACCT01 and COPAUA0C",
+   "state": "CLOSED",
+   "labels": [
+    "context-online",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:35:30Z",
+   "closed": "2026-12-02T16:41:06Z",
+   "merged": null
+  },
+  {
+   "number": 63,
+   "kind": "issue",
+   "title": "ui: the terminal, on the API of the online region",
+   "state": "CLOSED",
+   "labels": [
+    "context-ui",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:35:32Z",
+   "closed": "2026-11-30T23:28:14Z",
+   "merged": null
+  },
+  {
+   "number": 64,
+   "kind": "issue",
+   "title": "end-to-end: the whole application from a clean checkout",
+   "state": "CLOSED",
+   "labels": [
+    "context-end-to-end",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-11-30T10:35:34Z",
+   "closed": "2026-12-03T05:08:27Z",
+   "merged": null
+  },
+  {
+   "number": 65,
+   "kind": "pull",
+   "title": "users: data access and the interfaces offered to other contexts",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T11:18:40Z",
+   "closed": "2026-11-30T12:37:32Z",
+   "merged": "2026-11-30T12:37:32Z"
+  },
+  {
+   "number": 66,
+   "kind": "pull",
+   "title": "cards: data access and the interfaces offered to other contexts",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T12:34:56Z",
+   "closed": "2026-11-30T12:45:30Z",
+   "merged": "2026-11-30T12:45:30Z"
+  },
+  {
+   "number": 67,
+   "kind": "pull",
+   "title": "Proof tests: a translation may be registered, a stand-in never",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-11-30T14:15:09Z",
+   "closed": "2026-11-30T14:20:49Z",
+   "merged": "2026-11-30T14:20:49Z"
+  },
+  {
+   "number": 68,
+   "kind": "pull",
+   "title": "CBACT02C: translate (batch, 178 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T14:21:01Z",
+   "closed": "2026-11-30T14:26:49Z",
+   "merged": "2026-11-30T14:26:49Z"
+  },
+  {
+   "number": 69,
+   "kind": "pull",
+   "title": "COSGN00C: translate (online, 260 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T14:21:04Z",
+   "closed": "2026-11-30T14:32:38Z",
+   "merged": "2026-11-30T14:32:38Z"
+  },
+  {
+   "number": 70,
+   "kind": "issue",
+   "title": "shared core: one keyed file on a table, for every context",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-11-30T14:33:15Z",
+   "closed": "2026-11-30T15:39:10Z",
+   "merged": null
+  },
+  {
+   "number": 71,
+   "kind": "issue",
+   "title": "shared core: a file as a batch program sees it (FILE STATUS, forced answers, record image)",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-11-30T14:33:17Z",
+   "closed": "2026-11-30T16:18:30Z",
+   "merged": null
+  },
+  {
+   "number": 72,
+   "kind": "issue",
+   "title": "shared core: what every online program needs (COMMAREA, RESP, symbolic map, region)",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-11-30T14:33:19Z",
+   "closed": "2026-11-30T16:18:19Z",
+   "merged": null
+  },
+  {
+   "number": 73,
+   "kind": "pull",
+   "title": "shared core: one keyed file on a table, for every context",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T15:30:58Z",
+   "closed": "2026-11-30T15:39:08Z",
+   "merged": "2026-11-30T15:39:08Z"
+  },
+  {
+   "number": 74,
+   "kind": "issue",
+   "title": "shared core: one test database for the integration tests of every context",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-11-30T15:40:14Z",
+   "closed": "2026-11-30T16:18:07Z",
+   "merged": null
+  },
+  {
+   "number": 75,
+   "kind": "pull",
+   "title": "shared core: one test database for the integration tests of every module",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T15:56:39Z",
+   "closed": "2026-11-30T16:18:05Z",
+   "merged": "2026-11-30T16:18:05Z"
+  },
+  {
+   "number": 76,
+   "kind": "pull",
+   "title": "shared core: what every online program needs (COMMAREA, RESP, symbolic map, region)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T16:09:43Z",
+   "closed": "2026-11-30T16:18:16Z",
+   "merged": "2026-11-30T16:18:16Z"
+  },
+  {
+   "number": 77,
+   "kind": "pull",
+   "title": "shared core: a file as a batch program sees it (FILE STATUS, forced answers, record image)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T16:10:37Z",
+   "closed": "2026-11-30T16:18:28Z",
+   "merged": "2026-11-30T16:18:28Z"
+  },
+  {
+   "number": 78,
+   "kind": "pull",
+   "title": "CBACT03C: translate (batch, 178 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T16:43:19Z",
+   "closed": "2026-11-30T19:48:15Z",
+   "merged": "2026-11-30T19:48:15Z"
+  },
+  {
+   "number": 79,
+   "kind": "pull",
+   "title": "Scenario harness: link without a commarea; spaces in fields not given (M57)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-11-30T19:51:39Z",
+   "closed": "2026-11-30T19:58:19Z",
+   "merged": "2026-11-30T19:58:19Z"
+  },
+  {
+   "number": 80,
+   "kind": "pull",
+   "title": "COUSR01C: translate (online, 299 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T19:58:55Z",
+   "closed": "2026-11-30T20:06:09Z",
+   "merged": "2026-11-30T20:06:09Z"
+  },
+  {
+   "number": 81,
+   "kind": "pull",
+   "title": "COADM01C: translate (online, 288 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T19:59:00Z",
+   "closed": "2026-11-30T20:06:19Z",
+   "merged": "2026-11-30T20:06:19Z"
+  },
+  {
+   "number": 82,
+   "kind": "pull",
+   "title": "COMEN01C: translate (online, 308 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T20:30:11Z",
+   "closed": "2026-11-30T20:43:56Z",
+   "merged": "2026-11-30T20:43:56Z"
+  },
+  {
+   "number": 83,
+   "kind": "pull",
+   "title": "COCRDSLC: translate (online, 887 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T21:09:20Z",
+   "closed": "2026-11-30T21:43:15Z",
+   "merged": "2026-11-30T21:43:15Z"
+  },
+  {
+   "number": 84,
+   "kind": "pull",
+   "title": "Task carries the file barrier and the unit of work (M62)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-11-30T21:50:34Z",
+   "closed": "2026-11-30T21:57:43Z",
+   "merged": "2026-11-30T21:57:43Z"
+  },
+  {
+   "number": 85,
+   "kind": "issue",
+   "title": "shared core: the abend routine, the key handling and the text and number functions of the online programs",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-11-30T22:05:54Z",
+   "closed": "2026-11-30T23:22:24Z",
+   "merged": null
+  },
+  {
+   "number": 86,
+   "kind": "pull",
+   "title": "online: the CICS region of the destination (routing, pseudo-conversation, file states, HTTP API)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T22:14:56Z",
+   "closed": "2026-11-30T22:26:16Z",
+   "merged": "2026-11-30T22:26:16Z"
+  },
+  {
+   "number": 87,
+   "kind": "pull",
+   "title": "Message identity in the program contract (M64)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-11-30T22:38:24Z",
+   "closed": "2026-11-30T22:45:49Z",
+   "merged": "2026-11-30T22:45:49Z"
+  },
+  {
+   "number": 88,
+   "kind": "pull",
+   "title": "shared core: the abend routine, the key handling and the text and number functions of the online programs",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T22:45:11Z",
+   "closed": "2026-11-30T23:22:21Z",
+   "merged": "2026-11-30T23:22:21Z"
+  },
+  {
+   "number": 89,
+   "kind": "pull",
+   "title": "accounts: data access and the interfaces offered to other contexts",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T22:50:37Z",
+   "closed": "2026-11-30T23:24:06Z",
+   "merged": "2026-11-30T23:24:06Z"
+  },
+  {
+   "number": 90,
+   "kind": "pull",
+   "title": "transactions: data access and the interfaces offered to other contexts",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T22:58:14Z",
+   "closed": "2026-11-30T23:26:23Z",
+   "merged": "2026-11-30T23:26:23Z"
+  },
+  {
+   "number": 91,
+   "kind": "pull",
+   "title": "ui: the terminal, on the API of the online region",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-11-30T23:13:54Z",
+   "closed": "2026-11-30T23:28:12Z",
+   "merged": "2026-11-30T23:28:12Z"
+  },
+  {
+   "number": 92,
+   "kind": "issue",
+   "title": "shared core: STARTBR at HIGH-VALUES, WRITE of a NULL column, a scale guard and one in-memory file barrier for tests",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-11-30T23:44:15Z",
+   "closed": "2026-12-01T09:45:58Z",
+   "merged": null
+  },
+  {
+   "number": 93,
+   "kind": "pull",
+   "title": "loader: the tables of Spring Batch, as a migration",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T08:38:33Z",
+   "closed": "2026-12-01T09:05:47Z",
+   "merged": "2026-12-01T09:05:47Z"
+  },
+  {
+   "number": 94,
+   "kind": "pull",
+   "title": "CSUTLDTC: translate (subprogram, 157 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T08:38:35Z",
+   "closed": "2026-12-01T09:04:37Z",
+   "merged": "2026-12-01T09:04:37Z"
+  },
+  {
+   "number": 95,
+   "kind": "pull",
+   "title": "Conventions the scenarios state in prose are written into their given (LR1)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-01T09:26:07Z",
+   "closed": "2026-12-01T09:38:55Z",
+   "merged": "2026-12-01T09:38:54Z"
+  },
+  {
+   "number": 96,
+   "kind": "pull",
+   "title": "shared core: STARTBR at HIGH-VALUES, WRITE of a NULL column, a scale guard and one in-memory file barrier for tests",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T09:30:06Z",
+   "closed": "2026-12-01T09:45:55Z",
+   "merged": "2026-12-01T09:45:55Z"
+  },
+  {
+   "number": 97,
+   "kind": "pull",
+   "title": "COCRDLIC: translate (online, 1459 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T09:39:02Z",
+   "closed": "2026-12-01T10:01:34Z",
+   "merged": "2026-12-01T10:01:34Z"
+  },
+  {
+   "number": 98,
+   "kind": "issue",
+   "title": "shared core: one reading of a numeric commarea field that holds non-digits (comparison, condition name, numeric MOVE)",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-12-01T10:37:58Z",
+   "closed": "2026-12-01T11:12:27Z",
+   "merged": null
+  },
+  {
+   "number": 99,
+   "kind": "pull",
+   "title": "COBSWAIT: translate (batch, 41 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T10:55:01Z",
+   "closed": "2026-12-01T11:56:31Z",
+   "merged": "2026-12-01T11:56:31Z"
+  },
+  {
+   "number": 100,
+   "kind": "pull",
+   "title": "shared core: one reading of a numeric commarea field that holds non-digits (comparison, condition name, numeric MOVE)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T10:57:41Z",
+   "closed": "2026-12-01T11:12:26Z",
+   "merged": "2026-12-01T11:12:26Z"
+  },
+  {
+   "number": 101,
+   "kind": "pull",
+   "title": "export-import: data access and the interfaces offered to other contexts",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T10:58:16Z",
+   "closed": "2026-12-01T11:31:21Z",
+   "merged": "2026-12-01T11:31:21Z"
+  },
+  {
+   "number": 102,
+   "kind": "issue",
+   "title": "shared core: one SQL statement on a legacy DB2 table, with DB2's statement atomicity and the SQLCA the programs read",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-12-01T12:54:01Z",
+   "closed": "2026-12-01T13:45:55Z",
+   "merged": null
+  },
+  {
+   "number": 103,
+   "kind": "pull",
+   "title": "loader: the rows the DB2 control cards insert, and a check of V3 against the DDL",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T13:17:40Z",
+   "closed": "2026-12-01T13:47:45Z",
+   "merged": "2026-12-01T13:47:45Z"
+  },
+  {
+   "number": 104,
+   "kind": "pull",
+   "title": "COCRDUPC: translate (online, 1560 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T13:20:59Z",
+   "closed": "2026-12-01T13:52:04Z",
+   "merged": "2026-12-01T13:52:04Z"
+  },
+  {
+   "number": 105,
+   "kind": "pull",
+   "title": "shared core: one SQL statement on a legacy DB2 table, with DB2's statement atomicity and the SQLCA the programs read",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T13:34:01Z",
+   "closed": "2026-12-01T13:45:53Z",
+   "merged": "2026-12-01T13:45:53Z"
+  },
+  {
+   "number": 106,
+   "kind": "pull",
+   "title": "A failed put is not a message; RESP2 text of CODATE01 scenarios (CD1, CD2)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-01T14:09:42Z",
+   "closed": "2026-12-01T14:20:49Z",
+   "merged": "2026-12-01T14:20:49Z"
+  },
+  {
+   "number": 107,
+   "kind": "pull",
+   "title": "CODATE01: translate (online, 524 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T14:20:56Z",
+   "closed": "2026-12-01T14:55:57Z",
+   "merged": "2026-12-01T14:55:57Z"
+  },
+  {
+   "number": 108,
+   "kind": "issue",
+   "title": "shared core: the MQ side of a queue-started program, ASKTIME/FORMATTIME, and DISPLAY in an online task",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-12-01T15:01:21Z",
+   "closed": "2026-12-01T16:21:53Z",
+   "merged": null
+  },
+  {
+   "number": 109,
+   "kind": "pull",
+   "title": "CBCUS01C: translate (batch, 178 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T15:17:01Z",
+   "closed": "2026-12-01T16:25:54Z",
+   "merged": "2026-12-01T16:25:54Z"
+  },
+  {
+   "number": 110,
+   "kind": "pull",
+   "title": "transaction-types: data access and the interfaces offered to other contexts",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T15:30:51Z",
+   "closed": "2026-12-01T17:33:57Z",
+   "merged": "2026-12-01T17:33:57Z"
+  },
+  {
+   "number": 111,
+   "kind": "pull",
+   "title": "shared core: the MQ side of a queue-started program, ASKTIME/FORMATTIME, and DISPLAY in an online task",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T15:37:38Z",
+   "closed": "2026-12-01T16:21:51Z",
+   "merged": "2026-12-01T16:21:51Z"
+  },
+  {
+   "number": 112,
+   "kind": "pull",
+   "title": "loader: the tables of the IMS database and the load of its unload file",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T15:41:59Z",
+   "closed": "2026-12-01T16:24:07Z",
+   "merged": "2026-12-01T16:24:07Z"
+  },
+  {
+   "number": 113,
+   "kind": "pull",
+   "title": "One registration file per program; several programs of a context at a time (M72)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-01T16:28:02Z",
+   "closed": "2026-12-01T16:39:56Z",
+   "merged": "2026-12-01T16:39:56Z"
+  },
+  {
+   "number": 114,
+   "kind": "pull",
+   "title": "COUSR02C: translate (online, 414 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T17:00:05Z",
+   "closed": "2026-12-01T17:44:09Z",
+   "merged": "2026-12-01T17:44:09Z"
+  },
+  {
+   "number": 115,
+   "kind": "pull",
+   "title": "CBACT01C: translate (batch, 430 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T17:04:57Z",
+   "closed": "2026-12-01T17:45:58Z",
+   "merged": "2026-12-01T17:45:58Z"
+  },
+  {
+   "number": 116,
+   "kind": "pull",
+   "title": "authorizations: data access and the interfaces offered to other contexts",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T17:20:31Z",
+   "closed": "2026-12-01T17:37:30Z",
+   "merged": "2026-12-01T17:37:30Z"
+  },
+  {
+   "number": 117,
+   "kind": "pull",
+   "title": "COUSR03C: the scenario without a commarea links with none (DU1)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-01T17:58:55Z",
+   "closed": "2026-12-01T20:39:38Z",
+   "merged": "2026-12-01T20:39:37Z"
+  },
+  {
+   "number": 118,
+   "kind": "pull",
+   "title": "COUSR03C: translate (online, 359 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T20:41:07Z",
+   "closed": "2026-12-01T22:02:27Z",
+   "merged": "2026-12-01T22:02:27Z"
+  },
+  {
+   "number": 119,
+   "kind": "issue",
+   "title": "shared core: an indexed INPUT file of a batch program read through another context's api (SEQUENTIAL from a browse, RANDOM by key)",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-12-01T22:19:31Z",
+   "closed": "2026-12-01T22:59:25Z",
+   "merged": null
+  },
+  {
+   "number": 120,
+   "kind": "issue",
+   "title": "shared core: the COBOL STRING statement (DELIMITED BY SIZE, SPACE or a literal; WITH POINTER) once, for every program",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-12-01T22:19:45Z",
+   "closed": "2026-12-02T00:27:49Z",
+   "merged": null
+  },
+  {
+   "number": 121,
+   "kind": "pull",
+   "title": "COTRN01C: translate (online, 330 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T22:32:39Z",
+   "closed": "2026-12-01T23:07:24Z",
+   "merged": "2026-12-01T23:07:24Z"
+  },
+  {
+   "number": 122,
+   "kind": "pull",
+   "title": "COUSR00C: translate (online, 695 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T22:32:49Z",
+   "closed": "2026-12-01T23:05:34Z",
+   "merged": "2026-12-01T23:05:34Z"
+  },
+  {
+   "number": 123,
+   "kind": "pull",
+   "title": "DBUNLDGS: translate (batch, 366 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T22:38:19Z",
+   "closed": "2026-12-01T23:03:17Z",
+   "merged": "2026-12-01T23:03:17Z"
+  },
+  {
+   "number": 124,
+   "kind": "pull",
+   "title": "shared core: an indexed INPUT file of a batch program read through another context's api (SEQUENTIAL from a browse, RANDOM by key)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T22:40:51Z",
+   "closed": "2026-12-01T22:59:24Z",
+   "merged": "2026-12-01T22:59:24Z"
+  },
+  {
+   "number": 125,
+   "kind": "pull",
+   "title": "COTRN00C: record values the scenarios take for granted are written into them (TLR1)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-01T23:22:21Z",
+   "closed": "2026-12-01T23:33:38Z",
+   "merged": "2026-12-01T23:33:38Z"
+  },
+  {
+   "number": 126,
+   "kind": "pull",
+   "title": "Council on IMS in CBPAUP0C: record (AUR3)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-01T23:30:37Z",
+   "closed": "2026-12-02T00:02:47Z",
+   "merged": "2026-12-02T00:02:47Z"
+  },
+  {
+   "number": 127,
+   "kind": "pull",
+   "title": "COTRN00C: translate (online, 699 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-01T23:35:47Z",
+   "closed": "2026-12-01T23:48:54Z",
+   "merged": "2026-12-01T23:48:54Z"
+  },
+  {
+   "number": 128,
+   "kind": "issue",
+   "title": "authorizations data: every DL/I call announced to the test hook (Responses), one rule for a forced DL/I answer",
+   "state": "CLOSED",
+   "labels": [
+    "context-authorizations",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-12-01T23:47:21Z",
+   "closed": "2026-12-02T01:36:43Z",
+   "merged": null
+  },
+  {
+   "number": 129,
+   "kind": "pull",
+   "title": "CBTRN01C: translate (batch-not-run-by-any-jcl, 494 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T00:05:28Z",
+   "closed": "2026-12-02T00:36:35Z",
+   "merged": "2026-12-02T00:36:35Z"
+  },
+  {
+   "number": 130,
+   "kind": "pull",
+   "title": "CBSTM03B: translate (subprogram, 230 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T00:11:16Z",
+   "closed": "2026-12-02T00:34:14Z",
+   "merged": "2026-12-02T00:34:14Z"
+  },
+  {
+   "number": 131,
+   "kind": "pull",
+   "title": "shared core: the COBOL STRING statement (DELIMITED BY SIZE, SPACE or a literal; WITH POINTER) once, for every program",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T00:12:24Z",
+   "closed": "2026-12-02T00:27:47Z",
+   "merged": "2026-12-02T00:27:47Z"
+  },
+  {
+   "number": 132,
+   "kind": "pull",
+   "title": "Scenario harness: the hierarchical store DBPAUTP0 (AUR3 part c, M78)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T00:13:57Z",
+   "closed": "2026-12-02T00:29:05Z",
+   "merged": "2026-12-02T00:29:05Z"
+  },
+  {
+   "number": 133,
+   "kind": "pull",
+   "title": "Harness: an expected DELETE on a sequential file is judged as one (CBIR1)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T00:53:11Z",
+   "closed": "2026-12-02T01:07:09Z",
+   "merged": "2026-12-02T01:07:08Z"
+  },
+  {
+   "number": 134,
+   "kind": "pull",
+   "title": "CBPAUP0C: eight scenarios rewritten under IMS's documented behaviour (AUR4)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T00:53:35Z",
+   "closed": "2026-12-02T01:07:51Z",
+   "merged": "2026-12-02T01:07:51Z"
+  },
+  {
+   "number": 135,
+   "kind": "issue",
+   "title": "shared core: the small helpers the reviews owed (a field of a record layout by name, INVALID KEY, DISPLAY of an unsigned PIC 9(n), SPACES OR LOW-VALUES)",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-12-02T00:54:23Z",
+   "closed": "2026-12-02T01:38:37Z",
+   "merged": null
+  },
+  {
+   "number": 136,
+   "kind": "issue",
+   "title": "authorizations data: a DL/I status the EXEC DLI command interface does not return ends the program as IMS does",
+   "state": "CLOSED",
+   "labels": [
+    "context-authorizations",
+    "in-review",
+    "stage-3"
+   ],
+   "opened": "2026-12-02T00:55:19Z",
+   "closed": "2026-12-02T02:53:17Z",
+   "merged": null
+  },
+  {
+   "number": 137,
+   "kind": "pull",
+   "title": "COBTUPDT: translate (batch, 237 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T01:08:25Z",
+   "closed": "2026-12-02T01:40:25Z",
+   "merged": "2026-12-02T01:40:25Z"
+  },
+  {
+   "number": 138,
+   "kind": "pull",
+   "title": "shared core: the small helpers the reviews owed (a field of a record layout by name, INVALID KEY, DISPLAY of an unsigned PIC 9(n), SPACES OR LOW-VALUES)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T01:14:38Z",
+   "closed": "2026-12-02T01:38:35Z",
+   "merged": "2026-12-02T01:38:35Z"
+  },
+  {
+   "number": 139,
+   "kind": "pull",
+   "title": "CBSTM03A: translate (batch, 924 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T01:14:47Z",
+   "closed": "2026-12-02T01:49:16Z",
+   "merged": "2026-12-02T01:49:16Z"
+  },
+  {
+   "number": 140,
+   "kind": "pull",
+   "title": "authorizations data: every DL/I call announced to the test hook (Responses), one rule for a forced DL/I answer",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T01:22:07Z",
+   "closed": "2026-12-02T01:36:41Z",
+   "merged": "2026-12-02T01:36:41Z"
+  },
+  {
+   "number": 141,
+   "kind": "issue",
+   "title": "shared core: what the stops of #13 and #25 owed (FUNCTION TEST-NUMVAL, INTEGER-OF-DATE and DATE-OF-INTEGER; an MQ reason code forced by name)",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-12-02T02:06:21Z",
+   "closed": "2026-12-02T02:51:05Z",
+   "merged": null
+  },
+  {
+   "number": 142,
+   "kind": "pull",
+   "title": "CBIMPORT: translate (batch, 487 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T02:12:55Z",
+   "closed": "2026-12-02T02:49:26Z",
+   "merged": "2026-12-02T02:49:26Z"
+  },
+  {
+   "number": 143,
+   "kind": "pull",
+   "title": "CBTRN03C: translate (batch, 649 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T02:19:09Z",
+   "closed": "2026-12-02T02:55:05Z",
+   "merged": "2026-12-02T02:55:05Z"
+  },
+  {
+   "number": 144,
+   "kind": "pull",
+   "title": "COTRTLIC: translate (online, 2098 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T02:24:38Z",
+   "closed": "2026-12-02T02:57:23Z",
+   "merged": "2026-12-02T02:57:23Z"
+  },
+  {
+   "number": 145,
+   "kind": "pull",
+   "title": "shared core: what the stops of #13 and #25 owed (FUNCTION TEST-NUMVAL, INTEGER-OF-DATE and DATE-OF-INTEGER; an MQ reason code forced by name)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T02:31:55Z",
+   "closed": "2026-12-02T02:51:03Z",
+   "merged": "2026-12-02T02:51:03Z"
+  },
+  {
+   "number": 146,
+   "kind": "pull",
+   "title": "authorizations data: a DL/I status the EXEC DLI command interface does not return ends the program as IMS does",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T02:35:38Z",
+   "closed": "2026-12-02T02:53:15Z",
+   "merged": "2026-12-02T02:53:15Z"
+  },
+  {
+   "number": 147,
+   "kind": "pull",
+   "title": "method: record defaults of COACTVWC's scenarios written into them (AVR1)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T03:19:25Z",
+   "closed": "2026-12-02T03:33:50Z",
+   "merged": "2026-12-02T03:33:50Z"
+  },
+  {
+   "number": 148,
+   "kind": "pull",
+   "title": "COACTVWC: translate (online, 941 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T03:52:49Z",
+   "closed": "2026-12-02T04:46:30Z",
+   "merged": "2026-12-02T04:46:30Z"
+  },
+  {
+   "number": 149,
+   "kind": "pull",
+   "title": "COACCT01: translate (online, 620 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T03:54:33Z",
+   "closed": "2026-12-02T04:45:09Z",
+   "merged": "2026-12-02T04:45:09Z"
+  },
+  {
+   "number": 150,
+   "kind": "pull",
+   "title": "CORPT00C: translate (online, 649 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T04:01:00Z",
+   "closed": "2026-12-02T04:48:12Z",
+   "merged": "2026-12-02T04:48:12Z"
+  },
+  {
+   "number": 151,
+   "kind": "pull",
+   "title": "PAUDBUNL: translate (batch, 317 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T04:02:15Z",
+   "closed": "2026-12-02T04:52:21Z",
+   "merged": "2026-12-02T04:52:21Z"
+  },
+  {
+   "number": 152,
+   "kind": "pull",
+   "title": "COTRTUPC: translate (online, 1702 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T04:06:26Z",
+   "closed": "2026-12-02T04:43:13Z",
+   "merged": "2026-12-02T04:43:13Z"
+  },
+  {
+   "number": 153,
+   "kind": "pull",
+   "title": "method: stated defaults for a commarea entered by a link; COPAUS2C (PS2R1)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T05:25:24Z",
+   "closed": "2026-12-02T05:39:01Z",
+   "merged": "2026-12-02T05:39:01Z"
+  },
+  {
+   "number": 154,
+   "kind": "issue",
+   "title": "online: a task that committed ends as committed when the broker refuses its messages (GR3)",
+   "state": "CLOSED",
+   "labels": [
+    "context-online",
+    "in-review",
+    "stage-4"
+   ],
+   "opened": "2026-12-02T05:42:00Z",
+   "closed": "2026-12-02T06:36:33Z",
+   "merged": null
+  },
+  {
+   "number": 155,
+   "kind": "pull",
+   "title": "COPAUS2C: translate (online, 244 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T05:57:32Z",
+   "closed": "2026-12-02T06:33:11Z",
+   "merged": "2026-12-02T06:33:11Z"
+  },
+  {
+   "number": 156,
+   "kind": "pull",
+   "title": "PAUDBLOD: translate (batch, 369 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T06:05:25Z",
+   "closed": "2026-12-02T06:34:56Z",
+   "merged": "2026-12-02T06:34:56Z"
+  },
+  {
+   "number": 157,
+   "kind": "pull",
+   "title": "CBACT04C: translate (batch, 652 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T06:06:39Z",
+   "closed": "2026-12-02T06:45:24Z",
+   "merged": "2026-12-02T06:45:24Z"
+  },
+  {
+   "number": 158,
+   "kind": "pull",
+   "title": "COBIL00C: translate (online, 572 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T06:08:02Z",
+   "closed": "2026-12-02T14:33:38Z",
+   "merged": "2026-12-02T14:33:38Z"
+  },
+  {
+   "number": 159,
+   "kind": "pull",
+   "title": "online: a task that committed ends as committed when the broker refuses its messages (GR3)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T06:16:42Z",
+   "closed": "2026-12-02T06:36:31Z",
+   "merged": "2026-12-02T06:36:31Z"
+  },
+  {
+   "number": 160,
+   "kind": "issue",
+   "title": "shared core: what the reviews of #28 and #36 owed (CSUTLDTC and CEEDAYS moved out of transactions; the paragraph Z-GET-DB2-FORMAT-TIMESTAMP)",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-12-02T07:07:30Z",
+   "closed": "2026-12-02T07:39:55Z",
+   "merged": null
+  },
+  {
+   "number": 161,
+   "kind": "pull",
+   "title": "CBEXPORT: translate (batch, 582 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T07:23:34Z",
+   "closed": "2026-12-02T07:41:30Z",
+   "merged": "2026-12-02T07:41:30Z"
+  },
+  {
+   "number": 162,
+   "kind": "pull",
+   "title": "shared core: what the reviews of #28 and #36 owed (CSUTLDTC and CEEDAYS moved out of transactions; the paragraph Z-GET-DB2-FORMAT-TIMESTAMP)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T07:25:02Z",
+   "closed": "2026-12-02T07:39:53Z",
+   "merged": "2026-12-02T07:39:53Z"
+  },
+  {
+   "number": 163,
+   "kind": "pull",
+   "title": "method: when.sysin in the scenario format; one shared ACCEPT FROM SYSIN reading (PUR2)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T08:37:38Z",
+   "closed": "2026-12-02T08:50:38Z",
+   "merged": "2026-12-02T08:50:38Z"
+  },
+  {
+   "number": 164,
+   "kind": "pull",
+   "title": "method: two scenarios of COACTUPC expect the map's INITIAL (AUPR3)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T08:50:22Z",
+   "closed": "2026-12-02T09:08:43Z",
+   "merged": "2026-12-02T09:08:43Z"
+  },
+  {
+   "number": 165,
+   "kind": "pull",
+   "title": "method: restate 16 scenarios of COPAUA0C, COPAUS0C, COPAUS1C, CBPAUP0C (AAR2, AAR3, AAR4)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T08:52:07Z",
+   "closed": "2026-12-02T09:09:18Z",
+   "merged": "2026-12-02T09:09:18Z"
+  },
+  {
+   "number": 166,
+   "kind": "issue",
+   "title": "shared core: OPEN OUTPUT of an indexed file empties its table (T2R2, BF12 overturned)",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-12-02T09:06:04Z",
+   "closed": "2026-12-02T11:25:48Z",
+   "merged": null
+  },
+  {
+   "number": 167,
+   "kind": "pull",
+   "title": "COACTUPC: translate (online, 4236 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T10:47:20Z",
+   "closed": "2026-12-02T12:16:47Z",
+   "merged": "2026-12-02T12:16:47Z"
+  },
+  {
+   "number": 168,
+   "kind": "pull",
+   "title": "COPAUA0C: translate (online, 1026 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T10:51:23Z",
+   "closed": "2026-12-02T13:17:57Z",
+   "merged": "2026-12-02T13:17:57Z"
+  },
+  {
+   "number": 169,
+   "kind": "pull",
+   "title": "method: the scenario harness compares stated output, sends and messages (HO1-HO8)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T10:59:05Z",
+   "closed": "2026-12-02T11:13:03Z",
+   "merged": "2026-12-02T11:13:03Z"
+  },
+  {
+   "number": 170,
+   "kind": "pull",
+   "title": "shared core: OPEN OUTPUT of an indexed file empties its table (T2R2, BF12 overturned)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T11:07:54Z",
+   "closed": "2026-12-02T11:25:42Z",
+   "merged": "2026-12-02T11:25:42Z"
+  },
+  {
+   "number": 171,
+   "kind": "pull",
+   "title": "method: CBPAUP0C counters in the measured form; two correlation ids of COPAUA0C (PUR5, AAR7)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T11:43:37Z",
+   "closed": "2026-12-02T12:00:51Z",
+   "merged": "2026-12-02T12:00:51Z"
+  },
+  {
+   "number": 172,
+   "kind": "pull",
+   "title": "CBTRN02C: translate (batch, 731 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T11:49:27Z",
+   "closed": "2026-12-02T12:14:35Z",
+   "merged": "2026-12-02T12:14:35Z"
+  },
+  {
+   "number": 173,
+   "kind": "pull",
+   "title": "method: prefix_only makes the listed sends a lower bound (BPR4)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T12:46:28Z",
+   "closed": "2026-12-02T13:04:35Z",
+   "merged": "2026-12-02T13:04:35Z"
+  },
+  {
+   "number": 174,
+   "kind": "pull",
+   "title": "CBPAUP0C: translate (batch, 386 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T12:51:54Z",
+   "closed": "2026-12-02T13:16:08Z",
+   "merged": "2026-12-02T13:16:08Z"
+  },
+  {
+   "number": 175,
+   "kind": "pull",
+   "title": "COTRN02C: translate (online, 783 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T12:57:59Z",
+   "closed": "2026-12-02T13:14:05Z",
+   "merged": "2026-12-02T13:14:05Z"
+  },
+  {
+   "number": 176,
+   "kind": "issue",
+   "title": "shared core: any table as fixed-length legacy records and back (REPRO and SORT on a KSDS), moved from the loader",
+   "state": "CLOSED",
+   "labels": [
+    "in-review",
+    "context-shared-core",
+    "stage-0"
+   ],
+   "opened": "2026-12-02T13:36:47Z",
+   "closed": "2026-12-02T14:23:25Z",
+   "merged": null
+  },
+  {
+   "number": 177,
+   "kind": "pull",
+   "title": "shared core: any table as fixed-length legacy records and back (REPRO and SORT on a KSDS), moved from the loader",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T14:00:56Z",
+   "closed": "2026-12-02T14:23:24Z",
+   "merged": "2026-12-02T14:23:24Z"
+  },
+  {
+   "number": 178,
+   "kind": "pull",
+   "title": "method: COPAUS0C's stated record defaults written into its scenarios (PS0R1)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T14:53:53Z",
+   "closed": "2026-12-02T15:10:39Z",
+   "merged": "2026-12-02T15:10:39Z"
+  },
+  {
+   "number": 179,
+   "kind": "pull",
+   "title": "Method: MQ work joins the task's unit of work (QER1)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T15:03:55Z",
+   "closed": "2026-12-02T15:22:13Z",
+   "merged": "2026-12-02T15:22:13Z"
+  },
+  {
+   "number": 180,
+   "kind": "pull",
+   "title": "Method PS1R1: commarea bytes in hex, five PF5 scenarios of COPAUS1C restated, the rule for a LINK",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T15:13:37Z",
+   "closed": "2026-12-02T15:31:47Z",
+   "merged": "2026-12-02T15:31:47Z"
+  },
+  {
+   "number": 181,
+   "kind": "pull",
+   "title": "COPAUS0C: translate (online, 1032 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T15:54:55Z",
+   "closed": "2026-12-02T16:39:05Z",
+   "merged": "2026-12-02T16:39:05Z"
+  },
+  {
+   "number": 182,
+   "kind": "pull",
+   "title": "batch: jobs as Spring Batch jobs, with the utility steps they use",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T15:57:12Z",
+   "closed": "2026-12-02T16:34:19Z",
+   "merged": "2026-12-02T16:34:19Z"
+  },
+  {
+   "number": 183,
+   "kind": "pull",
+   "title": "COPAUS1C: translate (online, 604 lines)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T16:00:16Z",
+   "closed": "2026-12-02T16:36:43Z",
+   "merged": "2026-12-02T16:36:43Z"
+  },
+  {
+   "number": 184,
+   "kind": "pull",
+   "title": "online: the queues that start CODATE01, COACCT01 and COPAUA0C",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T16:13:01Z",
+   "closed": "2026-12-02T16:40:36Z",
+   "merged": "2026-12-02T16:40:36Z"
+  },
+  {
+   "number": 185,
+   "kind": "pull",
+   "title": "method: FTP test image and two library versions for the batch external edges (EER1)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T17:12:57Z",
+   "closed": "2026-12-02T20:44:46Z",
+   "merged": "2026-12-02T20:44:46Z"
+  },
+  {
+   "number": 186,
+   "kind": "pull",
+   "title": "batch: the file transfer and the PDF of the statements",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T21:28:24Z",
+   "closed": "2026-12-02T22:01:11Z",
+   "merged": "2026-12-02T22:01:11Z"
+  },
+  {
+   "number": 187,
+   "kind": "pull",
+   "title": "method: the checks say which conformance rules failed and upload their logs (EER5)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-02T22:20:07Z",
+   "closed": "2026-12-02T22:34:21Z",
+   "merged": "2026-12-02T22:34:21Z"
+  },
+  {
+   "number": 188,
+   "kind": "pull",
+   "title": "batch: the jobs that define and refresh the datasets",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-02T23:14:22Z",
+   "closed": "2026-12-02T23:41:16Z",
+   "merged": "2026-12-02T23:41:16Z"
+  },
+  {
+   "number": 189,
+   "kind": "pull",
+   "title": "fix: the FTP server of ExternalEdgesIT no longer dies after its first session (EER6)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T00:01:29Z",
+   "closed": "2026-12-03T01:36:05Z",
+   "merged": "2026-12-03T01:36:05Z"
+  },
+  {
+   "number": 190,
+   "kind": "pull",
+   "title": "batch: jobs submitted through the internal reader (the JOBS queue of CORPT00C)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T00:53:04Z",
+   "closed": "2026-12-03T01:09:20Z",
+   "merged": "2026-12-03T01:09:20Z"
+  },
+  {
+   "number": 191,
+   "kind": "pull",
+   "title": "batch-jobs-ims-db2: the jobs of the IMS and DB2 modules (#60)",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T01:52:17Z",
+   "closed": "2026-12-03T02:05:30Z",
+   "merged": "2026-12-03T02:05:30Z"
+  },
+  {
+   "number": 192,
+   "kind": "pull",
+   "title": "batch: the job chains of the schedulers, their triggers, and the close and open of online files",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T02:50:01Z",
+   "closed": "2026-12-03T03:03:55Z",
+   "merged": "2026-12-03T03:03:55Z"
+  },
+  {
+   "number": 193,
+   "kind": "pull",
+   "title": "method: the product images build from a clean checkout, and the checks build them (E2ER1)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-03T03:55:00Z",
+   "closed": "2026-12-03T04:11:01Z",
+   "merged": "2026-12-03T04:11:01Z"
+  },
+  {
+   "number": 194,
+   "kind": "pull",
+   "title": "end-to-end: the whole application from a clean checkout",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T04:45:31Z",
+   "closed": "2026-12-03T05:08:26Z",
+   "merged": "2026-12-03T05:08:25Z"
+  },
+  {
+   "number": 195,
+   "kind": "pull",
+   "title": "Step 9: adversarial review on a sample (skill, sample, workflow)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-03T10:07:40Z",
+   "closed": "2026-12-03T10:27:00Z",
+   "merged": "2026-12-03T10:27:00Z"
+  },
+  {
+   "number": 196,
+   "kind": "pull",
+   "title": "Totals of time and cost; tokens attached by label and time",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-03T10:27:30Z",
+   "closed": "2026-12-03T10:49:50Z",
+   "merged": "2026-12-03T10:49:50Z"
+  },
+  {
+   "number": 197,
+   "kind": "pull",
+   "title": "Adversarial review of COBSWAIT",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T10:43:16Z",
+   "closed": "2026-12-03T11:49:04Z",
+   "merged": "2026-12-03T11:49:04Z"
+  },
+  {
+   "number": 198,
+   "kind": "pull",
+   "title": "Adversarial review of CBACT03C",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T10:49:07Z",
+   "closed": "2026-12-03T11:49:09Z",
+   "merged": "2026-12-03T11:49:09Z"
+  },
+  {
+   "number": 199,
+   "kind": "pull",
+   "title": "Adversarial review of CBTRN02C",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T10:49:11Z",
+   "closed": "2026-12-03T11:49:14Z",
+   "merged": "2026-12-03T11:49:14Z"
+  },
+  {
+   "number": 200,
+   "kind": "pull",
+   "title": "Adversarial review of CBCUS01C",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T10:51:28Z",
+   "closed": "2026-12-03T11:49:18Z",
+   "merged": "2026-12-03T11:49:18Z"
+  },
+  {
+   "number": 201,
+   "kind": "pull",
+   "title": "Adversarial review of COUSR02C",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T11:25:35Z",
+   "closed": "2026-12-03T11:49:23Z",
+   "merged": "2026-12-03T11:49:23Z"
+  },
+  {
+   "number": 202,
+   "kind": "pull",
+   "title": "Adversarial review of COACTUPC",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T11:27:06Z",
+   "closed": "2026-12-03T11:49:28Z",
+   "merged": "2026-12-03T11:49:28Z"
+  },
+  {
+   "number": 203,
+   "kind": "pull",
+   "title": "Adversarial review of COTRTLIC",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T11:28:34Z",
+   "closed": "2026-12-03T11:49:32Z",
+   "merged": "2026-12-03T11:49:32Z"
+  },
+  {
+   "number": 204,
+   "kind": "pull",
+   "title": "Adversarial review of CODATE01",
+   "state": "MERGED",
+   "labels": [],
+   "opened": "2026-12-03T11:38:06Z",
+   "closed": "2026-12-03T12:03:06Z",
+   "merged": "2026-12-03T12:03:05Z"
+  },
+  {
+   "number": 205,
+   "kind": "issue",
+   "title": "Translation defect: DISPLAY of a record shows the FILLER as spaces (CBACT03C, CBCUS01C)",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:18:57Z",
+   "closed": "2026-12-03T16:11:09Z",
+   "merged": null
+  },
+  {
+   "number": 206,
+   "kind": "issue",
+   "title": "Data layer: a record with non-numeric bytes in a numeric field cannot be loaded, the legacy reads it",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:00Z",
+   "closed": "2026-12-03T15:53:24Z",
+   "merged": null
+  },
+  {
+   "number": 207,
+   "kind": "issue",
+   "title": "Scenario harness: an empty then.data_changes asserts nothing",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:02Z",
+   "closed": "2026-12-03T15:20:07Z",
+   "merged": null
+  },
+  {
+   "number": 208,
+   "kind": "issue",
+   "title": "Scenario harness: text in then.output_contains of an online program is not compared",
+   "state": "OPEN",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:03Z",
+   "closed": null,
+   "merged": null
+  },
+  {
+   "number": 209,
+   "kind": "issue",
+   "title": "Scenario harness: sqlEquals compares text columns after strip()",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:06Z",
+   "closed": "2026-12-03T15:20:09Z",
+   "merged": null
+  },
+  {
+   "number": 210,
+   "kind": "issue",
+   "title": "Scenario harness: given.platform rejects scenarios whose condition the program never reads (CODATE01)",
+   "state": "OPEN",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:08Z",
+   "closed": null,
+   "merged": null
+  },
+  {
+   "number": 211,
+   "kind": "issue",
+   "title": "Reference doubt: the reference runtime orders indexed files in ASCII, z/OS in EBCDIC",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:11Z",
+   "closed": "2026-12-03T15:53:27Z",
+   "merged": null
+  },
+  {
+   "number": 212,
+   "kind": "issue",
+   "title": "Test holes of CBTRN02C: 3 deliberate breaks stay green",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:12Z",
+   "closed": "2026-12-03T16:49:21Z",
+   "merged": null
+  },
+  {
+   "number": 213,
+   "kind": "issue",
+   "title": "Test holes of COBSWAIT: 3 deliberate breaks stay green",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:15Z",
+   "closed": "2026-12-03T16:31:49Z",
+   "merged": null
+  },
+  {
+   "number": 214,
+   "kind": "issue",
+   "title": "Test holes of CBACT03C: 2 deliberate breaks stay green",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:18Z",
+   "closed": "2026-12-03T16:31:55Z",
+   "merged": null
+  },
+  {
+   "number": 215,
+   "kind": "issue",
+   "title": "Test holes of CBCUS01C: 3 deliberate breaks stay green",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:20Z",
+   "closed": "2026-12-03T16:31:52Z",
+   "merged": null
+  },
+  {
+   "number": 216,
+   "kind": "issue",
+   "title": "Test holes of COACTUPC: 3 deliberate breaks stay green",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:22Z",
+   "closed": "2026-12-03T17:48:11Z",
+   "merged": null
+  },
+  {
+   "number": 217,
+   "kind": "issue",
+   "title": "Test holes of COTRTLIC: 3 deliberate breaks stay green",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:24Z",
+   "closed": "2026-12-03T17:48:13Z",
+   "merged": null
+  },
+  {
+   "number": 218,
+   "kind": "issue",
+   "title": "Test holes of CODATE01: 3 deliberate breaks stay green",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:27Z",
+   "closed": "2026-12-03T17:48:15Z",
+   "merged": null
+  },
+  {
+   "number": 219,
+   "kind": "issue",
+   "title": "Test holes of COUSR02C: 3 deliberate breaks stay green",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T12:19:29Z",
+   "closed": "2026-12-03T17:48:16Z",
+   "merged": null
+  },
+  {
+   "number": 220,
+   "kind": "pull",
+   "title": "Scenario harness: unstated data changes and varying text are judged",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-03T15:01:54Z",
+   "closed": "2026-12-03T15:20:01Z",
+   "merged": "2026-12-03T15:20:01Z"
+  },
+  {
+   "number": 221,
+   "kind": "pull",
+   "title": "References: 14 invented cases of the adversarial review promoted",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-03T15:08:58Z",
+   "closed": "2026-12-03T15:52:45Z",
+   "merged": "2026-12-03T15:52:45Z"
+  },
+  {
+   "number": 222,
+   "kind": "pull",
+   "title": "One numbering of the steps: 0 to 9",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-03T15:13:23Z",
+   "closed": "2026-12-03T15:32:38Z",
+   "merged": "2026-12-03T15:32:38Z"
+  },
+  {
+   "number": 223,
+   "kind": "pull",
+   "title": "Finding #205: DISPLAY of a record shows its FILLER bytes (CBACT03C, CBCUS01C)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-03T15:19:06Z",
+   "closed": "2026-12-03T16:11:06Z",
+   "merged": "2026-12-03T16:11:06Z"
+  },
+  {
+   "number": 224,
+   "kind": "issue",
+   "title": "Translation defect: DISPLAY of a record shows the FILLER as spaces (CBACT01C, CBACT02C)",
+   "state": "CLOSED",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T16:11:28Z",
+   "closed": "2026-12-03T17:07:15Z",
+   "merged": null
+  },
+  {
+   "number": 225,
+   "kind": "pull",
+   "title": "Finding #224: DISPLAY of a record shows its FILLER bytes (CBACT01C, CBACT02C)",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-03T16:24:20Z",
+   "closed": "2026-12-03T17:07:14Z",
+   "merged": "2026-12-03T17:07:13Z"
+  },
+  {
+   "number": 226,
+   "kind": "pull",
+   "title": "References: CBTRN02C, customer id different from account id",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-03T16:31:45Z",
+   "closed": "2026-12-03T16:49:19Z",
+   "merged": "2026-12-03T16:49:19Z"
+  },
+  {
+   "number": 227,
+   "kind": "issue",
+   "title": "COTRTLIC: a forced answer of DSNTIAC is not honoured (one scenario of the review round left out)",
+   "state": "OPEN",
+   "labels": [
+    "finding"
+   ],
+   "opened": "2026-12-03T17:08:34Z",
+   "closed": null,
+   "merged": null
+  },
+  {
+   "number": 228,
+   "kind": "pull",
+   "title": "Scenarios of the review round; stale reports in ci.sh; rows given after another scenario",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-03T17:30:54Z",
+   "closed": "2026-12-03T17:48:09Z",
+   "merged": "2026-12-03T17:48:09Z"
+  },
+  {
+   "number": 229,
+   "kind": "pull",
+   "title": "Method: totals of the other model, case count out of the proof, rules of the scenarios",
+   "state": "MERGED",
+   "labels": [
+    "method"
+   ],
+   "opened": "2026-12-03T20:17:17Z",
+   "closed": "2026-12-03T20:34:54Z",
+   "merged": "2026-12-03T20:34:54Z"
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "*": [
+  {
+   "first_statement": "^(MOVE 12 TO APPL-RESULT|ADD 12 TO ZERO GIVING APPL-RESULT)",
+   "reason": "Class reason (decision R9): sets the error result after an I/O statement whose status was not the expected one; it is reached only together with the error display that follows in the same paragraph, whose row gives the case or the reason."
+  },
+  {
+   "first_statement": "^DISPLAY 'ERROR READING",
+   "reason": "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "first_statement": "^DISPLAY 'ERROR CLOSING",
+   "reason": "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "first_statement": "^DISPLAY '(ACCOUNT FILE WRITE STATUS IS|ERROR WRITING TO REJECTS FILE)",
+   "reason": "Class reason (decision R9): a WRITE to a sequential output file fails only when space or the device fails, which no input of a case can cause."
+  },
+  {
+   "first_statement": "^IF +IO-STATUS NOT NUMERIC",
+   "reason": "Class reason (decision R9): the branch of the status display for a status that is not numeric or begins with 9 (implementor-defined; on z/OS mostly VSAM return codes). The other branch is run by the missing-dataset cases (status 35, 22, 23). No input found here makes the reference runtime return such a status; not tried further."
+  },
+  {
+   "first_statement": "^STOP RUN",
+   "reason": "Limit of the measurement (decision R10): the reference runtime's trace never names a STOP RUN (verb STOP is in the compiler's list of statements of every program and in no trace). That it runs is shown by the exit status of every case that ends normally, and by COBSWAIT/waitstep-wait, where it is the last statement."
+  }
+ ],
+ "CBACT01C": [
+  {
+   "lines": "340-348",
+   "reason": "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+  },
+  {
+   "lines": "358-366",
+   "reason": "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+  },
+  {
+   "lines": "376-384",
+   "reason": "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+  }
+ ],
+ "CBTRN02C": [
+  {
+   "lines": "260-268",
+   "reason": "OPEN OUTPUT of the transaction master: the reference runtime recreates the indexed file, so the branch is not reached here. On z/OS an OPEN OUTPUT of a KSDS that holds records and was defined without REUSE (TRANFILE.jcl:49-60, one record loaded at :74) is expected to fail and take this branch: a difference of the platform, not verified by execution (decision R11)."
+  },
+  {
+   "lines": "297-305",
+   "reason": "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+  },
+  {
+   "lines": "520-523",
+   "reason": "WRITE of a category balance just looked up and found missing (INVALID KEY of the READ at CBTRN02C.cbl:474-479): the key cannot be there, so only a device or runtime error remains."
+  },
+  {
+   "lines": "538-541",
+   "reason": "REWRITE of the category balance the program has just read with the same key: only a device or runtime error remains."
+  },
+  {
+   "lines": "556-557",
+   "reason": "REWRITE INVALID KEY of the account the program has just read with the same key (CBTRN02C.cbl:395): the key exists, so INVALID KEY cannot be raised; only a device or runtime error remains."
+  }
+ ],
+ "CBTRN03C": [
+  {
+   "lines": "177",
+   "reason": "Limit of the measurement (decision R10): NEXT SENTENCE is in the compiler's list but never named by the trace. The constructed case CBTRN03C/date-outside-range reaches it: after two transactions in range the third, out of range, ends the reading loop (sysout.txt: two records, no totals, then END OF EXECUTION)."
+  },
+  {
+   "lines": "228",
+   "reason": "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "lines": "238-241",
+   "reason": "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "lines": "257",
+   "reason": "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "lines": "266-269",
+   "reason": "Class reason (decision R9): a READ that ends with a status other than success, end of file or record not found. The runner gives the program whole records in files it writes itself, and with such files the reference runtime returns only those statuses; what is left is a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "lines": "349",
+   "reason": "Class reason (decision R9): a WRITE to a sequential output file fails only when space or the device fails, which no input of a case can cause."
+  },
+  {
+   "lines": "354-357",
+   "reason": "Class reason (decision R9): a WRITE to a sequential output file fails only when space or the device fails, which no input of a case can cause."
+  },
+  {
+   "lines": "400-408",
+   "reason": "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+  },
+  {
+   "lines": "520-528",
+   "reason": "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "lines": "538-546",
+   "reason": "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "lines": "557-565",
+   "reason": "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "lines": "575-583",
+   "reason": "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "lines": "593-601",
+   "reason": "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "lines": "611-619",
+   "reason": "Class reason (decision R9): a CLOSE of a file the program opened successfully fails only on a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "lines": "636-640",
+   "reason": "Class reason (decision R9): the branch of the status display for a status that is not numeric or begins with 9 (implementor-defined; on z/OS mostly VSAM return codes). The other branch is run by the missing-dataset cases (status 35, 22, 23). No input found here makes the reference runtime return such a status; not tried further."
+  }
+ ],
+ "CBACT04C": [
+  {
+   "lines": "220",
+   "reason": "Unreachable in the source: the statement is in the ELSE of `IF END-OF-FILE = 'N'` inside `PERFORM UNTIL END-OF-FILE = 'Y'` (CBACT04C.cbl:188-222); the flag changes only in the THEN branch, and the loop ends before the IF is evaluated again. Consequence, recorded by the legacy-data case and to be kept by the translation: the account of the last group of category balances is never rewritten with its interest (decision M27)."
+  },
+  {
+   "lines": "312-321",
+   "reason": "OPEN OUTPUT of a file the job allocates: the runtime creates it, and it fails only when the file cannot be created (space, permissions, catalogue), which no input of a case can cause."
+  },
+  {
+   "lines": "358-368",
+   "reason": "REWRITE of the account just read with the same key (CBACT04C.cbl:350-356): it fails only on a device or runtime error, which no input of a case can cause."
+  },
+  {
+   "lines": "503-513",
+   "reason": "WRITE to a sequential output file fails only when space or the device fails, which no input of a case can cause."
+  }
+ ],
+ "CBEXPORT": [
+  {
+   "lines": "all",
+   "reason": "Does not compile with the reference compiler: RECORD KEY IS EXPORT-SEQUENCE-NUM (CBEXPORT.cbl:68) names a field of working storage (CVEXPORT), not of the file's record, which is PIC X(500) (:89-92); cobc: \"'EXPORT-SEQUENCE-NUM' is not defined\". The standard wants the key inside the file's record; whether Enterprise COBOL accepts it is not verified. Sources are not edited (decision R4)."
+  }
+ ],
+ "CBIMPORT": [
+  {
+   "lines": "all",
+   "reason": "Does not compile with the reference compiler, for the same reason as CBEXPORT: RECORD KEY IS EXPORT-SEQUENCE-NUM (CBIMPORT.cbl:40) is not a field of the file's record; cobc: \"'EXPORT-SEQUENCE-NUM' is not defined\". Sources are not edited (decision R4)."
+  }
+ ],
+ "CBSTM03A": [
+  {
+   "lines": "all",
+   "reason": "Cannot run off the mainframe: it walks z/OS control blocks from absolute address 0 (PSA, then TCB and TIOT: CBSTM03A.CBL:266-268), memory that does not exist in the reference container, and no stub can stand in for it (S9). It does not compile either: its copybook CUSTREC is indented with tabs that push the pictures past column 72 (D1; cobc: 'unbalanced parentheses' at CUSTREC.cpy:6). Decision R4."
+  }
+ ],
+ "CBSTM03B": [
+  {
+   "lines": "all",
+   "reason": "Subprogram called only by CBSTM03A (CBSTM03A.CBL), which has no reference; the runner runs a program as the main one, and CBSTM03B receives its request through PROCEDURE DIVISION USING. Decision R4."
+  }
+ ],
+ "CSUTLDTC": [
+  {
+   "lines": "all",
+   "reason": "Subprogram called only by online programs (CORPT00C, COTRN02C, and COACTUPC through CSUTLDPY), which this step does not run; its result is entirely the answer of the Language Environment service CEEDAYS (CSUTLDTC.cbl:116), so a run with a stub written here would record the stub. Its behaviour is to be tested with its callers, labelled not verified by execution. Decision R4."
+  }
+ ]
+}

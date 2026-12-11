@@ -1,0 +1,765 @@
+{
+ "reader": "F",
+ "readings": [
+  {
+   "program": "CBSTM03A",
+   "id": "literal-report",
+   "then": {
+    "messages": [
+     {
+      "undecidable": "The first lines ('Running JCL : ' TIOTNJOB ' Step ' TIOTJSTP, 'DD Names from TIOT: ', one ': ' DDNAME ' -- valid UCB'/' --  null UCB' line per TIOT entry and a final one) come from z/OS control blocks reached through a NULL pointer (PSA at address 0); the given has no platform data. No other line is DISPLAYed on this path."
+     }
+    ],
+    "data_changes": [
+     {
+      "store": "STMTFILE",
+      "operation": "OPEN OUTPUT + WRITE (sequential), 80-byte records, shown right-trimmed of space padding where the line has trailing spaces",
+      "records": [
+       "*******************************START OF STATEMENT*******************************",
+       "Ada Jane Lovelace",
+       "1 Main St",
+       "Suite 2",
+       "New NY USA 10001",
+       "--------------------------------------------------------------------------------",
+       "                                 Basic Details",
+       "--------------------------------------------------------------------------------",
+       "Account ID         :00000000101",
+       "Current Balance    :000000123.45-",
+       "FICO Score         :007",
+       "--------------------------------------------------------------------------------",
+       "                              TRANSACTION SUMMARY",
+       "--------------------------------------------------------------------------------",
+       "Tran ID         Tran Details                                         Tran Amount",
+       "--------------------------------------------------------------------------------",
+       "0000000000000001 PURCHASE                                         $       12.34",
+       "0000000000000002 REFUND                                           $        2.34-",
+       "0000000000000003 1234567890123456789012345678901234567890123456789$         .00",
+       "--------------------------------------------------------------------------------",
+       "Total EXP:                                                        $       10.00",
+       "********************************END OF STATEMENT********************************"
+      ]
+     },
+     {
+      "store": "HTMLFILE",
+      "operation": "OPEN OUTPUT + WRITE (sequential), 100-byte records padded with spaces, shown right-trimmed",
+      "records": [
+       "<!DOCTYPE html>",
+       "<html lang=\"en\">",
+       "<head>",
+       "<meta charset=\"utf-8\">",
+       "<title>HTML Table Layout</title>",
+       "</head>",
+       "<body style=\"margin:0px;\">",
+       "<table  align=\"center\" frame=\"box\" style=\"width:70%; font:12px Segoe UI,sans-serif;\">",
+       "<tr>",
+       "<td colspan=\"3\" style=\"padding:0px 5px;background-color:#1d1d96b3;\">",
+       "<h3>Statement for Account Number: 00000000101         </h3>",
+       "</td>",
+       "</tr>",
+       "<tr>",
+       "<td colspan=\"3\" style=\"padding:0px 5px;background-color:#FFAF33;\">",
+       "<p style=\"font-size:16px\">Bank of XYZ</p>",
+       "<p>410 Terry Ave N</p>",
+       "<p>Seattle WA 99999</p>",
+       "</td>",
+       "</tr>",
+       "<tr>",
+       "<td colspan=\"3\" style=\"padding:0px 5px;background-color:#f2f2f2;\">",
+       "<p style=\"font-size:16px\">Ada Jane Lovelace  </p>",
+       "<p>1 Main St  </p>",
+       "<p>Suite 2  </p>",
+       "<p>New NY USA 10001  </p>",
+       "</td>",
+       "</tr>",
+       "<tr>",
+       "<td colspan=\"3\" style=\"padding:0px 5px;background-color:#33FFD1; text-align:center;\">",
+       "<p style=\"font-size:16px\">Basic Details</p>",
+       "</td>",
+       "</tr>",
+       "<tr>",
+       "<td colspan=\"3\" style=\"padding:0px 5px;background-color:#f2f2f2;\">",
+       "<p>Account ID         : 00000000101         </p>",
+       "<p>Current Balance    : 000000123.45-</p>",
+       "<p>FICO Score         : 007                 </p>",
+       "</td>",
+       "</tr>",
+       "<tr>",
+       "<td colspan=\"3\" style=\"padding:0px 5px;background-color:#33FFD1; text-align:center;\">",
+       "<p style=\"font-size:16px\">Transaction Summary</p>",
+       "</td>",
+       "</tr>",
+       "<tr>",
+       "<td style=\"width:25%; padding:0px 5px; background-color:#33FF5E; text-align:left;\">",
+       "<p style=\"font-size:16px\">Tran ID</p>",
+       "</td>",
+       "<td style=\"width:55%; padding:0px 5px; background-color:#33FF5E; text-align:left;\">",
+       "<p style=\"font-size:16px\">Tran Details</p>",
+       "</td>",
+       "<td style=\"width:20%; padding:0px 5px; background-color:#33FF5E; text-align:right;\">",
+       "<p style=\"font-size:16px\">Amount</p>",
+       "</td>",
+       "</tr>",
+       "<tr>",
+       "<td style=\"width:25%; padding:0px 5px; background-color:#f2f2f2; text-align:left;\">",
+       "<p>0000000000000001</p>",
+       "</td>",
+       "<td style=\"width:55%; padding:0px 5px; background-color:#f2f2f2; text-align:left;\">",
+       "<p>PURCHASE                                         </p>",
+       "</td>",
+       "<td style=\"width:20%; padding:0px 5px; background-color:#f2f2f2; text-align:right;\">",
+       "<p>       12.34 </p>",
+       "</td>",
+       "</tr>",
+       "<tr>",
+       "<td style=\"width:25%; padding:0px 5px; background-color:#f2f2f2; text-align:left;\">",
+       "<p>0000000000000002</p>",
+       "</td>",
+       "<td style=\"width:55%; padding:0px 5px; background-color:#f2f2f2; text-align:left;\">",
+       "<p>REFUND                                           </p>",
+       "</td>",
+       "<td style=\"width:20%; padding:0px 5px; background-color:#f2f2f2; text-align:right;\">",
+       "<p>        2.34-</p>",
+       "</td>",
+       "</tr>",
+       "<tr>",
+       "<td style=\"width:25%; padding:0px 5px; background-color:#f2f2f2; text-align:left;\">",
+       "<p>0000000000000003</p>",
+       "</td>",
+       "<td style=\"width:55%; padding:0px 5px; background-color:#f2f2f2; text-align:left;\">",
+       "<p>1234567890123456789012345678901234567890123456789</p>",
+       "</td>",
+       "<td style=\"width:20%; padding:0px 5px; background-color:#f2f2f2; text-align:right;\">",
+       "<p>         .00 </p>",
+       "</td>",
+       "</tr>",
+       "<tr>",
+       "<td colspan=\"3\" style=\"padding:0px 5px;background-color:#1d1d96b3;\">",
+       "<h3>End of Statement</h3>",
+       "</td>",
+       "</tr>",
+       "</table>",
+       "</body>",
+       "</html>"
+      ]
+     }
+    ],
+    "transfer": "CALLs to CBSTM03B in order: TRNXFILE O, TRNXFILE R x4 (3 records then '10'), XREFFILE O, CUSTFILE O, ACCTFILE O, XREFFILE R ('00'), CUSTFILE K key '000000001' len 9, ACCTFILE K key '00000000101' len 11, XREFFILE R ('10'), TRNXFILE C, XREFFILE C, CUSTFILE C, ACCTFILE C",
+    "exit": {
+     "RETURN-CODE": 0
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBSTM03A.CBL:266-342",
+    "app/cbl/CBSTM03A.CBL:416-504",
+    "app/cbl/CBSTM03A.CBL:506-723",
+    "app/cbl/CBSTM03A.CBL:730-853",
+    "app/cbl/CBSTM03A.CBL:85-147",
+    "app/cpy/COSTM01.cpy:20-36",
+    "app/cbl/CBSTM03B.CBL:114-229"
+   ],
+   "notes": "STRING ... DELIMITED BY ' ' cuts CUST-ADDR-LINE-3 'New York' to 'New'; ST-CURR-BAL 9(9).99- drops the 10th integer digit and keeps leading zeros; zero amount edits to '         .00 '; TRNX-DESC truncated to 49 chars; the HTML header block (DOCTYPE..) is repeated per account."
+  },
+  {
+   "program": "CBSTM03A",
+   "id": "accept-04-on-opens-first-read-and-closes",
+   "then": {
+    "messages": [
+     "Running JCL : CREASTMT Step STEP040 ",
+     "DD Names from TIOT: ",
+     ": ZERO     -- valid UCB"
+    ],
+    "data_changes": [
+     {
+      "store": "STMTFILE",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     },
+     {
+      "store": "HTMLFILE",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     }
+    ],
+    "transfer": "CALLs to CBSTM03B: TRNXFILE O ('04' accepted), TRNXFILE R ('04' accepted, record 1 kept in the table), TRNXFILE R ('10', end of file: only one record in the store), XREFFILE O, CUSTFILE O, ACCTFILE O ('04' accepted), XREFFILE R ('10', empty file, so no CUSTFILE/ACCTFILE read and no statement), TRNXFILE/XREFFILE/CUSTFILE/ACCTFILE C ('04' accepted)",
+    "exit": {
+     "RETURN-CODE": 0
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBSTM03A.CBL:266-295",
+    "app/cbl/CBSTM03A.CBL:316-342",
+    "app/cbl/CBSTM03A.CBL:345-366",
+    "app/cbl/CBSTM03A.CBL:730-853",
+    "app/cbl/CBSTM03A.CBL:856-919"
+   ],
+   "notes": "The first TIOT entry has TIO-LEN X'00', so the PERFORM loop body never runs, but the IF after the loop still prints that entry (UCB X'000001' is not LOW-VALUES). RC '04' is accepted on every OPEN, the first TRNX READ and every CLOSE. Assumed the unlisted second TRNXFILE read returns '10' from the one-record store."
+  },
+  {
+   "program": "CBSTM03A",
+   "id": "account-close-fails",
+   "then": {
+    "messages": [
+     {
+      "undecidable": "TIOT lines at the start depend on z/OS control blocks; no platform data in the given"
+     },
+     "ERROR CLOSING ACCTFILE",
+     "RETURN CODE: 30",
+     "ABENDING PROGRAM"
+    ],
+    "data_changes": [
+     {
+      "store": "STMTFILE",
+      "operation": "OPEN OUTPUT, no record written, never closed (empty)"
+     },
+     {
+      "store": "HTMLFILE",
+      "operation": "OPEN OUTPUT, no record written, never closed (empty)"
+     }
+    ],
+    "transfer": "CALLs to CBSTM03B: TRNXFILE O, R ('00'), R ('10'); XREFFILE O; CUSTFILE O; ACCTFILE O; XREFFILE R ('10'); TRNXFILE C; XREFFILE C; CUSTFILE C; ACCTFILE C ('30'); then CALL 'CEE3ABD' with no arguments",
+    "exit": {
+     "ABEND": {
+      "undecidable": "CEE3ABD is called with no USING parameters, so the abend code and timing are not given by the source (platform/LE decides)"
+     }
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBSTM03A.CBL:293-342",
+    "app/cbl/CBSTM03A.CBL:345-366",
+    "app/cbl/CBSTM03A.CBL:905-923"
+   ],
+   "notes": "The close failure is detected only for the last file; the other three are already closed and STMTFILE/HTMLFILE are left open when the program abends."
+  },
+  {
+   "program": "CBSTM03B",
+   "id": "acctfile-close",
+   "then": {
+    "commarea": {
+     "LK-M03B-RC": "00"
+    },
+    "transfer": "GOBACK to caller",
+    "exit": {
+     "RETURN-CODE": 0
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBSTM03B.CBL:114-131",
+    "app/cbl/CBSTM03B.CBL:206-229"
+   ],
+   "notes": "CLOSE ACCT-FILE; the file status is copied to LK-M03B-RC."
+  },
+  {
+   "program": "CBSTM03B",
+   "id": "acctfile-close-already-closed",
+   "then": {
+    "commarea": {
+     "LK-M03B-RC": "42"
+    },
+    "transfer": "GOBACK to caller",
+    "exit": {
+     "RETURN-CODE": 0
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBSTM03B.CBL:114-131",
+    "app/cbl/CBSTM03B.CBL:220-229"
+   ],
+   "notes": "No check of the status: with FILE STATUS declared there is no abend, the caller receives '42'."
+  },
+  {
+   "program": "CBSTM03B",
+   "id": "acctfile-keyed-read-closed",
+   "then": {
+    "commarea": {
+     "LK-M03B-RC": "47"
+    },
+    "transfer": "GOBACK to caller",
+    "exit": {
+     "RETURN-CODE": 0
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBSTM03B.CBL:114-131",
+    "app/cbl/CBSTM03B.CBL:213-229"
+   ],
+   "notes": "Key '99999999999' (first 11 bytes) moved to FD-ACCT-ID; failed READ leaves LK-M03B-FLDT as it was."
+  },
+  {
+   "program": "CBSTM03B",
+   "id": "acctfile-keyed-read-found",
+   "then": {
+    "commarea": {
+     "LK-M03B-RC": "00",
+     "LK-M03B-FLDT": "'00000000042' + 'ACCOUNT' padded with spaces to 289 bytes (the 300-byte record), then 700 spaces (field is X(1000))"
+    },
+    "transfer": "GOBACK to caller",
+    "exit": {
+     "RETURN-CODE": 0
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBSTM03B.CBL:114-131",
+    "app/cbl/CBSTM03B.CBL:75-78",
+    "app/cbl/CBSTM03B.CBL:213-229"
+   ],
+   "notes": "Only LK-M03B-KEY(1:LK-M03B-KEY-LN) is used, so 'IGNORED-SUFFIX' has no effect; READ ... INTO pads the 300-byte record to 1000."
+  },
+  {
+   "program": "CBSTM03B",
+   "id": "acctfile-keyed-read-not-found",
+   "then": {
+    "commarea": {
+     "LK-M03B-RC": "23"
+    },
+    "transfer": "GOBACK to caller",
+    "exit": {
+     "RETURN-CODE": 0
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBSTM03B.CBL:114-131",
+    "app/cbl/CBSTM03B.CBL:213-229"
+   ],
+   "notes": "Not found is not handled here: '23' is returned to the caller, LK-M03B-FLDT is not changed."
+  },
+  {
+   "program": "CBSTM03B",
+   "id": "acctfile-open-input",
+   "then": {
+    "commarea": {
+     "LK-M03B-RC": "00"
+    },
+    "transfer": "GOBACK to caller",
+    "exit": {
+     "RETURN-CODE": 0
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBSTM03B.CBL:114-131",
+    "app/cbl/CBSTM03B.CBL:206-211",
+    "app/cbl/CBSTM03B.CBL:225-229"
+   ],
+   "notes": "OPEN INPUT ACCT-FILE (random access by key)."
+  },
+  {
+   "program": "CBEXPORT",
+   "id": "export-all-types-in-file-and-key-order",
+   "then": {
+    "messages": [
+     "CBEXPORT: Starting Customer Data Export",
+     "CBEXPORT: Export Date: 2022-06-10",
+     "CBEXPORT: Export Time: 10:00:00",
+     "CBEXPORT: Processing customer records",
+     "CBEXPORT: Customers exported: 000000001",
+     "CBEXPORT: Processing account records",
+     "CBEXPORT: Accounts exported: 000000001",
+     "CBEXPORT: Processing cross-reference records",
+     "CBEXPORT: Cross-references exported: 000000002",
+     "CBEXPORT: Processing transaction records",
+     "CBEXPORT: Transactions exported: 000000001",
+     "CBEXPORT: Processing card records",
+     "CBEXPORT: Cards exported: 000000001",
+     "CBEXPORT: Export completed",
+     "CBEXPORT: Customers Exported: 000000001",
+     "CBEXPORT: Accounts Exported: 000000001",
+     "CBEXPORT: XRefs Exported: 000000002",
+     "CBEXPORT: Transactions Exported: 000000001",
+     "CBEXPORT: Cards Exported: 000000001",
+     "CBEXPORT: Total Records Exported: 000000006"
+    ],
+    "data_changes": [
+     {
+      "store": "EXPFILE",
+      "operation": "WRITE",
+      "key": "EXPORT-SEQUENCE-NUM 1 (binary X'00000001')",
+      "fields": {
+       "EXPORT-REC-TYPE": "C",
+       "common": "EXPORT-TIMESTAMP '2022-06-10 10:00:00.00' + 4 undecidable bytes, EXPORT-BRANCH-ID '0001', EXPORT-REGION-CODE 'NORTH'",
+       "EXP-CUST-ID": "123 (9(9) COMP, X'0000007B')",
+       "EXP-CUST-FIRST-NAME": "ADA                      ",
+       "EXP-CUST-MIDDLE-NAME": "M                        ",
+       "EXP-CUST-LAST-NAME": "LOVELACE                 ",
+       "EXP-CUST-ADDR-LINE(1)": "1 MAIN ST                                         ",
+       "EXP-CUST-ADDR-LINE(2)": "APT 2                                             ",
+       "EXP-CUST-ADDR-LINE(3)": "LONDON                                            ",
+       "EXP-CUST-ADDR-STATE-CD": "NY",
+       "EXP-CUST-ADDR-COUNTRY-CD": "USA",
+       "EXP-CUST-ADDR-ZIP": "12345     ",
+       "EXP-CUST-PHONE-NUM(1)": "+1-555-0101    ",
+       "EXP-CUST-PHONE-NUM(2)": "+1-555-0102    ",
+       "EXP-CUST-SSN": "000001234",
+       "EXP-CUST-GOVT-ISSUED-ID": "GOV-123             ",
+       "EXP-CUST-DOB-YYYY-MM-DD": "1900-02-31",
+       "EXP-CUST-EFT-ACCOUNT-ID": "0123456789",
+       "EXP-CUST-PRI-CARD-HOLDER-IND": "?",
+       "EXP-CUST-FICO-CREDIT-SCORE": "7 (9(3) COMP-3, X'007F')",
+       "FILLER": "134 spaces"
+      }
+     },
+     {
+      "store": "EXPFILE",
+      "operation": "WRITE",
+      "key": "EXPORT-SEQUENCE-NUM 2",
+      "fields": {
+       "EXPORT-REC-TYPE": "A",
+       "common": "EXPORT-TIMESTAMP '2022-06-10 10:00:00.00' + 4 undecidable bytes, EXPORT-BRANCH-ID '0001', EXPORT-REGION-CODE 'NORTH'",
+       "EXP-ACCT-ID": "00000000456",
+       "EXP-ACCT-ACTIVE-STATUS": "N",
+       "EXP-ACCT-CURR-BAL": "-9999999999.99 (COMP-3, X'0999999999999D')",
+       "EXP-ACCT-CREDIT-LIMIT": "+9876543210.98 (zoned display, sign overpunched on last digit)",
+       "EXP-ACCT-CASH-CREDIT-LIMIT": "+0000000000.01 (COMP-3, X'0000000000001C')",
+       "EXP-ACCT-OPEN-DATE": "2021-01-01",
+       "EXP-ACCT-EXPIRAION-DATE": "2020-01-01",
+       "EXP-ACCT-REISSUE-DATE": "2022-01-01",
+       "EXP-ACCT-CURR-CYC-CREDIT": "-0000000002.03 (zoned display, sign overpunched)",
+       "EXP-ACCT-CURR-CYC-DEBIT": "-0000000123.45 (S9(10)V99 COMP, 8-byte binary -12345, X'FFFFFFFFFFFFCFC7')",
+       "EXP-ACCT-ADDR-ZIP": "12345     ",
+       "EXP-ACCT-GROUP-ID": "GROUP1    ",
+       "FILLER": "352 spaces"
+      }
+     },
+     {
+      "store": "EXPFILE",
+      "operation": "WRITE",
+      "key": "EXPORT-SEQUENCE-NUM 3",
+      "fields": {
+       "EXPORT-REC-TYPE": "X",
+       "common": "EXPORT-TIMESTAMP '2022-06-10 10:00:00.00' + 4 undecidable bytes, EXPORT-BRANCH-ID '0001', EXPORT-REGION-CODE 'NORTH'",
+       "EXP-XREF-CARD-NUM": "0000000000000000",
+       "EXP-XREF-CUST-ID": "000000000",
+       "EXP-XREF-ACCT-ID": "0 (9(11) COMP, 8 bytes X'0000000000000000')",
+       "FILLER": "427 spaces"
+      }
+     },
+     {
+      "store": "EXPFILE",
+      "operation": "WRITE",
+      "key": "EXPORT-SEQUENCE-NUM 4",
+      "fields": {
+       "EXPORT-REC-TYPE": "X",
+       "common": "EXPORT-TIMESTAMP '2022-06-10 10:00:00.00' + 4 undecidable bytes, EXPORT-BRANCH-ID '0001', EXPORT-REGION-CODE 'NORTH'",
+       "EXP-XREF-CARD-NUM": "9999999999999999",
+       "EXP-XREF-CUST-ID": "999999999",
+       "EXP-XREF-ACCT-ID": "99999999999 (9(11) COMP, X'000000174876E7FF')",
+       "FILLER": "427 spaces"
+      }
+     },
+     {
+      "store": "EXPFILE",
+      "operation": "WRITE",
+      "key": "EXPORT-SEQUENCE-NUM 5",
+      "fields": {
+       "EXPORT-REC-TYPE": "T",
+       "common": "EXPORT-TIMESTAMP '2022-06-10 10:00:00.00' + 4 undecidable bytes, EXPORT-BRANCH-ID '0001', EXPORT-REGION-CODE 'NORTH'",
+       "EXP-TRAN-ID": "0000000000000001",
+       "EXP-TRAN-TYPE-CD": "ZZ",
+       "EXP-TRAN-CAT-CD": "9999",
+       "EXP-TRAN-SOURCE": "MIGRATION ",
+       "EXP-TRAN-DESC": "TEST PURCHASE                                                                                       ",
+       "EXP-TRAN-AMT": "-999999999.99 (COMP-3, X'99999999999D')",
+       "EXP-TRAN-MERCHANT-ID": "999999999 (9(9) COMP, X'3B9AC9FF')",
+       "EXP-TRAN-MERCHANT-NAME": "SHOP                                              ",
+       "EXP-TRAN-MERCHANT-CITY": "ROME                                              ",
+       "EXP-TRAN-MERCHANT-ZIP": "00100     ",
+       "EXP-TRAN-CARD-NUM": "NO-CARD-00000000",
+       "EXP-TRAN-ORIG-TS": "2022-06-09 01:02:03.123456",
+       "EXP-TRAN-PROC-TS": "2022-06-10 04:05:06.654321",
+       "FILLER": "140 spaces"
+      }
+     },
+     {
+      "store": "EXPFILE",
+      "operation": "WRITE",
+      "key": "EXPORT-SEQUENCE-NUM 6",
+      "fields": {
+       "EXPORT-REC-TYPE": "D",
+       "common": "EXPORT-TIMESTAMP '2022-06-10 10:00:00.00' + 4 undecidable bytes, EXPORT-BRANCH-ID '0001', EXPORT-REGION-CODE 'NORTH'",
+       "EXP-CARD-NUM": "ABCD000000000001",
+       "EXP-CARD-ACCT-ID": "99999999998 (9(11) COMP, X'000000174876E7FE')",
+       "EXP-CARD-CVV-CD": "7 (9(3) COMP, halfword X'0007')",
+       "EXP-CARD-EMBOSSED-NAME": "ADA LOVELACE                                      ",
+       "EXP-CARD-EXPIRAION-DATE": "not-a-date",
+       "EXP-CARD-ACTIVE-STATUS": "N",
+       "FILLER": "373 spaces"
+      }
+     },
+     {
+      "undecidable": "bytes 23-26 of EXPORT-TIMESTAMP: STRING writes only 22 characters ('2022-06-10 10:00:00.00') into WS-FORMATTED-TIMESTAMP X(26), which has no VALUE clause, so the last 4 bytes keep their initial storage content (spaces under GnuCOBOL defaults, unpredictable on z/OS)"
+     }
+    ],
+    "exit": {
+     "RETURN-CODE": 0
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBEXPORT.cbl:149-195",
+    "app/cbl/CBEXPORT.cbl:243-573",
+    "app/cpy/CVEXPORT.cpy:9-100"
+   ],
+   "notes": "Export order is by file (C, A, X, T, D) then by each file's key, so xref 0000000000000000 gets sequence 3 before 9999999999999999. The clock's hundredths are ignored: '.00' is a literal. No validation: DOB 1900-02-31, card date 'not-a-date', type 'ZZ' are copied as they are."
+  },
+  {
+   "program": "CBEXPORT",
+   "id": "second-xref-write-fails-after-one-success",
+   "then": {
+    "messages": [
+     "CBEXPORT: Starting Customer Data Export",
+     "CBEXPORT: Export Date: 2022-06-10",
+     "CBEXPORT: Export Time: 10:00:00",
+     "CBEXPORT: Processing customer records",
+     "CBEXPORT: Customers exported: 000000000",
+     "CBEXPORT: Processing account records",
+     "CBEXPORT: Accounts exported: 000000000",
+     "CBEXPORT: Processing cross-reference records",
+     "ERROR: Writing export record, Status: 21",
+     "CBEXPORT: ABENDING PROGRAM"
+    ],
+    "data_changes": [
+     {
+      "store": "EXPFILE",
+      "operation": "WRITE",
+      "key": "EXPORT-SEQUENCE-NUM 1",
+      "fields": {
+       "EXPORT-REC-TYPE": "X",
+       "common": "EXPORT-TIMESTAMP '2022-06-10 10:00:00.00' + 4 undecidable bytes, EXPORT-BRANCH-ID '0001', EXPORT-REGION-CODE 'NORTH'",
+       "EXP-XREF-CARD-NUM": "0000000000000001",
+       "EXP-XREF-CUST-ID": "000000000",
+       "EXP-XREF-ACCT-ID": "0 (9(11) COMP, X'0000000000000000')",
+       "FILLER": "427 spaces"
+      }
+     },
+     {
+      "store": "EXPFILE",
+      "operation": "WRITE rejected (status 21)",
+      "key": "EXPORT-SEQUENCE-NUM 2",
+      "fields": "not written"
+     },
+     {
+      "undecidable": "bytes 23-26 of EXPORT-TIMESTAMP: STRING writes only 22 characters ('2022-06-10 10:00:00.00') into WS-FORMATTED-TIMESTAMP X(26), which has no VALUE clause, so the last 4 bytes keep their initial storage content (spaces under GnuCOBOL defaults, unpredictable on z/OS)"
+     }
+    ],
+    "transfer": "CALL 'CEE3ABD' with no arguments; no file is closed",
+    "exit": {
+     "ABEND": {
+      "undecidable": "CEE3ABD is called without parameters, so the abend code is not given by the source"
+     }
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBEXPORT.cbl:149-169",
+    "app/cbl/CBEXPORT.cbl:243-255",
+    "app/cbl/CBEXPORT.cbl:312-324",
+    "app/cbl/CBEXPORT.cbl:376-428",
+    "app/cbl/CBEXPORT.cbl:576-579"
+   ],
+   "notes": "Assumes CUSTFILE, ACCTFILE, TRANSACT and CARDFILE are empty (no records in the given). The first xref record stays in EXPFILE; counters are not displayed because 6000-FINALIZE is never reached."
+  },
+  {
+   "program": "CBIMPORT",
+   "id": "unknown-types-write-padded-errors-and-truncate-sequence",
+   "then": {
+    "messages": [
+     "CBIMPORT: Starting Customer Data Import",
+     "CBIMPORT: Import Date: 2022-01-10",
+     "CBIMPORT: Import Time: 10:00:00",
+     "CBIMPORT: Import validation completed",
+     "CBIMPORT: No validation errors detected",
+     "CBIMPORT: Import completed",
+     "CBIMPORT: Total Records Read: 000000003",
+     "CBIMPORT: Customers Imported: 000000000",
+     "CBIMPORT: Accounts Imported: 000000000",
+     "CBIMPORT: XRefs Imported: 000000000",
+     "CBIMPORT: Transactions Imported: 000000000",
+     "CBIMPORT: Cards Imported: 000000000",
+     "CBIMPORT: Errors Written: 000000003",
+     "CBIMPORT: Unknown Record Types: 000000003"
+    ],
+    "data_changes": [
+     {
+      "store": "ERROUT",
+      "operation": "WRITE (132-byte records)",
+      "records": [
+       "2022011010000012+0100     |c|0000001|Unknown record type encountered                                                                ",
+       "2022011010000012+0100     | |0000002|Unknown record type encountered                                                                ",
+       "2022011010000012+0100     |Z|3456789|Unknown record type encountered                                                                "
+      ]
+     },
+     {
+      "store": "XREFOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     },
+     {
+      "store": "CUSTOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     },
+     {
+      "store": "ACCTOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     },
+     {
+      "store": "TRNXOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     },
+     {
+      "store": "CARDOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     }
+    ],
+    "exit": {
+     "RETURN-CODE": 0
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBIMPORT.cbl:165-193",
+    "app/cbl/CBIMPORT.cbl:248-285",
+    "app/cbl/CBIMPORT.cbl:425-446",
+    "app/cbl/CBIMPORT.cbl:152-160",
+    "app/cbl/CBIMPORT.cbl:455-478"
+   ],
+   "notes": "Only uppercase C/A/X/T/D are known, so 'c' and ' ' are errors. ERR-TIMESTAMP is the raw 21-char FUNCTION CURRENT-DATE (no separators, with '+0100') padded to 26, not the record's EXPORT-TIMESTAMP; ERR-SEQUENCE 9(7) drops the high-order digits of 123456789; the 130-byte WS record is padded to 132."
+  },
+  {
+   "program": "CBIMPORT",
+   "id": "duplicate-business-key-appends-in-export-key-order",
+   "then": {
+    "messages": [
+     "CBIMPORT: Starting Customer Data Import",
+     "CBIMPORT: Import Date: 2022-01-10",
+     "CBIMPORT: Import Time: 10:00:00",
+     "CBIMPORT: Import validation completed",
+     "CBIMPORT: No validation errors detected",
+     "CBIMPORT: Import completed",
+     "CBIMPORT: Total Records Read: 000000002",
+     "CBIMPORT: Customers Imported: 000000000",
+     "CBIMPORT: Accounts Imported: 000000000",
+     "CBIMPORT: XRefs Imported: 000000002",
+     "CBIMPORT: Transactions Imported: 000000000",
+     "CBIMPORT: Cards Imported: 000000000",
+     "CBIMPORT: Errors Written: 000000000",
+     "CBIMPORT: Unknown Record Types: 000000000"
+    ],
+    "data_changes": [
+     {
+      "store": "XREFOUT",
+      "operation": "WRITE (sequential, appended in read order)",
+      "records": [
+       {
+        "XREF-CARD-NUM": "4000000000000001",
+        "XREF-CUST-ID": "000000111",
+        "XREF-ACCT-ID": "00000000111"
+       },
+       {
+        "XREF-CARD-NUM": "4000000000000001",
+        "XREF-CUST-ID": "000000222",
+        "XREF-ACCT-ID": "00000000222"
+       }
+      ]
+     },
+     {
+      "undecidable": "XREFOUT bytes 37-50 (FILLER X(14) of CARD-XREF-RECORD in the FD): INITIALIZE does not touch FILLER and nothing moves into it, so those bytes keep whatever the output record area holds (platform decides)"
+     },
+     {
+      "store": "ERROUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     },
+     {
+      "store": "CUSTOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     },
+     {
+      "store": "ACCTOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     },
+     {
+      "store": "TRNXOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     },
+     {
+      "store": "CARDOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     }
+    ],
+    "exit": {
+     "RETURN-CODE": 0
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBIMPORT.cbl:248-285",
+    "app/cbl/CBIMPORT.cbl:352-369",
+    "app/cbl/CBIMPORT.cbl:37-41",
+    "app/cpy/CVACT03Y.cpy:4-8"
+   ],
+   "notes": "EXPFILE is read in EXPORT-SEQUENCE-NUM order (seq 1 = cust 111 first). XREFOUT is a plain sequential file, so the duplicate card number is simply written twice; no key check."
+  },
+  {
+   "program": "CBIMPORT",
+   "id": "error-write-failure-counts-and-continues",
+   "then": {
+    "messages": [
+     "CBIMPORT: Starting Customer Data Import",
+     "CBIMPORT: Import Date: 2022-01-10",
+     "CBIMPORT: Import Time: 10:00:00",
+     "ERROR: Writing error record, Status: 30",
+     "CBIMPORT: Import validation completed",
+     "CBIMPORT: No validation errors detected",
+     "CBIMPORT: Import completed",
+     "CBIMPORT: Total Records Read: 000000003",
+     "CBIMPORT: Customers Imported: 000000000",
+     "CBIMPORT: Accounts Imported: 000000000",
+     "CBIMPORT: XRefs Imported: 000000001",
+     "CBIMPORT: Transactions Imported: 000000000",
+     "CBIMPORT: Cards Imported: 000000000",
+     "CBIMPORT: Errors Written: 000000002",
+     "CBIMPORT: Unknown Record Types: 000000002"
+    ],
+    "data_changes": [
+     {
+      "store": "ERROUT",
+      "operation": "WRITE",
+      "records": [
+       "2022011010000012+0100     |Z|0000002|Unknown record type encountered                                                                "
+      ],
+      "note": "the first error record (seq 0000001) is rejected with status 30 and not written; the second WRITE is assumed to succeed (no response given for it)"
+     },
+     {
+      "store": "XREFOUT",
+      "operation": "WRITE",
+      "records": [
+       {
+        "XREF-CARD-NUM": "4000000000000001",
+        "XREF-CUST-ID": "000000123",
+        "XREF-ACCT-ID": "00000000123"
+       }
+      ]
+     },
+     {
+      "undecidable": "XREFOUT bytes 37-50 (FILLER X(14) of CARD-XREF-RECORD in the FD): INITIALIZE does not touch FILLER and nothing moves into it, so those bytes keep whatever the output record area holds (platform decides)"
+     },
+     {
+      "store": "CUSTOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     },
+     {
+      "store": "ACCTOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     },
+     {
+      "store": "TRNXOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     },
+     {
+      "store": "CARDOUT",
+      "operation": "OPEN OUTPUT, no record written, CLOSE (empty file)"
+     }
+    ],
+    "exit": {
+     "RETURN-CODE": 0
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/CBIMPORT.cbl:425-446",
+    "app/cbl/CBIMPORT.cbl:352-369",
+    "app/cbl/CBIMPORT.cbl:455-478"
+   ],
+   "notes": "2750-WRITE-ERROR only DISPLAYs the failure, does not abend, and still adds 1 to WS-ERROR-RECORDS-WRITTEN, so 'Errors Written' counts the failed write too."
+  }
+ ]
+}

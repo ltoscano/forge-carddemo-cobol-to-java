@@ -1,0 +1,484 @@
+{
+ "program": "COPAUS0C",
+ "scenarios": [
+  {
+   "id": "account-not-found-continues",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 1,
+     "CDEMO-CPVS-NEXT-PAGE-FLG": "N"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "initial_record_buffers": {
+     "ACCOUNT-RECORD": {
+      "ACCT-CREDIT-LIMIT": "25.00",
+      "ACCT-CASH-CREDIT-LIMIT": "-5.25"
+     }
+    },
+    "data": [
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-ACCT-ID": "00000000001",
+       "XREF-CUST-ID": "000000001",
+       "XREF-CARD-NUM": "4111111111111111"
+      }
+     },
+     {
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "absent": true
+     },
+     {
+      "store": "CUSTDAT",
+      "key": "000000001",
+      "fields": {
+       "CUST-ID": "000000001"
+      }
+     }
+    ],
+    "responses": [
+     {
+      "command": "READ ACCTDAT",
+      "RESP": 13,
+      "RESP2": 80
+     },
+     {
+      "command": "SCHD",
+      "DIBSTAT": "  "
+     },
+     {
+      "command": "GU",
+      "segment": "PAUTSUM0",
+      "DIBSTAT": "  ",
+      "fields": {
+       "PA-ACCT-ID": "00000000001"
+      }
+     },
+     {
+      "command": "GNP",
+      "segment": "PAUTDTL1",
+      "DIBSTAT": "  ",
+      "fields": {
+       "PA-AUTHORIZATION-KEY": {
+        "hex": "00001C000000001C"
+       },
+       "PA-AUTH-ORIG-DATE": "220610",
+       "PA-AUTH-ORIG-TIME": "100000",
+       "PA-AUTH-RESP-CODE": "00"
+      }
+     },
+     {
+      "command": "GNP",
+      "segment": "PAUTDTL1",
+      "DIBSTAT": "GE"
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COPAU0A",
+    "fields": {
+     "ACCTID": "00000000001"
+    }
+   }
+  },
+  {
+   "id": "account-system-error",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 1,
+     "CDEMO-CPVS-NEXT-PAGE-FLG": "N"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "initial_record_buffers": {
+     "ACCOUNT-RECORD": {}
+    },
+    "data": [
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-ACCT-ID": "00000000001",
+       "XREF-CUST-ID": "000000001",
+       "XREF-CARD-NUM": "4111111111111111"
+      }
+     },
+     {
+      "store": "CUSTDAT",
+      "key": "000000001",
+      "fields": {
+       "CUST-ID": "000000001"
+      }
+     }
+    ],
+    "responses": [
+     {
+      "command": "READ ACCTDAT",
+      "RESP": 19,
+      "RESP2": 42
+     },
+     {
+      "command": "SCHD",
+      "DIBSTAT": "  "
+     },
+     {
+      "command": "GU",
+      "segment": "PAUTSUM0",
+      "DIBSTAT": "GE"
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COPAU0A",
+    "fields": {
+     "ACCTID": "00000000001"
+    }
+   }
+  },
+  {
+   "id": "caller-entry-with-five-rows-and-lookahead",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 0,
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CPVS-NEXT-PAGE-FLG": "N"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-ACCT-ID": "00000000001",
+       "XREF-CUST-ID": "000000001",
+       "XREF-CARD-NUM": "4111111111111111"
+      },
+      "absent": false
+     },
+     {
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-ACTIVE-STATUS": "Y",
+       "ACCT-CREDIT-LIMIT": "5000.00",
+       "ACCT-CASH-CREDIT-LIMIT": "1000.00"
+      },
+      "absent": false
+     },
+     {
+      "store": "CUSTDAT",
+      "key": "000000001",
+      "fields": {
+       "CUST-ID": "000000001",
+       "CUST-FIRST-NAME": "ANN",
+       "CUST-MIDDLE-NAME": "B",
+       "CUST-LAST-NAME": "ABCDEFGHIJKLMNOPQRS",
+       "CUST-ADDR-LINE-1": "123456789012",
+       "CUST-ADDR-LINE-2": "ABCDEFGHIJKL",
+       "CUST-ADDR-LINE-3": "ABCDEFGHIJKLMNOP",
+       "CUST-ADDR-STATE-CD": "RM",
+       "CUST-ADDR-ZIP": "0010099999",
+       "CUST-PHONE-NUM-1": "123456789012345"
+      },
+      "absent": false
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": "00000000001",
+      "fields": {
+       "PA-ACCT-ID": "00000000001",
+       "PA-CREDIT-LIMIT": "9999.99",
+       "PA-CASH-LIMIT": "999.99",
+       "PA-CREDIT-BALANCE": "-12.34",
+       "PA-CASH-BALANCE": "0.00",
+       "PA-APPROVED-AUTH-CNT": 12,
+       "PA-DECLINED-AUTH-CNT": 3,
+       "PA-APPROVED-AUTH-AMT": "25.50",
+       "PA-DECLINED-AUTH-AMT": "0.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "parent": "00000000001",
+      "key": {
+       "hex": "00001C000000001C"
+      },
+      "fields": {
+       "PA-AUTHORIZATION-KEY": {
+        "hex": "00001C000000001C"
+       },
+       "PA-TRANSACTION-ID": "TXN000000000001",
+       "PA-AUTH-ORIG-DATE": "220610",
+       "PA-AUTH-ORIG-TIME": "100001",
+       "PA-AUTH-TYPE": "PURC",
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-MATCH-STATUS": "P",
+       "PA-TRANSACTION-AMT": "999.99",
+       "PA-APPROVED-AMT": "25.50"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "parent": "00000000001",
+      "key": {
+       "hex": "00001C000000002C"
+      },
+      "fields": {
+       "PA-AUTHORIZATION-KEY": {
+        "hex": "00001C000000002C"
+       },
+       "PA-TRANSACTION-ID": "TXN000000000002",
+       "PA-AUTH-ORIG-DATE": "991231",
+       "PA-AUTH-ORIG-TIME": "235959",
+       "PA-AUTH-TYPE": "CASH",
+       "PA-AUTH-RESP-CODE": "05",
+       "PA-MATCH-STATUS": "D",
+       "PA-TRANSACTION-AMT": "999.99",
+       "PA-APPROVED-AMT": "0.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "parent": "00000000001",
+      "key": {
+       "hex": "00001C000000003C"
+      },
+      "fields": {
+       "PA-AUTHORIZATION-KEY": {
+        "hex": "00001C000000003C"
+       },
+       "PA-TRANSACTION-ID": "TXN000000000003",
+       "PA-AUTH-ORIG-DATE": "000000",
+       "PA-AUTH-ORIG-TIME": "246199",
+       "PA-AUTH-TYPE": "TEST",
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-MATCH-STATUS": "E",
+       "PA-APPROVED-AMT": "-1.25"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "parent": "00000000001",
+      "key": {
+       "hex": "00001C000000004C"
+      },
+      "fields": {
+       "PA-AUTHORIZATION-KEY": {
+        "hex": "00001C000000004C"
+       },
+       "PA-TRANSACTION-ID": "TXN000000000004",
+       "PA-AUTH-ORIG-DATE": "220610",
+       "PA-AUTH-ORIG-TIME": "100004",
+       "PA-AUTH-TYPE": "ABCD",
+       "PA-AUTH-RESP-CODE": "XX",
+       "PA-MATCH-STATUS": "M",
+       "PA-APPROVED-AMT": "12345678.90"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "parent": "00000000001",
+      "key": {
+       "hex": "00001C000000005C"
+      },
+      "fields": {
+       "PA-AUTHORIZATION-KEY": {
+        "hex": "00001C000000005C"
+       },
+       "PA-TRANSACTION-ID": "TXN000000000005",
+       "PA-AUTH-ORIG-DATE": "220610",
+       "PA-AUTH-ORIG-TIME": "100005",
+       "PA-AUTH-TYPE": "    ",
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-MATCH-STATUS": "X",
+       "PA-APPROVED-AMT": "7.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "parent": "00000000001",
+      "key": {
+       "hex": "00001C000000006C"
+      },
+      "fields": {
+       "PA-AUTHORIZATION-KEY": {
+        "hex": "00001C000000006C"
+       }
+      }
+     }
+    ],
+    "responses": [
+     {
+      "command": "SCHD",
+      "PSB": "PSBPAUTB",
+      "DIBSTAT": "  "
+     },
+     {
+      "command": "GU",
+      "segment": "PAUTSUM0",
+      "where": {
+       "ACCNTID": "00000000001"
+      },
+      "DIBSTAT": "  "
+     },
+     {
+      "command": "GNP",
+      "segment": "PAUTDTL1",
+      "DIBSTAT": "  "
+     },
+     {
+      "command": "GNP",
+      "segment": "PAUTDTL1",
+      "DIBSTAT": "FW"
+     },
+     {
+      "command": "GNP",
+      "segment": "PAUTDTL1",
+      "DIBSTAT": "  "
+     },
+     {
+      "command": "GNP",
+      "segment": "PAUTDTL1",
+      "DIBSTAT": "  "
+     },
+     {
+      "command": "GNP",
+      "segment": "PAUTDTL1",
+      "DIBSTAT": "  "
+     },
+     {
+      "command": "GNP",
+      "segment": "PAUTDTL1",
+      "DIBSTAT": "  "
+     }
+    ]
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "CDEMO-PGM-CONTEXT": 0,
+      "CDEMO-ACCT-ID": "00000000001",
+      "CDEMO-CPVS-NEXT-PAGE-FLG": "N"
+     }
+    }
+   }
+  },
+  {
+   "id": "caller-entry-with-nonnumeric-account",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 0,
+     "CDEMO-ACCT-ID": "ABCDEFGHIJK",
+     "CDEMO-CPVS-PAGE-NUM": 4,
+     "CDEMO-CPVS-NEXT-PAGE-FLG": "Y",
+     "CDEMO-CPVS-PAUKEY-LAST": "OLDLAST1"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "CDEMO-PGM-CONTEXT": 0,
+      "CDEMO-ACCT-ID": "ABCDEFGHIJK",
+      "CDEMO-CPVS-PAGE-NUM": 4,
+      "CDEMO-CPVS-NEXT-PAGE-FLG": "Y",
+      "CDEMO-CPVS-PAUKEY-LAST": "OLDLAST1"
+     }
+    }
+   }
+  },
+  {
+   "id": "customer-not-found-continues",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": 1,
+     "CDEMO-CPVS-NEXT-PAGE-FLG": "N"
+    },
+    "clock": "2022-06-10 10:00:00",
+    "initial_record_buffers": {
+     "CUSTOMER-RECORD": {
+      "CUST-ID": "000000002"
+     }
+    },
+    "data": [
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "fields": {
+       "XREF-ACCT-ID": "00000000001",
+       "XREF-CUST-ID": "000000001",
+       "XREF-CARD-NUM": "4111111111111111"
+      }
+     },
+     {
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001"
+      }
+     },
+     {
+      "store": "CUSTDAT",
+      "key": "000000001",
+      "absent": true
+     }
+    ],
+    "responses": [
+     {
+      "command": "READ CUSTDAT",
+      "RESP": 13,
+      "RESP2": 80
+     },
+     {
+      "command": "SCHD",
+      "DIBSTAT": "  "
+     },
+     {
+      "command": "GU",
+      "segment": "PAUTSUM0",
+      "DIBSTAT": "  ",
+      "fields": {
+       "PA-ACCT-ID": "00000000001"
+      }
+     },
+     {
+      "command": "GNP",
+      "segment": "PAUTDTL1",
+      "DIBSTAT": "  ",
+      "fields": {
+       "PA-AUTHORIZATION-KEY": {
+        "hex": "00001C000000001C"
+       },
+       "PA-AUTH-ORIG-DATE": "220610",
+       "PA-AUTH-ORIG-TIME": "100000",
+       "PA-AUTH-RESP-CODE": "00"
+      }
+     },
+     {
+      "command": "GNP",
+      "segment": "PAUTDTL1",
+      "DIBSTAT": "GE"
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COPAU0A",
+    "fields": {
+     "ACCTID": "00000000001"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "step": "implement-issue-98",
+ "output": ".agents/shared-commarea-numeric/issues/metrics/shared-commarea-numeric.md",
+ "duration": {
+  "started_at": "2026-12-01T10:41:51+00:00",
+  "finished_at": "2026-12-01T10:57:30+00:00",
+  "seconds": 939.4
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that the unit can start",
+   "started_at": "2026-12-01T10:41:56+00:00",
+   "seconds": 189.0
+  },
+  {
+   "phase": "2/6 read the sources and run the COBOL probe",
+   "started_at": "2026-12-01T10:45:05+00:00",
+   "seconds": 110.0
+  },
+  {
+   "phase": "3/6 write the shared reading and use it in cards",
+   "started_at": "2026-12-01T10:46:55+00:00",
+   "seconds": 152.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state: full acceptance command",
+   "started_at": "2026-12-01T10:49:27+00:00",
+   "seconds": 483.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-01T10:57:30+00:00",
+   "seconds": 0.4,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 60,
+    "input": 124,
+    "output": 53843,
+    "cache_read": 7485218,
+    "cache_write_5m": 332704,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 60,
+     "input": 124,
+     "output": 53843,
+     "cache_read": 7485218,
+     "cache_write_5m": 332704,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 4.2379,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 4.2379,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a5a2420868cef6682.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T10:41:46+00:00",
+  "last_at": "2026-12-01T11:10:08+00:00",
+  "seconds": 1701.1
+ }
+}

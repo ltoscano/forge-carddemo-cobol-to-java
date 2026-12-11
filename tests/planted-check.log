@@ -1,0 +1,4 @@
+  PROBLEM COUSR01C: initial-entry-from-admin: then.screen: field 'TRNNAMEX' is not in map COUSR1A
+  PROBLEM COUSR01C: initial-entry-from-admin: an evidence entry is not "<path under legacy>:<line>[-<line>]" of an existing file and line: app/cbl/COUSR01C.cbl:99999
+check: 1 programs, 16 scenarios, 2 problems
+exit 1

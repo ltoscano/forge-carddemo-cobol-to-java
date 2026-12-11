@@ -1,0 +1,7452 @@
+{
+ "program": "COACTUPC",
+ "scenarios": [
+  {
+   "id": "first-entry",
+   "purpose": "Initialize a fresh CAUP interaction and request an account number.",
+   "label": "not verified by execution",
+   "given": {
+    "commarea": null,
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "TRNNAME": "CAUP",
+      "PGMNAME": "COACTUPC",
+      "TITLE01": "      AWS Mainframe Modernization        ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "           ",
+      "ACSTTUS": " ",
+      "OPNYEAR": "    ",
+      "OPNMON": "  ",
+      "OPNDAY": "  ",
+      "ACRDLIM": "               ",
+      "EXPYEAR": "    ",
+      "EXPMON": "  ",
+      "EXPDAY": "  ",
+      "ACSHLIM": "               ",
+      "RISYEAR": "    ",
+      "RISMON": "  ",
+      "RISDAY": "  ",
+      "ACURBAL": "               ",
+      "ACRCYCR": "               ",
+      "AADDGRP": "          ",
+      "ACRCYDB": "               ",
+      "ACSTNUM": "         ",
+      "ACTSSN1": "   ",
+      "ACTSSN2": "  ",
+      "ACTSSN3": "    ",
+      "DOBYEAR": "    ",
+      "DOBMON": "  ",
+      "DOBDAY": "  ",
+      "ACSTFCO": "   ",
+      "ACSFNAM": "                         ",
+      "ACSMNAM": "                         ",
+      "ACSLNAM": "                         ",
+      "ACSADL1": "                                                  ",
+      "ACSSTTE": "  ",
+      "ACSADL2": "                                                  ",
+      "ACSZIPC": "     ",
+      "ACSCITY": "                                                  ",
+      "ACSCTRY": "   ",
+      "ACSPH1A": "   ",
+      "ACSPH1B": "   ",
+      "ACSPH1C": "    ",
+      "ACSGOVT": "                    ",
+      "ACSPH2A": "   ",
+      "ACSPH2B": "   ",
+      "ACSPH2C": "    ",
+      "ACSEFTC": "          ",
+      "ACSPFLG": " ",
+      "INFOMSG": "Enter or update id of account to update      ",
+      "ERRMSG": "                                                                              ",
+      "FKEYS": "ENTER=Process F3=Exit "
+     },
+     "cursor": "ACCTSID",
+     "editable": [
+      "ACCTSID"
+     ],
+     "hidden": [
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CAUP",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-FROM-TRANID": "    ",
+     "CDEMO-FROM-PROGRAM": "        ",
+     "CDEMO-TO-TRANID": "    ",
+     "CDEMO-TO-PROGRAM": "        ",
+     "CDEMO-USER-ID": "        ",
+     "CDEMO-USER-TYPE": " ",
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CUST-ID": "000000000",
+     "CDEMO-CUST-FNAME": "                         ",
+     "CDEMO-CUST-MNAME": "                         ",
+     "CDEMO-CUST-LNAME": "                         ",
+     "CDEMO-ACCT-ID": "00000000000",
+     "CDEMO-ACCT-STATUS": " ",
+     "CDEMO-CARD-NUM": "0000000000000000",
+     "CDEMO-LAST-MAP": "       ",
+     "CDEMO-LAST-MAPSET": "       ",
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:866-893",
+    "app/cbl/COACTUPC.cbl:964-973",
+    "app/cbl/COACTUPC.cbl:1007-1019",
+    "app/cbl/COACTUPC.cbl:2668-2690",
+    "app/cbl/COACTUPC.cbl:2955-2996",
+    "app/cpy/COCOM01Y.cpy:19-44",
+    "app/cpy/COTTL01Y.cpy:17-22",
+    "app/cpy-bms/COACTUP.CPY:17-342",
+    "app/bms/COACTUP.bms:493-507"
+   ]
+  },
+  {
+   "id": "menu-entry",
+   "purpose": "Show a fresh form after copying an entering menu commarea; fix the pre-copy working-storage fields tested by the source.",
+   "label": "not verified by execution",
+   "given": {
+    "clock": "2022-06-10 10:00:00",
+    "platform": "Before the test at COACTUPC.cbl:880-882 and before DFHCOMMAREA is copied, uninitialised CARDDEMO-COMMAREA storage contains CDEMO-FROM-PROGRAM as eight spaces and CDEMO-PGM-CONTEXT as \"0\".",
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COMEN01C",
+     "CDEMO-FROM-TRANID": "CM00",
+     "CDEMO-PGM-CONTEXT": "0",
+     "CDEMO-USER-ID": "USER0001",
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-ACCT-ID": "00000000001",
+     "ACUP-CHANGE-ACTION": "S"
+    }
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "CDEMO-FROM-PROGRAM": "COMEN01C",
+      "CDEMO-FROM-TRANID": "CM00",
+      "CDEMO-PGM-CONTEXT": "0",
+      "CDEMO-USER-ID": "USER0001",
+      "CDEMO-USER-TYPE": "A",
+      "CDEMO-ACCT-ID": "00000000001",
+      "ACUP-CHANGE-ACTION": "S"
+     }
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "           ",
+      "INFOMSG": "Enter or update id of account to update      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID",
+     "editable": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COMEN01C",
+     "CDEMO-FROM-TRANID": "CM00",
+     "CDEMO-USER-ID": "USER0001",
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-PGM-CONTEXT": "1",
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:880-893",
+    "app/cbl/COACTUPC.cbl:964-973",
+    "app/cbl/COACTUPC.cbl:2700-2702"
+   ]
+  },
+  {
+   "id": "fetch-account",
+   "purpose": "Read the cross-reference, account, and customer; display originals with the cursor on the protected account field, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry",
+    "data": [
+     {
+      "store": "CXACAIX",
+      "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4000000000000001",
+       "XREF-CUST-ID": "000000001",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "ACCTDAT",
+      "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-ACTIVE-STATUS": "Y",
+       "ACCT-CURR-BAL": "+0000000100.25",
+       "ACCT-CREDIT-LIMIT": "+0000001000.00",
+       "ACCT-CASH-CREDIT-LIMIT": "+0000000200.00",
+       "ACCT-OPEN-DATE": "2015-01-15",
+       "ACCT-EXPIRAION-DATE": "2025-12-15",
+       "ACCT-REISSUE-DATE": "2020-01-15",
+       "ACCT-CURR-CYC-CREDIT": "+0000000030.50",
+       "ACCT-CURR-CYC-DEBIT": "+0000000040.75",
+       "ACCT-ADDR-ZIP": "94105     ",
+       "ACCT-GROUP-ID": "RETAIL    "
+      },
+      "absent": false
+     },
+     {
+      "store": "CUSTDAT",
+      "dataset": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+      "key": "000000001",
+      "fields": {
+       "CUST-ID": "000000001",
+       "CUST-FIRST-NAME": "ALICE                    ",
+       "CUST-MIDDLE-NAME": "Q                        ",
+       "CUST-LAST-NAME": "SMITH                    ",
+       "CUST-ADDR-LINE-1": "1 MAIN ST                                         ",
+       "CUST-ADDR-LINE-2": "UNIT 1                                            ",
+       "CUST-ADDR-LINE-3": "SAN FRANCISCO                                     ",
+       "CUST-ADDR-STATE-CD": "CA",
+       "CUST-ADDR-COUNTRY-CD": "USA",
+       "CUST-ADDR-ZIP": "94105     ",
+       "CUST-PHONE-NUM-1": "(212)555-1234  ",
+       "CUST-PHONE-NUM-2": "(415)555-2345  ",
+       "CUST-SSN": "123456789",
+       "CUST-GOVT-ISSUED-ID": "ID123               ",
+       "CUST-DOB-YYYY-MM-DD": "1980-01-15",
+       "CUST-EFT-ACCOUNT-ID": "1234567890",
+       "CUST-PRI-CARD-HOLDER-IND": "Y",
+       "CUST-FICO-CREDIT-SCORE": "700"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "00000000001",
+      "ACSTTUS": "Y",
+      "OPNYEAR": "2015",
+      "OPNMON": "01",
+      "OPNDAY": "15",
+      "ACRDLIM": "+      1,000.00",
+      "EXPYEAR": "2025",
+      "EXPMON": "12",
+      "EXPDAY": "15",
+      "ACSHLIM": "+        200.00",
+      "RISYEAR": "2020",
+      "RISMON": "01",
+      "RISDAY": "15",
+      "ACURBAL": "+        100.25",
+      "ACRCYCR": "+         30.50",
+      "AADDGRP": "RETAIL    ",
+      "ACRCYDB": "+         40.75",
+      "ACSTNUM": "000000001",
+      "ACTSSN1": "123",
+      "ACTSSN2": "45",
+      "ACTSSN3": "6789",
+      "DOBYEAR": "1980",
+      "DOBMON": "01",
+      "DOBDAY": "15",
+      "ACSTFCO": "700",
+      "ACSFNAM": "ALICE                    ",
+      "ACSMNAM": "Q                        ",
+      "ACSLNAM": "SMITH                    ",
+      "ACSADL1": "1 MAIN ST                                         ",
+      "ACSSTTE": "CA",
+      "ACSADL2": "UNIT 1                                            ",
+      "ACSZIPC": "94105",
+      "ACSCITY": "SAN FRANCISCO                                     ",
+      "ACSCTRY": "USA",
+      "ACSPH1A": "212",
+      "ACSPH1B": "555",
+      "ACSPH1C": "1234",
+      "ACSGOVT": "ID123               ",
+      "ACSPH2A": "415",
+      "ACSPH2B": "555",
+      "ACSPH2C": "2345",
+      "ACSEFTC": "1234567890",
+      "ACSPFLG": "Y",
+      "INFOMSG": "Update account details presented above.      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID",
+     "protected": [
+      "ACCTSID",
+      "ACSTNUM",
+      "ACSCTRY"
+     ],
+     "hidden": [
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "commarea": {
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000001",
+     "CDEMO-CARD-NUM": "4000000000000001",
+     "CDEMO-CUST-FNAME": "ALICE                    ",
+     "CDEMO-CUST-MNAME": "Q                        ",
+     "CDEMO-CUST-LNAME": "SMITH                    ",
+     "CDEMO-ACCT-STATUS": "Y",
+     "ACUP-CHANGE-ACTION": "S",
+     "ACUP-OLD-ACCT-ID-X": "00000000001",
+     "ACUP-OLD-ACTIVE-STATUS": "Y",
+     "ACUP-OLD-CURR-BAL-N": "+0000000100.25",
+     "ACUP-OLD-CREDIT-LIMIT-N": "+0000001000.00",
+     "ACUP-OLD-CASH-CREDIT-LIMIT-N": "+0000000200.00",
+     "ACUP-OLD-OPEN-DATE": "20150115",
+     "ACUP-OLD-EXPIRAION-DATE": "20251215",
+     "ACUP-OLD-REISSUE-DATE": "20200115",
+     "ACUP-OLD-CURR-CYC-CREDIT-N": "+0000000030.50",
+     "ACUP-OLD-CURR-CYC-DEBIT-N": "+0000000040.75",
+     "ACUP-OLD-GROUP-ID": "RETAIL    ",
+     "ACUP-OLD-CUST-ID-X": "000000001",
+     "ACUP-OLD-CUST-FIRST-NAME": "ALICE                    ",
+     "ACUP-OLD-CUST-MIDDLE-NAME": "Q                        ",
+     "ACUP-OLD-CUST-LAST-NAME": "SMITH                    ",
+     "ACUP-OLD-CUST-ADDR-LINE-1": "1 MAIN ST                                         ",
+     "ACUP-OLD-CUST-ADDR-LINE-2": "UNIT 1                                            ",
+     "ACUP-OLD-CUST-ADDR-LINE-3": "SAN FRANCISCO                                     ",
+     "ACUP-OLD-CUST-ADDR-STATE-CD": "CA",
+     "ACUP-OLD-CUST-ADDR-COUNTRY-CD": "USA",
+     "ACUP-OLD-CUST-ADDR-ZIP": "94105     ",
+     "ACUP-OLD-CUST-PHONE-NUM-1": "(212)555-1234  ",
+     "ACUP-OLD-CUST-PHONE-NUM-2": "(415)555-2345  ",
+     "ACUP-OLD-CUST-SSN": "123456789",
+     "ACUP-OLD-CUST-GOVT-ISSUED-ID": "ID123               ",
+     "ACUP-OLD-CUST-DOB-YYYY-MM-DD": "19800115",
+     "ACUP-OLD-CUST-EFT-ACCOUNT-ID": "1234567890",
+     "ACUP-OLD-CUST-PRI-HOLDER-IND": "Y",
+     "ACUP-OLD-CUST-FICO-SCORE": "700"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1051-1062",
+    "app/cbl/COACTUPC.cbl:1431-1446",
+    "app/cbl/COACTUPC.cbl:1783-1817",
+    "app/cbl/COACTUPC.cbl:2568-2579",
+    "app/cbl/COACTUPC.cbl:2787-2864",
+    "app/cbl/COACTUPC.cbl:3008-3167",
+    "app/cbl/COACTUPC.cbl:3608-3883",
+    "app/cpy/CVACT01Y.cpy:5-17",
+    "app/cpy/CVCUS01Y.cpy:5-23"
+   ]
+  },
+  {
+   "id": "search-blank",
+   "purpose": "Replace the account-required message with No input received, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "*          ",
+      "ERRMSG": "No input received                                                             "
+     },
+     "cursor": "ACCTSID",
+     "red": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "CDEMO-ACCT-ID": "00000000000",
+     "ACUP-NEW-ACCT-ID": "00000000000",
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1051-1058",
+    "app/cbl/COACTUPC.cbl:1438-1446",
+    "app/cbl/COACTUPC.cbl:1786-1796",
+    "app/cbl/COACTUPC.cbl:3180-3189"
+   ]
+  },
+  {
+   "id": "search-asterisk",
+   "purpose": "Treat an asterisk placeholder as missing, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "*"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "*          ",
+      "ERRMSG": "No input received                                                             "
+     },
+     "cursor": "ACCTSID",
+     "red": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "CDEMO-ACCT-ID": "00000000000",
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1051-1058",
+    "app/cbl/COACTUPC.cbl:1441-1443",
+    "app/cbl/COACTUPC.cbl:1786-1796"
+   ]
+  },
+  {
+   "id": "search-zero",
+   "purpose": "Reject an all-zero account number.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000000"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "00000000000",
+      "ERRMSG": "Account Number if supplied must be a 11 digit Non-Zero Number                 "
+     },
+     "cursor": "ACCTSID",
+     "red": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "CDEMO-ACCT-ID": "00000000000",
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1799-1813"
+   ]
+  },
+  {
+   "id": "search-short-or-nonnumeric",
+   "purpose": "Reject a short account number padded with spaces.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "12345"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "12345      ",
+      "ERRMSG": "Account Number if supplied must be a 11 digit Non-Zero Number                 "
+     },
+     "cursor": "ACCTSID",
+     "red": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "CDEMO-ACCT-ID": "00000000000",
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1799-1813",
+    "app/cpy-bms/COACTUP.CPY:55-60"
+   ]
+  },
+  {
+   "id": "xref-not-found",
+   "purpose": "Stop before reading the masters; preserve the source's truncated response message.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry",
+    "data": [
+     {
+      "store": "CXACAIX",
+      "key": "00000000001",
+      "absent": true
+     }
+    ],
+    "responses": {
+     "READ CXACAIX": {
+      "RESP": 13,
+      "condition": "NOTFND",
+      "RESP2": 0
+     }
+    }
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "00000000001",
+      "ERRMSG": "Account:00000000001 not found in Cross ref file.  Resp:000000013  Reas:0000   "
+     },
+     "cursor": "ACCTSID",
+     "red": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "CDEMO-ACCT-ID": "00000000001",
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:3614-3622",
+    "app/cbl/COACTUPC.cbl:3664-3685",
+    "app/cbl/COACTUPC.cbl:479",
+    "app/cbl/COACTUPC.cbl:2981"
+   ]
+  },
+  {
+   "id": "xref-other-error",
+   "purpose": "Format a non-NORMAL, non-NOTFND cross-reference response.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry",
+    "responses": {
+     "READ CXACAIX": {
+      "RESP": 19,
+      "RESP2": 1
+     }
+    }
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "00000000001",
+      "ERRMSG": "File Error: READ     on CXACAIX   returned RESP 000000019 ,RESP2 000000001    "
+     },
+     "cursor": "ACCTSID",
+     "red": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:389-408",
+    "app/cbl/COACTUPC.cbl:3620-3622",
+    "app/cbl/COACTUPC.cbl:3686-3696"
+   ]
+  },
+  {
+   "id": "account-not-found-continues",
+   "purpose": "Continue to CUSTDAT and display retained account-buffer data after NOTFND, as the source does; failed READ supplies the explicitly fixed fixture buffer.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry",
+    "data": [
+     {
+      "store": "CXACAIX",
+      "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4000000000000001",
+       "XREF-CUST-ID": "000000001",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "ACCTDAT",
+      "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "key": "00000000001",
+      "absent": true
+     },
+     {
+      "store": "CUSTDAT",
+      "dataset": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+      "key": "000000001",
+      "fields": {
+       "CUST-ID": "000000001",
+       "CUST-FIRST-NAME": "ALICE                    ",
+       "CUST-MIDDLE-NAME": "Q                        ",
+       "CUST-LAST-NAME": "SMITH                    ",
+       "CUST-ADDR-LINE-1": "1 MAIN ST                                         ",
+       "CUST-ADDR-LINE-2": "UNIT 1                                            ",
+       "CUST-ADDR-LINE-3": "SAN FRANCISCO                                     ",
+       "CUST-ADDR-STATE-CD": "CA",
+       "CUST-ADDR-COUNTRY-CD": "USA",
+       "CUST-ADDR-ZIP": "94105     ",
+       "CUST-PHONE-NUM-1": "(212)555-1234  ",
+       "CUST-PHONE-NUM-2": "(415)555-2345  ",
+       "CUST-SSN": "123456789",
+       "CUST-GOVT-ISSUED-ID": "ID123               ",
+       "CUST-DOB-YYYY-MM-DD": "1980-01-15",
+       "CUST-EFT-ACCOUNT-ID": "1234567890",
+       "CUST-PRI-CARD-HOLDER-IND": "Y",
+       "CUST-FICO-CREDIT-SCORE": "700"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "command": "READ",
+      "resource": "ACCTDAT",
+      "occurrence": 1,
+      "response": "NOTFND",
+      "detail": {
+       "RESP": 13,
+       "RESP2": 0,
+       "INTO": {
+        "ACCT-ID": "00000000001",
+        "ACCT-ACTIVE-STATUS": "Y",
+        "ACCT-CURR-BAL": "+0000000100.25",
+        "ACCT-CREDIT-LIMIT": "+0000001000.00",
+        "ACCT-CASH-CREDIT-LIMIT": "+0000000200.00",
+        "ACCT-OPEN-DATE": "2015-01-15",
+        "ACCT-EXPIRAION-DATE": "2025-12-15",
+        "ACCT-REISSUE-DATE": "2020-01-15",
+        "ACCT-CURR-CYC-CREDIT": "+0000000030.50",
+        "ACCT-CURR-CYC-DEBIT": "+0000000040.75",
+        "ACCT-ADDR-ZIP": "94105     ",
+        "ACCT-GROUP-ID": "RETAIL    "
+       }
+      }
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "00000000001",
+      "ACSTTUS": "Y",
+      "ACRDLIM": "+      1,000.00",
+      "ACSTNUM": "000000001",
+      "ACSFNAM": "ALICE                    ",
+      "INFOMSG": "Update account details presented above.      ",
+      "ERRMSG": "Account:00000000001 not found in Acct Master file.Resp:000000013  Reas:0000   "
+     },
+     "cursor": "ACCTSID",
+     "red": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000001",
+     "ACUP-CHANGE-ACTION": "S"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:3624-3643",
+    "app/cbl/COACTUPC.cbl:3713-3734",
+    "app/cbl/COACTUPC.cbl:3805-3883",
+    "app/cbl/COACTUPC.cbl:2573-2579"
+   ]
+  },
+  {
+   "id": "account-other-error-continues",
+   "purpose": "Continue through the customer read after an account READ error, as the source does; the failed command supplies a fixed valid account buffer.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry",
+    "data": [
+     {
+      "store": "CXACAIX",
+      "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4000000000000001",
+       "XREF-CUST-ID": "000000001",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "ACCTDAT",
+      "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-ACTIVE-STATUS": "Y",
+       "ACCT-CURR-BAL": "+0000000100.25",
+       "ACCT-CREDIT-LIMIT": "+0000001000.00",
+       "ACCT-CASH-CREDIT-LIMIT": "+0000000200.00",
+       "ACCT-OPEN-DATE": "2015-01-15",
+       "ACCT-EXPIRAION-DATE": "2025-12-15",
+       "ACCT-REISSUE-DATE": "2020-01-15",
+       "ACCT-CURR-CYC-CREDIT": "+0000000030.50",
+       "ACCT-CURR-CYC-DEBIT": "+0000000040.75",
+       "ACCT-ADDR-ZIP": "94105     ",
+       "ACCT-GROUP-ID": "RETAIL    "
+      },
+      "absent": false
+     },
+     {
+      "store": "CUSTDAT",
+      "dataset": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+      "key": "000000001",
+      "fields": {
+       "CUST-ID": "000000001",
+       "CUST-FIRST-NAME": "ALICE                    ",
+       "CUST-MIDDLE-NAME": "Q                        ",
+       "CUST-LAST-NAME": "SMITH                    ",
+       "CUST-ADDR-LINE-1": "1 MAIN ST                                         ",
+       "CUST-ADDR-LINE-2": "UNIT 1                                            ",
+       "CUST-ADDR-LINE-3": "SAN FRANCISCO                                     ",
+       "CUST-ADDR-STATE-CD": "CA",
+       "CUST-ADDR-COUNTRY-CD": "USA",
+       "CUST-ADDR-ZIP": "94105     ",
+       "CUST-PHONE-NUM-1": "(212)555-1234  ",
+       "CUST-PHONE-NUM-2": "(415)555-2345  ",
+       "CUST-SSN": "123456789",
+       "CUST-GOVT-ISSUED-ID": "ID123               ",
+       "CUST-DOB-YYYY-MM-DD": "1980-01-15",
+       "CUST-EFT-ACCOUNT-ID": "1234567890",
+       "CUST-PRI-CARD-HOLDER-IND": "Y",
+       "CUST-FICO-CREDIT-SCORE": "700"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "command": "READ",
+      "resource": "ACCTDAT",
+      "occurrence": 1,
+      "response": 19,
+      "detail": {
+       "RESP": 19,
+       "RESP2": 1,
+       "INTO": {
+        "ACCT-ID": "00000000001",
+        "ACCT-ACTIVE-STATUS": "Y",
+        "ACCT-CURR-BAL": "+0000000100.25",
+        "ACCT-CREDIT-LIMIT": "+0000001000.00",
+        "ACCT-CASH-CREDIT-LIMIT": "+0000000200.00",
+        "ACCT-OPEN-DATE": "2015-01-15",
+        "ACCT-EXPIRAION-DATE": "2025-12-15",
+        "ACCT-REISSUE-DATE": "2020-01-15",
+        "ACCT-CURR-CYC-CREDIT": "+0000000030.50",
+        "ACCT-CURR-CYC-DEBIT": "+0000000040.75",
+        "ACCT-ADDR-ZIP": "94105     ",
+        "ACCT-GROUP-ID": "RETAIL    "
+       }
+      }
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "00000000001",
+      "ACSTTUS": "Y",
+      "ACSTNUM": "000000001",
+      "INFOMSG": "Update account details presented above.      ",
+      "ERRMSG": "File Error: READ     on ACCTDAT   returned RESP 000000019 ,RESP2 000000001    "
+     },
+     "cursor": "ACCTSID",
+     "red": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "S"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:3624-3643",
+    "app/cbl/COACTUPC.cbl:3736-3746",
+    "app/cbl/COACTUPC.cbl:2573-2579"
+   ]
+  },
+  {
+   "id": "customer-not-found",
+   "purpose": "Keep search state after CUSTDAT NOTFND, despite storing the fixed retained customer buffer, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry",
+    "data": [
+     {
+      "store": "CXACAIX",
+      "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4000000000000001",
+       "XREF-CUST-ID": "000000001",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "ACCTDAT",
+      "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-ACTIVE-STATUS": "Y",
+       "ACCT-CURR-BAL": "+0000000100.25",
+       "ACCT-CREDIT-LIMIT": "+0000001000.00",
+       "ACCT-CASH-CREDIT-LIMIT": "+0000000200.00",
+       "ACCT-OPEN-DATE": "2015-01-15",
+       "ACCT-EXPIRAION-DATE": "2025-12-15",
+       "ACCT-REISSUE-DATE": "2020-01-15",
+       "ACCT-CURR-CYC-CREDIT": "+0000000030.50",
+       "ACCT-CURR-CYC-DEBIT": "+0000000040.75",
+       "ACCT-ADDR-ZIP": "94105     ",
+       "ACCT-GROUP-ID": "RETAIL    "
+      },
+      "absent": false
+     },
+     {
+      "store": "CUSTDAT",
+      "dataset": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+      "key": "000000001",
+      "absent": true
+     }
+    ],
+    "responses": [
+     {
+      "command": "READ",
+      "resource": "CUSTDAT",
+      "occurrence": 1,
+      "response": "NOTFND",
+      "detail": {
+       "RESP": 13,
+       "RESP2": 0,
+       "INTO": {
+        "CUST-ID": "000000001",
+        "CUST-FIRST-NAME": "ALICE                    ",
+        "CUST-MIDDLE-NAME": "Q                        ",
+        "CUST-LAST-NAME": "SMITH                    ",
+        "CUST-ADDR-LINE-1": "1 MAIN ST                                         ",
+        "CUST-ADDR-LINE-2": "UNIT 1                                            ",
+        "CUST-ADDR-LINE-3": "SAN FRANCISCO                                     ",
+        "CUST-ADDR-STATE-CD": "CA",
+        "CUST-ADDR-COUNTRY-CD": "USA",
+        "CUST-ADDR-ZIP": "94105     ",
+        "CUST-PHONE-NUM-1": "(212)555-1234  ",
+        "CUST-PHONE-NUM-2": "(415)555-2345  ",
+        "CUST-SSN": "123456789",
+        "CUST-GOVT-ISSUED-ID": "ID123               ",
+        "CUST-DOB-YYYY-MM-DD": "1980-01-15",
+        "CUST-EFT-ACCOUNT-ID": "1234567890",
+        "CUST-PRI-CARD-HOLDER-IND": "Y",
+        "CUST-FICO-CREDIT-SCORE": "700"
+       }
+      }
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "00000000001",
+      "ACSTTUS": " ",
+      "ACSTNUM": "         ",
+      "INFOMSG": "Enter or update id of account to update      ",
+      "ERRMSG": "CustId:000000001 not found in customer master.Resp: 000000013  REAS:0000000   "
+     },
+     "cursor": "ACCTSID",
+     "editable": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000001",
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:3631-3643",
+    "app/cbl/COACTUPC.cbl:3763-3784",
+    "app/cbl/COACTUPC.cbl:3805-3811",
+    "app/cbl/COACTUPC.cbl:2577-2579",
+    "app/cbl/COACTUPC.cbl:2710-2714"
+   ]
+  },
+  {
+   "id": "customer-other-error",
+   "purpose": "Show the generic customer READ error and remain in search state.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry",
+    "data": [
+     {
+      "store": "CXACAIX",
+      "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4000000000000001",
+       "XREF-CUST-ID": "000000001",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "ACCTDAT",
+      "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-ACTIVE-STATUS": "Y",
+       "ACCT-CURR-BAL": "+0000000100.25",
+       "ACCT-CREDIT-LIMIT": "+0000001000.00",
+       "ACCT-CASH-CREDIT-LIMIT": "+0000000200.00",
+       "ACCT-OPEN-DATE": "2015-01-15",
+       "ACCT-EXPIRAION-DATE": "2025-12-15",
+       "ACCT-REISSUE-DATE": "2020-01-15",
+       "ACCT-CURR-CYC-CREDIT": "+0000000030.50",
+       "ACCT-CURR-CYC-DEBIT": "+0000000040.75",
+       "ACCT-ADDR-ZIP": "94105     ",
+       "ACCT-GROUP-ID": "RETAIL    "
+      },
+      "absent": false
+     },
+     {
+      "store": "CUSTDAT",
+      "dataset": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+      "key": "000000001",
+      "fields": {
+       "CUST-ID": "000000001",
+       "CUST-FIRST-NAME": "ALICE                    ",
+       "CUST-MIDDLE-NAME": "Q                        ",
+       "CUST-LAST-NAME": "SMITH                    ",
+       "CUST-ADDR-LINE-1": "1 MAIN ST                                         ",
+       "CUST-ADDR-LINE-2": "UNIT 1                                            ",
+       "CUST-ADDR-LINE-3": "SAN FRANCISCO                                     ",
+       "CUST-ADDR-STATE-CD": "CA",
+       "CUST-ADDR-COUNTRY-CD": "USA",
+       "CUST-ADDR-ZIP": "94105     ",
+       "CUST-PHONE-NUM-1": "(212)555-1234  ",
+       "CUST-PHONE-NUM-2": "(415)555-2345  ",
+       "CUST-SSN": "123456789",
+       "CUST-GOVT-ISSUED-ID": "ID123               ",
+       "CUST-DOB-YYYY-MM-DD": "1980-01-15",
+       "CUST-EFT-ACCOUNT-ID": "1234567890",
+       "CUST-PRI-CARD-HOLDER-IND": "Y",
+       "CUST-FICO-CREDIT-SCORE": "700"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "command": "READ",
+      "resource": "CUSTDAT",
+      "occurrence": 1,
+      "response": 19,
+      "detail": {
+       "RESP": 19,
+       "RESP2": 1,
+       "INTO": {
+        "CUST-ID": "000000001",
+        "CUST-FIRST-NAME": "ALICE                    ",
+        "CUST-MIDDLE-NAME": "Q                        ",
+        "CUST-LAST-NAME": "SMITH                    ",
+        "CUST-ADDR-LINE-1": "1 MAIN ST                                         ",
+        "CUST-ADDR-LINE-2": "UNIT 1                                            ",
+        "CUST-ADDR-LINE-3": "SAN FRANCISCO                                     ",
+        "CUST-ADDR-STATE-CD": "CA",
+        "CUST-ADDR-COUNTRY-CD": "USA",
+        "CUST-ADDR-ZIP": "94105     ",
+        "CUST-PHONE-NUM-1": "(212)555-1234  ",
+        "CUST-PHONE-NUM-2": "(415)555-2345  ",
+        "CUST-SSN": "123456789",
+        "CUST-GOVT-ISSUED-ID": "ID123               ",
+        "CUST-DOB-YYYY-MM-DD": "1980-01-15",
+        "CUST-EFT-ACCOUNT-ID": "1234567890",
+        "CUST-PRI-CARD-HOLDER-IND": "Y",
+        "CUST-FICO-CREDIT-SCORE": "700"
+       }
+      }
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "00000000001",
+      "INFOMSG": "Enter or update id of account to update      ",
+      "ERRMSG": "File Error: READ     on CUSTDAT   returned RESP 000000019 ,RESP2 000000001    "
+     },
+     "cursor": "ACCTSID",
+     "editable": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:3633-3643",
+    "app/cbl/COACTUPC.cbl:3785-3795",
+    "app/cbl/COACTUPC.cbl:2577-2579"
+   ]
+  },
+  {
+   "id": "customer-error-overwrites-account-error",
+   "purpose": "Let a later generic customer error overwrite the earlier account error, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry",
+    "data": [
+     {
+      "store": "CXACAIX",
+      "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4000000000000001",
+       "XREF-CUST-ID": "000000001",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "ACCTDAT",
+      "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-ACTIVE-STATUS": "Y",
+       "ACCT-CURR-BAL": "+0000000100.25",
+       "ACCT-CREDIT-LIMIT": "+0000001000.00",
+       "ACCT-CASH-CREDIT-LIMIT": "+0000000200.00",
+       "ACCT-OPEN-DATE": "2015-01-15",
+       "ACCT-EXPIRAION-DATE": "2025-12-15",
+       "ACCT-REISSUE-DATE": "2020-01-15",
+       "ACCT-CURR-CYC-CREDIT": "+0000000030.50",
+       "ACCT-CURR-CYC-DEBIT": "+0000000040.75",
+       "ACCT-ADDR-ZIP": "94105     ",
+       "ACCT-GROUP-ID": "RETAIL    "
+      },
+      "absent": false
+     },
+     {
+      "store": "CUSTDAT",
+      "dataset": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+      "key": "000000001",
+      "fields": {
+       "CUST-ID": "000000001",
+       "CUST-FIRST-NAME": "ALICE                    ",
+       "CUST-MIDDLE-NAME": "Q                        ",
+       "CUST-LAST-NAME": "SMITH                    ",
+       "CUST-ADDR-LINE-1": "1 MAIN ST                                         ",
+       "CUST-ADDR-LINE-2": "UNIT 1                                            ",
+       "CUST-ADDR-LINE-3": "SAN FRANCISCO                                     ",
+       "CUST-ADDR-STATE-CD": "CA",
+       "CUST-ADDR-COUNTRY-CD": "USA",
+       "CUST-ADDR-ZIP": "94105     ",
+       "CUST-PHONE-NUM-1": "(212)555-1234  ",
+       "CUST-PHONE-NUM-2": "(415)555-2345  ",
+       "CUST-SSN": "123456789",
+       "CUST-GOVT-ISSUED-ID": "ID123               ",
+       "CUST-DOB-YYYY-MM-DD": "1980-01-15",
+       "CUST-EFT-ACCOUNT-ID": "1234567890",
+       "CUST-PRI-CARD-HOLDER-IND": "Y",
+       "CUST-FICO-CREDIT-SCORE": "700"
+      },
+      "absent": false
+     }
+    ],
+    "responses": [
+     {
+      "command": "READ",
+      "resource": "ACCTDAT",
+      "occurrence": 1,
+      "response": "NOTFND",
+      "detail": {
+       "RESP": 13,
+       "RESP2": 0,
+       "INTO": {
+        "ACCT-ID": "00000000001",
+        "ACCT-ACTIVE-STATUS": "Y",
+        "ACCT-CURR-BAL": "+0000000100.25",
+        "ACCT-CREDIT-LIMIT": "+0000001000.00",
+        "ACCT-CASH-CREDIT-LIMIT": "+0000000200.00",
+        "ACCT-OPEN-DATE": "2015-01-15",
+        "ACCT-EXPIRAION-DATE": "2025-12-15",
+        "ACCT-REISSUE-DATE": "2020-01-15",
+        "ACCT-CURR-CYC-CREDIT": "+0000000030.50",
+        "ACCT-CURR-CYC-DEBIT": "+0000000040.75",
+        "ACCT-ADDR-ZIP": "94105     ",
+        "ACCT-GROUP-ID": "RETAIL    "
+       }
+      }
+     },
+     {
+      "command": "READ",
+      "resource": "CUSTDAT",
+      "occurrence": 1,
+      "response": 19,
+      "detail": {
+       "RESP": 19,
+       "RESP2": 1,
+       "INTO": {
+        "CUST-ID": "000000001",
+        "CUST-FIRST-NAME": "ALICE                    ",
+        "CUST-MIDDLE-NAME": "Q                        ",
+        "CUST-LAST-NAME": "SMITH                    ",
+        "CUST-ADDR-LINE-1": "1 MAIN ST                                         ",
+        "CUST-ADDR-LINE-2": "UNIT 1                                            ",
+        "CUST-ADDR-LINE-3": "SAN FRANCISCO                                     ",
+        "CUST-ADDR-STATE-CD": "CA",
+        "CUST-ADDR-COUNTRY-CD": "USA",
+        "CUST-ADDR-ZIP": "94105     ",
+        "CUST-PHONE-NUM-1": "(212)555-1234  ",
+        "CUST-PHONE-NUM-2": "(415)555-2345  ",
+        "CUST-SSN": "123456789",
+        "CUST-GOVT-ISSUED-ID": "ID123               ",
+        "CUST-DOB-YYYY-MM-DD": "1980-01-15",
+        "CUST-EFT-ACCOUNT-ID": "1234567890",
+        "CUST-PRI-CARD-HOLDER-IND": "Y",
+        "CUST-FICO-CREDIT-SCORE": "700"
+       }
+      }
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "00000000001",
+      "ERRMSG": "File Error: READ     on CUSTDAT   returned RESP 000000019 ,RESP2 000000001    "
+     },
+     "cursor": "ACCTSID",
+     "red": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:3627-3643",
+    "app/cbl/COACTUPC.cbl:3720-3734",
+    "app/cbl/COACTUPC.cbl:3785-3792"
+   ]
+  },
+  {
+   "id": "unchanged-enter",
+   "purpose": "Report no change and redisplay original values.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ERRMSG": "No change detected with respect to values fetched.                            "
+     },
+     "cursor": "ACSTTUS"
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "S"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1460-1467",
+    "app/cbl/COACTUPC.cbl:1681-1772",
+    "app/cbl/COACTUPC.cbl:2585-2591",
+    "app/cbl/COACTUPC.cbl:3010-3012"
+   ]
+  },
+  {
+   "id": "case-only-changes-skipped",
+   "purpose": "Skip validation of lowercase status/state/country and case-only names when comparison finds no change, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTTUS": "y",
+     "ACSPFLG": "y",
+     "ACSSTTE": "ca",
+     "ACSCTRY": "usa",
+     "ACSFNAM": "alice",
+     "AADDGRP": "retail"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTTUS": "Y",
+      "ACSPFLG": "Y",
+      "ACSSTTE": "CA",
+      "ACSCTRY": "USA",
+      "ACSFNAM": "ALICE                    ",
+      "AADDGRP": "RETAIL    ",
+      "ERRMSG": "No change detected with respect to values fetched.                            "
+     },
+     "cursor": "ACSTTUS"
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "S"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1460-1467",
+    "app/cbl/COACTUPC.cbl:1684-1769",
+    "app/cbl/COACTUPC.cbl:2787-2864"
+   ]
+  },
+  {
+   "id": "unsupported-pf1",
+   "purpose": "Process an unsupported PF1 as ENTER without an invalid-key message, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "PF1",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ERRMSG": "No change detected with respect to values fetched.                            "
+     },
+     "cursor": "ACSTTUS"
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "S"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:898-916",
+    "app/cpy/CSSTRPFY.cpy:30-31",
+    "app/cbl/COACTUPC.cbl:1460-1467"
+   ]
+  },
+  {
+   "id": "clear-receive-error-ignored",
+   "purpose": "Remap CLEAR to ENTER and ignore RECEIVE MAPFAIL; the fixture supplies a blank receive image, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry",
+    "responses": {
+     "RECEIVE CACTUPA": {
+      "condition": "MAPFAIL",
+      "INTO": {
+       "ACCTSID": "           "
+      }
+     }
+    }
+   },
+   "when": {
+    "aid": "CLEAR",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "*          ",
+      "ERRMSG": "No input received                                                             "
+     },
+     "cursor": "ACCTSID",
+     "red": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cpy/CSSTRPFY.cpy:24-25",
+    "app/cbl/COACTUPC.cbl:905-916",
+    "app/cbl/COACTUPC.cbl:1040-1058",
+    "app/cbl/COACTUPC.cbl:1441-1443"
+   ]
+  },
+  {
+   "id": "pa1-remapped",
+   "purpose": "Process PA1 as ENTER using the supplied receive image, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "PA1",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ERRMSG": "No change detected with respect to values fetched.                            "
+     },
+     "cursor": "ACSTTUS"
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "S"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cpy/CSSTRPFY.cpy:26-27",
+    "app/cbl/COACTUPC.cbl:905-916",
+    "app/cbl/COACTUPC.cbl:1460-1467"
+   ]
+  },
+  {
+   "id": "pa2-remapped",
+   "purpose": "Process PA2 as ENTER using the supplied receive image, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "PA2",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ERRMSG": "No change detected with respect to values fetched.                            "
+     },
+     "cursor": "ACSTTUS"
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "S"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cpy/CSSTRPFY.cpy:28-29",
+    "app/cbl/COACTUPC.cbl:905-916",
+    "app/cbl/COACTUPC.cbl:1460-1467"
+   ]
+  },
+  {
+   "id": "pf5-before-validation",
+   "purpose": "Treat F5 as ENTER before confirmation state; validate a change without saving, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSGOVT": "NEW-ID"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSGOVT": "NEW-ID              ",
+      "INFOMSG": "Changes validated.Press F5 to save           ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID",
+     "all_data_protected": true,
+     "visible": [
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "N",
+     "ACUP-NEW-CUST-GOVT-ISSUED-ID": "NEW-ID              "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:905-916",
+    "app/cbl/COACTUPC.cbl:1463-1470",
+    "app/cbl/COACTUPC.cbl:1671-1675",
+    "app/cbl/COACTUPC.cbl:2602-2621",
+    "app/cbl/COACTUPC.cbl:3578-3580"
+   ]
+  },
+  {
+   "id": "pf12-before-fetch",
+   "purpose": "Treat F12 as ENTER when no details have been fetched, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "first-entry",
+    "data": [
+     {
+      "store": "CXACAIX",
+      "dataset": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+      "key": "00000000001",
+      "fields": {
+       "XREF-CARD-NUM": "4000000000000001",
+       "XREF-CUST-ID": "000000001",
+       "XREF-ACCT-ID": "00000000001"
+      },
+      "absent": false
+     },
+     {
+      "store": "ACCTDAT",
+      "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-ACTIVE-STATUS": "Y",
+       "ACCT-CURR-BAL": "+0000000100.25",
+       "ACCT-CREDIT-LIMIT": "+0000001000.00",
+       "ACCT-CASH-CREDIT-LIMIT": "+0000000200.00",
+       "ACCT-OPEN-DATE": "2015-01-15",
+       "ACCT-EXPIRAION-DATE": "2025-12-15",
+       "ACCT-REISSUE-DATE": "2020-01-15",
+       "ACCT-CURR-CYC-CREDIT": "+0000000030.50",
+       "ACCT-CURR-CYC-DEBIT": "+0000000040.75",
+       "ACCT-ADDR-ZIP": "94105     ",
+       "ACCT-GROUP-ID": "RETAIL    "
+      },
+      "absent": false
+     },
+     {
+      "store": "CUSTDAT",
+      "dataset": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+      "key": "000000001",
+      "fields": {
+       "CUST-ID": "000000001",
+       "CUST-FIRST-NAME": "ALICE                    ",
+       "CUST-MIDDLE-NAME": "Q                        ",
+       "CUST-LAST-NAME": "SMITH                    ",
+       "CUST-ADDR-LINE-1": "1 MAIN ST                                         ",
+       "CUST-ADDR-LINE-2": "UNIT 1                                            ",
+       "CUST-ADDR-LINE-3": "SAN FRANCISCO                                     ",
+       "CUST-ADDR-STATE-CD": "CA",
+       "CUST-ADDR-COUNTRY-CD": "USA",
+       "CUST-ADDR-ZIP": "94105     ",
+       "CUST-PHONE-NUM-1": "(212)555-1234  ",
+       "CUST-PHONE-NUM-2": "(415)555-2345  ",
+       "CUST-SSN": "123456789",
+       "CUST-GOVT-ISSUED-ID": "ID123               ",
+       "CUST-DOB-YYYY-MM-DD": "1980-01-15",
+       "CUST-EFT-ACCOUNT-ID": "1234567890",
+       "CUST-PRI-CARD-HOLDER-IND": "Y",
+       "CUST-FICO-CREDIT-SCORE": "700"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF12",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000001"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "00000000001",
+      "ACSTTUS": "Y",
+      "ACSTNUM": "000000001",
+      "INFOMSG": "Update account details presented above.      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID"
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "S",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000001"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:905-916",
+    "app/cbl/COACTUPC.cbl:2568-2579"
+   ]
+  },
+  {
+   "id": "cancel-invalid-edits",
+   "purpose": "Discard validation errors by reloading originals on F12, while retaining received new details in commarea, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "PF12",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTTUS": "X",
+     "ACSFNAM": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTTUS": "Y",
+      "ACSFNAM": "ALICE                    ",
+      "ERRMSG": "                                                                              ",
+      "INFOMSG": "Update account details presented above.      "
+     },
+     "cursor": "ACCTSID",
+     "red": []
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "S",
+     "ACUP-NEW-ACTIVE-STATUS": "X",
+     "ACUP-NEW-CUST-FIRST-NAME": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+     "ACUP-OLD-ACTIVE-STATUS": "Y",
+     "ACUP-OLD-CUST-FIRST-NAME": "ALICE                    "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1470-1476",
+    "app/cbl/COACTUPC.cbl:2572-2579",
+    "app/cbl/COACTUPC.cbl:2787-2864",
+    "app/cbl/COACTUPC.cbl:3801-3883"
+   ]
+  },
+  {
+   "id": "pf24-refreshes-current-data",
+   "purpose": "Use PF24 as F12 and fetch current database values, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account",
+    "data": [
+     {
+      "store": "CUSTDAT",
+      "key": "000000001",
+      "fields": {
+       "CUST-FIRST-NAME": "BOB                      "
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF24",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSFNAM": "BOB                      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID"
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "S",
+     "CDEMO-CUST-FNAME": "BOB                      ",
+     "ACUP-OLD-CUST-FIRST-NAME": "BOB                      ",
+     "ACUP-NEW-CUST-FIRST-NAME": "ALICE                    "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cpy/CSSTRPFY.cpy:76-77",
+    "app/cbl/COACTUPC.cbl:2572-2579",
+    "app/cbl/COACTUPC.cbl:3805-3809",
+    "app/cbl/COACTUPC.cbl:3863"
+   ]
+  },
+  {
+   "id": "exit-to-menu",
+   "purpose": "Commit the unit of work and XCTL to the default menu with only the common commarea.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "PF3",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTTUS": "N"
+    }
+   },
+   "then": {
+    "transfer": {
+     "kind": "XCTL",
+     "program": "COMEN01C",
+     "commarea_length": 160,
+     "syncpoint": true
+    },
+    "commarea": {
+     "CDEMO-TO-TRANID": "CM00",
+     "CDEMO-TO-PROGRAM": "COMEN01C",
+     "CDEMO-FROM-TRANID": "CAUP",
+     "CDEMO-FROM-PROGRAM": "COACTUPC",
+     "CDEMO-USER-TYPE": "U",
+     "CDEMO-PGM-CONTEXT": "0",
+     "CDEMO-LAST-MAPSET": "COACTUP",
+     "CDEMO-LAST-MAP": "CACTUPA",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-CUST-ID": "000000001",
+     "CDEMO-CARD-NUM": "4000000000000001"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:927-959",
+    "app/cpy/COCOM01Y.cpy:19-44"
+   ]
+  },
+  {
+   "id": "exit-to-caller",
+   "purpose": "Return to the passed calling program and transaction rather than the default menu.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account",
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COCRDLIC",
+     "CDEMO-FROM-TRANID": "CCLI",
+     "CDEMO-USER-TYPE": "A"
+    }
+   },
+   "when": {
+    "aid": "PF3",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "transfer": {
+     "kind": "XCTL",
+     "program": "COCRDLIC",
+     "commarea_length": 160,
+     "syncpoint": true
+    },
+    "commarea": {
+     "CDEMO-TO-PROGRAM": "COCRDLIC",
+     "CDEMO-TO-TRANID": "CCLI",
+     "CDEMO-FROM-PROGRAM": "COACTUPC",
+     "CDEMO-FROM-TRANID": "CAUP",
+     "CDEMO-USER-TYPE": "U",
+     "CDEMO-PGM-CONTEXT": "0",
+     "CDEMO-LAST-MAPSET": "COACTUP",
+     "CDEMO-LAST-MAP": "CACTUPA"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:930-959"
+   ]
+  },
+  {
+   "id": "pf15-exits",
+   "purpose": "Use PF15 as PF3, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "PF15",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "transfer": {
+     "kind": "XCTL",
+     "program": "COMEN01C",
+     "commarea_length": 160,
+     "syncpoint": true
+    },
+    "commarea": {
+     "CDEMO-TO-PROGRAM": "COMEN01C",
+     "CDEMO-TO-TRANID": "CM00",
+     "CDEMO-FROM-PROGRAM": "COACTUPC",
+     "CDEMO-FROM-TRANID": "CAUP",
+     "CDEMO-USER-TYPE": "U",
+     "CDEMO-PGM-CONTEXT": "0",
+     "CDEMO-LAST-MAPSET": "COACTUP",
+     "CDEMO-LAST-MAP": "CACTUPA"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cpy/CSSTRPFY.cpy:58-59",
+    "app/cbl/COACTUPC.cbl:927-959"
+   ]
+  },
+  {
+   "id": "acsttus-missing",
+   "purpose": "Require account status.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTTUS": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTTUS": "*",
+      "ERRMSG": "Account Status must be supplied.                                              "
+     },
+     "cursor": "ACSTTUS",
+     "red": [
+      "ACSTTUS"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1472-1476",
+    "app/cbl/COACTUPC.cbl:1856-1874",
+    "app/cpy/CSSETATY.cpy:18-27"
+   ]
+  },
+  {
+   "id": "acsttus-invalid",
+   "purpose": "Reject lowercase n as account status.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTTUS": "n"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTTUS": "n",
+      "ERRMSG": "Account Status must be Y or N.                                                "
+     },
+     "cursor": "ACSTTUS",
+     "red": [
+      "ACSTTUS"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1472-1476",
+    "app/cbl/COACTUPC.cbl:1878-1891"
+   ]
+  },
+  {
+   "id": "acspflg-missing",
+   "purpose": "Require the primary-card-holder flag.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPFLG": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPFLG": "*",
+      "ERRMSG": "Primary Card Holder must be supplied.                                         "
+     },
+     "cursor": "ACSPFLG",
+     "red": [
+      "ACSPFLG"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1657-1662",
+    "app/cbl/COACTUPC.cbl:1856-1874"
+   ]
+  },
+  {
+   "id": "acspflg-invalid",
+   "purpose": "Reject lowercase n as the primary-card-holder flag.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPFLG": "n"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPFLG": "n",
+      "ERRMSG": "Primary Card Holder must be Y or N.                                           "
+     },
+     "cursor": "ACSPFLG",
+     "red": [
+      "ACSPFLG"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1657-1662",
+    "app/cbl/COACTUPC.cbl:1878-1891"
+   ]
+  },
+  {
+   "id": "zero-flags-and-first-error",
+   "purpose": "Treat zero flags as missing and retain the first error while marking both fields, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTTUS": "0",
+     "ACSPFLG": "0"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTTUS": "*",
+      "ACSPFLG": "*",
+      "ERRMSG": "Account Status must be supplied.                                              "
+     },
+     "cursor": "ACSTTUS",
+     "red": [
+      "ACSTTUS",
+      "ACSPFLG"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1472-1476",
+    "app/cbl/COACTUPC.cbl:1657-1662",
+    "app/cbl/COACTUPC.cbl:1860-1874",
+    "app/cpy/CSSETATY.cpy:18-27"
+   ]
+  },
+  {
+   "id": "acrdlim-missing",
+   "purpose": "Treat the asterisk credit-limit placeholder as missing, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACRDLIM": "*"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACRDLIM": "*              ",
+      "ERRMSG": "Credit Limit must be supplied.                                                "
+     },
+     "cursor": "ACRDLIM",
+     "red": [
+      "ACRDLIM"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1072-1084",
+    "app/cbl/COACTUPC.cbl:1484-1488",
+    "app/cbl/COACTUPC.cbl:2180-2196"
+   ]
+  },
+  {
+   "id": "acrdlim-invalid",
+   "purpose": "Reject an invalid credit-limit amount.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACRDLIM": "BAD"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACRDLIM": "BAD            ",
+      "ERRMSG": "Credit Limit is not valid                                                     "
+     },
+     "cursor": "ACRDLIM",
+     "red": [
+      "ACRDLIM"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1484-1488",
+    "app/cbl/COACTUPC.cbl:2201-2213"
+   ]
+  },
+  {
+   "id": "acshlim-missing",
+   "purpose": "Require cash credit limit.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSHLIM": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSHLIM": "*              ",
+      "ERRMSG": "Cash Credit Limit must be supplied.                                           "
+     },
+     "cursor": "ACSHLIM",
+     "red": [
+      "ACSHLIM"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1496-1501",
+    "app/cbl/COACTUPC.cbl:2180-2196"
+   ]
+  },
+  {
+   "id": "acshlim-invalid",
+   "purpose": "Reject an invalid cash credit limit.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSHLIM": "BAD"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSHLIM": "BAD            ",
+      "ERRMSG": "Cash Credit Limit is not valid                                                "
+     },
+     "cursor": "ACSHLIM",
+     "red": [
+      "ACSHLIM"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1496-1501",
+    "app/cbl/COACTUPC.cbl:2201-2213"
+   ]
+  },
+  {
+   "id": "acurbal-missing",
+   "purpose": "Require current balance.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACURBAL": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACURBAL": "*              ",
+      "ERRMSG": "Current Balance must be supplied.                                             "
+     },
+     "cursor": "ACURBAL",
+     "red": [
+      "ACURBAL"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1509-1513",
+    "app/cbl/COACTUPC.cbl:2180-2196"
+   ]
+  },
+  {
+   "id": "acurbal-invalid",
+   "purpose": "Reject an invalid current balance.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACURBAL": "BAD"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACURBAL": "BAD            ",
+      "ERRMSG": "Current Balance is not valid                                                  "
+     },
+     "cursor": "ACURBAL",
+     "red": [
+      "ACURBAL"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1509-1513",
+    "app/cbl/COACTUPC.cbl:2201-2213"
+   ]
+  },
+  {
+   "id": "acrcycr-missing",
+   "purpose": "Use the truncated credit-cycle label, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACRCYCR": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACRCYCR": "*              ",
+      "ERRMSG": "Current Cycle Credit Limi must be supplied.                                   "
+     },
+     "cursor": "ACRCYCR",
+     "red": [
+      "ACRCYCR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:54",
+    "app/cbl/COACTUPC.cbl:1515-1520",
+    "app/cbl/COACTUPC.cbl:2180-2196"
+   ]
+  },
+  {
+   "id": "acrcycr-invalid",
+   "purpose": "Use the truncated credit-cycle label for an invalid amount, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACRCYCR": "BAD"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACRCYCR": "BAD            ",
+      "ERRMSG": "Current Cycle Credit Limi is not valid                                        "
+     },
+     "cursor": "ACRCYCR",
+     "red": [
+      "ACRCYCR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1515-1520",
+    "app/cbl/COACTUPC.cbl:2201-2213"
+   ]
+  },
+  {
+   "id": "acrcydb-missing",
+   "purpose": "Require current-cycle debit.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACRCYDB": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACRCYDB": "*              ",
+      "ERRMSG": "Current Cycle Debit Limit must be supplied.                                   "
+     },
+     "cursor": "ACRCYDB",
+     "red": [
+      "ACRCYDB"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1522-1527",
+    "app/cbl/COACTUPC.cbl:2180-2196"
+   ]
+  },
+  {
+   "id": "acrcydb-invalid",
+   "purpose": "Reject invalid current-cycle debit.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACRCYDB": "BAD"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACRCYDB": "BAD            ",
+      "ERRMSG": "Current Cycle Debit Limit is not valid                                        "
+     },
+     "cursor": "ACRCYDB",
+     "red": [
+      "ACRCYDB"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1522-1527",
+    "app/cbl/COACTUPC.cbl:2201-2213"
+   ]
+  },
+  {
+   "id": "open-year-missing",
+   "purpose": "Require open year.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "OPNYEAR": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "OPNYEAR": "*   ",
+      "ERRMSG": "Open Date : Year must be supplied.                                            "
+     },
+     "cursor": "OPNYEAR",
+     "red": [
+      "OPNYEAR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1478-1482",
+    "app/cpy/CSUTLDPY.cpy:25-42"
+   ]
+  },
+  {
+   "id": "open-year-nonnumeric",
+   "purpose": "Reject a nonnumeric open year.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "OPNYEAR": "20A0"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "OPNYEAR": "20A0",
+      "ERRMSG": "Open Date must be 4 digit number.                                             "
+     },
+     "cursor": "OPNYEAR",
+     "red": [
+      "OPNYEAR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1478-1482",
+    "app/cpy/CSUTLDPY.cpy:47-58"
+   ]
+  },
+  {
+   "id": "open-century-invalid",
+   "purpose": "Reject an open year outside centuries 19 and 20.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "OPNYEAR": "1899"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "OPNYEAR": "1899",
+      "ERRMSG": "Open Date : Century is not valid.                                             "
+     },
+     "cursor": "OPNYEAR",
+     "red": [
+      "OPNYEAR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1478-1482",
+    "app/cpy/CSUTLDPY.cpy:70-83"
+   ]
+  },
+  {
+   "id": "open-month-missing",
+   "purpose": "Require open month.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "OPNMON": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "OPNMON": "* ",
+      "ERRMSG": "Open Date : Month must be supplied.                                           "
+     },
+     "cursor": "OPNMON",
+     "red": [
+      "OPNMON"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1478-1482",
+    "app/cpy/CSUTLDPY.cpy:91-105"
+   ]
+  },
+  {
+   "id": "open-month-invalid",
+   "purpose": "Reject open month 13.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "OPNMON": "13"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "OPNMON": "13",
+      "ERRMSG": "Open Date: Month must be a number between 1 and 12.                           "
+     },
+     "cursor": "OPNMON",
+     "red": [
+      "OPNMON"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1478-1482",
+    "app/cpy/CSUTLDPY.cpy:110-141"
+   ]
+  },
+  {
+   "id": "open-day-missing",
+   "purpose": "Require open day.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "OPNDAY": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "OPNDAY": "* ",
+      "ERRMSG": "Open Date : Day must be supplied.                                             "
+     },
+     "cursor": "OPNDAY",
+     "red": [
+      "OPNDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1478-1482",
+    "app/cpy/CSUTLDPY.cpy:150-165"
+   ]
+  },
+  {
+   "id": "open-day-nonnumeric",
+   "purpose": "Reject a nonnumeric open day.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "OPNDAY": "XX"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "OPNDAY": "XX",
+      "ERRMSG": "Open Date:day must be a number between 1 and 31.                              "
+     },
+     "cursor": "OPNDAY",
+     "red": [
+      "OPNDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1478-1482",
+    "app/cpy/CSUTLDPY.cpy:170-184"
+   ]
+  },
+  {
+   "id": "open-day-out-of-range",
+   "purpose": "Reject open day zero.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "OPNDAY": "00"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "OPNDAY": "00",
+      "ERRMSG": "Open Date:day must be a number between 1 and 31.                              "
+     },
+     "cursor": "OPNDAY",
+     "red": [
+      "OPNDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1478-1482",
+    "app/cpy/CSUTLDPY.cpy:187-199"
+   ]
+  },
+  {
+   "id": "open-april-31",
+   "purpose": "Reject April 31 and mark month before day.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "OPNDAY": "31",
+     "OPNMON": "04"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "OPNDAY": "31",
+      "OPNMON": "04",
+      "ERRMSG": "Open Date:Cannot have 31 days in this month.                                  "
+     },
+     "cursor": "OPNMON",
+     "red": [
+      "OPNMON",
+      "OPNDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1478-1482",
+    "app/cpy/CSUTLDPY.cpy:209-225"
+   ]
+  },
+  {
+   "id": "open-february-30",
+   "purpose": "Reject February 30.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "OPNDAY": "30",
+     "OPNMON": "02"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "OPNDAY": "30",
+      "OPNMON": "02",
+      "ERRMSG": "Open Date:Cannot have 30 days in this month.                                  "
+     },
+     "cursor": "OPNMON",
+     "red": [
+      "OPNMON",
+      "OPNDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1478-1482",
+    "app/cpy/CSUTLDPY.cpy:228-240"
+   ]
+  },
+  {
+   "id": "open-not-leap-year",
+   "purpose": "Reject February 29 in 1900.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "OPNDAY": "29",
+     "OPNYEAR": "1900",
+     "OPNMON": "02"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "OPNDAY": "29",
+      "OPNYEAR": "1900",
+      "OPNMON": "02",
+      "ERRMSG": "Open Date:Not a leap year.Cannot have 29 days in this month.                  "
+     },
+     "cursor": "OPNYEAR",
+     "red": [
+      "OPNYEAR",
+      "OPNMON",
+      "OPNDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1478-1482",
+    "app/cpy/CSUTLDPY.cpy:243-270"
+   ]
+  },
+  {
+   "id": "expiry-year-missing",
+   "purpose": "Require expiry year.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "EXPYEAR": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "EXPYEAR": "*   ",
+      "ERRMSG": "Expiry Date : Year must be supplied.                                          "
+     },
+     "cursor": "EXPYEAR",
+     "red": [
+      "EXPYEAR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1490-1494",
+    "app/cpy/CSUTLDPY.cpy:25-42"
+   ]
+  },
+  {
+   "id": "expiry-year-nonnumeric",
+   "purpose": "Reject a nonnumeric expiry year.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "EXPYEAR": "20A0"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "EXPYEAR": "20A0",
+      "ERRMSG": "Expiry Date must be 4 digit number.                                           "
+     },
+     "cursor": "EXPYEAR",
+     "red": [
+      "EXPYEAR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1490-1494",
+    "app/cpy/CSUTLDPY.cpy:47-58"
+   ]
+  },
+  {
+   "id": "expiry-century-invalid",
+   "purpose": "Reject an invalid expiry century.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "EXPYEAR": "1899"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "EXPYEAR": "1899",
+      "ERRMSG": "Expiry Date : Century is not valid.                                           "
+     },
+     "cursor": "EXPYEAR",
+     "red": [
+      "EXPYEAR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1490-1494",
+    "app/cpy/CSUTLDPY.cpy:70-83"
+   ]
+  },
+  {
+   "id": "expiry-month-missing",
+   "purpose": "Require expiry month.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "EXPMON": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "EXPMON": "* ",
+      "ERRMSG": "Expiry Date : Month must be supplied.                                         "
+     },
+     "cursor": "EXPMON",
+     "red": [
+      "EXPMON"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1490-1494",
+    "app/cpy/CSUTLDPY.cpy:91-105"
+   ]
+  },
+  {
+   "id": "expiry-month-invalid",
+   "purpose": "Reject expiry month 13.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "EXPMON": "13"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "EXPMON": "13",
+      "ERRMSG": "Expiry Date: Month must be a number between 1 and 12.                         "
+     },
+     "cursor": "EXPMON",
+     "red": [
+      "EXPMON"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1490-1494",
+    "app/cpy/CSUTLDPY.cpy:110-141"
+   ]
+  },
+  {
+   "id": "expiry-day-missing",
+   "purpose": "Require expiry day.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "EXPDAY": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "EXPDAY": "* ",
+      "ERRMSG": "Expiry Date : Day must be supplied.                                           "
+     },
+     "cursor": "EXPDAY",
+     "red": [
+      "EXPDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1490-1494",
+    "app/cpy/CSUTLDPY.cpy:150-165"
+   ]
+  },
+  {
+   "id": "expiry-day-nonnumeric",
+   "purpose": "Reject a nonnumeric expiry day.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "EXPDAY": "XX"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "EXPDAY": "XX",
+      "ERRMSG": "Expiry Date:day must be a number between 1 and 31.                            "
+     },
+     "cursor": "EXPDAY",
+     "red": [
+      "EXPDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1490-1494",
+    "app/cpy/CSUTLDPY.cpy:170-184"
+   ]
+  },
+  {
+   "id": "expiry-day-out-of-range",
+   "purpose": "Reject expiry day zero.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "EXPDAY": "00"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "EXPDAY": "00",
+      "ERRMSG": "Expiry Date:day must be a number between 1 and 31.                            "
+     },
+     "cursor": "EXPDAY",
+     "red": [
+      "EXPDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1490-1494",
+    "app/cpy/CSUTLDPY.cpy:187-199"
+   ]
+  },
+  {
+   "id": "expiry-april-31",
+   "purpose": "Reject April 31 as expiry.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "EXPDAY": "31",
+     "EXPMON": "04"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "EXPDAY": "31",
+      "EXPMON": "04",
+      "ERRMSG": "Expiry Date:Cannot have 31 days in this month.                                "
+     },
+     "cursor": "EXPMON",
+     "red": [
+      "EXPMON",
+      "EXPDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1490-1494",
+    "app/cpy/CSUTLDPY.cpy:209-225"
+   ]
+  },
+  {
+   "id": "expiry-february-30",
+   "purpose": "Reject February 30 as expiry.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "EXPDAY": "30",
+     "EXPMON": "02"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "EXPDAY": "30",
+      "EXPMON": "02",
+      "ERRMSG": "Expiry Date:Cannot have 30 days in this month.                                "
+     },
+     "cursor": "EXPMON",
+     "red": [
+      "EXPMON",
+      "EXPDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1490-1494",
+    "app/cpy/CSUTLDPY.cpy:228-240"
+   ]
+  },
+  {
+   "id": "expiry-not-leap-year",
+   "purpose": "Reject expiry February 29 in 1900.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "EXPDAY": "29",
+     "EXPYEAR": "1900",
+     "EXPMON": "02"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "EXPDAY": "29",
+      "EXPYEAR": "1900",
+      "EXPMON": "02",
+      "ERRMSG": "Expiry Date:Not a leap year.Cannot have 29 days in this month.                "
+     },
+     "cursor": "EXPYEAR",
+     "red": [
+      "EXPYEAR",
+      "EXPMON",
+      "EXPDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1490-1494",
+    "app/cpy/CSUTLDPY.cpy:243-270"
+   ]
+  },
+  {
+   "id": "reissue-year-missing",
+   "purpose": "Require reissue year.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "RISYEAR": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "RISYEAR": "*   ",
+      "ERRMSG": "Reissue Date : Year must be supplied.                                         "
+     },
+     "cursor": "RISYEAR",
+     "red": [
+      "RISYEAR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1503-1507",
+    "app/cpy/CSUTLDPY.cpy:25-42"
+   ]
+  },
+  {
+   "id": "reissue-year-nonnumeric",
+   "purpose": "Reject a nonnumeric reissue year.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "RISYEAR": "20A0"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "RISYEAR": "20A0",
+      "ERRMSG": "Reissue Date must be 4 digit number.                                          "
+     },
+     "cursor": "RISYEAR",
+     "red": [
+      "RISYEAR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1503-1507",
+    "app/cpy/CSUTLDPY.cpy:47-58"
+   ]
+  },
+  {
+   "id": "reissue-century-invalid",
+   "purpose": "Reject an invalid reissue century.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "RISYEAR": "1899"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "RISYEAR": "1899",
+      "ERRMSG": "Reissue Date : Century is not valid.                                          "
+     },
+     "cursor": "RISYEAR",
+     "red": [
+      "RISYEAR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1503-1507",
+    "app/cpy/CSUTLDPY.cpy:70-83"
+   ]
+  },
+  {
+   "id": "reissue-month-missing",
+   "purpose": "Require reissue month.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "RISMON": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "RISMON": "* ",
+      "ERRMSG": "Reissue Date : Month must be supplied.                                        "
+     },
+     "cursor": "RISMON",
+     "red": [
+      "RISMON"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1503-1507",
+    "app/cpy/CSUTLDPY.cpy:91-105"
+   ]
+  },
+  {
+   "id": "reissue-month-invalid",
+   "purpose": "Reject reissue month 13.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "RISMON": "13"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "RISMON": "13",
+      "ERRMSG": "Reissue Date: Month must be a number between 1 and 12.                        "
+     },
+     "cursor": "RISMON",
+     "red": [
+      "RISMON"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1503-1507",
+    "app/cpy/CSUTLDPY.cpy:110-141"
+   ]
+  },
+  {
+   "id": "reissue-day-missing",
+   "purpose": "Require reissue day.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "RISDAY": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "RISDAY": "* ",
+      "ERRMSG": "Reissue Date : Day must be supplied.                                          "
+     },
+     "cursor": "RISDAY",
+     "red": [
+      "RISDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1503-1507",
+    "app/cpy/CSUTLDPY.cpy:150-165"
+   ]
+  },
+  {
+   "id": "reissue-day-nonnumeric",
+   "purpose": "Reject a nonnumeric reissue day.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "RISDAY": "XX"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "RISDAY": "XX",
+      "ERRMSG": "Reissue Date:day must be a number between 1 and 31.                           "
+     },
+     "cursor": "RISDAY",
+     "red": [
+      "RISDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1503-1507",
+    "app/cpy/CSUTLDPY.cpy:170-184"
+   ]
+  },
+  {
+   "id": "reissue-day-out-of-range",
+   "purpose": "Reject reissue day zero.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "RISDAY": "00"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "RISDAY": "00",
+      "ERRMSG": "Reissue Date:day must be a number between 1 and 31.                           "
+     },
+     "cursor": "RISDAY",
+     "red": [
+      "RISDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1503-1507",
+    "app/cpy/CSUTLDPY.cpy:187-199"
+   ]
+  },
+  {
+   "id": "reissue-april-31",
+   "purpose": "Reject reissue April 31.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "RISDAY": "31",
+     "RISMON": "04"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "RISDAY": "31",
+      "RISMON": "04",
+      "ERRMSG": "Reissue Date:Cannot have 31 days in this month.                               "
+     },
+     "cursor": "RISMON",
+     "red": [
+      "RISMON",
+      "RISDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1503-1507",
+    "app/cpy/CSUTLDPY.cpy:209-225"
+   ]
+  },
+  {
+   "id": "reissue-february-30",
+   "purpose": "Reject reissue February 30.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "RISDAY": "30",
+     "RISMON": "02"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "RISDAY": "30",
+      "RISMON": "02",
+      "ERRMSG": "Reissue Date:Cannot have 30 days in this month.                               "
+     },
+     "cursor": "RISMON",
+     "red": [
+      "RISMON",
+      "RISDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1503-1507",
+    "app/cpy/CSUTLDPY.cpy:228-240"
+   ]
+  },
+  {
+   "id": "reissue-not-leap-year",
+   "purpose": "Reject reissue February 29 in 1900.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "RISDAY": "29",
+     "RISYEAR": "1900",
+     "RISMON": "02"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "RISDAY": "29",
+      "RISYEAR": "1900",
+      "RISMON": "02",
+      "ERRMSG": "Reissue Date:Not a leap year.Cannot have 29 days in this month.               "
+     },
+     "cursor": "RISYEAR",
+     "red": [
+      "RISYEAR",
+      "RISMON",
+      "RISDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1503-1507",
+    "app/cpy/CSUTLDPY.cpy:243-270"
+   ]
+  },
+  {
+   "id": "birth-year-missing",
+   "purpose": "Require birth year.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBYEAR": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBYEAR": "*   ",
+      "ERRMSG": "Date of Birth : Year must be supplied.                                        "
+     },
+     "cursor": "DOBYEAR",
+     "red": [
+      "DOBYEAR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1533-1543",
+    "app/cpy/CSUTLDPY.cpy:25-42"
+   ]
+  },
+  {
+   "id": "birth-year-nonnumeric",
+   "purpose": "Reject a nonnumeric birth year.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBYEAR": "20A0"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBYEAR": "20A0",
+      "ERRMSG": "Date of Birth must be 4 digit number.                                         "
+     },
+     "cursor": "DOBYEAR",
+     "red": [
+      "DOBYEAR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1533-1543",
+    "app/cpy/CSUTLDPY.cpy:47-58"
+   ]
+  },
+  {
+   "id": "birth-century-invalid",
+   "purpose": "Reject an invalid birth century.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBYEAR": "1899"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBYEAR": "1899",
+      "ERRMSG": "Date of Birth : Century is not valid.                                         "
+     },
+     "cursor": "DOBYEAR",
+     "red": [
+      "DOBYEAR"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1533-1543",
+    "app/cpy/CSUTLDPY.cpy:70-83"
+   ]
+  },
+  {
+   "id": "birth-month-missing",
+   "purpose": "Require birth month.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBMON": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBMON": "* ",
+      "ERRMSG": "Date of Birth : Month must be supplied.                                       "
+     },
+     "cursor": "DOBMON",
+     "red": [
+      "DOBMON"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1533-1543",
+    "app/cpy/CSUTLDPY.cpy:91-105"
+   ]
+  },
+  {
+   "id": "birth-month-invalid",
+   "purpose": "Reject birth month 13.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBMON": "13"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBMON": "13",
+      "ERRMSG": "Date of Birth: Month must be a number between 1 and 12.                       "
+     },
+     "cursor": "DOBMON",
+     "red": [
+      "DOBMON"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1533-1543",
+    "app/cpy/CSUTLDPY.cpy:110-141"
+   ]
+  },
+  {
+   "id": "birth-day-missing",
+   "purpose": "Require birth day.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBDAY": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBDAY": "* ",
+      "ERRMSG": "Date of Birth : Day must be supplied.                                         "
+     },
+     "cursor": "DOBDAY",
+     "red": [
+      "DOBDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1533-1543",
+    "app/cpy/CSUTLDPY.cpy:150-165"
+   ]
+  },
+  {
+   "id": "birth-day-nonnumeric",
+   "purpose": "Reject a nonnumeric birth day.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBDAY": "XX"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBDAY": "XX",
+      "ERRMSG": "Date of Birth:day must be a number between 1 and 31.                          "
+     },
+     "cursor": "DOBDAY",
+     "red": [
+      "DOBDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1533-1543",
+    "app/cpy/CSUTLDPY.cpy:170-184"
+   ]
+  },
+  {
+   "id": "birth-day-out-of-range",
+   "purpose": "Reject birth day zero.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBDAY": "00"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBDAY": "00",
+      "ERRMSG": "Date of Birth:day must be a number between 1 and 31.                          "
+     },
+     "cursor": "DOBDAY",
+     "red": [
+      "DOBDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1533-1543",
+    "app/cpy/CSUTLDPY.cpy:187-199"
+   ]
+  },
+  {
+   "id": "birth-april-31",
+   "purpose": "Reject birth April 31.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBDAY": "31",
+     "DOBMON": "04"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBDAY": "31",
+      "DOBMON": "04",
+      "ERRMSG": "Date of Birth:Cannot have 31 days in this month.                              "
+     },
+     "cursor": "DOBMON",
+     "red": [
+      "DOBMON",
+      "DOBDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1533-1543",
+    "app/cpy/CSUTLDPY.cpy:209-225"
+   ]
+  },
+  {
+   "id": "birth-february-30",
+   "purpose": "Reject birth February 30.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBDAY": "30",
+     "DOBMON": "02"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBDAY": "30",
+      "DOBMON": "02",
+      "ERRMSG": "Date of Birth:Cannot have 30 days in this month.                              "
+     },
+     "cursor": "DOBMON",
+     "red": [
+      "DOBMON",
+      "DOBDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1533-1543",
+    "app/cpy/CSUTLDPY.cpy:228-240"
+   ]
+  },
+  {
+   "id": "birth-not-leap-year",
+   "purpose": "Reject birth February 29 in 1900.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBDAY": "29",
+     "DOBYEAR": "1900",
+     "DOBMON": "02"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBDAY": "29",
+      "DOBYEAR": "1900",
+      "DOBMON": "02",
+      "ERRMSG": "Date of Birth:Not a leap year.Cannot have 29 days in this month.              "
+     },
+     "cursor": "DOBYEAR",
+     "red": [
+      "DOBYEAR",
+      "DOBMON",
+      "DOBDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1533-1543",
+    "app/cpy/CSUTLDPY.cpy:243-270"
+   ]
+  },
+  {
+   "id": "birth-today",
+   "purpose": "Reject today's date as a future birth date, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account",
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBYEAR": "2022",
+     "DOBMON": "06",
+     "DOBDAY": "10"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBYEAR": "2022",
+      "DOBMON": "06",
+      "DOBDAY": "10",
+      "ERRMSG": "Date of Birth:cannot be in the future                                         "
+     },
+     "cursor": "DOBYEAR",
+     "red": [
+      "DOBYEAR",
+      "DOBMON",
+      "DOBDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1533-1543",
+    "app/cpy/CSUTLDPY.cpy:341-367"
+   ]
+  },
+  {
+   "id": "birth-future",
+   "purpose": "Reject a future birth date.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account",
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "DOBYEAR": "2099"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "DOBYEAR": "2099",
+      "ERRMSG": "Date of Birth:cannot be in the future                                         "
+     },
+     "cursor": "DOBYEAR",
+     "red": [
+      "DOBYEAR",
+      "DOBMON",
+      "DOBDAY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1539-1543",
+    "app/cpy/CSUTLDPY.cpy:341-367"
+   ]
+  },
+  {
+   "id": "date-helper-error-flags-cleared",
+   "purpose": "Show the fixed helper error but clear its date flags through fall-through, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account",
+    "responses": [
+     {
+      "command": "CALL",
+      "resource": "CSUTLDTC",
+      "occurrence": 1,
+      "response": "0004",
+      "detail": {
+       "WS-SEVERITY": "0004",
+       "WS-MSG-NO": "1234"
+      }
+     }
+    ]
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "OPNDAY": "16"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "OPNDAY": "16",
+      "ERRMSG": "Open Date validation error Sev code: 0004 Message code: 1234                  "
+     },
+     "cursor": "ACCTSID",
+     "red": []
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1478-1482",
+    "app/cpy/CSUTLDPY.cpy:284-330",
+    "app/cbl/COACTUPC.cbl:3165-3167"
+   ]
+  },
+  {
+   "id": "actssn1-missing",
+   "purpose": "Require SSN's first three digits.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN1": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN1": "*  ",
+      "ERRMSG": "SSN: First 3 chars must be supplied.                                          "
+     },
+     "cursor": "ACTSSN1",
+     "red": [
+      "ACTSSN1"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2439-2445",
+    "app/cbl/COACTUPC.cbl:2109-2132"
+   ]
+  },
+  {
+   "id": "actssn1-nonnumeric",
+   "purpose": "Reject nonnumeric SSN first part.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN1": "12A"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN1": "12A",
+      "ERRMSG": "SSN: First 3 chars must be all numeric.                                       "
+     },
+     "cursor": "ACTSSN1",
+     "red": [
+      "ACTSSN1"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2439-2445",
+    "app/cbl/COACTUPC.cbl:2135-2151"
+   ]
+  },
+  {
+   "id": "actssn1-zero",
+   "purpose": "Report the generic zero error before the special SSN prohibition, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN1": "000"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN1": "000",
+      "ERRMSG": "SSN: First 3 chars must not be zero.                                          "
+     },
+     "cursor": "ACTSSN1",
+     "red": [
+      "ACTSSN1"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2439-2464",
+    "app/cbl/COACTUPC.cbl:2154-2168"
+   ]
+  },
+  {
+   "id": "actssn2-missing",
+   "purpose": "Require SSN's middle two digits.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN2": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN2": "* ",
+      "ERRMSG": "SSN 4th & 5th chars must be supplied.                                         "
+     },
+     "cursor": "ACTSSN2",
+     "red": [
+      "ACTSSN2"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2469-2475",
+    "app/cbl/COACTUPC.cbl:2109-2132"
+   ]
+  },
+  {
+   "id": "actssn2-nonnumeric",
+   "purpose": "Reject nonnumeric SSN middle part.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN2": "A1"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN2": "A1",
+      "ERRMSG": "SSN 4th & 5th chars must be all numeric.                                      "
+     },
+     "cursor": "ACTSSN2",
+     "red": [
+      "ACTSSN2"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2469-2475",
+    "app/cbl/COACTUPC.cbl:2135-2151"
+   ]
+  },
+  {
+   "id": "actssn2-zero",
+   "purpose": "Reject zero SSN middle part.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN2": "00"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN2": "00",
+      "ERRMSG": "SSN 4th & 5th chars must not be zero.                                         "
+     },
+     "cursor": "ACTSSN2",
+     "red": [
+      "ACTSSN2"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2469-2475",
+    "app/cbl/COACTUPC.cbl:2154-2168"
+   ]
+  },
+  {
+   "id": "actssn3-missing",
+   "purpose": "Require SSN's last four digits.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN3": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN3": "*   ",
+      "ERRMSG": "SSN Last 4 chars must be supplied.                                            "
+     },
+     "cursor": "ACTSSN3",
+     "red": [
+      "ACTSSN3"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2481-2487",
+    "app/cbl/COACTUPC.cbl:2109-2132"
+   ]
+  },
+  {
+   "id": "actssn3-nonnumeric",
+   "purpose": "Reject nonnumeric SSN last part.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN3": "67A9"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN3": "67A9",
+      "ERRMSG": "SSN Last 4 chars must be all numeric.                                         "
+     },
+     "cursor": "ACTSSN3",
+     "red": [
+      "ACTSSN3"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2481-2487",
+    "app/cbl/COACTUPC.cbl:2135-2151"
+   ]
+  },
+  {
+   "id": "actssn3-zero",
+   "purpose": "Reject zero SSN last part.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN3": "0000"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN3": "0000",
+      "ERRMSG": "SSN Last 4 chars must not be zero.                                            "
+     },
+     "cursor": "ACTSSN3",
+     "red": [
+      "ACTSSN3"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2481-2487",
+    "app/cbl/COACTUPC.cbl:2154-2168"
+   ]
+  },
+  {
+   "id": "ssn-prohibited-666",
+   "purpose": "Reject SSN first part 666.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN1": "666"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN1": "666",
+      "ERRMSG": "SSN: First 3 chars: should not be 000, 666, or between 900 and 999            "
+     },
+     "cursor": "ACTSSN1",
+     "red": [
+      "ACTSSN1"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2439-2464",
+    "app/cbl/COACTUPC.cbl:123-128"
+   ]
+  },
+  {
+   "id": "ssn-prohibited-900",
+   "purpose": "Reject the lower end of the prohibited SSN range.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN1": "900"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN1": "900",
+      "ERRMSG": "SSN: First 3 chars: should not be 000, 666, or between 900 and 999            "
+     },
+     "cursor": "ACTSSN1",
+     "red": [
+      "ACTSSN1"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2439-2464",
+    "app/cbl/COACTUPC.cbl:123-128"
+   ]
+  },
+  {
+   "id": "ssn-prohibited-999",
+   "purpose": "Reject the upper end of the prohibited SSN range.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN1": "999"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN1": "999",
+      "ERRMSG": "SSN: First 3 chars: should not be 000, 666, or between 900 and 999            "
+     },
+     "cursor": "ACTSSN1",
+     "red": [
+      "ACTSSN1"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2439-2464",
+    "app/cbl/COACTUPC.cbl:123-128"
+   ]
+  },
+  {
+   "id": "ssn-first-invalid-skips-rest",
+   "purpose": "Skip SSN parts two and three when the first part fails its generic edit, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACTSSN1": "12A",
+     "ACTSSN2": "",
+     "ACTSSN3": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACTSSN1": "12A",
+      "ACTSSN2": "  ",
+      "ACTSSN3": "    ",
+      "ERRMSG": "SSN: First 3 chars must be all numeric.                                       "
+     },
+     "cursor": "ACTSSN1",
+     "red": [
+      "ACTSSN1"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:2439-2488",
+    "app/cbl/COACTUPC.cbl:2135-2151"
+   ]
+  },
+  {
+   "id": "acstfco-missing",
+   "purpose": "Require FICO score.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTFCO": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTFCO": "*  ",
+      "ERRMSG": "FICO Score must be supplied.                                                  "
+     },
+     "cursor": "ACSTFCO",
+     "red": [
+      "ACSTFCO"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1545-1556",
+    "app/cbl/COACTUPC.cbl:2109-2132"
+   ]
+  },
+  {
+   "id": "acstfco-nonnumeric",
+   "purpose": "Reject nonnumeric FICO score.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTFCO": "12A"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTFCO": "12A",
+      "ERRMSG": "FICO Score must be all numeric.                                               "
+     },
+     "cursor": "ACSTFCO",
+     "red": [
+      "ACSTFCO"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1545-1556",
+    "app/cbl/COACTUPC.cbl:2135-2151"
+   ]
+  },
+  {
+   "id": "acstfco-zero",
+   "purpose": "Reject zero FICO before its range check.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTFCO": "000"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTFCO": "000",
+      "ERRMSG": "FICO Score must not be zero.                                                  "
+     },
+     "cursor": "ACSTFCO",
+     "red": [
+      "ACSTFCO"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1545-1556",
+    "app/cbl/COACTUPC.cbl:2154-2168"
+   ]
+  },
+  {
+   "id": "fico-range-299",
+   "purpose": "Reject a FICO score below 300.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTFCO": "299"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTFCO": "299",
+      "ERRMSG": "FICO Score: should be between 300 and 850                                     "
+     },
+     "cursor": "ACSTFCO",
+     "red": [
+      "ACSTFCO"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1545-1556",
+    "app/cbl/COACTUPC.cbl:2514-2528"
+   ]
+  },
+  {
+   "id": "fico-range-851",
+   "purpose": "Reject a FICO score above 850.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTFCO": "851"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTFCO": "851",
+      "ERRMSG": "FICO Score: should be between 300 and 850                                     "
+     },
+     "cursor": "ACSTFCO",
+     "red": [
+      "ACSTFCO"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1545-1556",
+    "app/cbl/COACTUPC.cbl:2514-2528"
+   ]
+  },
+  {
+   "id": "acszipc-missing",
+   "purpose": "Require ZIP.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSZIPC": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSZIPC": "*    ",
+      "ERRMSG": "Zip must be supplied.                                                         "
+     },
+     "cursor": "ACSZIPC",
+     "red": [
+      "ACSZIPC"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1605-1611",
+    "app/cbl/COACTUPC.cbl:2109-2132"
+   ]
+  },
+  {
+   "id": "acszipc-nonnumeric",
+   "purpose": "Reject nonnumeric ZIP.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSZIPC": "94A05"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSZIPC": "94A05",
+      "ERRMSG": "Zip must be all numeric.                                                      "
+     },
+     "cursor": "ACSZIPC",
+     "red": [
+      "ACSZIPC"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1605-1611",
+    "app/cbl/COACTUPC.cbl:2135-2151"
+   ]
+  },
+  {
+   "id": "acszipc-zero",
+   "purpose": "Reject zero ZIP.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSZIPC": "00000"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSZIPC": "00000",
+      "ERRMSG": "Zip must not be zero.                                                         "
+     },
+     "cursor": "ACSZIPC",
+     "red": [
+      "ACSZIPC"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1605-1611",
+    "app/cbl/COACTUPC.cbl:2154-2168"
+   ]
+  },
+  {
+   "id": "acseftc-missing",
+   "purpose": "Require EFT account ID.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSEFTC": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSEFTC": "*         ",
+      "ERRMSG": "EFT Account Id must be supplied.                                              "
+     },
+     "cursor": "ACSEFTC",
+     "red": [
+      "ACSEFTC"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1648-1655",
+    "app/cbl/COACTUPC.cbl:2109-2132"
+   ]
+  },
+  {
+   "id": "acseftc-nonnumeric",
+   "purpose": "Reject nonnumeric EFT account ID.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSEFTC": "12345A7890"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSEFTC": "12345A7890",
+      "ERRMSG": "EFT Account Id must be all numeric.                                           "
+     },
+     "cursor": "ACSEFTC",
+     "red": [
+      "ACSEFTC"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1648-1655",
+    "app/cbl/COACTUPC.cbl:2135-2151"
+   ]
+  },
+  {
+   "id": "acseftc-zero",
+   "purpose": "Reject zero EFT account ID.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSEFTC": "0000000000"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSEFTC": "0000000000",
+      "ERRMSG": "EFT Account Id must not be zero.                                              "
+     },
+     "cursor": "ACSEFTC",
+     "red": [
+      "ACSEFTC"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1648-1655",
+    "app/cbl/COACTUPC.cbl:2154-2168"
+   ]
+  },
+  {
+   "id": "acsfnam-missing",
+   "purpose": "Require first name.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSFNAM": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSFNAM": "*                        ",
+      "ERRMSG": "First Name must be supplied.                                                  "
+     },
+     "cursor": "ACSFNAM",
+     "red": [
+      "ACSFNAM"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1560-1566",
+    "app/cbl/COACTUPC.cbl:1898-1921"
+   ]
+  },
+  {
+   "id": "acsfnam-nonalpha",
+   "purpose": "Reject a digit in first name.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSFNAM": "A1"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSFNAM": "A1                       ",
+      "ERRMSG": "First Name can have alphabets only.                                           "
+     },
+     "cursor": "ACSFNAM",
+     "red": [
+      "ACSFNAM"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1560-1566",
+    "app/cbl/COACTUPC.cbl:1924-1946"
+   ]
+  },
+  {
+   "id": "acslnam-missing",
+   "purpose": "Require last name.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSLNAM": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSLNAM": "*                        ",
+      "ERRMSG": "Last Name must be supplied.                                                   "
+     },
+     "cursor": "ACSLNAM",
+     "red": [
+      "ACSLNAM"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1576-1582",
+    "app/cbl/COACTUPC.cbl:1898-1921"
+   ]
+  },
+  {
+   "id": "acslnam-nonalpha",
+   "purpose": "Reject a digit in last name.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSLNAM": "A1"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSLNAM": "A1                       ",
+      "ERRMSG": "Last Name can have alphabets only.                                            "
+     },
+     "cursor": "ACSLNAM",
+     "red": [
+      "ACSLNAM"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1576-1582",
+    "app/cbl/COACTUPC.cbl:1924-1946"
+   ]
+  },
+  {
+   "id": "middle-name-nonalpha",
+   "purpose": "Reject punctuation in optional middle name.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSMNAM": "Q."
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSMNAM": "Q.                       ",
+      "ERRMSG": "Middle Name can have alphabets only.                                          "
+     },
+     "cursor": "ACSMNAM",
+     "red": [
+      "ACSMNAM"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1568-1574",
+    "app/cbl/COACTUPC.cbl:2012-2052"
+   ]
+  },
+  {
+   "id": "address-one-missing",
+   "purpose": "Require address line one.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSADL1": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSADL1": "*                                                 ",
+      "ERRMSG": "Address Line 1 must be supplied.                                              "
+     },
+     "cursor": "ACSADL1",
+     "red": [
+      "ACSADL1"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1584-1590",
+    "app/cbl/COACTUPC.cbl:1824-1847"
+   ]
+  },
+  {
+   "id": "acsstte-missing",
+   "purpose": "Require state.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSSTTE": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSSTTE": "* ",
+      "ERRMSG": "State must be supplied.                                                       "
+     },
+     "cursor": "ACSSTTE",
+     "red": [
+      "ACSSTTE"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1592-1602",
+    "app/cbl/COACTUPC.cbl:1898-1921"
+   ]
+  },
+  {
+   "id": "acsstte-nonalpha",
+   "purpose": "Reject a digit in state.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSSTTE": "C1"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSSTTE": "C1",
+      "ERRMSG": "State can have alphabets only.                                                "
+     },
+     "cursor": "ACSSTTE",
+     "red": [
+      "ACSSTTE"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1592-1602",
+    "app/cbl/COACTUPC.cbl:1924-1946"
+   ]
+  },
+  {
+   "id": "state-not-in-table",
+   "purpose": "Reject an alphabetic state absent from the source lookup.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSSTTE": "ZZ"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSSTTE": "ZZ",
+      "ERRMSG": "State: is not a valid state code                                              "
+     },
+     "cursor": "ACSSTTE",
+     "red": [
+      "ACSSTTE"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1592-1602",
+    "app/cbl/COACTUPC.cbl:2493-2508",
+    "app/cpy/CSLKPCDY.cpy:1012-1070"
+   ]
+  },
+  {
+   "id": "state-zip-mismatch",
+   "purpose": "Reject a ZIP prefix absent for CA and place the cursor on state.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSZIPC": "10001"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSZIPC": "10001",
+      "ERRMSG": "Invalid zip code for state                                                    "
+     },
+     "cursor": "ACSSTTE",
+     "red": [
+      "ACSSTTE",
+      "ACSZIPC"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1664-1668",
+    "app/cbl/COACTUPC.cbl:2535-2555",
+    "app/cpy/CSLKPCDY.cpy:1075-1095"
+   ]
+  },
+  {
+   "id": "acscity-missing",
+   "purpose": "Require city.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSCITY": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSCITY": "*                                                 ",
+      "ERRMSG": "City must be supplied.                                                        "
+     },
+     "cursor": "ACSCITY",
+     "red": [
+      "ACSCITY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1615-1621",
+    "app/cbl/COACTUPC.cbl:1898-1921"
+   ]
+  },
+  {
+   "id": "acscity-nonalpha",
+   "purpose": "Reject a digit in city.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSCITY": "A1"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSCITY": "A1                                                ",
+      "ERRMSG": "City can have alphabets only.                                                 "
+     },
+     "cursor": "ACSCITY",
+     "red": [
+      "ACSCITY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1615-1621",
+    "app/cbl/COACTUPC.cbl:1924-1946"
+   ]
+  },
+  {
+   "id": "acsctry-missing",
+   "purpose": "Validate missing country in a synthetic receive image despite its screen protection.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSCTRY": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSCTRY": "*  ",
+      "ERRMSG": "Country must be supplied.                                                     "
+     },
+     "cursor": "ACSCTRY",
+     "red": [
+      "ACSCTRY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1623-1630",
+    "app/cbl/COACTUPC.cbl:1898-1921",
+    "app/cbl/COACTUPC.cbl:3546-3547"
+   ]
+  },
+  {
+   "id": "acsctry-nonalpha",
+   "purpose": "Reject a nonalphabetic country in a synthetic receive image.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSCTRY": "U1A"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSCTRY": "U1A",
+      "ERRMSG": "Country can have alphabets only.                                              "
+     },
+     "cursor": "ACSCTRY",
+     "red": [
+      "ACSCTRY"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1623-1630",
+    "app/cbl/COACTUPC.cbl:1924-1946"
+   ]
+  },
+  {
+   "id": "phone-1-area-missing",
+   "purpose": "Require area code when phone one is partly supplied.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH1A": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH1A": "*  ",
+      "ERRMSG": "Phone Number 1: Area code must be supplied.                                   "
+     },
+     "cursor": "ACSPH1A",
+     "red": [
+      "ACSPH1A"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1632-1638",
+    "app/cbl/COACTUPC.cbl:2246-2259"
+   ]
+  },
+  {
+   "id": "phone-1-area-nonnumeric",
+   "purpose": "Reject a nonnumeric phone-one area code.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH1A": "A12"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH1A": "A12",
+      "ERRMSG": "Phone Number 1: Area code must be A 3 digit number.                           "
+     },
+     "cursor": "ACSPH1A",
+     "red": [
+      "ACSPH1A"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1632-1638",
+    "app/cbl/COACTUPC.cbl:2264-2277"
+   ]
+  },
+  {
+   "id": "phone-1-area-zero",
+   "purpose": "Reject zero phone-one area code.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH1A": "000"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH1A": "000",
+      "ERRMSG": "Phone Number 1: Area code cannot be zero                                      "
+     },
+     "cursor": "ACSPH1A",
+     "red": [
+      "ACSPH1A"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1632-1638",
+    "app/cbl/COACTUPC.cbl:2280-2291"
+   ]
+  },
+  {
+   "id": "phone-1-area-not-general",
+   "purpose": "Reject toll-free area code 800 using the general-purpose lookup.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH1A": "800"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH1A": "800",
+      "ERRMSG": "Phone Number 1: Not valid North America general purpose area code             "
+     },
+     "cursor": "ACSPH1A",
+     "red": [
+      "ACSPH1A"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1632-1638",
+    "app/cbl/COACTUPC.cbl:2296-2311",
+    "app/cpy/CSLKPCDY.cpy:521-930"
+   ]
+  },
+  {
+   "id": "phone-1-prefix-missing",
+   "purpose": "Require phone-one prefix.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH1B": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH1B": "*  ",
+      "ERRMSG": "Phone Number 1: Prefix code must be supplied.                                 "
+     },
+     "cursor": "ACSPH1B",
+     "red": [
+      "ACSPH1B"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1632-1638",
+    "app/cbl/COACTUPC.cbl:2316-2330"
+   ]
+  },
+  {
+   "id": "phone-1-prefix-nonnumeric",
+   "purpose": "Reject nonnumeric phone-one prefix.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH1B": "A12"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH1B": "A12",
+      "ERRMSG": "Phone Number 1: Prefix code must be A 3 digit number.                         "
+     },
+     "cursor": "ACSPH1B",
+     "red": [
+      "ACSPH1B"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1632-1638",
+    "app/cbl/COACTUPC.cbl:2335-2348"
+   ]
+  },
+  {
+   "id": "phone-1-prefix-zero",
+   "purpose": "Reject zero phone-one prefix.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH1B": "000"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH1B": "000",
+      "ERRMSG": "Phone Number 1: Prefix code cannot be zero                                    "
+     },
+     "cursor": "ACSPH1B",
+     "red": [
+      "ACSPH1B"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1632-1638",
+    "app/cbl/COACTUPC.cbl:2351-2362"
+   ]
+  },
+  {
+   "id": "phone-1-line-missing",
+   "purpose": "Require phone-one line number.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH1C": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH1C": "*   ",
+      "ERRMSG": "Phone Number 1: Line number code must be supplied.                            "
+     },
+     "cursor": "ACSPH1C",
+     "red": [
+      "ACSPH1C"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1632-1638",
+    "app/cbl/COACTUPC.cbl:2370-2383"
+   ]
+  },
+  {
+   "id": "phone-1-line-nonnumeric",
+   "purpose": "Reject nonnumeric phone-one line number.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH1C": "12A4"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH1C": "12A4",
+      "ERRMSG": "Phone Number 1: Line number code must be A 4 digit number.                    "
+     },
+     "cursor": "ACSPH1C",
+     "red": [
+      "ACSPH1C"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1632-1638",
+    "app/cbl/COACTUPC.cbl:2388-2401"
+   ]
+  },
+  {
+   "id": "phone-1-line-zero",
+   "purpose": "Reject zero phone-one line number.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH1C": "0000"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH1C": "0000",
+      "ERRMSG": "Phone Number 1: Line number code cannot be zero                               "
+     },
+     "cursor": "ACSPH1C",
+     "red": [
+      "ACSPH1C"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1632-1638",
+    "app/cbl/COACTUPC.cbl:2404-2415"
+   ]
+  },
+  {
+   "id": "phone-2-area-missing",
+   "purpose": "Require area code when phone two is partly supplied.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH2A": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH2A": "*  ",
+      "ERRMSG": "Phone Number 2: Area code must be supplied.                                   "
+     },
+     "cursor": "ACSPH2A",
+     "red": [
+      "ACSPH2A"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1640-1646",
+    "app/cbl/COACTUPC.cbl:2246-2259"
+   ]
+  },
+  {
+   "id": "phone-2-area-nonnumeric",
+   "purpose": "Reject nonnumeric phone-two area code.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH2A": "A12"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH2A": "A12",
+      "ERRMSG": "Phone Number 2: Area code must be A 3 digit number.                           "
+     },
+     "cursor": "ACSPH2A",
+     "red": [
+      "ACSPH2A"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1640-1646",
+    "app/cbl/COACTUPC.cbl:2264-2277"
+   ]
+  },
+  {
+   "id": "phone-2-area-zero",
+   "purpose": "Reject zero phone-two area code.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH2A": "000"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH2A": "000",
+      "ERRMSG": "Phone Number 2: Area code cannot be zero                                      "
+     },
+     "cursor": "ACSPH2A",
+     "red": [
+      "ACSPH2A"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1640-1646",
+    "app/cbl/COACTUPC.cbl:2280-2291"
+   ]
+  },
+  {
+   "id": "phone-2-area-not-general",
+   "purpose": "Reject phone-two area code 800.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH2A": "800"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH2A": "800",
+      "ERRMSG": "Phone Number 2: Not valid North America general purpose area code             "
+     },
+     "cursor": "ACSPH2A",
+     "red": [
+      "ACSPH2A"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1640-1646",
+    "app/cbl/COACTUPC.cbl:2296-2311",
+    "app/cpy/CSLKPCDY.cpy:521-930"
+   ]
+  },
+  {
+   "id": "phone-2-prefix-missing",
+   "purpose": "Require phone-two prefix.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH2B": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH2B": "*  ",
+      "ERRMSG": "Phone Number 2: Prefix code must be supplied.                                 "
+     },
+     "cursor": "ACSPH2B",
+     "red": [
+      "ACSPH2B"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1640-1646",
+    "app/cbl/COACTUPC.cbl:2316-2330"
+   ]
+  },
+  {
+   "id": "phone-2-prefix-nonnumeric",
+   "purpose": "Reject nonnumeric phone-two prefix.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH2B": "A12"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH2B": "A12",
+      "ERRMSG": "Phone Number 2: Prefix code must be A 3 digit number.                         "
+     },
+     "cursor": "ACSPH2B",
+     "red": [
+      "ACSPH2B"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1640-1646",
+    "app/cbl/COACTUPC.cbl:2335-2348"
+   ]
+  },
+  {
+   "id": "phone-2-prefix-zero",
+   "purpose": "Reject zero phone-two prefix.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH2B": "000"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH2B": "000",
+      "ERRMSG": "Phone Number 2: Prefix code cannot be zero                                    "
+     },
+     "cursor": "ACSPH2B",
+     "red": [
+      "ACSPH2B"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1640-1646",
+    "app/cbl/COACTUPC.cbl:2351-2362"
+   ]
+  },
+  {
+   "id": "phone-2-line-missing",
+   "purpose": "Require phone-two line number.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH2C": ""
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH2C": "*   ",
+      "ERRMSG": "Phone Number 2: Line number code must be supplied.                            "
+     },
+     "cursor": "ACSPH2C",
+     "red": [
+      "ACSPH2C"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1640-1646",
+    "app/cbl/COACTUPC.cbl:2370-2383"
+   ]
+  },
+  {
+   "id": "phone-2-line-nonnumeric",
+   "purpose": "Reject nonnumeric phone-two line number.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH2C": "12A4"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH2C": "12A4",
+      "ERRMSG": "Phone Number 2: Line number code must be A 4 digit number.                    "
+     },
+     "cursor": "ACSPH2C",
+     "red": [
+      "ACSPH2C"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1640-1646",
+    "app/cbl/COACTUPC.cbl:2388-2401"
+   ]
+  },
+  {
+   "id": "phone-2-line-zero",
+   "purpose": "Reject zero phone-two line number.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSPH2C": "0000"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSPH2C": "0000",
+      "ERRMSG": "Phone Number 2: Line number code cannot be zero                               "
+     },
+     "cursor": "ACSPH2C",
+     "red": [
+      "ACSPH2C"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "E"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1640-1646",
+    "app/cbl/COACTUPC.cbl:2404-2415"
+   ]
+  },
+  {
+   "id": "optional-fields-cleared",
+   "purpose": "Accept blank optional fields and preserve low values in new details, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSMNAM": "",
+     "ACSADL2": "",
+     "ACSGOVT": "",
+     "AADDGRP": "",
+     "ACSPH1A": "",
+     "ACSPH1B": "",
+     "ACSPH1C": "",
+     "ACSPH2A": "",
+     "ACSPH2B": "",
+     "ACSPH2C": "",
+     "ACSTFCO": "850"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSMNAM": "                         ",
+      "ACSADL2": "                                                  ",
+      "ACSGOVT": "                    ",
+      "AADDGRP": "          ",
+      "ACSPH1A": "   ",
+      "ACSPH1B": "   ",
+      "ACSPH1C": "    ",
+      "ACSPH2A": "   ",
+      "ACSPH2B": "   ",
+      "ACSPH2C": "    ",
+      "ACSTFCO": "850",
+      "INFOMSG": "Changes validated.Press F5 to save           ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID",
+     "red": [],
+     "all_data_protected": true,
+     "visible": [
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "N",
+     "ACUP-NEW-GROUP-ID": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+     "ACUP-NEW-CUST-MIDDLE-NAME": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+     "ACUP-NEW-CUST-FICO-SCORE": "850"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1211-1218",
+    "app/cbl/COACTUPC.cbl:1295-1302",
+    "app/cbl/COACTUPC.cbl:1322-1327",
+    "app/cbl/COACTUPC.cbl:1357-1415",
+    "app/cbl/COACTUPC.cbl:2012-2028",
+    "app/cbl/COACTUPC.cbl:2232-2244",
+    "app/cbl/COACTUPC.cbl:848-849",
+    "app/cbl/COACTUPC.cbl:1671-1675"
+   ]
+  },
+  {
+   "id": "validate-edit",
+   "purpose": "Validate changed details, currency conversion and truncation, both leap-year rules, and dates without chronological ordering checks, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTTUS": "N",
+     "ACRDLIM": "$1,234.56",
+     "ACSHLIM": "0",
+     "ACURBAL": "-25.50",
+     "ACRCYCR": "10.019",
+     "OPNYEAR": "2000",
+     "OPNMON": "02",
+     "OPNDAY": "29",
+     "EXPYEAR": "1900",
+     "EXPMON": "01",
+     "EXPDAY": "01",
+     "RISYEAR": "2099",
+     "RISMON": "12",
+     "RISDAY": "31",
+     "AADDGRP": "VIP",
+     "ACTSSN1": "899",
+     "ACTSSN2": "01",
+     "ACTSSN3": "0001",
+     "DOBYEAR": "1980",
+     "DOBMON": "02",
+     "DOBDAY": "29",
+     "ACSTFCO": "300",
+     "ACSFNAM": "Beth",
+     "ACSMNAM": "Ann",
+     "ACSLNAM": "Jones",
+     "ACSADL1": "1 # NEW ST.",
+     "ACSADL2": "APT #2",
+     "ACSCITY": "New York",
+     "ACSSTTE": "NY",
+     "ACSZIPC": "10001",
+     "ACSPH1A": "201",
+     "ACSPH1B": "001",
+     "ACSPH1C": "0001",
+     "ACSGOVT": "ID!?",
+     "ACSEFTC": "0987654321",
+     "ACSPFLG": "N"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTTUS": "N",
+      "ACRDLIM": "+      1,234.56",
+      "ACSHLIM": "+           .00",
+      "ACURBAL": "-         25.50",
+      "ACRCYCR": "+         10.01",
+      "OPNYEAR": "2000",
+      "OPNMON": "02",
+      "OPNDAY": "29",
+      "EXPYEAR": "1900",
+      "EXPMON": "01",
+      "EXPDAY": "01",
+      "RISYEAR": "2099",
+      "RISMON": "12",
+      "RISDAY": "31",
+      "AADDGRP": "VIP       ",
+      "ACTSSN1": "899",
+      "ACTSSN2": "01",
+      "ACTSSN3": "0001",
+      "DOBYEAR": "1980",
+      "DOBMON": "02",
+      "DOBDAY": "29",
+      "ACSTFCO": "300",
+      "ACSFNAM": "Beth                     ",
+      "ACSMNAM": "Ann                      ",
+      "ACSLNAM": "Jones                    ",
+      "ACSADL1": "1 # NEW ST.                                       ",
+      "ACSADL2": "APT #2                                            ",
+      "ACSCITY": "New York                                          ",
+      "ACSSTTE": "NY",
+      "ACSZIPC": "10001",
+      "ACSPH1A": "201",
+      "ACSPH1B": "001",
+      "ACSPH1C": "0001",
+      "ACSGOVT": "ID!?                ",
+      "ACSEFTC": "0987654321",
+      "ACSPFLG": "N",
+      "INFOMSG": "Changes validated.Press F5 to save           ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID",
+     "all_data_protected": true,
+     "visible": [
+      "FKEY05",
+      "FKEY12"
+     ],
+     "red": []
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "N",
+     "ACUP-NEW-ACTIVE-STATUS": "N",
+     "ACUP-NEW-CREDIT-LIMIT-N": "+0000001234.56",
+     "ACUP-NEW-CASH-CREDIT-LIMIT-N": "+0000000000.00",
+     "ACUP-NEW-CURR-BAL-N": "-0000000025.50",
+     "ACUP-NEW-CURR-CYC-CREDIT-N": "+0000000010.01",
+     "ACUP-NEW-CURR-CYC-DEBIT-N": "+0000000040.75",
+     "ACUP-NEW-OPEN-DATE": "20000229",
+     "ACUP-NEW-EXPIRAION-DATE": "19000101",
+     "ACUP-NEW-REISSUE-DATE": "20991231",
+     "ACUP-NEW-GROUP-ID": "VIP       ",
+     "ACUP-NEW-CUST-SSN": "899010001",
+     "ACUP-NEW-CUST-DOB-YYYY-MM-DD": "19800229",
+     "ACUP-NEW-CUST-FICO-SCORE": "300"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1072-1140",
+    "app/cbl/COACTUPC.cbl:1472-1675",
+    "app/cbl/COACTUPC.cbl:2870-2947",
+    "app/cpy/CSUTLDPY.cpy:243-270",
+    "app/cbl/COACTUPC.cbl:2514-2528",
+    "app/cbl/COACTUPC.cbl:2296-2367",
+    "app/cpy/CSLKPCDY.cpy:521",
+    "app/cpy/CSLKPCDY.cpy:1227"
+   ]
+  },
+  {
+   "id": "enter-confirmation-skips-new-validation",
+   "purpose": "Receive a new invalid status in confirmation state and keep N without validating it, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "validate-edit"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSTTUS": "X"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTTUS": "X",
+      "INFOMSG": "Changes validated.Press F5 to save           ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID",
+     "all_data_protected": true,
+     "red": []
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "N",
+     "ACUP-NEW-ACTIVE-STATUS": "X"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1047-1069",
+    "app/cbl/COACTUPC.cbl:1460-1467",
+    "app/cbl/COACTUPC.cbl:2620-2621"
+   ]
+  },
+  {
+   "id": "save-account",
+   "purpose": "Rewrite both records; write the entered group into ACCT-ADDR-ZIP as the source does; omit unspecified account group and both record FILLER regions.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "validate-edit"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "INFOMSG": "Changes committed to database                ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID",
+     "all_data_protected": true,
+     "hidden": [
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "C",
+     "CDEMO-ACCT-STATUS": "Y",
+     "CDEMO-CUST-FNAME": "ALICE                    ",
+     "CDEMO-CUST-MNAME": "Q                        ",
+     "CDEMO-CUST-LNAME": "SMITH                    ",
+     "ACUP-OLD-ACTIVE-STATUS": "Y",
+     "ACUP-OLD-CREDIT-LIMIT-N": "+0000001000.00"
+    },
+    "data_changes": [
+     {
+      "store": "ACCTDAT",
+      "dataset": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+      "operation": "REWRITE",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-ACTIVE-STATUS": "N",
+       "ACCT-CURR-BAL": "-0000000025.50",
+       "ACCT-CREDIT-LIMIT": "+0000001234.56",
+       "ACCT-CASH-CREDIT-LIMIT": "+0000000000.00",
+       "ACCT-OPEN-DATE": "2000-02-29",
+       "ACCT-EXPIRAION-DATE": "1900-01-01",
+       "ACCT-REISSUE-DATE": "2099-12-31",
+       "ACCT-CURR-CYC-CREDIT": "+0000000010.01",
+       "ACCT-CURR-CYC-DEBIT": "+0000000040.75",
+       "ACCT-ADDR-ZIP": "VIP       "
+      }
+     },
+     {
+      "store": "CUSTDAT",
+      "dataset": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+      "operation": "REWRITE",
+      "key": "000000001",
+      "fields": {
+       "CUST-ID": "000000001",
+       "CUST-FIRST-NAME": "Beth                     ",
+       "CUST-MIDDLE-NAME": "Ann                      ",
+       "CUST-LAST-NAME": "Jones                    ",
+       "CUST-ADDR-LINE-1": "1 # NEW ST.                                       ",
+       "CUST-ADDR-LINE-2": "APT #2                                            ",
+       "CUST-ADDR-LINE-3": "New York                                          ",
+       "CUST-ADDR-STATE-CD": "NY",
+       "CUST-ADDR-COUNTRY-CD": "USA",
+       "CUST-ADDR-ZIP": "10001     ",
+       "CUST-PHONE-NUM-1": "(201)001-0001  ",
+       "CUST-PHONE-NUM-2": "(415)555-2345  ",
+       "CUST-SSN": "899010001",
+       "CUST-GOVT-ISSUED-ID": "ID!?                ",
+       "CUST-DOB-YYYY-MM-DD": "1980-02-29",
+       "CUST-EFT-ACCOUNT-ID": "0987654321",
+       "CUST-PRI-CARD-HOLDER-IND": "N",
+       "CUST-FICO-CREDIT-SCORE": "300"
+      }
+     }
+    ]
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1463-1467",
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:3888-4103",
+    "app/cbl/COACTUPC.cbl:418-456",
+    "app/cpy/CVACT01Y.cpy:5-17",
+    "app/cpy/CVCUS01Y.cpy:5-23"
+   ]
+  },
+  {
+   "id": "save-new-invalid-status",
+   "purpose": "Save an invalid status supplied after validation, as the source does; unspecified account group and record FILLER bytes are omitted.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "enter-confirmation-skips-new-validation"
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTTUS": "X",
+      "INFOMSG": "Changes committed to database                ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID",
+     "all_data_protected": true
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "C",
+     "ACUP-NEW-ACTIVE-STATUS": "X"
+    },
+    "data_changes": [
+     {
+      "store": "ACCTDAT",
+      "operation": "REWRITE",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-ID": "00000000001",
+       "ACCT-ACTIVE-STATUS": "X",
+       "ACCT-CURR-BAL": "-0000000025.50",
+       "ACCT-CREDIT-LIMIT": "+0000001234.56",
+       "ACCT-CASH-CREDIT-LIMIT": "+0000000000.00",
+       "ACCT-OPEN-DATE": "2000-02-29",
+       "ACCT-EXPIRAION-DATE": "1900-01-01",
+       "ACCT-REISSUE-DATE": "2099-12-31",
+       "ACCT-CURR-CYC-CREDIT": "+0000000010.01",
+       "ACCT-CURR-CYC-DEBIT": "+0000000040.75",
+       "ACCT-ADDR-ZIP": "VIP       "
+      }
+     },
+     {
+      "store": "CUSTDAT",
+      "operation": "REWRITE",
+      "key": "000000001",
+      "fields": {
+       "CUST-ID": "000000001",
+       "CUST-FIRST-NAME": "Beth                     ",
+       "CUST-MIDDLE-NAME": "Ann                      ",
+       "CUST-LAST-NAME": "Jones                    ",
+       "CUST-ADDR-LINE-1": "1 # NEW ST.                                       ",
+       "CUST-ADDR-LINE-2": "APT #2                                            ",
+       "CUST-ADDR-LINE-3": "New York                                          ",
+       "CUST-ADDR-STATE-CD": "NY",
+       "CUST-ADDR-COUNTRY-CD": "USA",
+       "CUST-ADDR-ZIP": "10001     ",
+       "CUST-PHONE-NUM-1": "(201)001-0001  ",
+       "CUST-PHONE-NUM-2": "(415)555-2345  ",
+       "CUST-SSN": "899010001",
+       "CUST-GOVT-ISSUED-ID": "ID!?                ",
+       "CUST-DOB-YYYY-MM-DD": "1980-02-29",
+       "CUST-EFT-ACCOUNT-ID": "0987654321",
+       "CUST-PRI-CARD-HOLDER-IND": "N",
+       "CUST-FICO-CREDIT-SCORE": "300"
+      }
+     }
+    ]
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1463-1467",
+    "app/cbl/COACTUPC.cbl:2602-2615",
+    "app/cbl/COACTUPC.cbl:3960-3962",
+    "app/cbl/COACTUPC.cbl:4065-4103"
+   ]
+  },
+  {
+   "id": "account-lock-fails",
+   "purpose": "Treat any failed account READ UPDATE as a lock failure.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "validate-edit",
+    "responses": {
+     "READ UPDATE ACCTDAT": {
+      "condition": "NOTFND",
+      "RESP": 13,
+      "RESP2": 0
+     }
+    }
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "INFOMSG": "Changes unsuccessful. Please try again       ",
+      "ERRMSG": "Could not lock account record for update                                      "
+     },
+     "cursor": "ACCTSID",
+     "editable": [
+      "ACCTSID"
+     ],
+     "visible": [
+      "FKEY12"
+     ],
+     "hidden": [
+      "FKEY05"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "L"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:3892-3915",
+    "app/cbl/COACTUPC.cbl:2607-2608",
+    "app/cbl/COACTUPC.cbl:2971-2974",
+    "app/cbl/COACTUPC.cbl:3004-3005"
+   ]
+  },
+  {
+   "id": "pf17-account-lock-fails",
+   "purpose": "Use PF17 as F5 in confirmation state, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "validate-edit",
+    "responses": {
+     "READ UPDATE ACCTDAT": {
+      "condition": "LOCKED",
+      "RESP": 100,
+      "RESP2": 0
+     }
+    }
+   },
+   "when": {
+    "aid": "PF17",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "INFOMSG": "Changes unsuccessful. Please try again       ",
+      "ERRMSG": "Could not lock account record for update                                      "
+     },
+     "cursor": "ACCTSID",
+     "editable": [
+      "ACCTSID"
+     ],
+     "visible": [
+      "FKEY12"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "L"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cpy/CSSTRPFY.cpy:62-63",
+    "app/cbl/COACTUPC.cbl:905-911",
+    "app/cbl/COACTUPC.cbl:2602-2608",
+    "app/cbl/COACTUPC.cbl:3907-3915"
+   ]
+  },
+  {
+   "id": "customer-lock-fails-but-success-status",
+   "purpose": "Report committed status despite customer lock failure and no rewrites, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "validate-edit",
+    "responses": {
+     "READ UPDATE CUSTDAT": {
+      "condition": "NOTFND",
+      "RESP": 13,
+      "RESP2": 0
+     }
+    }
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "INFOMSG": "Changes committed to database                ",
+      "ERRMSG": "Could not lock customer record for update                                     "
+     },
+     "cursor": "ACCTSID",
+     "all_data_protected": true,
+     "hidden": [
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "C"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:3919-3942",
+    "app/cbl/COACTUPC.cbl:2606-2615",
+    "app/cbl/COACTUPC.cbl:2968-2969"
+   ]
+  },
+  {
+   "id": "account-rewrite-fails",
+   "purpose": "Stop before customer REWRITE after an account REWRITE error; no explicit rollback is issued, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "validate-edit",
+    "responses": {
+     "REWRITE ACCTDAT": {
+      "RESP": 19,
+      "RESP2": 1
+     }
+    }
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "INFOMSG": "Changes unsuccessful. Please try again       ",
+      "ERRMSG": "Update of record failed                                                       "
+     },
+     "cursor": "ACCTSID",
+     "editable": [
+      "ACCTSID"
+     ],
+     "visible": [
+      "FKEY12"
+     ],
+     "hidden": [
+      "FKEY05"
+     ]
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "F"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:4065-4081",
+    "app/cbl/COACTUPC.cbl:2609-2610",
+    "app/cbl/COACTUPC.cbl:2973-2974"
+   ]
+  },
+  {
+   "id": "customer-rewrite-fails-rolls-back",
+   "purpose": "Roll back the successful account rewrite when customer REWRITE fails.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "validate-edit",
+    "responses": {
+     "REWRITE CUSTDAT": {
+      "RESP": 19,
+      "RESP2": 1
+     }
+    }
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "INFOMSG": "Changes unsuccessful. Please try again       ",
+      "ERRMSG": "Update of record failed                                                       "
+     },
+     "cursor": "ACCTSID",
+     "editable": [
+      "ACCTSID"
+     ],
+     "visible": [
+      "FKEY12"
+     ]
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CAUP",
+     "length": 2000,
+     "syncpoint_rollback": true
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "F"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:4065-4103",
+    "app/cbl/COACTUPC.cbl:2609-2610"
+   ]
+  },
+  {
+   "id": "account-changed-concurrently",
+   "purpose": "Suppress both rewrites and show stale fetched originals after an account conflict, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "validate-edit",
+    "data": [
+     {
+      "store": "ACCTDAT",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-CURR-BAL": "+0000000101.25"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSTTUS": "Y",
+      "ACRDLIM": "+      1,000.00",
+      "ACSHLIM": "+        200.00",
+      "ACURBAL": "+        100.25",
+      "ACRCYCR": "+         30.50",
+      "OPNYEAR": "2015",
+      "OPNMON": "01",
+      "OPNDAY": "15",
+      "EXPYEAR": "2025",
+      "EXPMON": "12",
+      "EXPDAY": "15",
+      "RISYEAR": "2020",
+      "RISMON": "01",
+      "RISDAY": "15",
+      "AADDGRP": "RETAIL    ",
+      "ACTSSN1": "123",
+      "ACTSSN2": "45",
+      "ACTSSN3": "6789",
+      "DOBYEAR": "1980",
+      "DOBMON": "01",
+      "DOBDAY": "15",
+      "ACSTFCO": "700",
+      "ACSFNAM": "ALICE                    ",
+      "ACSMNAM": "Q                        ",
+      "ACSLNAM": "SMITH                    ",
+      "ACSADL1": "1 MAIN ST                                         ",
+      "ACSADL2": "UNIT 1                                            ",
+      "ACSCITY": "SAN FRANCISCO                                     ",
+      "ACSSTTE": "CA",
+      "ACSZIPC": "94105",
+      "ACSPH1A": "212",
+      "ACSPH1B": "555",
+      "ACSPH1C": "1234",
+      "ACSGOVT": "ID123               ",
+      "ACSEFTC": "1234567890",
+      "ACSPFLG": "Y",
+      "INFOMSG": "Update account details presented above.      ",
+      "ERRMSG": "Record changed by some one else. Please review                                "
+     },
+     "cursor": "ACCTSID"
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "S",
+     "ACUP-OLD-CURR-BAL-N": "+0000000100.25",
+     "ACUP-NEW-CURR-BAL-N": "-0000000025.50"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:3947-3952",
+    "app/cbl/COACTUPC.cbl:4115-4145",
+    "app/cbl/COACTUPC.cbl:2611-2612",
+    "app/cbl/COACTUPC.cbl:2787-2864"
+   ]
+  },
+  {
+   "id": "customer-changed-concurrently",
+   "purpose": "Detect a customer conflict after the account comparison succeeds and show fetched originals, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account",
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "N"
+    },
+    "data": [
+     {
+      "store": "CUSTDAT",
+      "key": "000000001",
+      "fields": {
+       "CUST-FICO-CREDIT-SCORE": "701"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CACTUPA",
+    "fields": {
+     "ACSGOVT": "NEW-ID"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACSGOVT": "ID123               ",
+      "ACSTFCO": "700",
+      "INFOMSG": "Update account details presented above.      ",
+      "ERRMSG": "Record changed by some one else. Please review                                "
+     },
+     "cursor": "ACCTSID"
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "S",
+     "ACUP-OLD-CUST-FICO-SCORE": "700",
+     "ACUP-NEW-CUST-GOVT-ISSUED-ID": "NEW-ID              "
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1463-1467",
+    "app/cbl/COACTUPC.cbl:3947-3952",
+    "app/cbl/COACTUPC.cbl:4152-4190",
+    "app/cbl/COACTUPC.cbl:2611-2612"
+   ]
+  },
+  {
+   "id": "next-key-after-success-resets",
+   "purpose": "Ignore the submitted form after C and clear only the selected account context, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "save-account"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000002"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "           ",
+      "ACSTTUS": " ",
+      "ACRDLIM": "               ",
+      "ACSTNUM": "         ",
+      "ACSFNAM": "                         ",
+      "INFOMSG": "Enter or update id of account to update      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID",
+     "all_nonkey_data_blank": true,
+     "editable": [
+      "ACCTSID"
+     ],
+     "hidden": [
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "commarea": {
+     "CDEMO-ACCT-ID": "00000000000",
+     "CDEMO-CUST-ID": "000000001",
+     "CDEMO-CARD-NUM": "4000000000000001",
+     "CDEMO-CUST-FNAME": "ALICE                    ",
+     "CDEMO-ACCT-STATUS": "Y",
+     "CDEMO-PGM-CONTEXT": "1",
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:979-989",
+    "app/cbl/COACTUPC.cbl:2700-2702",
+    "app/cbl/COACTUPC.cbl:2958-2961"
+   ]
+  },
+  {
+   "id": "next-key-after-lock-failure-resets",
+   "purpose": "Reset failed state L before receiving another form, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "account-lock-fails"
+   },
+   "when": {
+    "aid": "PF12",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "           ",
+      "INFOMSG": "Enter or update id of account to update      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID",
+     "all_nonkey_data_blank": true,
+     "editable": [
+      "ACCTSID"
+     ],
+     "hidden": [
+      "FKEY05",
+      "FKEY12"
+     ]
+    },
+    "commarea": {
+     "CDEMO-ACCT-ID": "00000000000",
+     "CDEMO-CUST-ID": "000000001",
+     "CDEMO-PGM-CONTEXT": "1",
+     "ACUP-CHANGE-ACTION": "\u0000"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:979-989",
+    "app/cbl/COACTUPC.cbl:666-668"
+   ]
+  },
+  {
+   "id": "next-key-after-rewrite-failure-resets",
+   "purpose": "Reset failed state F before processing another form, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "account-rewrite-fails"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000002"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "ACCTSID": "           ",
+      "INFOMSG": "Enter or update id of account to update      ",
+      "ERRMSG": "                                                                              "
+     },
+     "cursor": "ACCTSID",
+     "all_nonkey_data_blank": true,
+     "editable": [
+      "ACCTSID"
+     ]
+    },
+    "commarea": {
+     "CDEMO-ACCT-ID": "00000000000",
+     "ACUP-CHANGE-ACTION": "\u0000",
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:979-989",
+    "app/cbl/COACTUPC.cbl:666-668"
+   ]
+  },
+  {
+   "id": "send-response-ignored",
+   "purpose": "Return normally after a failed SEND; actual terminal contents are platform-dependent and omitted.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account",
+    "responses": {
+     "SEND CACTUPA": {
+      "RESP": 19
+     }
+    }
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CAUP",
+     "length": 2000
+    },
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "S"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:3589-3604",
+    "app/cbl/COACTUPC.cbl:1007-1019"
+   ]
+  },
+  {
+   "id": "unexpected-action-abends",
+   "purpose": "Send the application's fixed unexpected-state text and ABEND 9999.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account",
+    "commarea": {
+     "ACUP-CHANGE-ACTION": "?"
+    }
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "output_contains": [
+     "0001COACTUPC                                                  UNEXPECTED DATA SCENARIO                                                "
+    ],
+    "exit": {
+     "abend": "9999"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:1460-1467",
+    "app/cbl/COACTUPC.cbl:2633-2640",
+    "app/cbl/COACTUPC.cbl:4203-4224",
+    "app/cpy/CSMSG02Y.cpy:21-29"
+   ]
+  },
+  {
+   "id": "platform-abend-blank-message",
+   "purpose": "Handle a platform abend with the initially blank ABEND-MSG, as the source does; platform-origin details are omitted.",
+   "label": "not verified by execution",
+   "given": {
+    "after": "fetch-account",
+    "responses": {
+     "SYNCPOINT": {
+      "abend": true
+     }
+    }
+   },
+   "when": {
+    "aid": "PF3",
+    "map": "CACTUPA",
+    "fields": {}
+   },
+   "then": {
+    "output_contains": [
+     "    COACTUPC                                                                                                                          "
+    ],
+    "exit": {
+     "abend": "9999"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:862-864",
+    "app/cbl/COACTUPC.cbl:952-954",
+    "app/cbl/COACTUPC.cbl:4203-4224",
+    "app/cpy/CSMSG02Y.cpy:21-29"
+   ]
+  },
+  {
+   "id": "confirmation-zero-key-clears-protected-details",
+   "purpose": "Accept a zero account in a synthetic confirmation RECEIVE, clear displayed details, and retain protected F5 confirmation, as the source does.",
+   "label": "not verified by execution",
+   "given": {
+    "clock": "2022-06-10 10:00:00",
+    "platform": "Before the test at COACTUPC.cbl:880-882 and before DFHCOMMAREA is copied, uninitialised CARDDEMO-COMMAREA storage contains CDEMO-FROM-PROGRAM as eight spaces and CDEMO-PGM-CONTEXT as \"1\".",
+    "commarea": {
+     "CDEMO-FROM-TRANID": "CCLI",
+     "CDEMO-FROM-PROGRAM": "COCRDLIC",
+     "CDEMO-USER-ID": "USER0001",
+     "CDEMO-USER-TYPE": "U",
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-ACCT-STATUS": "Y",
+     "CDEMO-CUST-ID": "000000001",
+     "CDEMO-CUST-FNAME": "ALICE                    ",
+     "CDEMO-CUST-MNAME": "Q                        ",
+     "CDEMO-CUST-LNAME": "SMITH                    ",
+     "CDEMO-CARD-NUM": "4000000000000001",
+     "CDEMO-LAST-MAP": "CACTUPA",
+     "CDEMO-LAST-MAPSET": "COACTUP",
+     "ACUP-CHANGE-ACTION": "N",
+     "ACUP-OLD-ACCT-ID-X": "00000000001",
+     "ACUP-OLD-ACTIVE-STATUS": "Y",
+     "ACUP-OLD-CUST-FIRST-NAME": "ALICE                    "
+    },
+    "data": []
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CACTUPA",
+    "fields": {
+     "ACCTSID": "00000000000",
+     "ACSTTUS": "N",
+     "OPNYEAR": "2015",
+     "OPNMON": "01",
+     "OPNDAY": "15",
+     "ACRDLIM": "1000.00",
+     "EXPYEAR": "2025",
+     "EXPMON": "12",
+     "EXPDAY": "15",
+     "ACSHLIM": "200.00",
+     "RISYEAR": "2020",
+     "RISMON": "01",
+     "RISDAY": "15",
+     "ACURBAL": "100.25",
+     "ACRCYCR": "30.50",
+     "AADDGRP": "RETAIL",
+     "ACRCYDB": "40.75",
+     "ACSTNUM": "000000001",
+     "ACTSSN1": "123",
+     "ACTSSN2": "45",
+     "ACTSSN3": "6789",
+     "DOBYEAR": "1980",
+     "DOBMON": "01",
+     "DOBDAY": "15",
+     "ACSTFCO": "700",
+     "ACSFNAM": "ALICE",
+     "ACSMNAM": "Q",
+     "ACSLNAM": "SMITH",
+     "ACSADL1": "1 MAIN ST",
+     "ACSSTTE": "CA",
+     "ACSADL2": "UNIT 1",
+     "ACSZIPC": "94105",
+     "ACSCITY": "SAN FRANCISCO",
+     "ACSCTRY": "USA",
+     "ACSPH1A": "212",
+     "ACSPH1B": "555",
+     "ACSPH1C": "1234",
+     "ACSGOVT": "ID123",
+     "ACSPH2A": "415",
+     "ACSPH2B": "555",
+     "ACSPH2C": "2345",
+     "ACSEFTC": "1234567890",
+     "ACSPFLG": "Y"
+    }
+   },
+   "then": {
+    "screen": {
+     "map": "CACTUPA",
+     "fields": {
+      "TRNNAME": "CAUP",
+      "PGMNAME": "COACTUPC",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACCTSID": "           ",
+      "ACSTTUS": " ",
+      "OPNYEAR": "    ",
+      "OPNMON": "  ",
+      "OPNDAY": "  ",
+      "ACRDLIM": "               ",
+      "EXPYEAR": "    ",
+      "EXPMON": "  ",
+      "EXPDAY": "  ",
+      "ACSHLIM": "               ",
+      "RISYEAR": "    ",
+      "RISMON": "  ",
+      "RISDAY": "  ",
+      "ACURBAL": "               ",
+      "ACRCYCR": "               ",
+      "AADDGRP": "          ",
+      "ACRCYDB": "               ",
+      "ACSTNUM": "         ",
+      "ACTSSN1": "999",
+      "ACTSSN2": "99",
+      "ACTSSN3": "9999",
+      "DOBYEAR": "    ",
+      "DOBMON": "  ",
+      "DOBDAY": "  ",
+      "ACSTFCO": "   ",
+      "ACSFNAM": "                         ",
+      "ACSMNAM": "                         ",
+      "ACSLNAM": "                         ",
+      "ACSADL1": "                                                  ",
+      "ACSSTTE": "  ",
+      "ACSADL2": "                                                  ",
+      "ACSZIPC": "     ",
+      "ACSCITY": "                                                  ",
+      "ACSCTRY": "   ",
+      "ACSPH1A": "   ",
+      "ACSPH1B": "   ",
+      "ACSPH1C": "    ",
+      "ACSGOVT": "                    ",
+      "ACSPH2A": "   ",
+      "ACSPH2B": "   ",
+      "ACSPH2C": "    ",
+      "ACSEFTC": "          ",
+      "ACSPFLG": " ",
+      "INFOMSG": "Changes validated.Press F5 to save           ",
+      "ERRMSG": "                                                                              ",
+      "FKEYS": "ENTER=Process F3=Exit",
+      "FKEY05": "F5=Save",
+      "FKEY12": "F12=Cancel"
+     },
+     "cursor": "ACCTSID",
+     "editable": [],
+     "all_data_protected": true,
+     "visible": [
+      "FKEY05",
+      "FKEY12"
+     ],
+     "red": []
+    },
+    "transfer": {
+     "kind": "RETURN",
+     "transid": "CAUP",
+     "length": 2000
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "00000000001",
+     "CDEMO-ACCT-STATUS": "Y",
+     "CDEMO-CUST-ID": "000000001",
+     "CDEMO-CUST-FNAME": "ALICE                    ",
+     "CDEMO-CUST-MNAME": "Q                        ",
+     "CDEMO-CUST-LNAME": "SMITH                    ",
+     "CDEMO-CARD-NUM": "4000000000000001",
+     "ACUP-CHANGE-ACTION": "N",
+     "ACUP-OLD-ACCT-ID-X": "00000000001",
+     "ACUP-OLD-ACTIVE-STATUS": "Y",
+     "ACUP-OLD-CUST-FIRST-NAME": "ALICE                    ",
+     "ACUP-NEW-ACCT-ID-X": "00000000000",
+     "ACUP-NEW-ACTIVE-STATUS": "N",
+     "ACUP-NEW-CURR-BAL-N": "+0000000100.25",
+     "ACUP-NEW-CREDIT-LIMIT-N": "+0000001000.00",
+     "ACUP-NEW-CASH-CREDIT-LIMIT-N": "+0000000200.00",
+     "ACUP-NEW-OPEN-DATE": "20150115",
+     "ACUP-NEW-EXPIRAION-DATE": "20251215",
+     "ACUP-NEW-REISSUE-DATE": "20200115",
+     "ACUP-NEW-CURR-CYC-CREDIT-N": "+0000000030.50",
+     "ACUP-NEW-CURR-CYC-DEBIT-N": "+0000000040.75",
+     "ACUP-NEW-GROUP-ID": "RETAIL    ",
+     "ACUP-NEW-CUST-ID-X": "000000001",
+     "ACUP-NEW-CUST-FIRST-NAME": "ALICE                    ",
+     "ACUP-NEW-CUST-MIDDLE-NAME": "Q                        ",
+     "ACUP-NEW-CUST-LAST-NAME": "SMITH                    ",
+     "ACUP-NEW-CUST-ADDR-LINE-1": "1 MAIN ST                                         ",
+     "ACUP-NEW-CUST-ADDR-LINE-2": "UNIT 1                                            ",
+     "ACUP-NEW-CUST-ADDR-LINE-3": "SAN FRANCISCO                                     ",
+     "ACUP-NEW-CUST-ADDR-STATE-CD": "CA",
+     "ACUP-NEW-CUST-ADDR-COUNTRY-CD": "USA",
+     "ACUP-NEW-CUST-ADDR-ZIP": "94105     ",
+     "ACUP-NEW-CUST-PHONE-NUM-1": " 212 555 1234  ",
+     "ACUP-NEW-CUST-PHONE-NUM-2": " 415 555 2345  ",
+     "ACUP-NEW-CUST-SSN": "123456789",
+     "ACUP-NEW-CUST-GOVT-ISSUED-ID": "ID123               ",
+     "ACUP-NEW-CUST-DOB-YYYY-MM-DD": "19800115",
+     "ACUP-NEW-CUST-EFT-ACCOUNT-ID": "1234567890",
+     "ACUP-NEW-CUST-PRI-HOLDER-IND": "Y",
+     "ACUP-NEW-CUST-FICO-SCORE-X": "700"
+    },
+    "data_changes": []
+   },
+   "evidence": [
+    "app/cbl/COACTUPC.cbl:880-893",
+    "app/cbl/COACTUPC.cbl:996-1019",
+    "app/cbl/COACTUPC.cbl:1025-1035",
+    "app/cbl/COACTUPC.cbl:1039-1424",
+    "app/cbl/COACTUPC.cbl:1452-1467",
+    "app/cbl/COACTUPC.cbl:1681-1705",
+    "app/cbl/COACTUPC.cbl:2620-2621",
+    "app/cbl/COACTUPC.cbl:2649-2663",
+    "app/cbl/COACTUPC.cbl:2668-2690",
+    "app/cbl/COACTUPC.cbl:2700-2725",
+    "app/cbl/COACTUPC.cbl:2731-2782",
+    "app/cbl/COACTUPC.cbl:2955-2981",
+    "app/cbl/COACTUPC.cbl:2986-3015",
+    "app/cbl/COACTUPC.cbl:3162-3189",
+    "app/cbl/COACTUPC.cbl:3441-3495",
+    "app/cbl/COACTUPC.cbl:3566-3601",
+    "app/cpy/COCOM01Y.cpy:19-44",
+    "app/cpy/COTTL01Y.cpy:17-22",
+    "app/cpy/CSDAT01Y.cpy:17-41",
+    "app/cpy-bms/COACTUP.CPY:343-668",
+    "app/bms/COACTUP.bms:264-284",
+    "app/bms/COACTUP.bms:493-507"
+   ],
+   "asked_in": "coverage round: tests/coverage-round/scenarios/COACTUPC/ (prompt, answer, log)"
+  }
+ ]
+}

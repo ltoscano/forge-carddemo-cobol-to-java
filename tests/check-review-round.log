@@ -1,0 +1,19 @@
+  PROBLEM COPAUA0C: summary-insufficient-adds-previous-detail-amount: given.state is only for a program called by another (when.link): for the others the state between two keys is the commarea, or `after`
+  PROBLEM COPAUA0C: account-insufficient-inserts-declined-summary: given.state is only for a program called by another (when.link): for the others the state between two keys is the commarea, or `after`
+  PROBLEM COPAUA0C: missing-card-declines-and-skips-other-data: given.state is only for a program called by another (when.link): for the others the state between two keys is the commarea, or `after`
+  PROBLEM COPAUA0C: missing-card-can-use-stale-summary-and-approve: given.state is only for a program called by another (when.link): for the others the state between two keys is the commarea, or `after`
+  PROBLEM COPAUA0C: missing-customer-overrides-insufficient-reason: given.state is only for a program called by another (when.link): for the others the state between two keys is the commarea, or `after`
+  PROBLEM COPAUA0C: missing-account-without-summary-still-inserts: given.state is only for a program called by another (when.link): for the others the state between two keys is the commarea, or `after`
+  PROBLEM COPAUA0C: missing-account-with-summary-can-approve: given.state is only for a program called by another (when.link): for the others the state between two keys is the commarea, or `after`
+  PROBLEM COPAUA0C: short-request-keeps-previous-trailing-fields: given.state is only for a program called by another (when.link): for the others the state between two keys is the commarea, or `after`
+  PROBLEM COPAUA0C: ... and 3 more (scenario-check.json)
+  PROBLEM DBUNLDGS: first-entry-empty-database: given.data: store 'SYSIN' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PADFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PADFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: copy-roots-and-children-verbatim: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: child-gb-is-fatal: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM DBUNLDGS: child-gsam-insert-fails: then.data_changes: store 'PASFILOP' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: then.data_changes: store 'DDPAUTP0' is not a store or DD name of the legacy
+  PROBLEM PAUDBLOD: load-root-then-child-verbatim: then.data_changes: store 'DDPAUTP0' is not a store or DD name of the legacy
+check: 35 programs, 1217 scenarios, 20 problems; 57 scenarios depend on a condition of the platform and cannot be run; 114 state an expected output in a shape the format does not define (what a harness does with it is a decision)

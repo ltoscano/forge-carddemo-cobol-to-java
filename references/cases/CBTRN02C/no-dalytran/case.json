@@ -1,0 +1,29 @@
+{
+ "program": "CBTRN02C",
+ "origin": "constructed",
+ "purpose": "The legacy-data case `CBTRN02C/posttran-step15` without the dataset of DALYTRAN: OPEN INPUT of a file that does not exist, error display and abend",
+ "targets": [
+  "app/cbl/CBTRN02C.cbl: the OPEN error branch for DALYTRAN, the I/O status display and the abend paragraph"
+ ],
+ "inputs": {
+  "TRANFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT"
+  },
+  "XREFFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS"
+  },
+  "ACCTFILE": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS"
+  },
+  "TCATBALF": {
+   "legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS"
+  }
+ },
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "expect_exit": 99,
+ "env": {
+  "COB_CURRENT_DATE": "2022/06/10 23:00:00"
+ }
+}

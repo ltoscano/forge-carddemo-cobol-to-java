@@ -1,0 +1,1620 @@
+{
+ "by_program": {
+  "CBACT04C": [
+   "N1",
+   "N4"
+  ],
+  "CBEXPORT": [
+   "N1",
+   "N4",
+   "N5",
+   "N6"
+  ],
+  "CBIMPORT": [
+   "N1",
+   "N4",
+   "N5",
+   "N6"
+  ],
+  "CBTRN02C": [
+   "N1",
+   "N4"
+  ],
+  "CBTRN03C": [
+   "N4"
+  ],
+  "COACTUPC": [
+   "N1"
+  ],
+  "COACTVWC": [
+   "N1"
+  ],
+  "COADM01C": [
+   "N1"
+  ],
+  "COBIL00C": [
+   "N1",
+   "N2",
+   "N4",
+   "N5",
+   "N7"
+  ],
+  "COBSWAIT": [
+   "N8"
+  ],
+  "COCRDLIC": [
+   "N1",
+   "N4",
+   "N7"
+  ],
+  "COCRDSLC": [
+   "N1"
+  ],
+  "COCRDUPC": [
+   "N1"
+  ],
+  "CODATE01": [
+   "N2"
+  ],
+  "COMEN01C": [
+   "N1"
+  ],
+  "CORPT00C": [
+   "N1",
+   "N6"
+  ],
+  "COSGN00C": [
+   "N1"
+  ],
+  "COTRN00C": [
+   "N1",
+   "N4",
+   "N7"
+  ],
+  "COTRN01C": [
+   "N1"
+  ],
+  "COTRN02C": [
+   "N1",
+   "N4",
+   "N7"
+  ],
+  "COUSR00C": [
+   "N1",
+   "N4",
+   "N7"
+  ],
+  "COUSR01C": [
+   "N1"
+  ],
+  "COUSR02C": [
+   "N1"
+  ],
+  "COUSR03C": [
+   "N1"
+  ],
+  "CSUTLDTC": [
+   "N3"
+  ]
+ },
+ "occurrences": [
+  {
+   "category": "N1-clock-accept",
+   "file": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+   "line": 186,
+   "text": "ACCEPT CURRENT-DATE FROM DATE"
+  },
+  {
+   "category": "N1-clock-accept",
+   "file": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+   "line": 187,
+   "text": "ACCEPT CURRENT-YYDDD FROM DAY"
+  },
+  {
+   "category": "N1-clock-accept",
+   "file": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+   "line": 185,
+   "text": "ACCEPT CURRENT-DATE FROM DATE 01600000"
+  },
+  {
+   "category": "N1-clock-accept",
+   "file": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+   "line": 186,
+   "text": "ACCEPT CURRENT-YYDDD FROM DAY 01610000"
+  },
+  {
+   "category": "N1-clock-accept",
+   "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+   "line": 193,
+   "text": "ACCEPT CURRENT-DATE FROM DATE 01720026"
+  },
+  {
+   "category": "N1-clock-accept",
+   "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+   "line": 194,
+   "text": "ACCEPT CURRENT-YYDDD FROM DAY 01730026"
+  },
+  {
+   "category": "N1-clock-accept",
+   "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+   "line": 176,
+   "text": "ACCEPT CURRENT-DATE FROM DATE 01720026"
+  },
+  {
+   "category": "N1-clock-accept",
+   "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+   "line": 177,
+   "text": "ACCEPT CURRENT-YYDDD FROM DAY 01730026"
+  },
+  {
+   "category": "N1-clock-accept",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 175,
+   "text": "ACCEPT WS-CURRENT-DATE FROM DATE YYYYMMDD"
+  },
+  {
+   "category": "N1-clock-accept",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 176,
+   "text": "ACCEPT WS-CURRENT-TIME FROM TIME"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+   "line": 729,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+   "line": 411,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+   "line": 1296,
+   "text": "129600 MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+   "line": 1303,
+   "text": "130300 MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+   "line": 1113,
+   "text": "111300 MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA 11130000"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+   "line": 1120,
+   "text": "112000 MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA 11200000"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/CBACT04C.cbl",
+   "line": 614,
+   "text": "MOVE FUNCTION CURRENT-DATE TO COBOL-TS"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/CBIMPORT.cbl",
+   "line": 178,
+   "text": "MOVE FUNCTION CURRENT-DATE(1:4) TO WS-IMPORT-DATE(1:4)"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/CBIMPORT.cbl",
+   "line": 180,
+   "text": "MOVE FUNCTION CURRENT-DATE(5:2) TO WS-IMPORT-DATE(6:2)"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/CBIMPORT.cbl",
+   "line": 182,
+   "text": "MOVE FUNCTION CURRENT-DATE(7:2) TO WS-IMPORT-DATE(9:2)"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/CBIMPORT.cbl",
+   "line": 184,
+   "text": "MOVE FUNCTION CURRENT-DATE(9:2) TO WS-IMPORT-TIME(1:2)"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/CBIMPORT.cbl",
+   "line": 186,
+   "text": "MOVE FUNCTION CURRENT-DATE(11:2) TO WS-IMPORT-TIME(4:2)"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/CBIMPORT.cbl",
+   "line": 188,
+   "text": "MOVE FUNCTION CURRENT-DATE(13:2) TO WS-IMPORT-TIME(7:2)"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/CBIMPORT.cbl",
+   "line": 429,
+   "text": "MOVE FUNCTION CURRENT-DATE TO ERR-TIMESTAMP"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/CBTRN02C.cbl",
+   "line": 693,
+   "text": "MOVE FUNCTION CURRENT-DATE TO COBOL-TS"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COACTUPC.cbl",
+   "line": 2671,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COACTUPC.cbl",
+   "line": 2678,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COACTVWC.cbl",
+   "line": 434,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COACTVWC.cbl",
+   "line": 441,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COADM01C.cbl",
+   "line": 207,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 321,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COCRDLIC.cbl",
+   "line": 645,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COCRDLIC.cbl",
+   "line": 652,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COCRDSLC.cbl",
+   "line": 430,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COCRDSLC.cbl",
+   "line": 437,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COCRDUPC.cbl",
+   "line": 1055,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COCRDUPC.cbl",
+   "line": 1062,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COMEN01C.cbl",
+   "line": 240,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/CORPT00C.cbl",
+   "line": 215,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/CORPT00C.cbl",
+   "line": 241,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/CORPT00C.cbl",
+   "line": 611,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COSGN00C.cbl",
+   "line": 179,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 569,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COTRN01C.cbl",
+   "line": 245,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 554,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 564,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COUSR01C.cbl",
+   "line": 216,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COUSR02C.cbl",
+   "line": 298,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cbl/COUSR03C.cbl",
+   "line": 245,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURDATE-DATA"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cpy/CSUTLDPY.cpy",
+   "line": 343,
+   "text": "MOVE FUNCTION CURRENT-DATE TO WS-CURRENT-DATE-YYYYMMDD"
+  },
+  {
+   "category": "N1-clock-function",
+   "file": "app/cpy/CSUTLDPY.cpy",
+   "line": 351,
+   "text": "* IF FUNCTION FIND-DURATION(FUNCTION CURRENT-DATE"
+  },
+  {
+   "category": "N2-clock-cics",
+   "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+   "line": 857,
+   "text": "EXEC CICS ASKTIME NOHANDLE"
+  },
+  {
+   "category": "N2-clock-cics",
+   "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+   "line": 861,
+   "text": "EXEC CICS FORMATTIME"
+  },
+  {
+   "category": "N2-clock-cics",
+   "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+   "line": 986,
+   "text": "EXEC CICS ASKTIME NOHANDLE"
+  },
+  {
+   "category": "N2-clock-cics",
+   "file": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+   "line": 990,
+   "text": "EXEC CICS FORMATTIME"
+  },
+  {
+   "category": "N2-clock-cics",
+   "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+   "line": 91,
+   "text": "EXEC CICS ASKTIME NOHANDLE"
+  },
+  {
+   "category": "N2-clock-cics",
+   "file": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+   "line": 95,
+   "text": "EXEC CICS FORMATTIME"
+  },
+  {
+   "category": "N2-clock-cics",
+   "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+   "line": 343,
+   "text": "036100 EXEC CICS ASKTIME 03430012"
+  },
+  {
+   "category": "N2-clock-cics",
+   "file": "app/app-vsam-mq/cbl/CODATE01.cbl",
+   "line": 347,
+   "text": "036100 EXEC CICS FORMATTIME 03470012"
+  },
+  {
+   "category": "N2-clock-cics",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 251,
+   "text": "EXEC CICS ASKTIME"
+  },
+  {
+   "category": "N2-clock-cics",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 255,
+   "text": "EXEC CICS FORMATTIME"
+  },
+  {
+   "category": "N3-lib-date",
+   "file": "app/cbl/CSUTLDTC.cbl",
+   "line": 2,
+   "text": "***** CALL TO CEEDAYS *******"
+  },
+  {
+   "category": "N3-lib-date",
+   "file": "app/cbl/CSUTLDTC.cbl",
+   "line": 24,
+   "text": "**** Date passed to CEEDAYS API"
+  },
+  {
+   "category": "N3-lib-date",
+   "file": "app/cbl/CSUTLDTC.cbl",
+   "line": 32,
+   "text": "**** DATE FORMAT PASSED TO CEEDAYS API"
+  },
+  {
+   "category": "N3-lib-date",
+   "file": "app/cbl/CSUTLDTC.cbl",
+   "line": 40,
+   "text": "**** OUTPUT from CEEDAYS - LILLIAN DATE FORMAT"
+  },
+  {
+   "category": "N3-lib-date",
+   "file": "app/cbl/CSUTLDTC.cbl",
+   "line": 59,
+   "text": "* CEEDAYS API FEEDBACK CODE"
+  },
+  {
+   "category": "N3-lib-date",
+   "file": "app/cbl/CSUTLDTC.cbl",
+   "line": 116,
+   "text": "CALL \"CEEDAYS\" USING"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBACT04C.cbl",
+   "line": 192,
+   "text": "ADD 1 TO WS-RECORD-COUNT"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBACT04C.cbl",
+   "line": 474,
+   "text": "ADD 1 TO WS-TRANID-SUFFIX"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 276,
+   "text": "ADD 1 TO WS-SEQUENCE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 345,
+   "text": "ADD 1 TO WS-SEQUENCE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 372,
+   "text": "ADD 1 TO WS-ACCOUNT-RECORDS-EXPORTED"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 409,
+   "text": "ADD 1 TO WS-SEQUENCE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 464,
+   "text": "ADD 1 TO WS-SEQUENCE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 529,
+   "text": "ADD 1 TO WS-SEQUENCE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBIMPORT.cbl",
+   "line": 349,
+   "text": "ADD 1 TO WS-ACCOUNT-RECORDS-IMPORTED."
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBIMPORT.cbl",
+   "line": 427,
+   "text": "ADD 1 TO WS-UNKNOWN-RECORD-TYPE-COUNT"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBTRN02C.cbl",
+   "line": 206,
+   "text": "ADD 1 TO WS-TRANSACTION-COUNT"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBTRN02C.cbl",
+   "line": 214,
+   "text": "ADD 1 TO WS-REJECT-COUNT"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBTRN03C.cbl",
+   "line": 299,
+   "text": "ADD 1 TO WS-LINE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBTRN03C.cbl",
+   "line": 302,
+   "text": "ADD 1 TO WS-LINE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBTRN03C.cbl",
+   "line": 311,
+   "text": "ADD 1 TO WS-LINE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBTRN03C.cbl",
+   "line": 314,
+   "text": "ADD 1 TO WS-LINE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBTRN03C.cbl",
+   "line": 327,
+   "text": "ADD 1 TO WS-LINE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBTRN03C.cbl",
+   "line": 331,
+   "text": "ADD 1 TO WS-LINE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBTRN03C.cbl",
+   "line": 335,
+   "text": "ADD 1 TO WS-LINE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBTRN03C.cbl",
+   "line": 339,
+   "text": "ADD 1 TO WS-LINE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/CBTRN03C.cbl",
+   "line": 373,
+   "text": "ADD 1 TO WS-LINE-COUNTER"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 214,
+   "text": "PERFORM READPREV-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 215,
+   "text": "PERFORM ENDBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 217,
+   "text": "ADD 1 TO WS-TRAN-ID-NUM"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 470,
+   "text": "* READPREV-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 472,
+   "text": "READPREV-TRANSACT-FILE."
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 474,
+   "text": "EXEC CICS READPREV"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 499,
+   "text": "* ENDBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 501,
+   "text": "ENDBR-TRANSACT-FILE."
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 503,
+   "text": "EXEC CICS ENDBR"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COCRDLIC.cbl",
+   "line": 1258,
+   "text": "EXEC CICS ENDBR FILE(LIT-CARD-FILE)"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COCRDLIC.cbl",
+   "line": 1294,
+   "text": "EXEC CICS READPREV"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COCRDLIC.cbl",
+   "line": 1322,
+   "text": "EXEC CICS READPREV"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COCRDLIC.cbl",
+   "line": 1376,
+   "text": "ENDBR FILE(LIT-CARD-FILE)"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 322,
+   "text": "PERFORM ENDBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 340,
+   "text": "PERFORM READPREV-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 352,
+   "text": "PERFORM READPREV-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 360,
+   "text": "PERFORM READPREV-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 371,
+   "text": "PERFORM ENDBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 656,
+   "text": "* READPREV-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 658,
+   "text": "READPREV-TRANSACT-FILE."
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 660,
+   "text": "EXEC CICS READPREV"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 690,
+   "text": "* ENDBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 692,
+   "text": "ENDBR-TRANSACT-FILE."
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 694,
+   "text": "EXEC CICS ENDBR"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 446,
+   "text": "PERFORM READPREV-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 447,
+   "text": "PERFORM ENDBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 449,
+   "text": "ADD 1 TO WS-TRAN-ID-N"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 477,
+   "text": "PERFORM READPREV-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 478,
+   "text": "PERFORM ENDBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 671,
+   "text": "* READPREV-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 673,
+   "text": "READPREV-TRANSACT-FILE."
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 675,
+   "text": "EXEC CICS READPREV"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 700,
+   "text": "* ENDBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 702,
+   "text": "ENDBR-TRANSACT-FILE."
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 704,
+   "text": "EXEC CICS ENDBR"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 325,
+   "text": "PERFORM ENDBR-USER-SEC-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 343,
+   "text": "PERFORM READPREV-USER-SEC-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 355,
+   "text": "PERFORM READPREV-USER-SEC-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 363,
+   "text": "PERFORM READPREV-USER-SEC-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 374,
+   "text": "PERFORM ENDBR-USER-SEC-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 651,
+   "text": "* READPREV-USER-SEC-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 653,
+   "text": "READPREV-USER-SEC-FILE."
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 655,
+   "text": "EXEC CICS READPREV"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 685,
+   "text": "* ENDBR-USER-SEC-FILE"
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 687,
+   "text": "ENDBR-USER-SEC-FILE."
+  },
+  {
+   "category": "N4-id-sequence",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 689,
+   "text": "EXEC CICS ENDBR"
+  },
+  {
+   "category": "N5-timestamp-field",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 275,
+   "text": "MOVE WS-FORMATTED-TIMESTAMP TO EXPORT-TIMESTAMP"
+  },
+  {
+   "category": "N5-timestamp-field",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 344,
+   "text": "MOVE WS-FORMATTED-TIMESTAMP TO EXPORT-TIMESTAMP"
+  },
+  {
+   "category": "N5-timestamp-field",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 408,
+   "text": "MOVE WS-FORMATTED-TIMESTAMP TO EXPORT-TIMESTAMP"
+  },
+  {
+   "category": "N5-timestamp-field",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 463,
+   "text": "MOVE WS-FORMATTED-TIMESTAMP TO EXPORT-TIMESTAMP"
+  },
+  {
+   "category": "N5-timestamp-field",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 481,
+   "text": "MOVE TRAN-ORIG-TS TO EXP-TRAN-ORIG-TS"
+  },
+  {
+   "category": "N5-timestamp-field",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 482,
+   "text": "MOVE TRAN-PROC-TS TO EXP-TRAN-PROC-TS"
+  },
+  {
+   "category": "N5-timestamp-field",
+   "file": "app/cbl/CBEXPORT.cbl",
+   "line": 528,
+   "text": "MOVE WS-FORMATTED-TIMESTAMP TO EXPORT-TIMESTAMP"
+  },
+  {
+   "category": "N5-timestamp-field",
+   "file": "app/cbl/CBIMPORT.cbl",
+   "line": 388,
+   "text": "MOVE EXP-TRAN-ORIG-TS TO TRAN-ORIG-TS"
+  },
+  {
+   "category": "N5-timestamp-field",
+   "file": "app/cbl/CBIMPORT.cbl",
+   "line": 389,
+   "text": "MOVE EXP-TRAN-PROC-TS TO TRAN-PROC-TS"
+  },
+  {
+   "category": "N5-timestamp-field",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 264,
+   "text": "MOVE WS-CUR-DATE-X10 TO WS-TIMESTAMP(01:10)"
+  },
+  {
+   "category": "N5-timestamp-field",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 265,
+   "text": "MOVE WS-CUR-TIME-X08 TO WS-TIMESTAMP(12:08)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl",
+   "line": 35,
+   "text": "//SYSUT2 DD DSN=&HLQ..TRANTYPE.BKUP(+1),"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl",
+   "line": 46,
+   "text": "//SYSUT2 DD DSN=&HLQ..TRANCATG.PS.BKUP(+1),"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/COMBTRAN.jcl",
+   "line": 37,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANSACT.COMBINED(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/COMBTRAN.jcl",
+   "line": 44,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANSACT.COMBINED(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/DEFGDGD.jcl",
+   "line": 40,
+   "text": "//SYSUT2 DD DSN=AWS.M2.CARDDEMO.TRANTYPE.BKUP(+1),"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/DEFGDGD.jcl",
+   "line": 63,
+   "text": "//SYSUT2 DD DSN=AWS.M2.CARDDEMO.TRANCATG.PS.BKUP(+1),"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/DEFGDGD.jcl",
+   "line": 86,
+   "text": "//SYSUT2 DD DSN=AWS.M2.CARDDEMO.DISCGRP.BKUP(+1),"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/INTCALC.jcl",
+   "line": 41,
+   "text": "// DSN=AWS.M2.CARDDEMO.SYSTRAN(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/POSTTRAN.jcl",
+   "line": 38,
+   "text": "// DSN=AWS.M2.CARDDEMO.DALYREJS(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/PRTCATBL.jcl",
+   "line": 39,
+   "text": "// DSN=AWS.M2.CARDDEMO.TCATBALF.BKUP(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/PRTCATBL.jcl",
+   "line": 45,
+   "text": "// DSN=AWS.M2.CARDDEMO.TCATBALF.BKUP(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/TRANBKP.jcl",
+   "line": 33,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/TRANREPT.jcl",
+   "line": 33,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/TRANREPT.jcl",
+   "line": 39,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/TRANREPT.jcl",
+   "line": 55,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANSACT.DALY(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/TRANREPT.jcl",
+   "line": 66,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANSACT.DALY(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/jcl/TRANREPT.jcl",
+   "line": 80,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANREPT(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/proc/TRANREPT.prc",
+   "line": 31,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/proc/TRANREPT.prc",
+   "line": 37,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/proc/TRANREPT.prc",
+   "line": 53,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANSACT.DALY(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/proc/TRANREPT.prc",
+   "line": 64,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANSACT.DALY(+1)"
+  },
+  {
+   "category": "N6-job-gdg",
+   "file": "app/proc/TRANREPT.prc",
+   "line": 78,
+   "text": "// DSN=AWS.M2.CARDDEMO.TRANREPT(+1)"
+  },
+  {
+   "category": "N6-job-parm-data",
+   "file": "app/jcl/INTCALC.jcl",
+   "line": 22,
+   "text": "//STEP15 EXEC PGM=CBACT04C,PARM='2022071800'"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl",
+   "line": 2,
+   "text": "// REGION=0M,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl",
+   "line": 2,
+   "text": "// REGION=0K,TIME=30,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/app-authorization-ims-db2-mq/jcl/LOADPADB.JCL",
+   "line": 2,
+   "text": "// REGION=0M,NOTIFY=&SYSUID,TIME=1440"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL",
+   "line": 2,
+   "text": "// REGION=0M,NOTIFY=&SYSUID,TIME=1440"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL",
+   "line": 2,
+   "text": "// REGION=0M,NOTIFY=&SYSUID,TIME=1440"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/app-transaction-type-db2/jcl/CREADB21.jcl",
+   "line": 2,
+   "text": "// TIME=1440,NOTIFY=&SYSUID,TYPRUN=SCAN 00020021"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID,TIME=1440"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/app-transaction-type-db2/jcl/TRANEXTR.jcl",
+   "line": 2,
+   "text": "// CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/cbl/CORPT00C.cbl",
+   "line": 86,
+   "text": "\"// NOTIFY=&SYSUID\"."
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/ACCTFILE.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/CARDFILE.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/CBADMCDJ.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID,TIME=1440"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/CBEXPORT.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/CBIMPORT.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/CLOSEFIL.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/COMBTRAN.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/CREASTMT.JCL",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID,TIME=1440"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/CUSTFILE.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/DALYREJS.jcl",
+   "line": 1,
+   "text": "//DALYREJS JOB 'DEF GDG FOR REJS',CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/DEFCUST.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/DEFGDGB.jcl",
+   "line": 1,
+   "text": "//DEFGDGB JOB 'DEF GDG BASES',CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/DEFGDGD.jcl",
+   "line": 1,
+   "text": "//DEFGDGD JOB 'DEF DB2 GDG',CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID JOB05067"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/DISCGRP.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/DUSRSECJ.jcl",
+   "line": 2,
+   "text": "// MSGCLASS=H,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/ESDSRRDS.jcl",
+   "line": 2,
+   "text": "// MSGCLASS=H,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/FTPJCL.JCL",
+   "line": 2,
+   "text": "// REGION=0M,NOTIFY=&SYSUID,TIME=1440"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/INTCALC.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/INTRDRJ1.JCL",
+   "line": 2,
+   "text": "// REGION=5M,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/INTRDRJ2.JCL",
+   "line": 2,
+   "text": "// REGION=5M,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/OPENFIL.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/POSTTRAN.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/PRTCATBL.jcl",
+   "line": 2,
+   "text": "// CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/READACCT.jcl",
+   "line": 2,
+   "text": "// MSGCLASS=H,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/READCARD.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/READXREF.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/REPTFILE.jcl",
+   "line": 2,
+   "text": "// CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/TCATBALF.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/TRANBKP.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/TRANCATG.jcl",
+   "line": 2,
+   "text": "// CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/TRANFILE.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/TRANIDX.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/TRANREPT.jcl",
+   "line": 2,
+   "text": "// CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/TRANTYPE.jcl",
+   "line": 2,
+   "text": "// CLASS=A,MSGCLASS=0,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/TXT2PDF1.JCL",
+   "line": 1,
+   "text": "//TXT2PDF1 JOB (T,TEST),'TXT2PDF',MSGCLASS=X,CLASS=A,NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/WAITSTEP.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N6-job-symbols",
+   "file": "app/jcl/XREFFILE.jcl",
+   "line": 2,
+   "text": "// NOTIFY=&SYSUID"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 213,
+   "text": "PERFORM STARTBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 439,
+   "text": "* STARTBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 441,
+   "text": "STARTBR-TRANSACT-FILE."
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COBIL00C.cbl",
+   "line": 443,
+   "text": "EXEC CICS STARTBR"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COCRDLIC.cbl",
+   "line": 1129,
+   "text": "EXEC CICS STARTBR"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COCRDLIC.cbl",
+   "line": 1146,
+   "text": "EXEC CICS READNEXT"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COCRDLIC.cbl",
+   "line": 1197,
+   "text": "EXEC CICS READNEXT"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COCRDLIC.cbl",
+   "line": 1273,
+   "text": "EXEC CICS STARTBR"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 281,
+   "text": "PERFORM STARTBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 286,
+   "text": "PERFORM READNEXT-TRANSACT-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 298,
+   "text": "PERFORM READNEXT-TRANSACT-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 308,
+   "text": "PERFORM READNEXT-TRANSACT-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 335,
+   "text": "PERFORM STARTBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 589,
+   "text": "* STARTBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 591,
+   "text": "STARTBR-TRANSACT-FILE."
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 593,
+   "text": "EXEC CICS STARTBR"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 622,
+   "text": "* READNEXT-TRANSACT-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 624,
+   "text": "READNEXT-TRANSACT-FILE."
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN00C.cbl",
+   "line": 626,
+   "text": "EXEC CICS READNEXT"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 445,
+   "text": "PERFORM STARTBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 476,
+   "text": "PERFORM STARTBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 640,
+   "text": "* STARTBR-TRANSACT-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 642,
+   "text": "STARTBR-TRANSACT-FILE."
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COTRN02C.cbl",
+   "line": 644,
+   "text": "EXEC CICS STARTBR"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 284,
+   "text": "PERFORM STARTBR-USER-SEC-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 289,
+   "text": "PERFORM READNEXT-USER-SEC-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 301,
+   "text": "PERFORM READNEXT-USER-SEC-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 311,
+   "text": "PERFORM READNEXT-USER-SEC-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 338,
+   "text": "PERFORM STARTBR-USER-SEC-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 584,
+   "text": "* STARTBR-USER-SEC-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 586,
+   "text": "STARTBR-USER-SEC-FILE."
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 588,
+   "text": "EXEC CICS STARTBR"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 617,
+   "text": "* READNEXT-USER-SEC-FILE"
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 619,
+   "text": "READNEXT-USER-SEC-FILE."
+  },
+  {
+   "category": "N7-key-ordering",
+   "file": "app/cbl/COUSR00C.cbl",
+   "line": 621,
+   "text": "EXEC CICS READNEXT"
+  },
+  {
+   "category": "N8-external-config",
+   "file": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+   "line": 189,
+   "text": "ACCEPT PRM-INFO FROM SYSIN"
+  },
+  {
+   "category": "N8-external-config",
+   "file": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+   "line": 188,
+   "text": "* ACCEPT PRM-INFO FROM SYSIN 01630000"
+  },
+  {
+   "category": "N8-external-config",
+   "file": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+   "line": 179,
+   "text": "* ACCEPT PRM-INFO FROM SYSIN 01750038"
+  },
+  {
+   "category": "N8-external-config",
+   "file": "app/cbl/COBSWAIT.cbl",
+   "line": 36,
+   "text": "ACCEPT PARM-VALUE FROM SYSIN."
+  }
+ ]
+}

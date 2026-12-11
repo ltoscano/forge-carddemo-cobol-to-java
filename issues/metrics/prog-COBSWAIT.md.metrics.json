@@ -1,0 +1,85 @@
+{
+ "step": "implement-issue-7",
+ "output": ".agents/prog-COBSWAIT/issues/metrics/prog-COBSWAIT.md",
+ "duration": {
+  "started_at": "2026-12-01T10:41:53+00:00",
+  "finished_at": "2026-12-01T10:54:26+00:00",
+  "seconds": 753.7
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that the issue can start",
+   "started_at": "2026-12-01T10:42:07+00:00",
+   "seconds": 86.0
+  },
+  {
+   "phase": "2/6 read the issue, source, contracts and recorded case",
+   "started_at": "2026-12-01T10:43:33+00:00",
+   "seconds": 57.0
+  },
+  {
+   "phase": "3/6 translate COBSWAIT and run the quick checks",
+   "started_at": "2026-12-01T10:44:30+00:00",
+   "seconds": 53.0
+  },
+  {
+   "phase": "4/6 prove it from a clean committed state",
+   "started_at": "2026-12-01T10:45:23+00:00",
+   "seconds": 534.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-01T10:54:17+00:00",
+   "seconds": 9.7
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 34,
+    "input": 72,
+    "output": 23306,
+    "cache_read": 3062762,
+    "cache_write_5m": 337255,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 34,
+     "input": 72,
+     "output": 23306,
+     "cache_read": 3062762,
+     "cache_write_5m": 337255,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 2.7652,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.7652,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-abf3f0a51c3751603.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T10:41:47+00:00",
+  "last_at": "2026-12-01T11:05:56+00:00",
+  "seconds": 1449.1
+ }
+}

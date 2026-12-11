@@ -1,0 +1,94 @@
+{
+ "step": "method-ps1r1",
+ "output": "issues/metrics/method-ps1r1.md",
+ "duration": {
+  "started_at": "2026-12-02T14:51:27+00:00",
+  "finished_at": "2026-12-02T15:13:09+00:00",
+  "seconds": 1302.3
+ },
+ "phases": [
+  {
+   "phase": "1/5 reading and red proofs",
+   "started_at": "2026-12-02T14:51:27+00:00",
+   "seconds": 224.0
+  },
+  {
+   "phase": "2/5 council on the five PF5 scenarios",
+   "started_at": "2026-12-02T14:55:11+00:00",
+   "seconds": 197.0
+  },
+  {
+   "phase": "3/5 harness, LINK rule and scenarios",
+   "started_at": "2026-12-02T14:58:28+00:00",
+   "seconds": 226.0
+  },
+  {
+   "phase": "4/5 acceptance runs",
+   "started_at": "2026-12-02T15:02:14+00:00",
+   "seconds": 615.0
+  },
+  {
+   "phase": "5/5 record, push, pull request",
+   "started_at": "2026-12-02T15:12:29+00:00",
+   "seconds": 40.3
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 130,
+    "input": 270,
+    "output": 95913,
+    "cache_read": 31490923,
+    "cache_write_5m": 671739,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 130,
+     "input": 270,
+     "output": 95913,
+     "cache_read": 31490923,
+     "cache_write_5m": 671739,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 11.5762,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [
+  {
+   "name": "codex-council",
+   "model": "gpt-6.1-sol",
+   "tokens_total": 63882,
+   "seconds": 259.0,
+   "cost_usd": null,
+   "note": "tokens as reported by the external tool; no price available: cost not computed"
+  }
+ ],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 11.5762,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a74ec8285aa76c1e4.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T14:51:00+00:00",
+  "last_at": "2026-12-02T15:31:28+00:00",
+  "seconds": 2428.5
+ }
+}

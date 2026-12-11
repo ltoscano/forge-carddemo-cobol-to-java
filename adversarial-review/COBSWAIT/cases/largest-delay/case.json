@@ -1,0 +1,1 @@
+{"program": "COBSWAIT", "origin": "constructed", "purpose": "The largest value PARM-VALUE can carry into MVSWAIT-TIME PIC 9(8) COMP: 99999999", "inputs": {}, "stdin": "sysin.txt", "stubs": ["stubs/MVSWAIT.cbl"], "expect_exit": 0}

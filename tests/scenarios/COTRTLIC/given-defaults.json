@@ -1,0 +1,13 @@
+{
+ "source": "tests/scenarios/COTRTLIC/codex-answer.md:3 (\"omitted commarea fields have COBOL INITIALIZE values; omitted saved row slots contain LOW-VALUES\")",
+ "commarea": {
+  "initialize": [
+   "COCOM01Y:CARDDEMO-COMMAREA",
+   "COTRTLIC:WS-THIS-PROGCOMMAREA"
+  ],
+  "leave": [
+   "WS-CA-ALL-ROWS-OUT"
+  ],
+  "values": {}
+ }
+}

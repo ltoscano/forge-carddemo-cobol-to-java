@@ -1,0 +1,10 @@
+{
+ "program": "CSUTLDTC",
+ "tool": "codex exec",
+ "sandbox": "read-only",
+ "model": [
+  "gpt-6.1-sol"
+ ],
+ "tokens": 32763,
+ "seconds": 202
+}

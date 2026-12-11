@@ -1,0 +1,80 @@
+{
+ "step": "next-wave-4",
+ "output": "issues/waves/4.md",
+ "duration": {
+  "started_at": "2026-12-01T12:50:42+00:00",
+  "finished_at": "2026-12-01T13:02:29+00:00",
+  "seconds": 707.8
+ },
+ "phases": [
+  {
+   "phase": "1/4 queue and main",
+   "started_at": "2026-12-01T12:50:42+00:00",
+   "seconds": 22.0
+  },
+  {
+   "phase": "2/4 what the last wave taught",
+   "started_at": "2026-12-01T12:51:04+00:00",
+   "seconds": 106.0
+  },
+  {
+   "phase": "3/4 shared unit, choose and open",
+   "started_at": "2026-12-01T12:52:50+00:00",
+   "seconds": 558.0
+  },
+  {
+   "phase": "4/4 report",
+   "started_at": "2026-12-01T13:02:08+00:00",
+   "seconds": 21.8
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 53,
+    "input": 108,
+    "output": 31021,
+    "cache_read": 5550640,
+    "cache_write_5m": 200229,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 53,
+     "input": 108,
+     "output": 31021,
+     "cache_read": 5550640,
+     "cache_write_5m": 200229,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 2.7321,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.7321,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a54c5307149b8aae7.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T12:40:15+00:00",
+  "last_at": "2026-12-01T13:02:47+00:00",
+  "seconds": 1351.5
+ }
+}

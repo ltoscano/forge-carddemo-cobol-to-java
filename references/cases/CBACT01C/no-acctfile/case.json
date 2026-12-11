@@ -1,0 +1,17 @@
+{
+ "program": "CBACT01C",
+ "origin": "constructed",
+ "purpose": "The legacy-data case `CBACT01C/readacct-step05` without the dataset of ACCTFILE: OPEN INPUT of a file that does not exist, error display and abend",
+ "targets": [
+  "app/cbl/CBACT01C.cbl: the OPEN error branch for ACCTFILE, the I/O status display and the abend paragraph"
+ ],
+ "inputs": {},
+ "stubs": [
+  "stubs/CEE3ABD.cbl",
+  "stubs/COBDATFT.cbl"
+ ],
+ "expect_exit": 99,
+ "as_is": {
+  "VBRCFILE": "variable-length records (CBACT01C.cbl:80-85): kept as the reference runtime writes them, a 4-byte prefix (length, 2 bytes big-endian, then 2 zero bytes) before each record, in the code page of the run; z/OS writes an RDW and EBCDIC. Compare the records, also displayed in sysout.txt. Decisions R6 and M27."
+ }
+}

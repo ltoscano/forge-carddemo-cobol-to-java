@@ -1,0 +1,700 @@
+{
+ "rule": "per program: most data changes (else first by id), plus one per ten scenarios; the sample drawn before the 17 scenarios of the coverage round is kept, and the scenarios the rule adds after them are read too",
+ "sample": [
+  {
+   "program": "CBEXPORT",
+   "id": "export-all-types-in-file-and-key-order",
+   "data_changes": 6
+  },
+  {
+   "program": "CBEXPORT",
+   "id": "second-xref-write-fails-after-one-success",
+   "data_changes": 1
+  },
+  {
+   "program": "CBIMPORT",
+   "id": "unknown-types-write-padded-errors-and-truncate-sequence",
+   "data_changes": 3
+  },
+  {
+   "program": "CBIMPORT",
+   "id": "duplicate-business-key-appends-in-export-key-order",
+   "data_changes": 2
+  },
+  {
+   "program": "CBIMPORT",
+   "id": "error-write-failure-counts-and-continues",
+   "data_changes": 2
+  },
+  {
+   "program": "CBPAUP0C",
+   "id": "debug-processing-across-two-summaries",
+   "data_changes": 2
+  },
+  {
+   "program": "CBPAUP0C",
+   "id": "delete-nonapproved-detail-and-zero-approved-summary",
+   "data_changes": 2
+  },
+  {
+   "program": "CBPAUP0C",
+   "id": "clear-delete-qualification-for-next-detail",
+   "data_changes": 1
+  },
+  {
+   "program": "CBSTM03A",
+   "id": "literal-report",
+   "data_changes": 2
+  },
+  {
+   "program": "CBSTM03A",
+   "id": "accept-04-on-opens-first-read-and-closes",
+   "data_changes": 0
+  },
+  {
+   "program": "CBSTM03A",
+   "id": "account-close-fails",
+   "data_changes": 0
+  },
+  {
+   "program": "CBSTM03B",
+   "id": "acctfile-close",
+   "data_changes": 0
+  },
+  {
+   "program": "CBSTM03B",
+   "id": "acctfile-close-already-closed",
+   "data_changes": 0
+  },
+  {
+   "program": "CBSTM03B",
+   "id": "acctfile-keyed-read-closed",
+   "data_changes": 0
+  },
+  {
+   "program": "CBSTM03B",
+   "id": "acctfile-keyed-read-found",
+   "data_changes": 0
+  },
+  {
+   "program": "CBSTM03B",
+   "id": "acctfile-keyed-read-not-found",
+   "data_changes": 0
+  },
+  {
+   "program": "CBSTM03B",
+   "id": "acctfile-open-input",
+   "data_changes": 0
+  },
+  {
+   "program": "COACCT01",
+   "id": "account-found",
+   "data_changes": 0
+  },
+  {
+   "program": "COACCT01",
+   "id": "account-not-found",
+   "data_changes": 0
+  },
+  {
+   "program": "COACCT01",
+   "id": "account-read-error",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "save-account",
+   "data_changes": 2
+  },
+  {
+   "program": "COACTUPC",
+   "id": "save-new-invalid-status",
+   "data_changes": 2
+  },
+  {
+   "program": "COACTUPC",
+   "id": "account-changed-concurrently",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "account-lock-fails",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "account-not-found-continues",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "account-other-error-continues",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "account-rewrite-fails",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "acrcycr-invalid",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "acrcycr-missing",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "acrcydb-invalid",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "acrcydb-missing",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "acrdlim-invalid",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "acrdlim-missing",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "acscity-missing",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "acscity-nonalpha",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "acsctry-missing",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTUPC",
+   "id": "acsctry-nonalpha",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTVWC",
+   "id": "account-found-customer-not-found",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTVWC",
+   "id": "account-found-customer-other-error",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTVWC",
+   "id": "account-other-error-survives-customer-not-found",
+   "data_changes": 0
+  },
+  {
+   "program": "COACTVWC",
+   "id": "blank-account-overwrites-specific-prompt",
+   "data_changes": 0
+  },
+  {
+   "program": "COADM01C",
+   "id": "blank-option-becomes-zero-and-is-rejected",
+   "data_changes": 0
+  },
+  {
+   "program": "COADM01C",
+   "id": "clear-with-mapfail",
+   "data_changes": 0
+  },
+  {
+   "program": "COBIL00C",
+   "id": "confirmed-payment-ignores-inactive-status",
+   "data_changes": 2
+  },
+  {
+   "program": "COBIL00C",
+   "id": "lowercase-confirmation-first-transaction",
+   "data_changes": 2
+  },
+  {
+   "program": "COBIL00C",
+   "id": "startbr-not-found-continues-to-readprev",
+   "data_changes": 2
+  },
+  {
+   "program": "COBIL00C",
+   "id": "startbr-other-error-continues-to-readprev",
+   "data_changes": 2
+  },
+  {
+   "program": "COBTUPDT",
+   "id": "continue-after-errors-and-retain-message-tail",
+   "data_changes": 2
+  },
+  {
+   "program": "COBTUPDT",
+   "id": "delete-existing-record",
+   "data_changes": 1
+  },
+  {
+   "program": "COBTUPDT",
+   "id": "delete-other-positive-sqlcode",
+   "data_changes": 1
+  },
+  {
+   "program": "COCRDLIC",
+   "id": "account-filter-skips-other-accounts",
+   "data_changes": 0
+  },
+  {
+   "program": "COCRDLIC",
+   "id": "backward-loop-endfile-leaves-bottom-aligned-row",
+   "data_changes": 0
+  },
+  {
+   "program": "COCRDLIC",
+   "id": "backward-page-discards-first-read-and-filters",
+   "data_changes": 0
+  },
+  {
+   "program": "COCRDLIC",
+   "id": "backward-start-response-ignored-loop-error-reported",
+   "data_changes": 0
+  },
+  {
+   "program": "COCRDLIC",
+   "id": "both-filters-match-one-card",
+   "data_changes": 0
+  },
+  {
+   "program": "COCRDSLC",
+   "id": "both-missing-overrides-account-prompt",
+   "data_changes": 0
+  },
+  {
+   "program": "COCRDSLC",
+   "id": "both-nonnumeric-account-message-wins",
+   "data_changes": 0
+  },
+  {
+   "program": "COCRDSLC",
+   "id": "card-read-other-response",
+   "data_changes": 0
+  },
+  {
+   "program": "COCRDUPC",
+   "id": "pf17-save-alias",
+   "data_changes": 1
+  },
+  {
+   "program": "COCRDUPC",
+   "id": "pf5-saves-latest-received-values",
+   "data_changes": 1
+  },
+  {
+   "program": "COCRDUPC",
+   "id": "save-no-change-still-rewrites",
+   "data_changes": 1
+  },
+  {
+   "program": "COCRDUPC",
+   "id": "account-not-numeric",
+   "data_changes": 0
+  },
+  {
+   "program": "COCRDUPC",
+   "id": "blank-name-and-other-invalid-details",
+   "data_changes": 0
+  },
+  {
+   "program": "CODATE01",
+   "id": "drain-zero-length-and-ordinary-requests",
+   "data_changes": 0
+  },
+  {
+   "program": "CODATE01",
+   "id": "error-close-failure-is-logged-and-retried",
+   "data_changes": 0
+  },
+  {
+   "program": "COMEN01C",
+   "id": "blank-option-normalizes-to-zero",
+   "data_changes": 0
+  },
+  {
+   "program": "COMEN01C",
+   "id": "entry-without-commarea",
+   "data_changes": 0
+  },
+  {
+   "program": "COMEN01C",
+   "id": "entry-without-commarea-keeps-nonblank-destination",
+   "data_changes": 0
+  },
+  {
+   "program": "COPAUA0C",
+   "id": "account-insufficient-inserts-declined-summary",
+   "data_changes": 2
+  },
+  {
+   "program": "COPAUA0C",
+   "id": "approve-account-boundary-and-insert-new-summary",
+   "data_changes": 2
+  },
+  {
+   "program": "COPAUA0C",
+   "id": "existing-summary-wins-and-tc-is-rescheduled",
+   "data_changes": 2
+  },
+  {
+   "program": "COPAUA0C",
+   "id": "missing-account-with-summary-can-approve",
+   "data_changes": 2
+  },
+  {
+   "program": "COPAUS0C",
+   "id": "account-not-found-continues",
+   "data_changes": 0
+  },
+  {
+   "program": "COPAUS0C",
+   "id": "account-system-error",
+   "data_changes": 0
+  },
+  {
+   "program": "COPAUS0C",
+   "id": "caller-entry-with-five-rows-and-lookahead",
+   "data_changes": 0
+  },
+  {
+   "program": "COPAUS0C",
+   "id": "caller-entry-with-nonnumeric-account",
+   "data_changes": 0
+  },
+  {
+   "program": "COPAUS0C",
+   "id": "customer-not-found-continues",
+   "data_changes": 0
+  },
+  {
+   "program": "COPAUS1C",
+   "id": "pf5-remove-confirmed-fraud",
+   "data_changes": 1
+  },
+  {
+   "program": "COPAUS1C",
+   "id": "pf5-report-fraud-commits-returned-record",
+   "data_changes": 1
+  },
+  {
+   "program": "COPAUS1C",
+   "id": "pf5-rereports-removed-fraud-and-accepts-fw",
+   "data_changes": 1
+  },
+  {
+   "program": "COPAUS1C",
+   "id": "enter-declined-negative-amount-confirmed-fraud",
+   "data_changes": 0
+  },
+  {
+   "program": "COPAUS2C",
+   "id": "duplicate-insert-updates-fraud-and-date-only",
+   "data_changes": 1
+  },
+  {
+   "program": "COPAUS2C",
+   "id": "duplicate-remove-updates-exact-composite-key",
+   "data_changes": 1
+  },
+  {
+   "program": "CORPT00C",
+   "id": "custom-confirmation-after-normalization",
+   "data_changes": 0
+  },
+  {
+   "program": "CORPT00C",
+   "id": "custom-ignores-helper-message-2513",
+   "data_changes": 0
+  },
+  {
+   "program": "CORPT00C",
+   "id": "custom-normalized-reversed-range",
+   "data_changes": 0
+  },
+  {
+   "program": "CORPT00C",
+   "id": "decline-clears-entire-form",
+   "data_changes": 0
+  },
+  {
+   "program": "COSGN00C",
+   "id": "administrator-login",
+   "data_changes": 0
+  },
+  {
+   "program": "COSGN00C",
+   "id": "both-credentials-spaces",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRN00C",
+   "id": "backward-probe-error-forces-page-one",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRN00C",
+   "id": "backward-read-error-after-one-row",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRN00C",
+   "id": "backward-startbr-not-found-still-attempts-discard",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRN00C",
+   "id": "blank-search-with-immediate-endfile",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRN00C",
+   "id": "exactly-ten-forward-records-report-bottom",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRN01C",
+   "id": "amount-loses-high-order-integer-digit",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRN01C",
+   "id": "clear-key-is-unsupported-even-after-mapfail",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRN01C",
+   "id": "enter-alphabetic-id-and-zero-amount",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRN02C",
+   "id": "add-first-transaction-with-negative-amount",
+   "data_changes": 1
+  },
+  {
+   "program": "COTRN02C",
+   "id": "add-transaction-after-last-id",
+   "data_changes": 1
+  },
+  {
+   "program": "COTRN02C",
+   "id": "pf5-with-y-immediately-adds-copy",
+   "data_changes": 1
+  },
+  {
+   "program": "COTRN02C",
+   "id": "transaction-id-overflows-sixteen-digits",
+   "data_changes": 1
+  },
+  {
+   "program": "COTRN02C",
+   "id": "account-must-be-entirely-numeric",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRN02C",
+   "id": "account-not-found",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "delete-success-shows-old-row-then-clears-context",
+   "data_changes": 1
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "pf10-action-change-on-same-row-is-not-detected",
+   "data_changes": 1
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "update-despite-no-change-message",
+   "data_changes": 1
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "update-trims-and-writes-fifty-characters",
+   "data_changes": 1
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "backward-close-failure-after-full-page",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "backward-end-before-seven-rows",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "confirm-delete-with-pf16",
+   "data_changes": 1
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "insert-after-update-not-found",
+   "data_changes": 1
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "update-existing",
+   "data_changes": 1
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "admin-entry",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "asterisk-key",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "blank-description",
+   "data_changes": 0
+  },
+  {
+   "program": "COUSR00C",
+   "id": "browse-end-overwrites-invalid-selection-message",
+   "data_changes": 0
+  },
+  {
+   "program": "COUSR00C",
+   "id": "enter-exactly-ten-records",
+   "data_changes": 0
+  },
+  {
+   "program": "COUSR00C",
+   "id": "enter-forward-lookahead-error",
+   "data_changes": 0
+  },
+  {
+   "program": "COUSR00C",
+   "id": "enter-found-short-page-clears-old-rows",
+   "data_changes": 0
+  },
+  {
+   "program": "COUSR00C",
+   "id": "enter-readnext-endfile-before-any-record",
+   "data_changes": 0
+  },
+  {
+   "program": "COUSR01C",
+   "id": "write-admin-with-short-credentials",
+   "data_changes": 1
+  },
+  {
+   "program": "COUSR01C",
+   "id": "write-new-regular-user",
+   "data_changes": 1
+  },
+  {
+   "program": "COUSR02C",
+   "id": "pf3-saves-and-transfers-to-caller",
+   "data_changes": 1
+  },
+  {
+   "program": "COUSR02C",
+   "id": "save-all-fields-with-space-in-key",
+   "data_changes": 1
+  },
+  {
+   "program": "COUSR02C",
+   "id": "save-first-name-only",
+   "data_changes": 1
+  },
+  {
+   "program": "COUSR02C",
+   "id": "save-last-name-only",
+   "data_changes": 1
+  },
+  {
+   "program": "COUSR03C",
+   "id": "pf5-delete-id-containing-spaces",
+   "data_changes": 1
+  },
+  {
+   "program": "COUSR03C",
+   "id": "pf5-delete-self-without-fetch",
+   "data_changes": 1
+  },
+  {
+   "program": "COUSR03C",
+   "id": "enter-empty-id",
+   "data_changes": 0
+  },
+  {
+   "program": "CSUTLDTC",
+   "id": "bad-date-value",
+   "data_changes": 0
+  },
+  {
+   "program": "CSUTLDTC",
+   "id": "bad-picture-string",
+   "data_changes": 0
+  },
+  {
+   "program": "DBUNLDGS",
+   "id": "copy-roots-and-children-verbatim",
+   "data_changes": 4
+  },
+  {
+   "program": "PAUDBLOD",
+   "id": "load-root-then-child-verbatim",
+   "data_changes": 2
+  },
+  {
+   "program": "PAUDBLOD",
+   "id": "child-insert-error-returns-sixteen",
+   "data_changes": 0
+  },
+  {
+   "program": "PAUDBUNL",
+   "id": "copy-roots-and-all-children",
+   "data_changes": 5
+  },
+  {
+   "program": "PAUDBUNL",
+   "id": "child-gb-fails-after-one-child",
+   "data_changes": 2
+  },
+  {
+   "program": "COTRTLIC",
+   "id": "backward-fetch-negative-error",
+   "data_changes": 0
+  },
+  {
+   "program": "COTRTUPC",
+   "id": "blank-key",
+   "data_changes": 0
+  },
+  {
+   "program": "COUSR00C",
+   "id": "endbr-closes-short-first-entry-browse-between-sends",
+   "data_changes": 0
+  }
+ ]
+}

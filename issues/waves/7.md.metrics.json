@@ -1,0 +1,90 @@
+{
+ "step": "next-wave-7",
+ "output": "issues/waves/7.md",
+ "duration": {
+  "started_at": "2026-12-01T22:03:03+00:00",
+  "finished_at": "2026-12-01T22:22:31+00:00",
+  "seconds": 1168.0
+ },
+ "phases": [
+  {
+   "phase": "wait for main CI",
+   "started_at": "2026-12-01T22:03:06+00:00",
+   "seconds": 685.0
+  },
+  {
+   "phase": "what the last wave taught",
+   "started_at": "2026-12-01T22:14:31+00:00",
+   "seconds": 173.0
+  },
+  {
+   "phase": "decisions: shared units and hold",
+   "started_at": "2026-12-01T22:17:24+00:00",
+   "seconds": 91.0
+  },
+  {
+   "phase": "choose",
+   "started_at": "2026-12-01T22:18:55+00:00",
+   "seconds": 9.0
+  },
+  {
+   "phase": "publish the regenerated issues",
+   "started_at": "2026-12-01T22:19:04+00:00",
+   "seconds": 154.0
+  },
+  {
+   "phase": "open",
+   "started_at": "2026-12-01T22:21:38+00:00",
+   "seconds": 53.0
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 55,
+    "input": 112,
+    "output": 46369,
+    "cache_read": 6182581,
+    "cache_write_5m": 229391,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 55,
+     "input": 112,
+     "output": 46369,
+     "cache_read": 6182581,
+     "cache_write_5m": 229391,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 3.3113,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 3.3113,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-afb70c9ef049534e0.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T22:02:46+00:00",
+  "last_at": "2026-12-01T22:22:46+00:00",
+  "seconds": 1200.1
+ }
+}

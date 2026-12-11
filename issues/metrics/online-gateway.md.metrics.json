@@ -1,0 +1,84 @@
+{
+ "step": "implement-issue-57",
+ "output": ".agents/online-gateway/issues/metrics/online-gateway.md",
+ "duration": {
+  "started_at": "2026-11-30T20:50:52+00:00",
+  "finished_at": "2026-11-30T21:17:22+00:00",
+  "seconds": 1590.1
+ },
+ "phases": [
+  {
+   "phase": "1/6 check dependencies and take the issue",
+   "started_at": "2026-11-30T20:50:56+00:00",
+   "seconds": 284.0
+  },
+  {
+   "phase": "2/6 read the sources, contracts and decisions",
+   "started_at": "2026-11-30T20:55:40+00:00",
+   "seconds": 331.0
+  },
+  {
+   "phase": "3/6 write the region: API, routing, pseudo-conversation, unit of work, file states",
+   "started_at": "2026-11-30T21:01:11+00:00",
+   "seconds": 687.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-11-30T21:12:38+00:00",
+   "seconds": 242.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-11-30T21:16:40+00:00",
+   "seconds": 42.0,
+   "skipped": "stopped before the pull request: Task carries no FileBarrier and no UnitOfWork (contract of the shared core)"
+  },
+  {
+   "phase": "6/6 hand over: push, comment, needs-attention",
+   "started_at": "2026-11-30T21:17:22+00:00",
+   "seconds": 0.1,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "9ab71f2c-3c9d-4434-91b6-1ca9b5a19acd",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 76,
+    "input": 156,
+    "output": 95873,
+    "cache_read": 14780519,
+    "cache_write_5m": 0,
+    "cache_write_1h": 264368
+   },
+   "by_scope": {
+    "main": {
+     "requests": 76,
+     "input": 156,
+     "output": 95873,
+     "cache_read": 14780519,
+     "cache_write_5m": 0,
+     "cache_write_1h": 264368
+    }
+   },
+   "cost_usd": 6.9891,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 6.9891,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

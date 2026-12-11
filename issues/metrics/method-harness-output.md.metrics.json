@@ -1,0 +1,52 @@
+{
+ "step": "method-harness-output",
+ "output": ".agents/method-harness-output/issues/metrics/method-harness-output.md",
+ "duration": {
+  "started_at": "2026-12-02T00:30:08+00:00",
+  "finished_at": "2026-12-02T01:01:20+00:00",
+  "seconds": 1872.0
+ },
+ "phases": [
+  {
+   "phase": "1/5 count the forms of then",
+   "started_at": "2026-12-02T00:30:20+00:00",
+   "seconds": 375.0
+  },
+  {
+   "phase": "2/5 compare the clear forms, list the rest",
+   "started_at": "2026-12-02T00:36:35+00:00",
+   "seconds": 293.0
+  },
+  {
+   "phase": "3/5 proofs and quick runs",
+   "started_at": "2026-12-02T00:41:28+00:00",
+   "seconds": 680.0
+  },
+  {
+   "phase": "4/5 full run of tools/ci.sh",
+   "started_at": "2026-12-02T00:52:48+00:00",
+   "seconds": 486.0
+  },
+  {
+   "phase": "5/5 pull request",
+   "started_at": "2026-12-02T01:00:54+00:00",
+   "seconds": 26.0
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {},
+ "tokens_not_measured": "run by an agent of a workflow: tokens and cost to be attached from its own transcript (run_metrics.py attach)",
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": null,
+  "complete": false,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice"
+ ]
+}

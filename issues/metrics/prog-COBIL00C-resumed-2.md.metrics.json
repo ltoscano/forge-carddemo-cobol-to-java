@@ -1,0 +1,56 @@
+{
+ "step": "implement-issue-33",
+ "output": ".agents/prog-COBIL00C/issues/metrics/prog-COBIL00C-resumed-2.md",
+ "duration": {
+  "started_at": "2026-12-02T13:39:37+00:00",
+  "finished_at": "2026-12-02T13:42:23+00:00",
+  "seconds": 166.4
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that we can start (resume)",
+   "started_at": "2026-12-02T13:39:51+00:00",
+   "seconds": 20.0
+  },
+  {
+   "phase": "2/6 read: what is left after BPR5",
+   "started_at": "2026-12-02T13:40:11+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "3/6 translate: nothing left, branch merged with main",
+   "started_at": "2026-12-02T13:40:11+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "4/6 prove it: quick run on a clean state",
+   "started_at": "2026-12-02T13:40:11+00:00",
+   "seconds": 132.0
+  },
+  {
+   "phase": "5/6 hand the branch to pull request #158",
+   "started_at": "2026-12-02T13:42:23+00:00",
+   "seconds": 0.4,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {},
+ "tokens_not_measured": "run by an agent of a workflow: tokens and cost to be attached from its own transcript (run_metrics.py attach)",
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": null,
+  "complete": false,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

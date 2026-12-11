@@ -1,0 +1,109 @@
+{
+ "step": "implement-issue-92",
+ "output": ".agents/shared-keyed-table-gaps/issues/metrics/shared-keyed-table-gaps.md",
+ "duration": {
+  "started_at": "2026-12-01T08:06:25+00:00",
+  "finished_at": "2026-12-01T08:29:02+00:00",
+  "seconds": 1357.4
+ },
+ "phases": [
+  {
+   "phase": "1/6 take the issue and check the base",
+   "started_at": "2026-12-01T08:06:29+00:00",
+   "seconds": 305.0
+  },
+  {
+   "phase": "2/6 read the issue, the table code, the scenarios and the CICS reference",
+   "started_at": "2026-12-01T08:11:34+00:00",
+   "seconds": 234.0
+  },
+  {
+   "phase": "3/6 implement the four pieces and their tests",
+   "started_at": "2026-12-01T08:15:28+00:00",
+   "seconds": 797.0
+  },
+  {
+   "phase": "4/6 prove it: stopped on a test of users that asserts the former STARTBR at HIGH-VALUES",
+   "started_at": "2026-12-01T08:28:45+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-01T08:28:45+00:00",
+   "seconds": 17.0,
+   "skipped": "stopped: needs-attention, no pull request"
+  },
+  {
+   "phase": "6/6 hand over: comment, label, push",
+   "started_at": "2026-12-01T08:29:02+00:00",
+   "seconds": 0.4,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "4354a5c0-b6dc-4656-8803-1bb93993305d",
+ "models": {
+  "claude-haiku-5-5": {
+   "tokens": {
+    "requests": 5,
+    "input": 12,
+    "output": 8628,
+    "cache_read": 113254,
+    "cache_write_5m": 116442,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "subagents": {
+     "requests": 5,
+     "input": 12,
+     "output": 8628,
+     "cache_read": 113254,
+     "cache_write_5m": 116442,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": null,
+   "cache_write_price_assumed": true
+  },
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 74,
+    "input": 156,
+    "output": 56671,
+    "cache_read": 13060770,
+    "cache_write_5m": 0,
+    "cache_write_1h": 233720
+   },
+   "by_scope": {
+    "main": {
+     "requests": 74,
+     "input": 156,
+     "output": 56671,
+     "cache_read": 13060770,
+     "cache_write_5m": 0,
+     "cache_write_1h": 233720
+    }
+   },
+   "cost_usd": 5.616,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 5.616,
+  "complete": false,
+  "not_priced": [
+   "claude-haiku-5-5: cache_read"
+  ],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

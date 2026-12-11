@@ -1,0 +1,71 @@
+{
+ "step": "next-wave-2",
+ "output": "issues/waves/2.md",
+ "duration": {
+  "started_at": "2026-11-30T23:40:57+00:00",
+  "finished_at": "2026-11-30T23:53:25+00:00",
+  "seconds": 748.8
+ },
+ "phases": [
+  {
+   "phase": "1/4 lessons of wave 1",
+   "started_at": "2026-11-30T23:41:10+00:00",
+   "seconds": 300.0
+  },
+  {
+   "phase": "2/4 choose",
+   "started_at": "2026-11-30T23:46:10+00:00",
+   "seconds": 37.0
+  },
+  {
+   "phase": "3/4 open",
+   "started_at": "2026-11-30T23:46:47+00:00",
+   "seconds": 166.0
+  },
+  {
+   "phase": "4/4 report",
+   "started_at": "2026-11-30T23:49:33+00:00",
+   "seconds": 232.8
+  }
+ ],
+ "session_id": "3b1b93a7-8e3e-432b-9d2a-43efc6aecbb7",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 43,
+    "input": 90,
+    "output": 25685,
+    "cache_read": 4612998,
+    "cache_write_5m": 0,
+    "cache_write_1h": 64752
+   },
+   "by_scope": {
+    "main": {
+     "requests": 43,
+     "input": 90,
+     "output": 25685,
+     "cache_read": 4612998,
+     "cache_write_5m": 0,
+     "cache_write_1h": 64752
+    }
+   },
+   "cost_usd": 1.9547,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.9547,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

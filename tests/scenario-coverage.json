@@ -1,0 +1,284 @@
+{
+ "programs": [
+  {
+   "program": "CBEXPORT",
+   "source": "app/cbl/CBEXPORT.cbl",
+   "family": "batch",
+   "scenarios": 19,
+   "paragraphs": 21,
+   "cited": 21
+  },
+  {
+   "program": "CBIMPORT",
+   "source": "app/cbl/CBIMPORT.cbl",
+   "family": "batch",
+   "scenarios": 24,
+   "paragraphs": 16,
+   "cited": 16
+  },
+  {
+   "program": "CBPAUP0C",
+   "source": "app/app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+   "family": "batch",
+   "scenarios": 26,
+   "paragraphs": 9,
+   "cited": 9
+  },
+  {
+   "program": "CBSTM03A",
+   "source": "app/cbl/CBSTM03A.CBL",
+   "family": "batch",
+   "scenarios": 23,
+   "paragraphs": 23,
+   "cited": 23
+  },
+  {
+   "program": "CBSTM03B",
+   "source": "app/cbl/CBSTM03B.CBL",
+   "family": "subprogram",
+   "scenarios": 50,
+   "paragraphs": 10,
+   "cited": 10
+  },
+  {
+   "program": "COACCT01",
+   "source": "app/app-vsam-mq/cbl/COACCT01.cbl",
+   "family": "online",
+   "scenarios": 20,
+   "paragraphs": 13,
+   "cited": 13
+  },
+  {
+   "program": "COACTUPC",
+   "source": "app/cbl/COACTUPC.cbl",
+   "family": "online",
+   "scenarios": 166,
+   "paragraphs": 44,
+   "cited": 42
+  },
+  {
+   "program": "COACTVWC",
+   "source": "app/cbl/COACTVWC.cbl",
+   "family": "online",
+   "scenarios": 34,
+   "paragraphs": 18,
+   "cited": 17
+  },
+  {
+   "program": "COADM01C",
+   "source": "app/cbl/COADM01C.cbl",
+   "family": "online",
+   "scenarios": 18,
+   "paragraphs": 8,
+   "cited": 8
+  },
+  {
+   "program": "COBIL00C",
+   "source": "app/cbl/COBIL00C.cbl",
+   "family": "online",
+   "scenarios": 30,
+   "paragraphs": 16,
+   "cited": 16
+  },
+  {
+   "program": "COBTUPDT",
+   "source": "app/app-transaction-type-db2/cbl/COBTUPDT.cbl",
+   "family": "batch",
+   "scenarios": 21,
+   "paragraphs": 9,
+   "cited": 9
+  },
+  {
+   "program": "COCRDLIC",
+   "source": "app/cbl/COCRDLIC.cbl",
+   "family": "online",
+   "scenarios": 40,
+   "paragraphs": 21,
+   "cited": 19
+  },
+  {
+   "program": "COCRDSLC",
+   "source": "app/cbl/COCRDSLC.cbl",
+   "family": "online",
+   "scenarios": 28,
+   "paragraphs": 18,
+   "cited": 16
+  },
+  {
+   "program": "COCRDUPC",
+   "source": "app/cbl/COCRDUPC.cbl",
+   "family": "online",
+   "scenarios": 47,
+   "paragraphs": 23,
+   "cited": 23
+  },
+  {
+   "program": "CODATE01",
+   "source": "app/app-vsam-mq/cbl/CODATE01.cbl",
+   "family": "online",
+   "scenarios": 15,
+   "paragraphs": 13,
+   "cited": 13
+  },
+  {
+   "program": "COMEN01C",
+   "source": "app/cbl/COMEN01C.cbl",
+   "family": "online",
+   "scenarios": 21,
+   "paragraphs": 7,
+   "cited": 7
+  },
+  {
+   "program": "COPAUA0C",
+   "source": "app/app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+   "family": "online",
+   "scenarios": 30,
+   "paragraphs": 21,
+   "cited": 21
+  },
+  {
+   "program": "COPAUS0C",
+   "source": "app/app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+   "family": "online",
+   "scenarios": 41,
+   "paragraphs": 20,
+   "cited": 20
+  },
+  {
+   "program": "COPAUS1C",
+   "source": "app/app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+   "family": "online",
+   "scenarios": 34,
+   "paragraphs": 15,
+   "cited": 15
+  },
+  {
+   "program": "COPAUS2C",
+   "source": "app/app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+   "family": "online",
+   "scenarios": 10,
+   "paragraphs": 2,
+   "cited": 2
+  },
+  {
+   "program": "CORPT00C",
+   "source": "app/cbl/CORPT00C.cbl",
+   "family": "online",
+   "scenarios": 30,
+   "paragraphs": 10,
+   "cited": 10
+  },
+  {
+   "program": "COSGN00C",
+   "source": "app/cbl/COSGN00C.cbl",
+   "family": "online",
+   "scenarios": 14,
+   "paragraphs": 6,
+   "cited": 6
+  },
+  {
+   "program": "COTRN00C",
+   "source": "app/cbl/COTRN00C.cbl",
+   "family": "online",
+   "scenarios": 41,
+   "paragraphs": 16,
+   "cited": 16
+  },
+  {
+   "program": "COTRN01C",
+   "source": "app/cbl/COTRN01C.cbl",
+   "family": "online",
+   "scenarios": 20,
+   "paragraphs": 9,
+   "cited": 9
+  },
+  {
+   "program": "COTRN02C",
+   "source": "app/cbl/COTRN02C.cbl",
+   "family": "online",
+   "scenarios": 52,
+   "paragraphs": 18,
+   "cited": 18
+  },
+  {
+   "program": "COTRTLIC",
+   "source": "app/app-transaction-type-db2/cbl/COTRTLIC.cbl",
+   "family": "online",
+   "scenarios": 60,
+   "paragraphs": 33,
+   "cited": 31
+  },
+  {
+   "program": "COTRTUPC",
+   "source": "app/app-transaction-type-db2/cbl/COTRTUPC.cbl",
+   "family": "online",
+   "scenarios": 63,
+   "paragraphs": 32,
+   "cited": 32
+  },
+  {
+   "program": "COUSR00C",
+   "source": "app/cbl/COUSR00C.cbl",
+   "family": "online",
+   "scenarios": 43,
+   "paragraphs": 16,
+   "cited": 16
+  },
+  {
+   "program": "COUSR01C",
+   "source": "app/cbl/COUSR01C.cbl",
+   "family": "online",
+   "scenarios": 16,
+   "paragraphs": 9,
+   "cited": 9
+  },
+  {
+   "program": "COUSR02C",
+   "source": "app/cbl/COUSR02C.cbl",
+   "family": "online",
+   "scenarios": 33,
+   "paragraphs": 11,
+   "cited": 11
+  },
+  {
+   "program": "COUSR03C",
+   "source": "app/cbl/COUSR03C.cbl",
+   "family": "online",
+   "scenarios": 21,
+   "paragraphs": 11,
+   "cited": 11
+  },
+  {
+   "program": "CSUTLDTC",
+   "source": "app/cbl/CSUTLDTC.cbl",
+   "family": "subprogram",
+   "scenarios": 13,
+   "paragraphs": 1,
+   "cited": 1
+  },
+  {
+   "program": "DBUNLDGS",
+   "source": "app/app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+   "family": "batch",
+   "scenarios": 8,
+   "paragraphs": 8,
+   "cited": 8
+  },
+  {
+   "program": "PAUDBLOD",
+   "source": "app/app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+   "family": "batch",
+   "scenarios": 18,
+   "paragraphs": 9,
+   "cited": 9
+  },
+  {
+   "program": "PAUDBUNL",
+   "source": "app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+   "family": "batch",
+   "scenarios": 15,
+   "paragraphs": 6,
+   "cited": 6
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "step": "review-unit-92",
+ "output": "issues/reviews/shared-keyed-table-gaps-merged.md",
+ "duration": {
+  "started_at": "2026-12-01T09:45:23+00:00",
+  "finished_at": "2026-12-01T09:46:34+00:00",
+  "seconds": 71.4
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical checks",
+   "started_at": "2026-12-01T09:45:23+00:00",
+   "seconds": 6.0
+  },
+  {
+   "phase": "2/5 reading the pull request",
+   "started_at": "2026-12-01T09:45:29+00:00",
+   "seconds": 17.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-01T09:45:46+00:00",
+   "seconds": 34.0
+  },
+  {
+   "phase": "4/5 an agent that stopped",
+   "started_at": "2026-12-01T09:46:20+00:00",
+   "seconds": 6.0,
+   "skipped": "pull request, not a stop (the stop of the first run was settled by KR1)"
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-01T09:46:26+00:00",
+   "seconds": 8.4
+  }
+ ],
+ "session_id": "4fd5a75e-2156-44d8-9db6-fe15db8ba546",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 13,
+    "input": 26,
+    "output": 6049,
+    "cache_read": 1203066,
+    "cache_write_5m": 0,
+    "cache_write_1h": 43521
+   },
+   "by_scope": {
+    "main": {
+     "requests": 13,
+     "input": 26,
+     "output": 6049,
+     "cache_read": 1203066,
+     "cache_write_5m": 0,
+     "cache_write_1h": 43521
+    }
+   },
+   "cost_usd": 0.7099,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 0.7099,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

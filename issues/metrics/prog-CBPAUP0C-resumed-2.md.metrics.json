@@ -1,0 +1,53 @@
+{
+ "step": "implement-issue-53",
+ "output": ".agents/prog-CBPAUP0C/issues/metrics/prog-CBPAUP0C-resumed-2.md",
+ "duration": {
+  "started_at": "2026-12-02T12:48:02+00:00",
+  "finished_at": "2026-12-02T12:51:16+00:00",
+  "seconds": 194.2
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that the work can resume",
+   "started_at": "2026-12-02T12:48:19+00:00",
+   "seconds": 13.0
+  },
+  {
+   "phase": "2/6 read the source and the earlier translation",
+   "started_at": "2026-12-02T12:48:32+00:00",
+   "seconds": 8.0
+  },
+  {
+   "phase": "3/6 translate",
+   "started_at": "2026-12-02T12:48:40+00:00",
+   "seconds": 0.0,
+   "skipped": "the translation is already on branch prog-CBPAUP0C from the earlier runs; only the marker and the proof are left"
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-12-02T12:48:40+00:00",
+   "seconds": 148.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-02T12:51:08+00:00",
+   "seconds": 8.2
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {},
+ "tokens_not_measured": "run by an agent of a workflow: tokens and cost to be attached from its own transcript (run_metrics.py attach)",
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": null,
+  "complete": false,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice"
+ ]
+}

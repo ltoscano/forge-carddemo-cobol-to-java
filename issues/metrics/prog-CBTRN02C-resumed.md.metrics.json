@@ -1,0 +1,86 @@
+{
+ "step": "implement-issue-38",
+ "output": "../prog-CBTRN02C/issues/metrics/prog-CBTRN02C-resumed.md",
+ "duration": {
+  "started_at": "2026-12-02T11:46:03+00:00",
+  "finished_at": "2026-12-02T11:48:57+00:00",
+  "seconds": 174.3
+ },
+ "phases": [
+  {
+   "phase": "1/6 take the issue (resume) and check dependencies",
+   "started_at": "2026-12-02T11:46:08+00:00",
+   "seconds": 22.0
+  },
+  {
+   "phase": "2/6 read the earlier run and what changed on main",
+   "started_at": "2026-12-02T11:46:30+00:00",
+   "seconds": 5.0
+  },
+  {
+   "phase": "3/6 translate",
+   "started_at": "2026-12-02T11:46:35+00:00",
+   "seconds": 0.0,
+   "skipped": "done in the earlier run (9e7b4dd); only the merge of main was left"
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-12-02T11:46:35+00:00",
+   "seconds": 133.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-02T11:48:48+00:00",
+   "seconds": 9.3
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 28,
+    "input": 62,
+    "output": 10264,
+    "cache_read": 2097835,
+    "cache_write_5m": 192020,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 28,
+     "input": 62,
+     "output": 10264,
+     "cache_read": 2097835,
+     "cache_write_5m": 192020,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.5852,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.5852,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a60565bcef70664ce.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T11:45:52+00:00",
+  "last_at": "2026-12-02T12:01:58+00:00",
+  "seconds": 966.5
+ }
+}

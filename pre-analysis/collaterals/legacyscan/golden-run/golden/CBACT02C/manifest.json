@@ -1,0 +1,33 @@
+{
+ "cobc": "cobc (GnuCOBOL) 3.2.0",
+ "commands": [
+  "/opt/homebrew/bin/cobc -x -o $OUT/golden/work/CBACT02C -I $REPO/app/cpy $REPO/app/cbl/CBACT02C.cbl",
+  "/opt/homebrew/bin/cobc -x -o $OUT/golden/work/loader_CARDFILE $OUT/golden/CBACT02C/loader_CARDFILE.cbl",
+  "$OUT/golden/work/loader_CARDFILE",
+  "$OUT/golden/work/CBACT02C"
+ ],
+ "copybooks_candidates": {
+  "app/cpy/CVACT02Y.cpy": "9f1c62ef31b9d541712f1ed28f79e011ea7338611f5e0f30f2e1cbf624181223"
+ },
+ "env": {
+  "DD_CARDFILE": "CARDFILE.idx",
+  "LC_ALL": "C"
+ },
+ "inputs": {
+  "CARDFILE": {
+   "loader": "golden/CBACT02C/loader_CARDFILE.cbl",
+   "sha256": "da217240d2567c85f84b571aeb465171c683cfd21dad1754046f6bbb10e76c1d",
+   "source": "app/data/ASCII/carddata.txt"
+  }
+ },
+ "outputs": {
+  "case.json": "fd3b317470cecf16b0840c1b05434b4096f12d5ee6b30d94feb2caf7b574457d",
+  "expected.stdout": "49fee7f32ca60ee73a9a518f5db3422e94c2553256b09423b3fd60e48cab15dd"
+ },
+ "program": "CBACT02C",
+ "program_exit_code": 0,
+ "source": {
+  "app/cbl/CBACT02C.cbl": "d290cbbbec1e25859847d9dfe6b28040cd6b09c3b71747e39de7b4713d838e76"
+ },
+ "tool": "legacyscan.golden"
+}

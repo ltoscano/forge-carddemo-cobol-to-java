@@ -1,0 +1,101 @@
+{
+ "program": "COTRN01C",
+ "scenarios": [
+  {
+   "id": "amount-loses-high-order-integer-digit",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "TRANSACT",
+      "key": "0000000000000003",
+      "absent": false,
+      "fields": {
+       "TRAN-ID": "0000000000000003",
+       "TRAN-TYPE-CD": "01",
+       "TRAN-CAT-CD": "0001",
+       "TRAN-SOURCE": "          ",
+       "TRAN-DESC": "                                                                                                    ",
+       "TRAN-AMT": "+123456789.12",
+       "TRAN-MERCHANT-ID": "000000001",
+       "TRAN-MERCHANT-NAME": "                                                  ",
+       "TRAN-MERCHANT-CITY": "                                                  ",
+       "TRAN-MERCHANT-ZIP": "          ",
+       "TRAN-CARD-NUM": "4000000000000003",
+       "TRAN-ORIG-TS": "2022-06-09 00:00:00.000000",
+       "TRAN-PROC-TS": "2022-06-10 00:00:00.000000"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COTRN1A",
+    "fields": {
+     "TRNIDIN": "0000000000000003"
+    }
+   }
+  },
+  {
+   "id": "clear-key-is-unsupported-even-after-mapfail",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "cics_responses": {
+     "RECEIVE COTRN1A": {
+      "RESP": "MAPFAIL",
+      "RESP2": 0
+     }
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "CLEAR",
+    "map": "COTRN1A",
+    "fields": {}
+   }
+  },
+  {
+   "id": "enter-alphabetic-id-and-zero-amount",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data": [
+     {
+      "store": "TRANSACT",
+      "key": "ABC             ",
+      "absent": false,
+      "fields": {
+       "TRAN-ID": "ABC             ",
+       "TRAN-TYPE-CD": "00",
+       "TRAN-CAT-CD": "0000",
+       "TRAN-SOURCE": "          ",
+       "TRAN-DESC": "                                                                                                    ",
+       "TRAN-AMT": "+000000000.00",
+       "TRAN-MERCHANT-ID": "000000000",
+       "TRAN-MERCHANT-NAME": "                                                  ",
+       "TRAN-MERCHANT-CITY": "                                                  ",
+       "TRAN-MERCHANT-ZIP": "          ",
+       "TRAN-CARD-NUM": "                ",
+       "TRAN-ORIG-TS": "                          ",
+       "TRAN-PROC-TS": "                          "
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "COTRN1A",
+    "fields": {
+     "TRNIDIN": "ABC             "
+    }
+   }
+  }
+ ]
+}

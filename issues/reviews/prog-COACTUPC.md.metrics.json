@@ -1,0 +1,89 @@
+{
+ "step": "review-unit-28",
+ "output": "issues/reviews/prog-COACTUPC.md",
+ "duration": {
+  "started_at": "2026-12-02T11:28:55+00:00",
+  "finished_at": "2026-12-02T11:32:03+00:00",
+  "seconds": 188.6
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-12-02T11:28:57+00:00",
+   "seconds": 147.0
+  },
+  {
+   "phase": "2/5 read; conformance reproduced",
+   "started_at": "2026-12-02T11:31:24+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "3/5 not merged: sent back",
+   "started_at": "2026-12-02T11:31:24+00:00",
+   "seconds": 39.0
+  },
+  {
+   "phase": "4/5 stop handling",
+   "started_at": "2026-12-02T11:32:03+00:00",
+   "seconds": 0.0,
+   "skipped": "no stop: pull request sent back"
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-02T11:32:03+00:00",
+   "seconds": 0.6,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 44,
+    "input": 92,
+    "output": 18051,
+    "cache_read": 3534026,
+    "cache_write_5m": 100127,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 44,
+     "input": 92,
+     "output": 18051,
+     "cache_read": 3534026,
+     "cache_write_5m": 100127,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.5688,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.5688,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a2b162a03a7f052ce.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T11:28:48+00:00",
+  "last_at": "2026-12-02T11:33:57+00:00",
+  "seconds": 309.0
+ }
+}

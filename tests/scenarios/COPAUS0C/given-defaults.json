@@ -1,0 +1,43 @@
+{
+ "source": "tests/scenarios/COPAUS0C/codex-answer.md:3 (\"Unspecified fixture fields use COBOL initialization defaults.\"; line 1: \"successful returned records use COBOL initialization defaults for unspecified fields\")",
+ "data": [
+  {
+   "store": "ACCTDAT",
+   "values": {
+    "ACCT-ACTIVE-STATUS": " ",
+    "ACCT-CURR-BAL": "+0000000000.00",
+    "ACCT-CREDIT-LIMIT": "+0000000000.00",
+    "ACCT-CASH-CREDIT-LIMIT": "+0000000000.00",
+    "ACCT-OPEN-DATE": "          ",
+    "ACCT-EXPIRAION-DATE": "          ",
+    "ACCT-REISSUE-DATE": "          ",
+    "ACCT-CURR-CYC-CREDIT": "+0000000000.00",
+    "ACCT-CURR-CYC-DEBIT": "+0000000000.00",
+    "ACCT-ADDR-ZIP": "          ",
+    "ACCT-GROUP-ID": "          "
+   }
+  },
+  {
+   "store": "CUSTDAT",
+   "values": {
+    "CUST-FIRST-NAME": "                         ",
+    "CUST-MIDDLE-NAME": "                         ",
+    "CUST-LAST-NAME": "                         ",
+    "CUST-ADDR-LINE-1": "                                                  ",
+    "CUST-ADDR-LINE-2": "                                                  ",
+    "CUST-ADDR-LINE-3": "                                                  ",
+    "CUST-ADDR-STATE-CD": "  ",
+    "CUST-ADDR-COUNTRY-CD": "   ",
+    "CUST-ADDR-ZIP": "          ",
+    "CUST-PHONE-NUM-1": "               ",
+    "CUST-PHONE-NUM-2": "               ",
+    "CUST-SSN": "000000000",
+    "CUST-GOVT-ISSUED-ID": "                    ",
+    "CUST-DOB-YYYY-MM-DD": "          ",
+    "CUST-EFT-ACCOUNT-ID": "          ",
+    "CUST-PRI-CARD-HOLDER-IND": " ",
+    "CUST-FICO-CREDIT-SCORE": "000"
+   }
+  }
+ ]
+}

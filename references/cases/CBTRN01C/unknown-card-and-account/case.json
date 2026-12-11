@@ -1,0 +1,10 @@
+{"program": "CBTRN01C", "origin": "constructed",
+ "purpose": "A daily transaction whose card is not in the cross-reference and one whose account is missing, next to one found everywhere (launch contract of S6)",
+ "targets": ["app/cbl/CBTRN01C.cbl:178-181", "app/cbl/CBTRN01C.cbl:232-233", "app/cbl/CBTRN01C.cbl:246-247"],
+ "inputs": {"DALYTRAN": {"file": "DALYTRAN"},
+            "CUSTFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS"},
+            "XREFFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS"},
+            "CARDFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS"},
+            "ACCTFILE": {"file": "ACCTFILE"},
+            "TRANFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT"}},
+ "stubs": ["stubs/CEE3ABD.cbl"], "expect_exit": 0}

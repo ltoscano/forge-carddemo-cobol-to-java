@@ -1,0 +1,67 @@
+{
+ "program": "COCRDSLC",
+ "scenarios": [
+  {
+   "id": "both-missing-overrides-account-prompt",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-ACCT-ID": "99999999999",
+     "CDEMO-CARD-NUM": "9999999999999999"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CCRDSLA",
+    "fields": {
+     "ACCTSID": "*          ",
+     "CARDSID": "                "
+    }
+   }
+  },
+  {
+   "id": "both-nonnumeric-account-message-wins",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CCRDSLA",
+    "fields": {
+     "ACCTSID": "ABCDEFGHIJK",
+     "CARDSID": "ABCDEFGHIJKLMNOP"
+    }
+   }
+  },
+  {
+   "id": "card-read-other-response",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "platform": {
+     "READ": {
+      "file": "CARDDAT",
+      "key": "4000000000000001",
+      "WS-RESP-CD": 12,
+      "WS-REAS-CD": 34,
+      "response_class": "neither NORMAL nor NOTFND"
+     }
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CCRDSLA",
+    "fields": {
+     "ACCTSID": "00000000001",
+     "CARDSID": "4000000000000001"
+    }
+   }
+  }
+ ]
+}

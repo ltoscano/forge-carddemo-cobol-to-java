@@ -1,0 +1,22 @@
+<div class="terminal" #display tabindex="0" (keydown)="keydown($event)" aria-label="3270 terminal">
+  <div class="screen" role="presentation">
+    @for (row of rows(); track $index) {
+      <div class="row">@for (c of row; track c.p) {<span [class]="c.classes" (mousedown)="cursorAt(c.p)">{{ c.ch }}</span>}</div>
+    }
+  </div>
+  <div class="oia">
+    <span>{{ busy() ? 'X SYSTEM' : '' }}</span>
+    <span>{{ alarm() ? 'ALARM' : '' }}</span>
+    <span>{{ next() ? 'next: ' + next() : '' }}</span>
+    <span class="pos">{{ position() }}</span>
+  </div>
+  @if (status()) {
+    <p class="status">{{ status() }}</p>
+  }
+  <div class="keys">
+    @for (a of aids; track a) {
+      <button type="button" (click)="press(a)" [disabled]="busy() || !ready()">{{ a }}</button>
+    }
+    <button type="button" (click)="reset()">RESET</button>
+  </div>
+</div>

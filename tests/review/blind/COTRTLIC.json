@@ -1,0 +1,281 @@
+{
+ "program": "COTRTLIC",
+ "scenarios": [
+  {
+   "id": "delete-success-shows-old-row-then-clears-context",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COTRTLIC",
+     "CDEMO-USER-ID": "ADMIN001",
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-ACCT-ID": "12345678901",
+     "WS-CA-SCREEN-NUM": "1",
+     "WS-CA-FIRST-TR-CODE": "01",
+     "WS-CA-DELETE-FLAG": "Y",
+     "WS-CA-ROW-SELECTED": 1,
+     "WS-CA-ROW-TR-CODE-OUT(1)": "01",
+     "WS-CA-ROW-TR-DESC-OUT(1)": "Sale                                              "
+    },
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Sale"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF10",
+    "map": "CTRTLIA",
+    "fields": {
+     "TRTSEL1": "D",
+     "TRTTYP1": "01",
+     "TRTYPD1": "Sale"
+    }
+   }
+  },
+  {
+   "id": "pf10-action-change-on-same-row-is-not-detected",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COTRTLIC",
+     "WS-CA-SCREEN-NUM": "1",
+     "WS-CA-FIRST-TR-CODE": "01",
+     "WS-CA-DELETE-FLAG": "Y",
+     "WS-CA-ROW-SELECTED": 1,
+     "WS-CA-ROW-TR-CODE-OUT(1)": "01",
+     "WS-CA-ROW-TR-DESC-OUT(1)": "Sale                                              "
+    },
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Sale"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF10",
+    "map": "CTRTLIA",
+    "fields": {
+     "TRTSEL1": "U",
+     "TRTTYP1": "01",
+     "TRTYPD1": "Refund"
+    }
+   }
+  },
+  {
+   "id": "update-despite-no-change-message",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COTRTLIC",
+     "WS-CA-SCREEN-NUM": "1",
+     "WS-CA-FIRST-TR-CODE": "01",
+     "WS-CA-UPDATE-FLAG": "Y",
+     "WS-CA-ROW-SELECTED": 1,
+     "WS-CA-ROW-TR-CODE-OUT(1)": "01",
+     "WS-CA-ROW-TR-DESC-OUT(1)": "Sale                                              "
+    },
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Sale"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF10",
+    "map": "CTRTLIA",
+    "fields": {
+     "TRTSEL1": "U",
+     "TRTTYP1": "01",
+     "TRTYPD1": "sale"
+    }
+   }
+  },
+  {
+   "id": "update-trims-and-writes-fifty-characters",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COTRTLIC",
+     "WS-CA-SCREEN-NUM": "1",
+     "WS-CA-FIRST-TR-CODE": "01",
+     "WS-CA-UPDATE-FLAG": "Y",
+     "WS-CA-ROW-SELECTED": 1,
+     "WS-CA-ROW-TR-CODE-OUT(1)": "01",
+     "WS-CA-ROW-TR-DESC-OUT(1)": "Sale                                              "
+    },
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Changed by another user"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF10",
+    "map": "CTRTLIA",
+    "fields": {
+     "TRTSEL1": "U",
+     "TRTTYP1": "01",
+     "TRTYPD1": "  New Sale 123  "
+    }
+   }
+  },
+  {
+   "id": "backward-close-failure-after-full-page",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COTRTLIC",
+     "WS-CA-SCREEN-NUM": "3",
+     "WS-CA-FIRST-TR-CODE": "08"
+    },
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Sale"
+      }
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "02",
+      "fields": {
+       "TR_TYPE": "02",
+       "TR_DESCRIPTION": "Sale"
+      }
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "03",
+      "fields": {
+       "TR_TYPE": "03",
+       "TR_DESCRIPTION": "Sale"
+      }
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "04",
+      "fields": {
+       "TR_TYPE": "04",
+       "TR_DESCRIPTION": "Sale"
+      }
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "05",
+      "fields": {
+       "TR_TYPE": "05",
+       "TR_DESCRIPTION": "Sale"
+      }
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "06",
+      "fields": {
+       "TR_TYPE": "06",
+       "TR_DESCRIPTION": "Sale"
+      }
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "07",
+      "fields": {
+       "TR_TYPE": "07",
+       "TR_DESCRIPTION": "Sale"
+      }
+     }
+    ],
+    "db2_responses": [
+     {
+      "command": "CLOSE C-TR-TYPE-BACKWARD",
+      "sqlcode": -501
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF7",
+    "map": "CTRTLIA",
+    "fields": {}
+   }
+  },
+  {
+   "id": "backward-end-before-seven-rows",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COTRTLIC",
+     "WS-CA-SCREEN-NUM": "3",
+     "WS-CA-FIRST-TR-CODE": "08"
+    },
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Sale"
+      }
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "02",
+      "fields": {
+       "TR_TYPE": "02",
+       "TR_DESCRIPTION": "Refund"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF7",
+    "map": "CTRTLIA",
+    "fields": {}
+   }
+  },
+  {
+   "id": "backward-fetch-negative-error",
+   "given": {
+    "commarea": {
+     "CDEMO-FROM-PROGRAM": "COTRTLIC",
+     "WS-CA-SCREEN-NUM": "3",
+     "WS-CA-FIRST-TR-CODE": "08"
+    },
+    "data": [],
+    "db2_responses": [
+     {
+      "command": "FETCH C-TR-TYPE-BACKWARD",
+      "sqlcode": -501
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "PF7",
+    "map": "CTRTLIA",
+    "fields": {}
+   }
+  }
+ ]
+}

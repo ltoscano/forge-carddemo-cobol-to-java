@@ -1,0 +1,6 @@
+{
+ "rule": "second-web-framework",
+ "what": "react in ui/package-lock.json",
+ "command": "./conformance/check.sh second-web-framework",
+ "expect_in_output": "conformance: FAIL second-web-framework"
+}

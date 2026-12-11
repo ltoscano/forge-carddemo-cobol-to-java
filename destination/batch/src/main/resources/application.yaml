@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: batch
+  main:
+    web-application-type: none
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://postgres:5432/carddemo}
+    username: ${DB_USER:carddemo}
+    password: ${DB_PASSWORD:carddemo}
+  # The broker of the queue JOBS, read by the internal reader (--internal-reader): the artemis service of compose.yaml,
+  # as for the online service.
+  artemis:
+    mode: native
+    broker-url: ${BROKER_URL:tcp://artemis:61616}
+    user: ${BROKER_USER:artemis}
+    password: ${BROKER_PASSWORD:artemis}
+  batch:
+    jdbc:
+      # The metadata tables are created by the loader's migration V5 in schema batch_metadata (decisions BM6, BR1):
+      # the application reaches them by this prefix and never creates a schema at start.
+      table-prefix: batch_metadata.BATCH_
+      initialize-schema: never
+
+carddemo:
+  batch:
+    # Sequential datasets and generations (volume datasets of the batch service) and the job logs.
+    datasets: ${DATASETS_DIR:/data/datasets}
+    spool: ${SPOOL_DIR:/data/datasets/.spool}
+    # The endpoint of the FTP steps (job FTPJCLS, decision S15): the server, user and password written in the job's
+    # input (legacy/app/jcl/FTPJCL.JCL:33-35) are those of the legacy site, replaced by these. No host, no transfer:
+    # an FTP step then ends with return code 8.
+    ftp:
+      host: ${FTP_HOST:}
+      port: ${FTP_PORT:21}
+      user: ${FTP_USER:}
+      password: ${FTP_PASSWORD:}
+    # The online region the SDSF steps send their operator commands to (CEMT SET FIL(...) CLO|OPE around a refresh,
+    # legacy/app/jcl/CARDFILE.jcl:26-27, decision S5): the online service of compose.yaml, POST /api/operator/commands.
+    # Empty: no region, and an SDSF step ends with return code 8.
+    online:
+      url: ${ONLINE_URL:http://online:8080}
+    # The timers of the schedule (unit batch-schedule, decision S4): disabled unless BATCH_TIMERS is true. Each entry
+    # orders its chains (org.carddemo.batch.schedule.Schedules) for the ODATE of the day it fires on; the command
+    # --schedule=CHAIN does the same by hand. The days come from the Control-M definitions where they give them
+    # (DAYS="ALL", CardDemo.controlm:4; DAYS="SA" on the two SMART folders, :32, :57); the hour, the first day of the
+    # month for MONTHLY-InterestCalculation and the weekly order of folder 2 with its two SMART folders are
+    # assumptions of this destination: the definitions give only the end of the submission window, TIMETO="23:00",
+    # and no day for folders 2 and 5 (decision BS4). The CA7 listing and the scripts give no calendar.
+    schedule:
+      timers:
+        enabled: ${BATCH_TIMERS:false}
+        calendar:
+          - cron: "0 0 22 * * *"
+            chains: [controlm-1]
+          - cron: "0 0 22 * * SAT"
+            chains: [controlm-2, controlm-3, controlm-4]
+          - cron: "0 0 22 1 * *"
+            chains: [controlm-5]

@@ -1,0 +1,10 @@
+{
+ "program": "COCRDSLC",
+ "tool": "codex exec",
+ "sandbox": "read-only",
+ "model": [
+  "gpt-6.1-sol"
+ ],
+ "tokens": 64512,
+ "seconds": 135
+}

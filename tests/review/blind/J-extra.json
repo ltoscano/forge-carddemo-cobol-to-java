@@ -1,0 +1,111 @@
+{
+ "note": "blind inputs of group J",
+ "programs": {
+  "COTRTLIC": [
+   {
+    "id": "backward-fetch-negative-error",
+    "given": {
+     "commarea": {
+      "CDEMO-FROM-PROGRAM": "COTRTLIC",
+      "WS-CA-SCREEN-NUM": "3",
+      "WS-CA-FIRST-TR-CODE": "08"
+     },
+     "data": [],
+     "db2_responses": [
+      {
+       "command": "FETCH C-TR-TYPE-BACKWARD",
+       "sqlcode": -501
+      }
+     ],
+     "clock": "2022-06-10 10:00:00"
+    },
+    "when": {
+     "aid": "PF7",
+     "map": "CTRTLIA",
+     "fields": {}
+    }
+   }
+  ],
+  "COTRTUPC": [
+   {
+    "id": "blank-key",
+    "given": {
+     "commarea": {
+      "CDEMO-PGM-CONTEXT": "1",
+      "TTUP-CHANGE-ACTION": "\u0000"
+     },
+     "clock": "2022-06-10 10:00:00"
+    },
+    "when": {
+     "aid": "ENTER",
+     "map": "CTRTUPA",
+     "fields": {
+      "TRTYPCD": "  ",
+      "TRTYDSC": "Unused"
+     }
+    }
+   }
+  ],
+  "COUSR00C": [
+   {
+    "id": "endbr-closes-short-first-entry-browse-between-sends",
+    "given": {
+     "commarea": {
+      "CDEMO-FROM-PROGRAM": "COADM01C",
+      "CDEMO-PGM-CONTEXT": "0",
+      "CDEMO-CU00-PAGE-NUM": "00000009",
+      "CDEMO-CU00-USRID-FIRST": "OLDFIRST",
+      "CDEMO-CU00-USRID-LAST": "OLDLAST ",
+      "CDEMO-CU00-NEXT-PAGE-FLG": "Y",
+      "CDEMO-CU00-USR-SEL-FLG": "D",
+      "CDEMO-CU00-USR-SELECTED": "OLDUSER "
+     },
+     "data": [
+      {
+       "store": "USRSEC",
+       "key": "USER0001",
+       "fields": {
+        "SEC-USR-ID": "USER0001",
+        "SEC-USR-FNAME": "ABCDEFGHIJKLMNOPQRST",
+        "SEC-USR-LNAME": "ZYXWVUTSRQPONMLKJIHG",
+        "SEC-USR-PWD": "PASSWORD",
+        "SEC-USR-TYPE": "A",
+        "SEC-USR-FILLER": "                       "
+       },
+       "absent": false
+      }
+     ],
+     "read_order": {
+      "READNEXT": [
+       "USER0001"
+      ]
+     },
+     "cics_responses": [
+      {
+       "command": "STARTBR",
+       "resp": "NORMAL",
+       "resp2": 0
+      },
+      {
+       "command": "READNEXT",
+       "occurrence": 2,
+       "resp": "ENDFILE",
+       "resp2": 0
+      },
+      {
+       "command": "ENDBR",
+       "occurrence": 1,
+       "resp": "NORMAL"
+      }
+     ],
+     "clock": "2022-06-10 10:00:00"
+    },
+    "when": {
+     "aid": "ENTER",
+     "map": "COUSR0A",
+     "fields": {}
+    }
+   }
+  ]
+ }
+}

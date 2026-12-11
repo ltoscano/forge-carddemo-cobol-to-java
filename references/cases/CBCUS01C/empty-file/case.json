@@ -1,0 +1,17 @@
+{
+ "program": "CBCUS01C",
+ "origin": "constructed",
+ "purpose": "Adversarial review: A customer master with no record: OPEN succeeds, the first READ is end of file",
+ "targets": [
+  "app/cbl/CBCUS01C.cbl:74-105"
+ ],
+ "inputs": {
+  "CUSTFILE": {
+   "file": "CUSTFILE"
+  }
+ },
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "expect_exit": 0
+}

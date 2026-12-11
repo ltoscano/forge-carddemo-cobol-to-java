@@ -1,0 +1,83 @@
+{
+ "step": "adversarial-COACTUPC",
+ "output": ".agents/adversarial-COACTUPC/adversarial-review/COACTUPC/review.md",
+ "duration": {
+  "started_at": "2026-12-03T11:13:05+00:00",
+  "finished_at": "2026-12-03T11:26:59+00:00",
+  "seconds": 834.7
+ },
+ "phases": [
+  {
+   "phase": "1/4 read",
+   "started_at": "2026-12-03T11:13:12+00:00",
+   "seconds": 194.0
+  },
+  {
+   "phase": "2/4 breaks",
+   "started_at": "2026-12-03T11:16:26+00:00",
+   "seconds": 562.0
+  },
+  {
+   "phase": "3/4 invented inputs",
+   "started_at": "2026-12-03T11:25:48+00:00",
+   "seconds": 69.0,
+   "skipped": "the legacy cannot be run"
+  },
+  {
+   "phase": "4/4 write and open the pull request",
+   "started_at": "2026-12-03T11:26:57+00:00",
+   "seconds": 2.7,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 54,
+    "input": 112,
+    "output": 36643,
+    "cache_read": 6221447,
+    "cache_write_5m": 480325,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 54,
+     "input": 112,
+     "output": 36643,
+     "cache_read": 6221447,
+     "cache_write_5m": 480325,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 4.3792,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 4.3792,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-af390bbc0a3eb5b4e.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-03T11:13:00+00:00",
+  "last_at": "2026-12-03T11:48:31+00:00",
+  "seconds": 2131.2
+ }
+}

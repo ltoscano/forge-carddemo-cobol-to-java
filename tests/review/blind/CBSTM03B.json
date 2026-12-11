@@ -1,0 +1,164 @@
+{
+ "program": "CBSTM03B",
+ "scenarios": [
+  {
+   "id": "acctfile-close",
+   "given": {
+    "file_state": {
+     "ACCTFILE": {
+      "open": "INPUT"
+     }
+    },
+    "runtime_results": {
+     "ACCTFILE": {
+      "CLOSE": "00"
+     }
+    }
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "LK-M03B-DD": "ACCTFILE",
+      "LK-M03B-OPER": "C"
+     }
+    }
+   }
+  },
+  {
+   "id": "acctfile-close-already-closed",
+   "given": {
+    "file_state": {
+     "ACCTFILE": {
+      "open": false
+     }
+    },
+    "runtime_results": {
+     "ACCTFILE": {
+      "CLOSE": "42"
+     }
+    }
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "LK-M03B-DD": "ACCTFILE",
+      "LK-M03B-OPER": "C"
+     }
+    }
+   }
+  },
+  {
+   "id": "acctfile-keyed-read-closed",
+   "given": {
+    "file_state": {
+     "ACCTFILE": {
+      "open": false
+     }
+    },
+    "runtime_results": {
+     "ACCTFILE": {
+      "READ": "47"
+     }
+    }
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "LK-M03B-DD": "ACCTFILE",
+      "LK-M03B-OPER": "K",
+      "LK-M03B-KEY": "99999999999              ",
+      "LK-M03B-KEY-LN": 11
+     }
+    }
+   }
+  },
+  {
+   "id": "acctfile-keyed-read-found",
+   "given": {
+    "file_state": {
+     "ACCTFILE": {
+      "open": "INPUT"
+     }
+    },
+    "data": [
+     {
+      "store": "ACCTFILE",
+      "key": "00000000042",
+      "fields": {
+       "FD-ACCT-ID": "00000000042",
+       "FD-ACCT-DATA": "ACCOUNT"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "LK-M03B-DD": "ACCTFILE",
+      "LK-M03B-OPER": "K",
+      "LK-M03B-KEY": "00000000042IGNORED-SUFFIX",
+      "LK-M03B-KEY-LN": 11
+     }
+    }
+   }
+  },
+  {
+   "id": "acctfile-keyed-read-not-found",
+   "given": {
+    "file_state": {
+     "ACCTFILE": {
+      "open": "INPUT"
+     }
+    },
+    "data": [
+     {
+      "store": "ACCTFILE",
+      "key": "99999999999",
+      "fields": {},
+      "absent": true
+     }
+    ],
+    "runtime_results": {
+     "ACCTFILE": {
+      "READ": "23"
+     }
+    }
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "LK-M03B-DD": "ACCTFILE",
+      "LK-M03B-OPER": "K",
+      "LK-M03B-KEY": "99999999999              ",
+      "LK-M03B-KEY-LN": 11
+     }
+    }
+   }
+  },
+  {
+   "id": "acctfile-open-input",
+   "given": {
+    "commarea": null,
+    "file_state": {
+     "ACCTFILE": {
+      "open": false
+     }
+    },
+    "runtime_results": {
+     "ACCTFILE": {
+      "OPEN INPUT": "00"
+     }
+    }
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "LK-M03B-DD": "ACCTFILE",
+      "LK-M03B-OPER": "O"
+     }
+    }
+   }
+  }
+ ]
+}

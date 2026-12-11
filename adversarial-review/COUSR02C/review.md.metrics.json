@@ -1,0 +1,81 @@
+{
+ "step": "adversarial-COUSR02C",
+ "output": ".agents/adversarial-COUSR02C/adversarial-review/COUSR02C/review.md",
+ "duration": {
+  "started_at": "2026-12-03T11:13:04+00:00",
+  "finished_at": "2026-12-03T11:25:27+00:00",
+  "seconds": 743.4
+ },
+ "phases": [
+  {
+   "phase": "1/4 read",
+   "started_at": "2026-12-03T11:13:13+00:00",
+   "seconds": 195.0
+  },
+  {
+   "phase": "2/4 breaks",
+   "started_at": "2026-12-03T11:16:28+00:00",
+   "seconds": 504.0
+  },
+  {
+   "phase": "3/4 invented inputs",
+   "started_at": "2026-12-03T11:24:52+00:00",
+   "seconds": 3.0,
+   "skipped": "the legacy cannot be run"
+  },
+  {
+   "phase": "4/4 write and open the pull request",
+   "started_at": "2026-12-03T11:24:55+00:00",
+   "seconds": 32.4
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 28,
+    "input": 60,
+    "output": 18675,
+    "cache_read": 2261396,
+    "cache_write_5m": 334706,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 28,
+     "input": 60,
+     "output": 18675,
+     "cache_read": 2261396,
+     "cache_write_5m": 334706,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 2.4995,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.4995,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-aa76ef647dd8ea466.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-03T11:13:00+00:00",
+  "last_at": "2026-12-03T11:45:28+00:00",
+  "seconds": 1947.8
+ }
+}

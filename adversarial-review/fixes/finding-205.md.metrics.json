@@ -1,0 +1,59 @@
+{
+ "step": "finding-205",
+ "output": ".agents/finding-205/adversarial-review/fixes/finding-205.md",
+ "duration": {
+  "started_at": "2026-12-03T15:09:35+00:00",
+  "finished_at": "2026-12-03T15:18:37+00:00",
+  "seconds": 542.1
+ },
+ "phases": [],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 61,
+    "input": 132,
+    "output": 41039,
+    "cache_read": 8015859,
+    "cache_write_5m": 178721,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 61,
+     "input": 132,
+     "output": 41039,
+     "cache_read": 8015859,
+     "cache_write_5m": 178721,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 3.3181,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 3.3181,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-afa07a39f8bad9414.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-03T15:09:31+00:00",
+  "last_at": "2026-12-03T15:37:55+00:00",
+  "seconds": 1703.8
+ }
+}

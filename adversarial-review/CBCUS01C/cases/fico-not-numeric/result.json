@@ -1,0 +1,31 @@
+{
+ "case": "CBCUS01C/fico-not-numeric",
+ "program": "CBCUS01C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "CUSTFILE": {
+   "sha256": "d2f485fd984095a841fb4d1d207e64def07cda546a7af89c35c3591997a3dea0",
+   "bytes": 1000,
+   "records": 2,
+   "layout": "CVCUS01Y:CUSTOMER-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "2e7fcc8b5904d7843271ebf8672e00a33c0a9cab3baee9fadc8634442c02ffca",
+ "sysout_lines": 6,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBCUS01C.cbl": "233dbc3bc33a3b9ac555922085a92be56e88d16316bff624b5723c4c36c99714"
+ },
+ "compile_warnings": 0
+}

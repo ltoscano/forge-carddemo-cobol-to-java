@@ -1,0 +1,79 @@
+{
+ "step": "implement-issue-43",
+ "output": ".agents/loader-batch-metadata/issues/metrics/loader-batch-metadata.md",
+ "duration": {
+  "started_at": "2026-12-01T08:06:58+00:00",
+  "finished_at": "2026-12-01T08:37:46+00:00",
+  "seconds": 1848.6
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that the work can start",
+   "started_at": "2026-12-01T08:07:00+00:00",
+   "seconds": 1113.0
+  },
+  {
+   "phase": "2/6 read the oracle, the loader migrations and the decisions",
+   "started_at": "2026-12-01T08:25:33+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "3/6 write migration V5, the test BatchMetadataIT and the test dependency",
+   "started_at": "2026-12-01T08:25:33+00:00",
+   "seconds": 258.0
+  },
+  {
+   "phase": "4/6 lock, commit, prove from a clean state",
+   "started_at": "2026-12-01T08:29:51+00:00",
+   "seconds": 475.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-12-01T08:37:46+00:00",
+   "seconds": 0.6,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "dfd63942-9155-468b-a4f2-453fbed0d5a3",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 44,
+    "input": 88,
+    "output": 30436,
+    "cache_read": 5209368,
+    "cache_write_5m": 0,
+    "cache_write_1h": 92326
+   },
+   "by_scope": {
+    "main": {
+     "requests": 44,
+     "input": 88,
+     "output": 30436,
+     "cache_read": 5209368,
+     "cache_write_5m": 0,
+     "cache_write_1h": 92326
+    }
+   },
+   "cost_usd": 2.3896,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.3896,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

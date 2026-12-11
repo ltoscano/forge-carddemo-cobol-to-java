@@ -1,0 +1,17 @@
+{
+ "source": "tests/scenarios/COCRDLIC/codex-answer.md:3 (\"omitted fields are initialized, except CDEMO-USER-TYPE defaults to U, WS-CA-SCREEN-NUM to 1, WS-CA-LAST-PAGE-DISPLAYED to 9, and unused saved rows to LOW-VALUES\")",
+ "commarea": {
+  "initialize": [
+   "COCOM01Y:CARDDEMO-COMMAREA",
+   "COCRDLIC:WS-THIS-PROGCOMMAREA"
+  ],
+  "leave": [
+   "WS-ALL-ROWS"
+  ],
+  "values": {
+   "CDEMO-USER-TYPE": "U",
+   "WS-CA-SCREEN-NUM": "1",
+   "WS-CA-LAST-PAGE-DISPLAYED": "9"
+  }
+ }
+}

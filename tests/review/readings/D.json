@@ -1,0 +1,1039 @@
+{
+ "reader": "D",
+ "readings": [
+  {
+   "program": "COTRN00C",
+   "id": "backward-probe-error-forces-page-one",
+   "then": {
+    "screen": {
+     "map": "COTRN0A",
+     "mapset": "COTRN00",
+     "erase": true,
+     "sends": 2,
+     "first_send_differs": "first SEND (inside READPREV error) carries PAGENUM 00000003, same rows and message",
+     "fields": {
+      "TRNNAME": "CT00",
+      "PGMNAME": "COTRN00C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRNID01": "0000000000000001",
+      "TRNID02": "0000000000000002",
+      "TRNID03": "0000000000000003",
+      "TRNID04": "0000000000000004",
+      "TRNID05": "0000000000000005",
+      "TRNID06": "0000000000000006",
+      "TRNID07": "0000000000000007",
+      "TRNID08": "0000000000000008",
+      "TRNID09": "0000000000000009",
+      "TRNID10": "0000000000000010",
+      "PAGENUM": "00000001",
+      "ERRMSG": "Unable to lookup transaction...                                               "
+     },
+     "cursor": "TRNIDIN",
+     "undecidable_fields": "TDATEnn, TDESCnn, TAMTnnn come from TRAN-ORIG-TS, TRAN-DESC, TRAN-AMT, which the given does not supply"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CT00"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CT00-TRNID-FIRST": "0000000000000001",
+     "CDEMO-CT00-TRNID-LAST": "0000000000000010",
+     "CDEMO-CT00-PAGE-NUM": "00000001",
+     "CDEMO-CT00-NEXT-PAGE-FLG": "Y"
+    },
+    "messages": {
+     "undecidable": "DISPLAY 'RESP:' WS-RESP-CD 'REAS:' WS-REAS-CD is executed (to the CICS log); RESP is the IOERR code (17), but RESP2 and the printed form of a S9(9) COMP item are decided by the platform"
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN00C.cbl:117-126",
+    "app/cbl/COTRN00C.cbl:234-252",
+    "app/cbl/COTRN00C.cbl:333-376",
+    "app/cbl/COTRN00C.cbl:381-445",
+    "app/cbl/COTRN00C.cbl:658-687"
+   ],
+   "notes": "READPREV calls: 1 rereads key 11 (discarded), 2-11 fill rows 10..1, 12 is the probe. Because PF7 set NEXT-PAGE-YES, a failed probe falls to MOVE 1 TO CDEMO-CT00-PAGE-NUM (line 366): page jumps from 3 to 1."
+  },
+  {
+   "program": "COTRN00C",
+   "id": "backward-read-error-after-one-row",
+   "then": {
+    "screen": {
+     "map": "COTRN0A",
+     "mapset": "COTRN00",
+     "erase": true,
+     "sends": 2,
+     "fields": {
+      "TRNNAME": "CT00",
+      "PGMNAME": "COTRN00C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRNID10": "0000000000000020",
+      "TRNID01": "                ",
+      "TDATE01": "        ",
+      "TDESC01": "                          ",
+      "TAMT001": "            ",
+      "TRNID02": "                ",
+      "TDATE02": "        ",
+      "TDESC02": "                          ",
+      "TAMT002": "            ",
+      "TRNID03": "                ",
+      "TDATE03": "        ",
+      "TDESC03": "                          ",
+      "TAMT003": "            ",
+      "TRNID04": "                ",
+      "TDATE04": "        ",
+      "TDESC04": "                          ",
+      "TAMT004": "            ",
+      "TRNID05": "                ",
+      "TDATE05": "        ",
+      "TDESC05": "                          ",
+      "TAMT005": "            ",
+      "TRNID06": "                ",
+      "TDATE06": "        ",
+      "TDESC06": "                          ",
+      "TAMT006": "            ",
+      "TRNID07": "                ",
+      "TDATE07": "        ",
+      "TDESC07": "                          ",
+      "TAMT007": "            ",
+      "TRNID08": "                ",
+      "TDATE08": "        ",
+      "TDESC08": "                          ",
+      "TAMT008": "            ",
+      "TRNID09": "                ",
+      "TDATE09": "        ",
+      "TDESC09": "                          ",
+      "TAMT009": "            ",
+      "PAGENUM": "00000003",
+      "ERRMSG": "Unable to lookup transaction...                                               "
+     },
+     "cursor": "TRNIDIN",
+     "undecidable_fields": "TDATE10, TDESC10, TAMT010 come from record 0000000000000020, whose fields the given does not supply"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CT00"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CT00-TRNID-FIRST": "0000000000000021",
+     "CDEMO-CT00-TRNID-LAST": "0000000000000020",
+     "CDEMO-CT00-PAGE-NUM": "00000003",
+     "CDEMO-CT00-NEXT-PAGE-FLG": "Y"
+    },
+    "messages": {
+     "undecidable": "DISPLAY 'RESP:' WS-RESP-CD 'REAS:' WS-REAS-CD is executed (to the CICS log); RESP is the IOERR code (17), but RESP2 and the printed form of a S9(9) COMP item are decided by the platform"
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN00C.cbl:234-252",
+    "app/cbl/COTRN00C.cbl:333-376",
+    "app/cbl/COTRN00C.cbl:397-401",
+    "app/cbl/COTRN00C.cbl:658-687"
+   ],
+   "notes": "Error inside the fill loop skips the page-number block (line 359), so the page stays 3; rows 1-9 are blanked, row 10 holds key 20, and TRNID-LAST becomes 20 (lower than TRNID-FIRST 21)."
+  },
+  {
+   "program": "COTRN00C",
+   "id": "backward-startbr-not-found-still-attempts-discard",
+   "then": {
+    "screen": {
+     "map": "COTRN0A",
+     "mapset": "COTRN00",
+     "erase": true,
+     "sends": 2,
+     "fields": {
+      "TRNNAME": "CT00",
+      "PGMNAME": "COTRN00C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRNID01": "0000000000000021",
+      "PAGENUM": "00000003",
+      "ERRMSG": "You are at the top of the page...                                             "
+     },
+     "cursor": "TRNIDIN",
+     "note": "rows are not reinitialised: TRNID01 is the value received from the screen, other rows stay as received (empty)"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CT00"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CT00-TRNID-FIRST": "0000000000000021",
+     "CDEMO-CT00-TRNID-LAST": "0000000000000030",
+     "CDEMO-CT00-PAGE-NUM": "00000003",
+     "CDEMO-CT00-NEXT-PAGE-FLG": "Y"
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN00C.cbl:333-376",
+    "app/cbl/COTRN00C.cbl:591-611"
+   ],
+   "notes": "STARTBR NOTFND sets TRANSACT-EOF and sends, but not WS-ERR-FLG, so the discard READPREV (line 340) and ENDBR (no RESP) still run; ENDBR assumed NORMAL as the given implies a browse. EOF stops the fill loop."
+  },
+  {
+   "program": "COTRN00C",
+   "id": "blank-search-with-immediate-endfile",
+   "then": {
+    "screen": {
+     "map": "COTRN0A",
+     "mapset": "COTRN00",
+     "erase": true,
+     "sends": 2,
+     "first_send_differs": "first SEND (inside READNEXT ENDFILE) carries PAGENUM 00000002 as received and TRNIDIN not set",
+     "fields": {
+      "TRNNAME": "CT00",
+      "PGMNAME": "COTRN00C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRNID01": "                ",
+      "TDATE01": "        ",
+      "TDESC01": "                          ",
+      "TAMT001": "            ",
+      "TRNID02": "                ",
+      "TDATE02": "        ",
+      "TDESC02": "                          ",
+      "TAMT002": "            ",
+      "TRNID03": "                ",
+      "TDATE03": "        ",
+      "TDESC03": "                          ",
+      "TAMT003": "            ",
+      "TRNID04": "                ",
+      "TDATE04": "        ",
+      "TDESC04": "                          ",
+      "TAMT004": "            ",
+      "TRNID05": "                ",
+      "TDATE05": "        ",
+      "TDESC05": "                          ",
+      "TAMT005": "            ",
+      "TRNID06": "                ",
+      "TDATE06": "        ",
+      "TDESC06": "                          ",
+      "TAMT006": "            ",
+      "TRNID07": "                ",
+      "TDATE07": "        ",
+      "TDESC07": "                          ",
+      "TAMT007": "            ",
+      "TRNID08": "                ",
+      "TDATE08": "        ",
+      "TDESC08": "                          ",
+      "TAMT008": "            ",
+      "TRNID09": "                ",
+      "TDATE09": "        ",
+      "TDESC09": "                          ",
+      "TAMT009": "            ",
+      "TRNID10": "                ",
+      "TDATE10": "        ",
+      "TDESC10": "                          ",
+      "TAMT010": "            ",
+      "PAGENUM": "00000000",
+      "TRNIDIN": "                ",
+      "ERRMSG": "You have reached the bottom of the page...                                    "
+     },
+     "cursor": "TRNIDIN"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CT00"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CT00-TRNID-FIRST": "0000000000000011",
+     "CDEMO-CT00-TRNID-LAST": "0000000000000020",
+     "CDEMO-CT00-PAGE-NUM": "00000000",
+     "CDEMO-CT00-NEXT-PAGE-FLG": "N",
+     "CDEMO-CT00-TRN-SEL-FLG": " ",
+     "CDEMO-CT00-TRN-SELECTED": "                "
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN00C.cbl:146-229",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:624-653"
+   ],
+   "notes": "ENTER resets the page to 0 and starts at LOW-VALUES; with no record read WS-IDX stays 1, so the page number is not incremented and 00000000 is shown. TRNID-FIRST/LAST keep their old values."
+  },
+  {
+   "program": "COTRN00C",
+   "id": "exactly-ten-forward-records-report-bottom",
+   "then": {
+    "screen": {
+     "map": "COTRN0A",
+     "mapset": "COTRN00",
+     "erase": true,
+     "sends": 2,
+     "first_send_differs": "first SEND (inside the 11th READNEXT, ENDFILE) carries PAGENUM 00000002 as received and TRNIDIN 0000000000000001 as typed",
+     "fields": {
+      "TRNNAME": "CT00",
+      "PGMNAME": "COTRN00C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "TRNID01": "0000000000000001",
+      "TRNID02": "0000000000000002",
+      "TRNID03": "0000000000000003",
+      "TRNID04": "0000000000000004",
+      "TRNID05": "0000000000000005",
+      "TRNID06": "0000000000000006",
+      "TRNID07": "0000000000000007",
+      "TRNID08": "0000000000000008",
+      "TRNID09": "0000000000000009",
+      "TRNID10": "0000000000000010",
+      "PAGENUM": "00000001",
+      "TRNIDIN": "                ",
+      "ERRMSG": "You have reached the bottom of the page...                                    "
+     },
+     "cursor": "TRNIDIN",
+     "undecidable_fields": "TDATEnn, TDESCnn, TAMTnnn come from TRAN-ORIG-TS, TRAN-DESC, TRAN-AMT, which the given does not supply"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CT00"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-CT00-TRNID-FIRST": "0000000000000001",
+     "CDEMO-CT00-TRNID-LAST": "0000000000000010",
+     "CDEMO-CT00-PAGE-NUM": "00000001",
+     "CDEMO-CT00-NEXT-PAGE-FLG": "N",
+     "CDEMO-CT00-TRN-SEL-FLG": " ",
+     "CDEMO-CT00-TRN-SELECTED": "                "
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN00C.cbl:146-229",
+    "app/cbl/COTRN00C.cbl:279-328",
+    "app/cbl/COTRN00C.cbl:381-445",
+    "app/cbl/COTRN00C.cbl:624-653"
+   ],
+   "notes": "The look-ahead READNEXT after a full page hits ENDFILE and shows the 'bottom' message even though the page is complete; NEXT-PAGE-FLG becomes N."
+  },
+  {
+   "program": "COTRN02C",
+   "id": "add-first-transaction-with-negative-amount",
+   "then": {
+    "screen": {
+     "map": "COTRN2A",
+     "mapset": "COTRN02",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CT02",
+      "PGMNAME": "COTRN02C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACTIDIN": "           ",
+      "CARDNIN": "                ",
+      "TTYPCD": "  ",
+      "TCATCD": "    ",
+      "TRNSRC": "          ",
+      "TDESC": "                                                            ",
+      "TRNAMT": "            ",
+      "TORIGDT": "          ",
+      "TPROCDT": "          ",
+      "MID": "         ",
+      "MNAME": "                              ",
+      "MCITY": "                         ",
+      "MZIP": "          ",
+      "CONFIRM": " ",
+      "ERRMSG": "Transaction added successfully.  Your Tran ID is 0000000000000001.            "
+     },
+     "attributes": {
+      "ERRMSG": "color GREEN (DFHGREEN)"
+     },
+     "cursor": "ACTIDIN"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CT02"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data_changes": [
+     {
+      "store": "TRANSACT",
+      "operation": "WRITE",
+      "key": "0000000000000001",
+      "fields": {
+       "TRAN-ID": "0000000000000001",
+       "TRAN-TYPE-CD": "01",
+       "TRAN-CAT-CD": "0001",
+       "TRAN-SOURCE": "WEB       ",
+       "TRAN-DESC": "PURCHASE                                                                                            ",
+       "TRAN-AMT": "-099999999.99",
+       "TRAN-MERCHANT-ID": "000000001",
+       "TRAN-MERCHANT-NAME": "SHOP                                              ",
+       "TRAN-MERCHANT-CITY": "ROME                                              ",
+       "TRAN-MERCHANT-ZIP": "00100     ",
+       "TRAN-CARD-NUM": "4000000000000001",
+       "TRAN-ORIG-TS": "2022-06-09                ",
+       "TRAN-PROC-TS": "2022-06-10                ",
+       "FILLER": {
+        "undecidable": "INITIALIZE does not touch FILLER and READPREV ENDFILE did not fill TRAN-RECORD, so FILLER keeps the initial working-storage content, which the platform decides"
+       }
+      }
+     }
+    ]
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN02C.cbl:164-188",
+    "app/cbl/COTRN02C.cbl:210-223",
+    "app/cbl/COTRN02C.cbl:339-351",
+    "app/cbl/COTRN02C.cbl:383-386",
+    "app/cbl/COTRN02C.cbl:442-466",
+    "app/cbl/COTRN02C.cbl:688-689",
+    "app/cbl/COTRN02C.cbl:723-734"
+   ],
+   "notes": "Card path: CCXREF read by card, ACTIDIN filled with 00000000001. READPREV ENDFILE moves ZEROS to TRAN-ID, so the new id is 1. The format check accepts a negative amount; the message has two spaces after 'successfully.'."
+  },
+  {
+   "program": "COTRN02C",
+   "id": "add-transaction-after-last-id",
+   "then": {
+    "screen": {
+     "map": "COTRN2A",
+     "mapset": "COTRN02",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CT02",
+      "PGMNAME": "COTRN02C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACTIDIN": "           ",
+      "CARDNIN": "                ",
+      "TTYPCD": "  ",
+      "TCATCD": "    ",
+      "TRNSRC": "          ",
+      "TDESC": "                                                            ",
+      "TRNAMT": "            ",
+      "TORIGDT": "          ",
+      "TPROCDT": "          ",
+      "MID": "         ",
+      "MNAME": "                              ",
+      "MCITY": "                         ",
+      "MZIP": "          ",
+      "CONFIRM": " ",
+      "ERRMSG": "Transaction added successfully.  Your Tran ID is 0000000000000043.            "
+     },
+     "attributes": {
+      "ERRMSG": "color GREEN (DFHGREEN)"
+     },
+     "cursor": "ACTIDIN"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CT02"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "CDEMO-USER-ID": "TESTUSER"
+    },
+    "data_changes": [
+     {
+      "store": "TRANSACT",
+      "operation": "WRITE",
+      "key": "0000000000000043",
+      "fields": {
+       "TRAN-ID": "0000000000000043",
+       "TRAN-TYPE-CD": "01",
+       "TRAN-CAT-CD": "0001",
+       "TRAN-SOURCE": "WEB       ",
+       "TRAN-DESC": "PURCHASE                                                                                            ",
+       "TRAN-AMT": "+000000012.34",
+       "TRAN-MERCHANT-ID": "000000001",
+       "TRAN-MERCHANT-NAME": "SHOP                                              ",
+       "TRAN-MERCHANT-CITY": "ROME                                              ",
+       "TRAN-MERCHANT-ZIP": "00100     ",
+       "TRAN-CARD-NUM": "4000000000000001",
+       "TRAN-ORIG-TS": "2022-06-09                ",
+       "TRAN-PROC-TS": "2022-06-10                ",
+       "FILLER": "12345678901234567890"
+      }
+     }
+    ]
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN02C.cbl:195-209",
+    "app/cbl/COTRN02C.cbl:442-466",
+    "app/cbl/COTRN02C.cbl:576-604",
+    "app/cbl/COTRN02C.cbl:723-734"
+   ],
+   "notes": "Account given, so the account branch wins and the typed non-numeric card number is never checked: it is overwritten by the XREF card. INITIALIZE skips FILLER, so record 42's FILLER is copied into the new record."
+  },
+  {
+   "program": "COTRN02C",
+   "id": "pf5-with-y-immediately-adds-copy",
+   "then": {
+    "screen": {
+     "map": "COTRN2A",
+     "mapset": "COTRN02",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CT02",
+      "PGMNAME": "COTRN02C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACTIDIN": "           ",
+      "CARDNIN": "                ",
+      "TTYPCD": "  ",
+      "TCATCD": "    ",
+      "TRNSRC": "          ",
+      "TDESC": "                                                            ",
+      "TRNAMT": "            ",
+      "TORIGDT": "          ",
+      "TPROCDT": "          ",
+      "MID": "         ",
+      "MNAME": "                              ",
+      "MCITY": "                         ",
+      "MZIP": "          ",
+      "CONFIRM": " ",
+      "ERRMSG": "Transaction added successfully.  Your Tran ID is 0000000000000043.            "
+     },
+     "attributes": {
+      "ERRMSG": "color GREEN (DFHGREEN)"
+     },
+     "cursor": "ACTIDIN"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CT02"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data_changes": [
+     {
+      "store": "TRANSACT",
+      "operation": "WRITE",
+      "key": "0000000000000043",
+      "fields": {
+       "TRAN-ID": "0000000000000043",
+       "TRAN-TYPE-CD": "99",
+       "TRAN-CAT-CD": "9876",
+       "TRAN-SOURCE": "OTHER     ",
+       "TRAN-DESC": "012345678901234567890123456789012345678901234567890123456789                                        ",
+       "TRAN-AMT": "-000000123.45",
+       "TRAN-MERCHANT-ID": "123456789",
+       "TRAN-MERCHANT-NAME": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcd                    ",
+       "TRAN-MERCHANT-CITY": "abcdefghijklmnopqrstuvwxy                         ",
+       "TRAN-MERCHANT-ZIP": "ZZZZZZZZZZ",
+       "TRAN-CARD-NUM": "4000000000000001",
+       "TRAN-ORIG-TS": "2020-02-29                ",
+       "TRAN-PROC-TS": "2019-01-01                ",
+       "FILLER": "12345678901234567890"
+      }
+     }
+    ]
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN02C.cbl:146-147",
+    "app/cbl/COTRN02C.cbl:471-495",
+    "app/cbl/COTRN02C.cbl:164-188",
+    "app/cbl/COTRN02C.cbl:442-466",
+    "app/cbl/COTRN02C.cbl:723-734"
+   ],
+   "notes": "PF5 copies the last record into the screen fields (truncating desc to 60, name to 30, city to 25, timestamps to 10) and goes straight to PROCESS-ENTER-KEY, so CONFIRM Y adds a copy at once; the card is the screen's 4000000000000001, not the copied 4000000000000002. CXACAIX is read twice."
+  },
+  {
+   "program": "COTRN02C",
+   "id": "transaction-id-overflows-sixteen-digits",
+   "then": {
+    "screen": {
+     "map": "COTRN2A",
+     "mapset": "COTRN02",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CT02",
+      "PGMNAME": "COTRN02C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACTIDIN": "           ",
+      "CARDNIN": "                ",
+      "TTYPCD": "  ",
+      "TCATCD": "    ",
+      "TRNSRC": "          ",
+      "TDESC": "                                                            ",
+      "TRNAMT": "            ",
+      "TORIGDT": "          ",
+      "TPROCDT": "          ",
+      "MID": "         ",
+      "MNAME": "                              ",
+      "MCITY": "                         ",
+      "MZIP": "          ",
+      "CONFIRM": " ",
+      "ERRMSG": "Transaction added successfully.  Your Tran ID is 0000000000000000.            "
+     },
+     "attributes": {
+      "ERRMSG": "color GREEN (DFHGREEN)"
+     },
+     "cursor": "ACTIDIN"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CT02"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data_changes": [
+     {
+      "store": "TRANSACT",
+      "operation": "WRITE",
+      "key": "0000000000000000",
+      "fields": {
+       "TRAN-ID": "0000000000000000",
+       "TRAN-TYPE-CD": "01",
+       "TRAN-CAT-CD": "0001",
+       "TRAN-SOURCE": "WEB       ",
+       "TRAN-DESC": "PURCHASE                                                                                            ",
+       "TRAN-AMT": "+000000012.34",
+       "TRAN-MERCHANT-ID": "000000001",
+       "TRAN-MERCHANT-NAME": "SHOP                                              ",
+       "TRAN-MERCHANT-CITY": "ROME                                              ",
+       "TRAN-MERCHANT-ZIP": "00100     ",
+       "TRAN-CARD-NUM": "4000000000000001",
+       "TRAN-ORIG-TS": "2022-06-09                ",
+       "TRAN-PROC-TS": "2022-06-10                ",
+       "FILLER": "12345678901234567890"
+      }
+     }
+    ]
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN02C.cbl:57",
+    "app/cbl/COTRN02C.cbl:442-451",
+    "app/cbl/COTRN02C.cbl:723-734"
+   ],
+   "notes": "ADD 1 TO WS-TRAN-ID-N (PIC 9(16)) has no ON SIZE ERROR: 9999999999999999+1 loses the high-order digit and gives 0000000000000000 (truncation as compilers do it; the standard calls the result undefined)."
+  },
+  {
+   "program": "COTRN02C",
+   "id": "account-must-be-entirely-numeric",
+   "then": {
+    "screen": {
+     "map": "COTRN2A",
+     "mapset": "COTRN02",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CT02",
+      "PGMNAME": "COTRN02C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACTIDIN": "1          ",
+      "CARDNIN": "4000000000000001",
+      "TTYPCD": "01",
+      "TRNSRC": "WEB       ",
+      "CONFIRM": "Y",
+      "ERRMSG": "Account ID must be Numeric...                                                 "
+     },
+     "cursor": "ACTIDIN",
+     "note": "fields not typed are LOW-VALUES and not sent"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CT02"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN02C.cbl:195-203",
+    "app/cbl/COTRN02C.cbl:516-534"
+   ],
+   "notes": "'1' followed by spaces fails IS NUMERIC. SEND-TRNADD-SCREEN ends with EXEC CICS RETURN, so the first error ends the task: no XREF read, no further validation."
+  },
+  {
+   "program": "COTRN02C",
+   "id": "account-not-found",
+   "then": {
+    "screen": {
+     "map": "COTRN2A",
+     "mapset": "COTRN02",
+     "erase": true,
+     "fields": {
+      "TRNNAME": "CT02",
+      "PGMNAME": "COTRN02C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACTIDIN": "00000000001",
+      "CARDNIN": "4000000000000002",
+      "TDESC": "PURCHASE                                                    ",
+      "CONFIRM": "Y",
+      "ERRMSG": "Account ID NOT found...                                                       "
+     },
+     "cursor": "ACTIDIN",
+     "note": "fields not typed are LOW-VALUES and not sent"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CT02"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/COTRN02C.cbl:195-208",
+    "app/cbl/COTRN02C.cbl:576-596",
+    "app/cbl/COTRN02C.cbl:516-534"
+   ],
+   "notes": "CXACAIX NOTFND sends the error and returns at once (SEND-TRNADD-SCREEN contains the RETURN); the typed card number is left as typed."
+  },
+  {
+   "program": "COBIL00C",
+   "id": "confirmed-payment-ignores-inactive-status",
+   "then": {
+    "screen": {
+     "map": "COBIL0A",
+     "mapset": "COBIL00",
+     "erase": true,
+     "sends": 2,
+     "fields": {
+      "TRNNAME": "CB00",
+      "PGMNAME": "COBIL00C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACTIDIN": "           ",
+      "CURBAL": "              ",
+      "CONFIRM": " ",
+      "ERRMSG": "Payment successful.  Your Transaction ID is 0000000000000042.                 "
+     },
+     "attributes": {
+      "ERRMSG": "color GREEN (DFHGREEN)"
+     },
+     "cursor": "ACTIDIN"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CB00"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data_changes": [
+     {
+      "store": "TRANSACT",
+      "operation": "WRITE",
+      "key": "0000000000000042",
+      "fields": {
+       "TRAN-ID": "0000000000000042",
+       "TRAN-TYPE-CD": "02",
+       "TRAN-CAT-CD": "0002",
+       "TRAN-SOURCE": "POS TERM  ",
+       "TRAN-DESC": "BILL PAYMENT - ONLINE                                                                               ",
+       "TRAN-AMT": "+000000123.45",
+       "TRAN-MERCHANT-ID": "999999999",
+       "TRAN-MERCHANT-NAME": "BILL PAYMENT                                      ",
+       "TRAN-MERCHANT-CITY": "N/A                                               ",
+       "TRAN-MERCHANT-ZIP": "N/A       ",
+       "TRAN-CARD-NUM": "4000000000000001",
+       "TRAN-ORIG-TS": "2022-06-10 10:00:00.000000",
+       "TRAN-PROC-TS": "2022-06-10 10:00:00.000000",
+       "FILLER": "abcdefghijklmnopqrst"
+      }
+     },
+     {
+      "store": "ACCTDAT",
+      "operation": "REWRITE",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-CURR-BAL": "+0000000000.00"
+      }
+     }
+    ]
+   },
+   "deciding_lines": [
+    "app/cbl/COBIL00C.cbl:154-244",
+    "app/cbl/COBIL00C.cbl:249-267",
+    "app/cbl/COBIL00C.cbl:510-532"
+   ],
+   "notes": "ACCT-ACTIVE-STATUS is never tested. The whole balance (123.45) is paid, balance rewritten to zero; the screen is sent twice (after WRITE and at line 242). STARTBR and REWRITE assumed NORMAL; FILLER of record 41 carries over."
+  },
+  {
+   "program": "COBIL00C",
+   "id": "lowercase-confirmation-first-transaction",
+   "then": {
+    "screen": {
+     "map": "COBIL0A",
+     "mapset": "COBIL00",
+     "erase": true,
+     "sends": 2,
+     "fields": {
+      "TRNNAME": "CB00",
+      "PGMNAME": "COBIL00C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACTIDIN": "           ",
+      "CURBAL": "              ",
+      "CONFIRM": " ",
+      "ERRMSG": "Payment successful.  Your Transaction ID is 0000000000000001.                 "
+     },
+     "attributes": {
+      "ERRMSG": "color GREEN (DFHGREEN)"
+     },
+     "cursor": "ACTIDIN"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CB00"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data_changes": [
+     {
+      "store": "TRANSACT",
+      "operation": "WRITE",
+      "key": "0000000000000001",
+      "fields": {
+       "TRAN-ID": "0000000000000001",
+       "TRAN-TYPE-CD": "02",
+       "TRAN-CAT-CD": "0002",
+       "TRAN-SOURCE": "POS TERM  ",
+       "TRAN-DESC": "BILL PAYMENT - ONLINE                                                                               ",
+       "TRAN-AMT": "+000000123.45",
+       "TRAN-MERCHANT-ID": "999999999",
+       "TRAN-MERCHANT-NAME": "BILL PAYMENT                                      ",
+       "TRAN-MERCHANT-CITY": "N/A                                               ",
+       "TRAN-MERCHANT-ZIP": "N/A       ",
+       "TRAN-CARD-NUM": "4000000000000001",
+       "TRAN-ORIG-TS": "2022-06-10 10:00:00.000000",
+       "TRAN-PROC-TS": "2022-06-10 10:00:00.000000",
+       "FILLER": {
+        "undecidable": "INITIALIZE skips FILLER and READPREV ENDFILE did not fill TRAN-RECORD, so FILLER is the initial working-storage content, decided by the platform"
+       }
+      }
+     },
+     {
+      "store": "ACCTDAT",
+      "operation": "REWRITE",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-CURR-BAL": "+0000000000.00"
+      }
+     }
+    ]
+   },
+   "deciding_lines": [
+    "app/cbl/COBIL00C.cbl:173-177",
+    "app/cbl/COBIL00C.cbl:208-244",
+    "app/cbl/COBIL00C.cbl:484-488",
+    "app/cbl/COBIL00C.cbl:510-532"
+   ],
+   "notes": "'y' is accepted like 'Y'. READPREV ENDFILE moves ZEROS to TRAN-ID, so the first id is 1. WRITE and REWRITE assumed NORMAL (not in the given)."
+  },
+  {
+   "program": "COBIL00C",
+   "id": "startbr-not-found-continues-to-readprev",
+   "then": {
+    "screen": {
+     "map": "COBIL0A",
+     "mapset": "COBIL00",
+     "erase": true,
+     "sends": 3,
+     "first_send": {
+      "fields": {
+       "TRNNAME": "CB00",
+       "PGMNAME": "COBIL00C",
+       "TITLE01": "      AWS Mainframe Modernization       ",
+       "TITLE02": "              CardDemo                  ",
+       "CURDATE": "06/10/22",
+       "CURTIME": "10:00:00",
+       "ACTIDIN": "00000000001",
+       "CURBAL": "+0000000123.45",
+       "CONFIRM": "Y",
+       "ERRMSG": "Transaction ID NOT found...                                                   "
+      },
+      "cursor": "ACTIDIN"
+     },
+     "fields": {
+      "TRNNAME": "CB00",
+      "PGMNAME": "COBIL00C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACTIDIN": "           ",
+      "CURBAL": "              ",
+      "CONFIRM": " ",
+      "ERRMSG": "Payment successful.  Your Transaction ID is 0000000000000001.                 "
+     },
+     "attributes": {
+      "ERRMSG": "color GREEN (DFHGREEN)"
+     },
+     "cursor": "ACTIDIN"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CB00"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data_changes": [
+     {
+      "store": "TRANSACT",
+      "operation": "WRITE",
+      "key": "0000000000000001",
+      "fields": {
+       "TRAN-ID": "0000000000000001",
+       "TRAN-TYPE-CD": "02",
+       "TRAN-CAT-CD": "0002",
+       "TRAN-SOURCE": "POS TERM  ",
+       "TRAN-DESC": "BILL PAYMENT - ONLINE                                                                               ",
+       "TRAN-AMT": "+000000123.45",
+       "TRAN-MERCHANT-ID": "999999999",
+       "TRAN-MERCHANT-NAME": "BILL PAYMENT                                      ",
+       "TRAN-MERCHANT-CITY": "N/A                                               ",
+       "TRAN-MERCHANT-ZIP": "N/A       ",
+       "TRAN-CARD-NUM": "4000000000000001",
+       "TRAN-ORIG-TS": "2022-06-10 10:00:00.000000",
+       "TRAN-PROC-TS": "2022-06-10 10:00:00.000000",
+       "FILLER": {
+        "undecidable": "INITIALIZE skips FILLER and READPREV ENDFILE did not fill TRAN-RECORD, so FILLER is the initial working-storage content, decided by the platform"
+       }
+      }
+     },
+     {
+      "store": "ACCTDAT",
+      "operation": "REWRITE",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-CURR-BAL": "+0000000000.00"
+      }
+     }
+    ]
+   },
+   "deciding_lines": [
+    "app/cbl/COBIL00C.cbl:208-244",
+    "app/cbl/COBIL00C.cbl:441-467",
+    "app/cbl/COBIL00C.cbl:484-488",
+    "app/cbl/COBIL00C.cbl:510-532"
+   ],
+   "notes": "SEND-BILLPAY-SCREEN does not return and nothing re-tests WS-ERR-FLG inside the CONF-PAY-YES block: after the error screen the payment is still written (id 1), the balance zeroed, and the success message overwrites the error. WRITE and REWRITE assumed NORMAL."
+  },
+  {
+   "program": "COBIL00C",
+   "id": "startbr-other-error-continues-to-readprev",
+   "then": {
+    "screen": {
+     "map": "COBIL0A",
+     "mapset": "COBIL00",
+     "erase": true,
+     "sends": 3,
+     "first_send": {
+      "fields": {
+       "TRNNAME": "CB00",
+       "PGMNAME": "COBIL00C",
+       "TITLE01": "      AWS Mainframe Modernization       ",
+       "TITLE02": "              CardDemo                  ",
+       "CURDATE": "06/10/22",
+       "CURTIME": "10:00:00",
+       "ACTIDIN": "00000000001",
+       "CURBAL": "+0000000123.45",
+       "CONFIRM": "Y",
+       "ERRMSG": "Unable to lookup Transaction...                                               "
+      },
+      "cursor": "ACTIDIN"
+     },
+     "fields": {
+      "TRNNAME": "CB00",
+      "PGMNAME": "COBIL00C",
+      "TITLE01": "      AWS Mainframe Modernization       ",
+      "TITLE02": "              CardDemo                  ",
+      "CURDATE": "06/10/22",
+      "CURTIME": "10:00:00",
+      "ACTIDIN": "           ",
+      "CURBAL": "              ",
+      "CONFIRM": " ",
+      "ERRMSG": "Payment successful.  Your Transaction ID is 0000000000000001.                 "
+     },
+     "attributes": {
+      "ERRMSG": "color GREEN (DFHGREEN)"
+     },
+     "cursor": "ACTIDIN"
+    },
+    "transfer": {
+     "command": "RETURN",
+     "transid": "CB00"
+    },
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1"
+    },
+    "data_changes": [
+     {
+      "store": "TRANSACT",
+      "operation": "WRITE",
+      "key": "0000000000000001",
+      "fields": {
+       "TRAN-ID": "0000000000000001",
+       "TRAN-TYPE-CD": "02",
+       "TRAN-CAT-CD": "0002",
+       "TRAN-SOURCE": "POS TERM  ",
+       "TRAN-DESC": "BILL PAYMENT - ONLINE                                                                               ",
+       "TRAN-AMT": "+000000123.45",
+       "TRAN-MERCHANT-ID": "999999999",
+       "TRAN-MERCHANT-NAME": "BILL PAYMENT                                      ",
+       "TRAN-MERCHANT-CITY": "N/A                                               ",
+       "TRAN-MERCHANT-ZIP": "N/A       ",
+       "TRAN-CARD-NUM": "4000000000000001",
+       "TRAN-ORIG-TS": "2022-06-10 10:00:00.000000",
+       "TRAN-PROC-TS": "2022-06-10 10:00:00.000000",
+       "FILLER": {
+        "undecidable": "INITIALIZE skips FILLER and READPREV ENDFILE did not fill TRAN-RECORD, so FILLER is the initial working-storage content, decided by the platform"
+       }
+      }
+     },
+     {
+      "store": "ACCTDAT",
+      "operation": "REWRITE",
+      "key": "00000000001",
+      "fields": {
+       "ACCT-CURR-BAL": "+0000000000.00"
+      }
+     }
+    ],
+    "messages": {
+     "undecidable": "DISPLAY 'RESP:' WS-RESP-CD 'REAS:' WS-REAS-CD is executed (to the CICS log); RESP is the IOERR code (17), but RESP2 and the printed form of a S9(9) COMP item are decided by the platform"
+    }
+   },
+   "deciding_lines": [
+    "app/cbl/COBIL00C.cbl:208-244",
+    "app/cbl/COBIL00C.cbl:441-467",
+    "app/cbl/COBIL00C.cbl:484-488",
+    "app/cbl/COBIL00C.cbl:510-532"
+   ],
+   "notes": "Same as NOTFND, plus a DISPLAY: the error is shown, then overwritten by 'Payment successful' with the record written and the balance zeroed. WRITE and REWRITE assumed NORMAL."
+  }
+ ]
+}

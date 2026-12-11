@@ -1,0 +1,21 @@
+{
+ "source": "tests/scenarios/COACTVWC/codex-answer.md:3 (\"Fixture conventions: unspecified record/COMMAREA fields have their PIC defaults.\")",
+ "data": [
+  {
+   "store": "ACCTDAT",
+   "values": {
+    "ACCT-ACTIVE-STATUS": " ",
+    "ACCT-CURR-BAL": "+0000000000.00",
+    "ACCT-CREDIT-LIMIT": "+0000000000.00",
+    "ACCT-CASH-CREDIT-LIMIT": "+0000000000.00",
+    "ACCT-OPEN-DATE": "          ",
+    "ACCT-EXPIRAION-DATE": "          ",
+    "ACCT-REISSUE-DATE": "          ",
+    "ACCT-CURR-CYC-CREDIT": "+0000000000.00",
+    "ACCT-CURR-CYC-DEBIT": "+0000000000.00",
+    "ACCT-ADDR-ZIP": "          ",
+    "ACCT-GROUP-ID": "          "
+   }
+  }
+ ]
+}

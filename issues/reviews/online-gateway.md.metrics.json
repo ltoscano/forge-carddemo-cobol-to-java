@@ -1,0 +1,80 @@
+{
+ "step": "review-unit-57",
+ "output": "issues/reviews/online-gateway.md",
+ "duration": {
+  "started_at": "2026-11-30T21:25:35+00:00",
+  "finished_at": "2026-11-30T21:28:49+00:00",
+  "seconds": 194.5
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical check",
+   "started_at": "2026-11-30T21:25:39+00:00",
+   "seconds": 8.0
+  },
+  {
+   "phase": "2/5 read the diff",
+   "started_at": "2026-11-30T21:25:47+00:00",
+   "seconds": 0.0,
+   "skipped": "no pull request: the agent stopped"
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-11-30T21:25:47+00:00",
+   "seconds": 0.0,
+   "skipped": "no pull request to merge"
+  },
+  {
+   "phase": "4/5 the stop",
+   "started_at": "2026-11-30T21:25:47+00:00",
+   "seconds": 182.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-11-30T21:28:49+00:00",
+   "seconds": 0.5,
+   "duration_unreliable": true
+  }
+ ],
+ "session_id": "85215c6b-cb59-4938-acdc-3ace9f9a28ad",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 26,
+    "input": 52,
+    "output": 17544,
+    "cache_read": 2333104,
+    "cache_write_5m": 0,
+    "cache_write_1h": 41592
+   },
+   "by_scope": {
+    "main": {
+     "requests": 26,
+     "input": 52,
+     "output": 17544,
+     "cache_read": 2333104,
+     "cache_write_5m": 0,
+     "cache_write_1h": 41592
+    }
+   },
+   "cost_usd": 1.1504,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.1504,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)"
+ ]
+}

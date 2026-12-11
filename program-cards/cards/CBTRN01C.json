@@ -1,0 +1,233 @@
+{
+ "program": "CBTRN01C",
+ "path": "app/cbl/CBTRN01C.cbl",
+ "module": "base",
+ "lines": 494,
+ "code_lines": 415,
+ "family": "batch-not-run-by-any-jcl",
+ "starts": {
+  "transactions": [],
+  "jobs": [],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [
+   {
+    "store": "ACCTFILE",
+    "dataset": null,
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN01C.cbl:243",
+      "expect": "READ"
+     }
+    ],
+    "file": "ACCOUNT-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "CARDFILE",
+    "dataset": null,
+    "access": "batch",
+    "operations": [
+     "OPEN"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN01C.cbl:309",
+      "expect": "OPEN"
+     }
+    ],
+    "file": "CARD-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "CUSTFILE",
+    "dataset": null,
+    "access": "batch",
+    "operations": [
+     "OPEN"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN01C.cbl:273",
+      "expect": "OPEN"
+     }
+    ],
+    "file": "CUSTOMER-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "DALYTRAN",
+    "dataset": null,
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "DALYTRAN-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN01C.cbl:203",
+      "expect": "READ"
+     }
+    ],
+    "file": "DALYTRAN-FILE",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "TRANFILE",
+    "dataset": null,
+    "access": "batch",
+    "operations": [
+     "OPEN"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN01C.cbl:345",
+      "expect": "OPEN"
+     }
+    ],
+    "file": "TRANSACT-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   },
+   {
+    "store": "XREFFILE",
+    "dataset": null,
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBTRN01C.cbl:229",
+      "expect": "READ"
+     }
+    ],
+    "file": "XREF-FILE",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CEE3ABD",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/CBTRN01C.cbl:473",
+     "expect": "CEE3ABD"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "CVACT01Y",
+   "path": "app/cpy/CVACT01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN01C.cbl:119",
+    "expect": "CVACT01Y"
+   }
+  },
+  {
+   "name": "CVACT02Y",
+   "path": "app/cpy/CVACT02Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN01C.cbl:114",
+    "expect": "CVACT02Y"
+   }
+  },
+  {
+   "name": "CVACT03Y",
+   "path": "app/cpy/CVACT03Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN01C.cbl:109",
+    "expect": "CVACT03Y"
+   }
+  },
+  {
+   "name": "CVCUS01Y",
+   "path": "app/cpy/CVCUS01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN01C.cbl:104",
+    "expect": "CVCUS01Y"
+   }
+  },
+  {
+   "name": "CVTRA05Y",
+   "path": "app/cpy/CVTRA05Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN01C.cbl:124",
+    "expect": "CVTRA05Y"
+   }
+  },
+  {
+   "name": "CVTRA06Y",
+   "path": "app/cpy/CVTRA06Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBTRN01C.cbl:99",
+    "expect": "CVTRA06Y"
+   }
+  }
+ ],
+ "unresolved": [
+  "DD name ACCTFILE is not resolved to a dataset: no job step that runs this program defines it",
+  "DD name CARDFILE is not resolved to a dataset: no job step that runs this program defines it",
+  "DD name CUSTFILE is not resolved to a dataset: no job step that runs this program defines it",
+  "DD name DALYTRAN is not resolved to a dataset: no job step that runs this program defines it",
+  "DD name TRANFILE is not resolved to a dataset: no job step that runs this program defines it",
+  "DD name XREFFILE is not resolved to a dataset: no job step that runs this program defines it",
+  "nothing in the extracted facts starts this program (no transaction, job step, CALL or transfer of control): find how it is started, or record it as unreferenced"
+ ],
+ "notes": {
+  "source": "written by a model, not extracted",
+  "text": "## Resolved by reading the source\n- \"nothing in the extracted facts starts this program ...\": confirmed unreferenced. No JCL member, procedure,\n  scheduler entry, CSD definition, script or other program names it: `rg -n -i CBTRN01C legacy` returns only lines of\n  `app/cbl/CBTRN01C.cbl` itself.\n\n## Still unknown\n- \"DD name DALYTRAN is not resolved ...\", \"DD name XREFFILE ...\", \"DD name ACCTFILE ...\": no job runs CBTRN01C, so no\n  JCL binds its DD names (`app/cbl/CBTRN01C.cbl:29`, `:40`, `:52`) to datasets. Looked for: any step with\n  `PGM=CBTRN01C` or a launcher naming it; none. The same three DD names are bound in job POSTTRAN for program\n  CBTRN02C (`app/jcl/POSTTRAN.jcl:30-31`, `:32-33`, `:39-40`, to AWS.M2.CARDDEMO.DALYTRAN.PS,\n  CARDXREF.VSAM.KSDS and ACCTDATA.VSAM.KSDS). That is a hint about what CBTRN01C would read if it were run, not\n  evidence of what it reads.\n"
+ }
+}

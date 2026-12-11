@@ -1,0 +1,56 @@
+COPAU1A (map set COPAU01, app/app-authorization-ims-db2-mq/bms/COPAU01.bms:26), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                           View Authorization Details                           |
+|                                                                                |
+|                                                                                |
+|  Card #:  ................    Auth Date:   .........   Auth Time:   .........  |
+|                                                                                |
+|  Auth Resp:      Resp Reason:   ...................    Auth Code:   .....      |
+|                                                                                |
+|  Amount:   ...........      POS Entry Mode:   ...      Source   :   .........  |
+|                                                                                |
+|  MCC Code:   ...        Card Exp. Date:   ....     Auth Type:   .............  |
+|                                                                                |
+|  Tran Id:   ..............    Match Status:        Fraud Status:   .........   |
+|                                                                                |
+|  Merchant Details -----------------------------------------------------------  |
+|                                                                                |
+|  Name:   ........................       Merchant ID:   ..............          |
+|                                                                                |
+|  City:   ........................       State:   .    Zip:   .........         |
+|                                                                                |
+| .............................................................................. |
+|  F3=Back  F5=Mark/Remove Fraud  F8=Next Auth                                   |
++--------------------------------------------------------------------------------+
+
+Named fields (27):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:70)
+CARDNUM    row  7 col 12 len  16  output  ASKIP,NORM  PINK  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:85)
+AUTHDT     row  7 col 44 len  10  output  ASKIP,NORM  PINK  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:94)
+AUTHTM     row  7 col 69 len  10  output  ASKIP,NORM  PINK  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:104)
+AUTHRSP    row  9 col 15 len   1  output  ASKIP,NORM  PINK  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:114)
+AUTHRSN    row  9 col 33 len  20  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:124)
+AUTHCD     row  9 col 69 len   6  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:134)
+AUTHAMT    row 11 col 12 len  12  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:144)
+POSEMD     row 11 col 47 len   4  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:154)
+AUTHSRC    row 11 col 69 len  10  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:164)
+MCCCD      row 13 col 14 len   4  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:174)
+CRDEXP     row 13 col 43 len   5  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:184)
+AUTHTYP    row 13 col 65 len  14  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:194)
+TRNID      row 15 col 13 len  15  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:204)
+AUTHMTC    row 15 col 47 len   1  output  ASKIP,NORM  RED  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:214)
+AUTHFRD    row 15 col 68 len  10  output  ASKIP,NORM  RED  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:224)
+MERNAME    row 19 col 10 len  25  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:239)
+MERID      row 19 col 56 len  15  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:249)
+MERCITY    row 21 col 10 len  25  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:259)
+MERST      row 21 col 50 len   2  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:269)
+MERZIP     row 21 col 62 len  10  output  ASKIP,NORM  BLUE  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:279)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/app-authorization-ims-db2-mq/bms/COPAU01.bms:284)

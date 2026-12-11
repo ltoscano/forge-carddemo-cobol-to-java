@@ -1,0 +1,80 @@
+{
+ "step": "adversarial-COBSWAIT",
+ "output": ".agents/adversarial-COBSWAIT/adversarial-review/COBSWAIT/review.md",
+ "duration": {
+  "started_at": "2026-12-03T10:27:21+00:00",
+  "finished_at": "2026-12-03T10:43:08+00:00",
+  "seconds": 947.3
+ },
+ "phases": [
+  {
+   "phase": "1/4 read the program and its tests",
+   "started_at": "2026-12-03T10:27:32+00:00",
+   "seconds": 185.0
+  },
+  {
+   "phase": "2/4 three breaks, one at a time",
+   "started_at": "2026-12-03T10:30:37+00:00",
+   "seconds": 352.0
+  },
+  {
+   "phase": "3/4 invented inputs on legacy and translation",
+   "started_at": "2026-12-03T10:36:29+00:00",
+   "seconds": 365.0
+  },
+  {
+   "phase": "4/4 write and open the pull request",
+   "started_at": "2026-12-03T10:42:34+00:00",
+   "seconds": 34.3
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 37,
+    "input": 76,
+    "output": 21233,
+    "cache_read": 2732931,
+    "cache_write_5m": 373910,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 37,
+     "input": 76,
+     "output": 21233,
+     "cache_read": 2732931,
+     "cache_write_5m": 373910,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 2.8411,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.8411,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a2a455ff0b4e6878b.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-03T10:27:16+00:00",
+  "last_at": "2026-12-03T11:12:59+00:00",
+  "seconds": 2743.2
+ }
+}

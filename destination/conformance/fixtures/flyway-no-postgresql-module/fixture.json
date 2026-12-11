@@ -1,0 +1,6 @@
+{
+ "rule": "flyway",
+ "what": "module loader without flyway-database-postgresql",
+ "command": "./conformance/check.sh flyway",
+ "expect_in_output": "conformance: FAIL flyway"
+}

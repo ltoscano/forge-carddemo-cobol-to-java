@@ -1,0 +1,160 @@
+{
+ "program": "CBPAUP0C",
+ "scenarios": [
+  {
+   "id": "debug-processing-across-two-summaries",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001",
+       "PA-APPROVED-AUTH-AMT": "+000000010.25"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-APPROVED-AMT": "+0000000010.25"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000002"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0001"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000002",
+       "PA-AUTH-DATE-9C": "+77837",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00"
+      }
+     }
+    ],
+    "ims_responses": [
+     {
+      "call": 9,
+      "DIBSTAT": "GB"
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "parm": "05|99999|99999|Y|"
+   }
+  },
+  {
+   "id": "delete-nonapproved-detail-and-zero-approved-summary",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0000",
+       "PA-APPROVED-AUTH-AMT": "+000000000.00",
+       "PA-DECLINED-AUTH-CNT": "+0001",
+       "PA-DECLINED-AUTH-AMT": "+000000080.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "  ",
+       "PA-TRANSACTION-AMT": "+0000000020.25",
+       "PA-APPROVED-AMT": "+0000000900.00"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "parm": "05|99999|99999|N|"
+   }
+  },
+  {
+   "id": "clear-delete-qualification-for-next-detail",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "IMS",
+      "segment": "PAUTSUM0",
+      "key": {
+       "PA-ACCT-ID": "+00000000001"
+      },
+      "fields": {
+       "PA-APPROVED-AUTH-CNT": "+0002",
+       "PA-APPROVED-AUTH-AMT": "+000000100.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77843",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-APPROVED-AMT": "+0000000040.00"
+      }
+     },
+     {
+      "store": "IMS",
+      "segment": "PAUTDTL1",
+      "key": {
+       "PA-ACCT-ID": "+00000000001",
+       "PA-AUTH-DATE-9C": "+77842",
+       "PA-AUTH-TIME-9C": "+000000001"
+      },
+      "fields": {
+       "PA-AUTH-RESP-CODE": "00",
+       "PA-APPROVED-AMT": "+0000000060.00"
+      }
+     }
+    ],
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "run": true,
+    "parm": "05|99999|99999|N|"
+   }
+  }
+ ]
+}

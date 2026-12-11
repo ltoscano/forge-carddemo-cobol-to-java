@@ -1,0 +1,110 @@
+{
+ "step": "parity-tests-2-java",
+ "output": "tests/REPORT.md",
+ "duration": {
+  "started_at": "2026-11-29T16:37:42+00:00",
+  "finished_at": "2026-11-29T18:20:00+00:00",
+  "seconds": 6138.7
+ },
+ "phases": [
+  {
+   "phase": "1/8 check what we stand on",
+   "started_at": "2026-11-29T16:38:01+00:00",
+   "seconds": 158.0
+  },
+  {
+   "phase": "2/8 module and the two contracts",
+   "started_at": "2026-11-29T16:40:39+00:00",
+   "seconds": 621.0
+  },
+  {
+   "phase": "3/8 harness of the reference cases",
+   "started_at": "2026-11-29T16:51:00+00:00",
+   "seconds": 2412.0
+  },
+  {
+   "phase": "4/8 scenarios from the other model: check and second round",
+   "started_at": "2026-11-29T17:31:12+00:00",
+   "seconds": 70.0
+  },
+  {
+   "phase": "5/8 read a sample of the scenarios",
+   "started_at": "2026-11-29T17:32:22+00:00",
+   "seconds": 1101.0
+  },
+  {
+   "phase": "6/8 paragraphs the scenarios do not reach",
+   "started_at": "2026-11-29T17:50:43+00:00",
+   "seconds": 624.0
+  },
+  {
+   "phase": "7/8 harness of the scenarios",
+   "started_at": "2026-11-29T18:01:07+00:00",
+   "seconds": 307.0
+  },
+  {
+   "phase": "8/8 clean state, report, metrics",
+   "started_at": "2026-11-29T18:06:14+00:00",
+   "seconds": 826.7
+  }
+ ],
+ "session_id": "b5634e0b-89f0-4f13-bc56-6a6b18e26053",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 348,
+    "input": 716,
+    "output": 569494,
+    "cache_read": 72852361,
+    "cache_write_5m": 1826412,
+    "cache_write_1h": 434433
+   },
+   "by_scope": {
+    "main": {
+     "requests": 160,
+     "input": 340,
+     "output": 217304,
+     "cache_read": 51777727,
+     "cache_write_5m": 0,
+     "cache_write_1h": 434433
+    },
+    "subagents": {
+     "requests": 188,
+     "input": 376,
+     "output": 352190,
+     "cache_read": 21074634,
+     "cache_write_5m": 1826412,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 38.5707,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [
+  {
+   "name": "codex",
+   "model": "gpt-6.1-sol",
+   "tokens_total": 4549254,
+   "seconds": 28131.0,
+   "cost_usd": null,
+   "note": "tokens as reported by the external tool; no price available: cost not computed"
+  }
+ ],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 38.5707,
+  "complete": false,
+  "not_priced": [
+   "external codex (gpt-6.1-sol)"
+  ],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

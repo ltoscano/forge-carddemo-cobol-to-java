@@ -1,0 +1,10 @@
+{"program": "CBTRN02C", "origin": "constructed",
+ "purpose": "Daily transactions rejected for the three reasons the shipped data never gives (100 unknown card, 101 account not found, 103 received after expiration), next to one that posts",
+ "targets": ["app/cbl/CBTRN02C.cbl:375", "app/cbl/CBTRN02C.cbl:385-386", "app/cbl/CBTRN02C.cbl:397-398", "app/cbl/CBTRN02C.cbl:417-418"],
+ "inputs": {"DALYTRAN": {"file": "DALYTRAN"},
+            "TRANFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT"},
+            "XREFFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS"},
+            "ACCTFILE": {"file": "ACCTFILE"},
+            "TCATBALF": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS"}},
+ "stubs": ["stubs/CEE3ABD.cbl"], "env": {"COB_CURRENT_DATE": "2022/06/10 23:00:00"}, "expect_exit": 4,
+ "volatile": {"TRANFILE": [{"field": "TRAN-PROC-TS (hundredths of a second)", "offset": 324, "length": 2, "why": "set from FUNCTION CURRENT-DATE (CBTRN02C.cbl:693, :700); COB_CURRENT_DATE fixes the clock to the second, not the hundredths"}]}}

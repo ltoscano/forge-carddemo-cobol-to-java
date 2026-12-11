@@ -1,0 +1,50 @@
+{
+ "step": "adversarial-review",
+ "output": ".agents/orchestration/adversarial-review/REPORT.md",
+ "duration": {
+  "started_at": "2026-12-03T10:27:09+00:00",
+  "finished_at": "2026-12-03T12:19:40+00:00",
+  "seconds": 6751.0
+ },
+ "phases": [],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-fable-5-2": {
+   "tokens": {
+    "requests": 41,
+    "input": 94,
+    "output": 28329,
+    "cache_read": 6469388,
+    "cache_write_5m": 0,
+    "cache_write_1h": 164781
+   },
+   "by_scope": {
+    "main": {
+     "requests": 41,
+     "input": 94,
+     "output": 28329,
+     "cache_read": 6469388,
+     "cache_write_5m": 0,
+     "cache_write_1h": 164781
+    }
+   },
+   "cost_usd": 5.0643,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 5.0643,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

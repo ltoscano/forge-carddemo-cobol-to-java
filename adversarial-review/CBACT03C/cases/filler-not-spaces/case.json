@@ -1,0 +1,18 @@
+{
+ "program": "CBACT03C",
+ "origin": "constructed",
+ "purpose": "Records whose FILLER X(14) holds text: DISPLAY of the group shows it",
+ "targets": [
+  "app/cbl/CBACT03C.cbl:74-81",
+  "app/cbl/CBACT03C.cbl:92-116"
+ ],
+ "inputs": {
+  "XREFFILE": {
+   "file": "XREFFILE"
+  }
+ },
+ "stubs": [
+  "stubs/CEE3ABD.cbl"
+ ],
+ "expect_exit": 0
+}

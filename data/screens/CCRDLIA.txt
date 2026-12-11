@@ -1,0 +1,74 @@
+CCRDLIA (map set COCRDLI, app/bms/COCRDLI.bms:25), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                               List Credit Cards                      Page  ___ |
+|                                                                                |
+|                      Account Number    :   ___________                         |
+|                      Credit Card Number:   ________________                    |
+|                                                                                |
+|          Select     Account Number           Card Number         Active        |
+|          ------    ---------------        ---------------       --------       |
+|            .         ...........          ................        .            |
+|            . .       ...........          ................        .            |
+|            . .       ...........          ................        .            |
+|            . .       ...........          ................        .            |
+|            . .       ...........          ................        .            |
+|            . .       ...........          ................        .            |
+|            . .       ...........          ................        .            |
+|                                                                                |
+|                                                                                |
+|                   .............................................                |
+|                                                                                |
+|                                                                                |
+| .............................................................................. |
+|   F3=Exit F7=Backward  F8=Forward                                              |
++--------------------------------------------------------------------------------+
+
+Named fields (45):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/COCRDLI.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/bms/COCRDLI.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,NORM  BLUE  (app/bms/COCRDLI.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,NORM  BLUE  (app/bms/COCRDLI.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,NORM  YELLOW  (app/bms/COCRDLI.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,NORM  BLUE  (app/bms/COCRDLI.bms:70)
+PAGENO     row  4 col 77 len   3  input     (app/bms/COCRDLI.bms:82)
+ACCTSID    row  6 col 45 len  11  input   FSET,IC,NORM,UNPROT  GREEN  (app/bms/COCRDLI.bms:89)
+CARDSID    row  7 col 45 len  16  input   FSET,NORM,UNPROT  GREEN  (app/bms/COCRDLI.bms:101)
+CRDSEL1    row 11 col 13 len   1  output  FSET,NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:140)
+ACCTNO1    row 11 col 23 len  11  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:147)
+CRDNUM1    row 11 col 44 len  16  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:152)
+CRDSTS1    row 11 col 68 len   1  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:157)
+CRDSEL2    row 12 col 13 len   1  output  FSET,NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:162)
+CRDSTP2    row 12 col 15 len   1  output  ASKIP,DRK,FSET  DEFAULT  (app/bms/COCRDLI.bms:169)
+ACCTNO2    row 12 col 23 len  11  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:174)
+CRDNUM2    row 12 col 44 len  16  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:179)
+CRDSTS2    row 12 col 68 len   1  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:184)
+CRDSEL3    row 13 col 13 len   1  output  FSET,NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:189)
+CRDSTP3    row 13 col 15 len   1  output  ASKIP,DRK,FSET  DEFAULT  (app/bms/COCRDLI.bms:196)
+ACCTNO3    row 13 col 23 len  11  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:201)
+CRDNUM3    row 13 col 44 len  16  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:206)
+CRDSTS3    row 13 col 68 len   1  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:211)
+CRDSEL4    row 14 col 13 len   1  output  FSET,NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:216)
+CRDSTP4    row 14 col 15 len   1  output  ASKIP,DRK,FSET  DEFAULT  (app/bms/COCRDLI.bms:223)
+ACCTNO4    row 14 col 23 len  11  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:228)
+CRDNUM4    row 14 col 44 len  16  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:233)
+CRDSTS4    row 14 col 68 len   1  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:238)
+CRDSEL5    row 15 col 13 len   1  output  FSET,NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:243)
+CRDSTP5    row 15 col 15 len   1  output  ASKIP,DRK,FSET  DEFAULT  (app/bms/COCRDLI.bms:250)
+ACCTNO5    row 15 col 23 len  11  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:255)
+CRDNUM5    row 15 col 44 len  16  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:260)
+CRDSTS5    row 15 col 68 len   1  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:265)
+CRDSEL6    row 16 col 13 len   1  output  FSET,NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:270)
+CRDSTP6    row 16 col 15 len   1  output  ASKIP,DRK,FSET  DEFAULT  (app/bms/COCRDLI.bms:277)
+ACCTNO6    row 16 col 23 len  11  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:282)
+CRDNUM6    row 16 col 44 len  16  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:287)
+CRDSTS6    row 16 col 68 len   1  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:292)
+CRDSEL7    row 17 col 13 len   1  output  FSET,NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:297)
+CRDSTP7    row 17 col 15 len   1  output  ASKIP,DRK,FSET  DEFAULT  (app/bms/COCRDLI.bms:304)
+ACCTNO7    row 17 col 23 len  11  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:309)
+CRDNUM7    row 17 col 44 len  16  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:314)
+CRDSTS7    row 17 col 68 len   1  output  NORM,PROT  DEFAULT  (app/bms/COCRDLI.bms:319)
+INFOMSG    row 20 col 20 len  45  output  PROT  NEUTRAL  (app/bms/COCRDLI.bms:324)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/bms/COCRDLI.bms:331)

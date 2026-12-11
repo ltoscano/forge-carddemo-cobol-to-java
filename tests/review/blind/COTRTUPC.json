@@ -1,0 +1,170 @@
+{
+ "program": "COTRTUPC",
+ "scenarios": [
+  {
+   "id": "confirm-delete-with-pf16",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "9",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Old"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF16",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "99"
+    }
+   }
+  },
+  {
+   "id": "insert-after-update-not-found",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "99",
+      "absent": true
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF17",
+    "map": "CTRTUPA",
+    "fields": {}
+   }
+  },
+  {
+   "id": "update-existing",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               ",
+     "TTUP-NEW-TTYP-TYPE": "01",
+     "TTUP-NEW-TTYP-TYPE-DESC": "New 2                                             "
+    },
+    "clock": "2022-06-10 10:00:00",
+    "data": [
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "Other writer"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "aid": "PF5",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "99",
+     "TRTYDSC": "Ignored"
+    }
+   }
+  },
+  {
+   "id": "admin-entry",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "0",
+     "CDEMO-FROM-PROGRAM": "COADM01C",
+     "CDEMO-FROM-TRANID": "CA00",
+     "CDEMO-USER-ID": "ADMIN001",
+     "CDEMO-USER-TYPE": "A",
+     "CDEMO-ACCT-ID": "12345678901",
+     "TTUP-CHANGE-ACTION": "N",
+     "TTUP-OLD-TTYP-TYPE": "01",
+     "TTUP-OLD-TTYP-TYPE-DESC": "Old                                               "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {}
+   }
+  },
+  {
+   "id": "asterisk-key",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "* ",
+     "TRTYDSC": "Unused"
+    }
+   }
+  },
+  {
+   "id": "blank-description",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "R",
+     "TTUP-NEW-TTYP-TYPE": "99",
+     "TTUP-NEW-TTYP-TYPE-DESC": "Draft                                             "
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "99",
+     "TRTYDSC": "*"
+    }
+   }
+  },
+  {
+   "id": "blank-key",
+   "given": {
+    "commarea": {
+     "CDEMO-PGM-CONTEXT": "1",
+     "TTUP-CHANGE-ACTION": "\u0000"
+    },
+    "clock": "2022-06-10 10:00:00"
+   },
+   "when": {
+    "aid": "ENTER",
+    "map": "CTRTUPA",
+    "fields": {
+     "TRTYPCD": "  ",
+     "TRTYDSC": "Unused"
+    }
+   }
+  }
+ ]
+}

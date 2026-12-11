@@ -1,0 +1,6 @@
+{
+ "rule": "embedded-broker-substitute",
+ "what": "a test of online with spring.artemis.mode=embedded",
+ "command": "./conformance/check.sh embedded-broker-substitute",
+ "expect_in_output": "conformance: FAIL embedded-broker-substitute"
+}

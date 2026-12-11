@@ -1,0 +1,1273 @@
+{
+ "stores": [
+  {
+   "entity": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+   "context": "accounts",
+   "names": [
+    "ARRYFILE"
+   ],
+   "writers": [
+    "CBACT01C"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 110,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "CBACT01C:ARR-ARRAY-REC",
+   "layout_candidates": [],
+   "fd_records": [
+    "CBACT01C:ARR-ARRAY-REC"
+   ],
+   "decided": "D2. CBACT01C writes its FD record directly (legacy/app/cbl/CBACT01C.cbl:72-78, WRITE at :264); it holds COMP-3 fields, so the program record is the layout, not text.",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+   "context": "accounts",
+   "names": [
+    "OUTFILE"
+   ],
+   "writers": [
+    "CBACT01C"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 107,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "CBACT01C:OUT-ACCT-REC",
+   "layout_candidates": [],
+   "fd_records": [
+    "CBACT01C:OUT-ACCT-REC"
+   ],
+   "decided": "D2. CBACT01C writes its FD record directly (legacy/app/cbl/CBACT01C.cbl:57-69, WRITE at :243); OUT-ACCT-CURR-CYC-DEBIT is COMP-3.",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+   "context": "accounts",
+   "names": [
+    "VBRCFILE"
+   ],
+   "writers": [
+    "CBACT01C"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 80,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "text",
+   "layout_candidates": [
+    "CODATECN:CODATECN-REC"
+   ],
+   "fd_records": [
+    "CBACT01C:VBR-REC"
+   ],
+   "decided": "D2. Variable-length file (RECORDING MODE V, 10 to 80 bytes, legacy/app/cbl/CBACT01C.cbl:80-85) with two records told apart by length only: VBRC-REC1 12 bytes and VBRC-REC2 39 bytes (:296-309, :123-130). Both are DISPLAY only (zoned overpunch is a character), so the bytes are characters; 80 is the maximum length, not a fixed one.",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+   "context": "accounts",
+   "names": [
+    "ACCTDAT",
+    "ACCTFILE"
+   ],
+   "writers": [
+    "CBACT04C",
+    "CBTRN02C",
+    "COACTUPC",
+    "COBIL00C"
+   ],
+   "readers": [
+    "CBACT01C",
+    "CBEXPORT",
+    "CBSTM03B",
+    "CBTRN01C",
+    "COACCT01",
+    "COACTVWC",
+    "COPAUA0C",
+    "COPAUS0C"
+   ],
+   "kind": "file",
+   "organization": "INDEXED",
+   "record_length": 300,
+   "variable_length": false,
+   "key": {
+    "offset": 0,
+    "length": 11
+   },
+   "defined_at": "app/jcl/ACCTFILE.jcl",
+   "alternate_keys": [],
+   "loaded_from": [
+    {
+     "from": "AWS.M2.CARDDEMO.ACCTDATA.PS",
+     "at": "app/jcl/ACCTFILE.jcl:35"
+    }
+   ],
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS",
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "layout_candidates": [
+    "CVACT01Y:ACCOUNT-RECORD"
+   ],
+   "fd_records": [
+    "CBACT01C:FD-ACCTFILE-REC",
+    "CBACT04C:FD-ACCTFILE-REC",
+    "CBACT04C:FD-ACCTFILE-REC",
+    "CBSTM03B:FD-ACCTFILE-REC",
+    "CBTRN01C:FD-ACCTFILE-REC",
+    "CBTRN02C:FD-ACCTFILE-REC",
+    "CBTRN02C:FD-ACCTFILE-REC",
+    "CVACT01Y:ACCOUNT-RECORD"
+   ],
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+   "context": "accounts",
+   "names": [
+    "CUSTDAT",
+    "CUSTFILE"
+   ],
+   "writers": [
+    "COACTUPC"
+   ],
+   "readers": [
+    "CBCUS01C",
+    "CBEXPORT",
+    "CBSTM03B",
+    "CBTRN01C",
+    "COACTVWC",
+    "COPAUA0C",
+    "COPAUS0C"
+   ],
+   "kind": "file",
+   "organization": "INDEXED",
+   "record_length": 500,
+   "variable_length": false,
+   "key": {
+    "offset": 0,
+    "length": 9
+   },
+   "defined_at": "app/jcl/CUSTFILE.jcl",
+   "alternate_keys": [],
+   "loaded_from": [
+    {
+     "from": "AWS.M2.CARDDEMO.CUSTDATA.PS",
+     "at": "app/jcl/CUSTFILE.jcl:41"
+    }
+   ],
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS",
+   "layout": "CVCUS01Y:CUSTOMER-RECORD",
+   "layout_candidates": [
+    "CVCUS01Y:CUSTOMER-RECORD"
+   ],
+   "fd_records": [
+    "CBCUS01C:FD-CUSTFILE-REC",
+    "CBSTM03B:FD-CUSTFILE-REC",
+    "CBTRN01C:FD-CUSTFILE-REC",
+    "CVCUS01Y:CUSTOMER-RECORD"
+   ],
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.STATEMNT.HTML",
+   "context": "accounts",
+   "names": [
+    "HTMLFILE"
+   ],
+   "writers": [
+    "CBSTM03A"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": null,
+   "record_length": 100,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "text",
+   "layout_candidates": [],
+   "fd_records": [
+    "CBSTM03A:FD-HTMLFILE-REC"
+   ],
+   "decided": "D3. HTML lines, FD record PIC X(100) (legacy/app/cbl/CBSTM03A.CBL:46-47, lines from HTML-LINES :148).",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.STATEMNT.PS",
+   "context": "accounts",
+   "names": [
+    "STMTFILE"
+   ],
+   "writers": [
+    "CBSTM03A"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": null,
+   "record_length": 80,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "text",
+   "layout_candidates": [],
+   "fd_records": [
+    "CBSTM03A:FD-STMTFILE-REC"
+   ],
+   "decided": "D3. Statement print lines, FD record PIC X(80) (legacy/app/cbl/CBSTM03A.CBL:44-45).",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+   "context": "accounts",
+   "names": [
+    "TRNXFILE"
+   ],
+   "writers": [],
+   "readers": [
+    "CBSTM03B"
+   ],
+   "kind": "file",
+   "organization": "INDEXED",
+   "record_length": 350,
+   "variable_length": false,
+   "key": {
+    "offset": 0,
+    "length": 32
+   },
+   "defined_at": "app/jcl/CREASTMT.JCL",
+   "alternate_keys": [],
+   "loaded_from": [
+    {
+     "from": "AWS.M2.CARDDEMO.TRXFL.SEQ",
+     "at": "app/jcl/CREASTMT.JCL:39"
+    }
+   ],
+   "sample": null,
+   "layout": "COSTM01:TRNX-RECORD",
+   "layout_candidates": [],
+   "fd_records": [
+    "CBSTM03B:FD-TRNXFILE-REC"
+   ],
+   "decided": "D4. The record read through CBSTM03B (FD X(32)+X(318), legacy/app/cbl/CBSTM03B.CBL:59-63) is moved into TRNX-RECORD (legacy/app/cbl/CBSTM03A.CBL:756, :839); 350 bytes, key = TRNX-CARD-NUM + TRNX-ID, as the sort that builds the file puts them (legacy/app/jcl/CREASTMT.JCL SORT FIELDS=(263,16,CH,A,1,16,CH,A)).",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+   "context": "authorizations",
+   "names": [
+    "INFILE2",
+    "OUTFIL2"
+   ],
+   "writers": [
+    "PAUDBUNL"
+   ],
+   "readers": [
+    "PAUDBLOD"
+   ],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 206,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": null,
+   "layout_candidates": [],
+   "fd_records": [
+    "PAUDBLOD:INFIL2-REC",
+    "PAUDBUNL:OPFIL2-REC"
+   ],
+   "open": [
+    "layout"
+   ]
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+   "context": "authorizations",
+   "names": [
+    "INFILE1",
+    "OUTFIL1"
+   ],
+   "writers": [
+    "PAUDBUNL"
+   ],
+   "readers": [
+    "PAUDBLOD"
+   ],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 100,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "CIPAUSMY:CIPAUSMY",
+   "layout_candidates": [
+    "CIPAUSMY:CIPAUSMY"
+   ],
+   "fd_records": [
+    "PAUDBLOD:INFIL1-REC",
+    "PAUDBUNL:OPFIL1-REC"
+   ],
+   "decided": "D5. PAUDBUNL moves the root segment PENDING-AUTH-SUMMARY into the record it writes (legacy/app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:227-233) and PAUDBLOD moves it back (PAUDBLOD.CBL:229).",
+   "open": []
+  },
+  {
+   "entity": "hierarchical database (segments not extracted)",
+   "context": "authorizations",
+   "names": [
+    "IMS"
+   ],
+   "writers": [
+    "CBPAUP0C",
+    "COPAUA0C",
+    "COPAUS0C",
+    "COPAUS1C",
+    "DBUNLDGS",
+    "PAUDBLOD",
+    "PAUDBUNL"
+   ],
+   "readers": [],
+   "kind": "hierarchical"
+  },
+  {
+   "entity": "table CARDDEMO.AUTHFRDS",
+   "context": "authorizations",
+   "names": [
+    "CARDDEMO.AUTHFRDS"
+   ],
+   "writers": [
+    "COPAUS2C"
+   ],
+   "readers": [],
+   "kind": "table"
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+   "context": "cards",
+   "names": [
+    "CARDAIX",
+    "CARDDAT",
+    "CARDFILE"
+   ],
+   "writers": [
+    "COCRDUPC"
+   ],
+   "readers": [
+    "CBACT02C",
+    "CBEXPORT",
+    "CBTRN01C",
+    "COCRDLIC",
+    "COCRDSLC"
+   ],
+   "kind": "file",
+   "organization": "INDEXED",
+   "record_length": 150,
+   "variable_length": false,
+   "key": {
+    "offset": 0,
+    "length": 16
+   },
+   "defined_at": "app/jcl/CARDFILE.jcl",
+   "alternate_keys": [
+    {
+     "name": "AWS.M2.CARDDEMO.CARDDATA.VSAM.AIX",
+     "key": {
+      "offset": 16,
+      "length": 11
+     },
+     "unique": false,
+     "at": "app/jcl/CARDFILE.jcl"
+    }
+   ],
+   "loaded_from": [
+    {
+     "from": "AWS.M2.CARDDEMO.CARDDATA.PS",
+     "at": "app/jcl/CARDFILE.jcl:45"
+    }
+   ],
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS",
+   "layout": "CVACT02Y:CARD-RECORD",
+   "layout_candidates": [
+    "CVACT02Y:CARD-RECORD"
+   ],
+   "fd_records": [
+    "CBACT02C:FD-CARDFILE-REC",
+    "CBTRN01C:FD-CARDFILE-REC",
+    "CVACT02Y:CARD-RECORD"
+   ],
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+   "context": "cards",
+   "names": [
+    "CARDXREF",
+    "CCXREF",
+    "CXACAIX",
+    "XREFFILE"
+   ],
+   "writers": [],
+   "readers": [
+    "CBACT03C",
+    "CBACT04C",
+    "CBEXPORT",
+    "CBSTM03B",
+    "CBTRN01C",
+    "CBTRN02C",
+    "CBTRN03C",
+    "COACTUPC",
+    "COACTVWC",
+    "COBIL00C",
+    "COPAUA0C",
+    "COPAUS0C",
+    "COTRN02C"
+   ],
+   "kind": "file",
+   "organization": "INDEXED",
+   "record_length": 50,
+   "variable_length": false,
+   "key": {
+    "offset": 0,
+    "length": 16
+   },
+   "defined_at": "app/jcl/XREFFILE.jcl",
+   "alternate_keys": [
+    {
+     "name": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX",
+     "key": {
+      "offset": 25,
+      "length": 11
+     },
+     "unique": false,
+     "at": "app/jcl/XREFFILE.jcl"
+    }
+   ],
+   "loaded_from": [
+    {
+     "from": "AWS.M2.CARDDEMO.CARDXREF.PS",
+     "at": "app/jcl/XREFFILE.jcl:38"
+    }
+   ],
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS",
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "layout_candidates": [
+    "CVACT03Y:CARD-XREF-RECORD"
+   ],
+   "fd_records": [
+    "CBACT03C:FD-XREFFILE-REC",
+    "CBACT04C:FD-XREFFILE-REC",
+    "CBSTM03B:FD-XREFFILE-REC",
+    "CBTRN01C:FD-XREFFILE-REC",
+    "CBTRN02C:FD-XREFFILE-REC",
+    "CBTRN03C:FD-CARDXREF-REC",
+    "CVACT03Y:CARD-XREF-RECORD"
+   ],
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+   "context": "export-import",
+   "names": [
+    "ACCTOUT"
+   ],
+   "writers": [
+    "CBIMPORT"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 300,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "layout_candidates": [
+    "CVACT01Y:ACCOUNT-RECORD"
+   ],
+   "fd_records": [
+    "CVACT01Y:ACCOUNT-RECORD"
+   ],
+   "decided": "D6. The FD of ACCOUNT-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:86-89).",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+   "context": "export-import",
+   "names": [
+    "XREFOUT"
+   ],
+   "writers": [
+    "CBIMPORT"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 50,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "layout_candidates": [
+    "CVACT03Y:CARD-XREF-RECORD"
+   ],
+   "fd_records": [
+    "CVACT03Y:CARD-XREF-RECORD"
+   ],
+   "decided": "D6. The FD of XREF-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:91-94).",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+   "context": "export-import",
+   "names": [
+    "CUSTOUT"
+   ],
+   "writers": [
+    "CBIMPORT"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 500,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "CVCUS01Y:CUSTOMER-RECORD",
+   "layout_candidates": [
+    "CVCUS01Y:CUSTOMER-RECORD",
+    "CVEXPORT:EXPORT-RECORD"
+   ],
+   "fd_records": [
+    "CVCUS01Y:CUSTOMER-RECORD"
+   ],
+   "decided": "D6. The FD of CUSTOMER-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:81-84); CVEXPORT is the input record, not this file's.",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.EXPORT.DATA",
+   "context": "export-import",
+   "names": [
+    "EXPFILE"
+   ],
+   "writers": [
+    "CBEXPORT"
+   ],
+   "readers": [
+    "CBIMPORT"
+   ],
+   "kind": "file",
+   "organization": "INDEXED",
+   "record_length": 500,
+   "variable_length": false,
+   "key": {
+    "offset": 27,
+    "length": 4
+   },
+   "defined_at": "app/jcl/CBEXPORT.jcl",
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS",
+   "layout": "CVEXPORT:EXPORT-RECORD",
+   "layout_candidates": [
+    "CVEXPORT:EXPORT-RECORD"
+   ],
+   "fd_records": [
+    "CBEXPORT:EXPORT-OUTPUT-RECORD",
+    "CBIMPORT:EXPORT-INPUT-RECORD"
+   ],
+   "discriminator": {
+    "field": "EXPORT-REC-TYPE",
+    "values": {
+     "C": "EXPORT-CUSTOMER-DATA",
+     "A": "EXPORT-ACCOUNT-DATA",
+     "X": "EXPORT-CARD-XREF-DATA",
+     "T": "EXPORT-TRANSACTION-DATA",
+     "D": "EXPORT-CARD-DATA"
+    }
+   },
+   "columns": {
+    "EXPORT-RECORD-DATA": "bytea"
+   },
+   "decided": "D7. Discriminator: the EVALUATE of CBIMPORT (legacy/app/cbl/CBIMPORT.cbl:272-285). Sample: the 500 records of 500 bytes in the tree, not named by any load job. Key: the RECORD KEY the programs declare, EXPORT-SEQUENCE-NUM at offset 27 (CBIMPORT.cbl:40; CVEXPORT.cpy), not KEYS(4 28) of the cluster (legacy/app/jcl/CBEXPORT.jcl:32), which starts one byte later and splits two fields. EXPORT-RECORD-DATA holds binary and packed fields in four of its five readings, so its column keeps the bytes.",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.IMPORT.ERRORS",
+   "context": "export-import",
+   "names": [
+    "ERROUT"
+   ],
+   "writers": [
+    "CBIMPORT"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 132,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "text",
+   "layout_candidates": [],
+   "fd_records": [
+    "CBIMPORT:ERROR-OUTPUT-RECORD"
+   ],
+   "decided": "D6. Written FROM WS-ERROR-RECORD, DISPLAY fields only (legacy/app/cbl/CBIMPORT.cbl:152-159, :439).",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+   "context": "export-import",
+   "names": [
+    "TRNXOUT"
+   ],
+   "writers": [
+    "CBIMPORT"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 350,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "layout_candidates": [
+    "CVTRA05Y:TRAN-RECORD"
+   ],
+   "fd_records": [
+    "CVTRA05Y:TRAN-RECORD"
+   ],
+   "decided": "D6. The FD of TRANSACTION-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:96-99).",
+   "open": []
+  },
+  {
+   "entity": "CARDOUT",
+   "context": "export-import",
+   "names": [
+    "CARDOUT"
+   ],
+   "writers": [
+    "CBIMPORT"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 150,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "CVACT02Y:CARD-RECORD",
+   "layout_candidates": [
+    "CVACT02Y:CARD-RECORD"
+   ],
+   "fd_records": [
+    "CVACT02Y:CARD-RECORD"
+   ],
+   "decided": "D6. The FD of CARD-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:101-104).",
+   "open": []
+  },
+  {
+   "entity": "INPFILE",
+   "context": "transaction-types",
+   "names": [
+    "INPFILE"
+   ],
+   "writers": [],
+   "readers": [
+    "COBTUPDT"
+   ],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 54,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "text",
+   "layout_candidates": [],
+   "fd_records": [
+    "COBTUPDT:WS-INPUT-VARS"
+   ],
+   "decided": "D8. Update cards of COBTUPDT, PIC X fields only (legacy/app/app-transaction-type-db2/cbl/COBTUPDT.cbl:39-46; card format in jcl/MNTTRDB2.jcl:8-16).",
+   "open": []
+  },
+  {
+   "entity": "table CARDDEMO.TRANSACTION_TYPE",
+   "context": "transaction-types",
+   "names": [
+    "CARDDEMO.TRANSACTION_TYPE"
+   ],
+   "writers": [
+    "COBTUPDT",
+    "COTRTLIC",
+    "COTRTUPC"
+   ],
+   "readers": [],
+   "kind": "table"
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.DALYREJS(+1)",
+   "context": "transactions",
+   "names": [
+    "DALYREJS"
+   ],
+   "writers": [
+    "CBTRN02C"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 430,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "text",
+   "layout_candidates": [],
+   "fd_records": [
+    "CBTRN02C:FD-REJS-RECORD"
+   ],
+   "decided": "D9. Written FROM REJECT-RECORD: the daily transaction (X(350), CVTRA06Y is DISPLAY only) and a trailer 9(04)+X(76) (legacy/app/cbl/CBTRN02C.cbl:176-182, :451).",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.DALYTRAN.PS",
+   "context": "transactions",
+   "names": [
+    "DALYTRAN"
+   ],
+   "writers": [],
+   "readers": [
+    "CBTRN01C",
+    "CBTRN02C"
+   ],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 350,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS",
+   "layout": "CVTRA06Y:DALYTRAN-RECORD",
+   "layout_candidates": [
+    "CVTRA06Y:DALYTRAN-RECORD"
+   ],
+   "fd_records": [
+    "CBTRN01C:FD-TRAN-RECORD",
+    "CBTRN02C:FD-TRAN-RECORD"
+   ],
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.DATEPARM",
+   "context": "transactions",
+   "names": [
+    "DATEPARM"
+   ],
+   "writers": [],
+   "readers": [
+    "CBTRN03C"
+   ],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 80,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "text",
+   "layout_candidates": [],
+   "fd_records": [
+    "CBTRN03C:FD-DATEPARM-REC"
+   ],
+   "decided": "D10. Parameter card PIC X(80) read INTO two dates (legacy/app/cbl/CBTRN03C.cbl:88, :122-125, :221).",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+   "context": "transactions",
+   "names": [
+    "DISCGRP"
+   ],
+   "writers": [],
+   "readers": [
+    "CBACT04C"
+   ],
+   "kind": "file",
+   "organization": "INDEXED",
+   "record_length": 50,
+   "variable_length": false,
+   "key": {
+    "offset": 0,
+    "length": 16
+   },
+   "defined_at": "app/jcl/DISCGRP.jcl",
+   "alternate_keys": [],
+   "loaded_from": [
+    {
+     "from": "AWS.M2.CARDDEMO.DISCGRP.PS",
+     "at": "app/jcl/DISCGRP.jcl:35"
+    }
+   ],
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DISCGRP.PS",
+   "layout": "CVTRA02Y:DIS-GROUP-RECORD",
+   "layout_candidates": [
+    "CVTRA02Y:DIS-GROUP-RECORD"
+   ],
+   "fd_records": [
+    "CBACT04C:FD-DISCGRP-REC"
+   ],
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.SYSTRAN(+1)",
+   "context": "transactions",
+   "names": [
+    "TRANSACT"
+   ],
+   "writers": [
+    "CBACT04C"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 350,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "layout_candidates": [
+    "CVTRA05Y:TRAN-RECORD"
+   ],
+   "fd_records": [
+    "CBACT04C:FD-TRANFILE-REC"
+   ],
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+   "context": "transactions",
+   "names": [
+    "TCATBALF"
+   ],
+   "writers": [
+    "CBTRN02C"
+   ],
+   "readers": [
+    "CBACT04C"
+   ],
+   "kind": "file",
+   "organization": "INDEXED",
+   "record_length": 50,
+   "variable_length": false,
+   "key": {
+    "offset": 0,
+    "length": 17
+   },
+   "defined_at": "app/jcl/TCATBALF.jcl",
+   "alternate_keys": [],
+   "loaded_from": [
+    {
+     "from": "AWS.M2.CARDDEMO.TCATBALF.PS",
+     "at": "app/jcl/TCATBALF.jcl:35"
+    }
+   ],
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TCATBALF.PS",
+   "layout": "CVTRA01Y:TRAN-CAT-BAL-RECORD",
+   "layout_candidates": [
+    "CVTRA01Y:TRAN-CAT-BAL-RECORD"
+   ],
+   "fd_records": [
+    "CBACT04C:FD-TRAN-CAT-BAL-RECORD",
+    "CBTRN02C:FD-TRAN-CAT-BAL-RECORD",
+    "CBTRN02C:FD-TRAN-CAT-BAL-RECORD"
+   ],
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+   "context": "transactions",
+   "names": [
+    "TRANCATG"
+   ],
+   "writers": [],
+   "readers": [
+    "CBTRN03C"
+   ],
+   "kind": "file",
+   "organization": "INDEXED",
+   "record_length": 60,
+   "variable_length": false,
+   "key": {
+    "offset": 0,
+    "length": 6
+   },
+   "defined_at": "app/jcl/TRANCATG.jcl",
+   "alternate_keys": [],
+   "loaded_from": [
+    {
+     "from": "AWS.M2.CARDDEMO.TRANCATG.PS",
+     "at": "app/jcl/TRANCATG.jcl:35"
+    }
+   ],
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANCATG.PS",
+   "layout": "CVTRA04Y:TRAN-CAT-RECORD",
+   "layout_candidates": [
+    "CVTRA04Y:TRAN-CAT-RECORD"
+   ],
+   "fd_records": [
+    "CBTRN03C:FD-TRAN-CAT-RECORD"
+   ],
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRANREPT(+1)",
+   "context": "transactions",
+   "names": [
+    "TRANREPT"
+   ],
+   "writers": [
+    "CBTRN03C"
+   ],
+   "readers": [],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 133,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "text",
+   "layout_candidates": [
+    "CVTRA07Y:TRANSACTION-HEADER-2"
+   ],
+   "fd_records": [
+    "CBTRN03C:FD-REPTFILE-REC"
+   ],
+   "decided": "D10. Report lines PIC X(133) moved from headers and edited totals (legacy/app/cbl/CBTRN03C.cbl:85, :295-329).",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+   "context": "transactions",
+   "names": [
+    "TRANFILE"
+   ],
+   "writers": [],
+   "readers": [
+    "CBTRN03C"
+   ],
+   "kind": "file",
+   "organization": "SEQUENTIAL",
+   "record_length": 350,
+   "variable_length": false,
+   "key": null,
+   "defined_at": null,
+   "alternate_keys": [],
+   "loaded_from": [],
+   "sample": null,
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "layout_candidates": [
+    "CVTRA05Y:TRAN-RECORD"
+   ],
+   "fd_records": [
+    "CBTRN03C:FD-TRANFILE-REC"
+   ],
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+   "context": "transactions",
+   "names": [
+    "TRANFILE",
+    "TRANSACT"
+   ],
+   "writers": [
+    "CBTRN02C",
+    "COBIL00C",
+    "COTRN02C"
+   ],
+   "readers": [
+    "CBEXPORT",
+    "CBTRN01C",
+    "COTRN00C",
+    "COTRN01C"
+   ],
+   "kind": "file",
+   "organization": "INDEXED",
+   "record_length": 350,
+   "variable_length": false,
+   "key": {
+    "offset": 0,
+    "length": 16
+   },
+   "defined_at": "app/jcl/TRANBKP.jcl",
+   "alternate_keys": [
+    {
+     "name": "AWS.M2.CARDDEMO.TRANSACT.VSAM.AIX",
+     "key": {
+      "offset": 304,
+      "length": 26
+     },
+     "unique": false,
+     "at": "app/jcl/TRANFILE.jcl"
+    }
+   ],
+   "loaded_from": [
+    {
+     "from": "AWS.M2.CARDDEMO.TRANSACT.COMBINED(+1)",
+     "at": "app/jcl/COMBTRAN.jcl:26"
+    },
+    {
+     "from": "AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+     "at": "app/jcl/TRANFILE.jcl:45"
+    }
+   ],
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "layout_candidates": [
+    "CVTRA05Y:TRAN-RECORD"
+   ],
+   "fd_records": [
+    "CBTRN01C:FD-TRANFILE-REC",
+    "CBTRN02C:FD-TRANFILE-REC",
+    "CVTRA05Y:TRAN-RECORD"
+   ],
+   "irregular_data_accepted": "The only sample is the record of low values that the definition job loads (legacy/app/jcl/TRANFILE.jcl:70-74); its three numeric fields are low values, carried as NULL by the destination.",
+   "decided": "Decisions D12 and D15, recorded for the data check by M25.",
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+   "context": "transactions",
+   "names": [
+    "TRANTYPE"
+   ],
+   "writers": [],
+   "readers": [
+    "CBTRN03C"
+   ],
+   "kind": "file",
+   "organization": "INDEXED",
+   "record_length": 60,
+   "variable_length": false,
+   "key": {
+    "offset": 0,
+    "length": 2
+   },
+   "defined_at": "app/jcl/TRANTYPE.jcl",
+   "alternate_keys": [],
+   "loaded_from": [
+    {
+     "from": "AWS.M2.CARDDEMO.TRANTYPE.PS",
+     "at": "app/jcl/TRANTYPE.jcl:35"
+    }
+   ],
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.TRANTYPE.PS",
+   "layout": "CVTRA03Y:TRAN-TYPE-RECORD",
+   "layout_candidates": [
+    "CVTRA03Y:TRAN-TYPE-RECORD"
+   ],
+   "fd_records": [
+    "CBTRN03C:FD-TRANTYPE-REC"
+   ],
+   "open": []
+  },
+  {
+   "entity": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+   "context": "users",
+   "names": [
+    "USRSEC"
+   ],
+   "writers": [
+    "COUSR01C",
+    "COUSR02C",
+    "COUSR03C"
+   ],
+   "readers": [
+    "COSGN00C",
+    "COUSR00C"
+   ],
+   "kind": "file",
+   "organization": "INDEXED",
+   "record_length": 80,
+   "variable_length": false,
+   "key": {
+    "offset": 0,
+    "length": 8
+   },
+   "defined_at": "app/jcl/DUSRSECJ.jcl",
+   "alternate_keys": [],
+   "loaded_from": [
+    {
+     "from": "AWS.M2.CARDDEMO.USRSEC.PS",
+     "at": "app/jcl/DUSRSECJ.jcl:47"
+    }
+   ],
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.USRSEC.PS",
+   "layout": "CSUSR01Y:SEC-USER-DATA",
+   "layout_candidates": [
+    "CSUSR01Y:SEC-USER-DATA"
+   ],
+   "fd_records": [],
+   "open": []
+  }
+ ],
+ "decisions_applied": {
+  "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS": {
+   "layout": "CBACT01C:ARR-ARRAY-REC",
+   "reason": "D2. CBACT01C writes its FD record directly (legacy/app/cbl/CBACT01C.cbl:72-78, WRITE at :264); it holds COMP-3 fields, so the program record is the layout, not text."
+  },
+  "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP": {
+   "layout": "CBACT01C:OUT-ACCT-REC",
+   "reason": "D2. CBACT01C writes its FD record directly (legacy/app/cbl/CBACT01C.cbl:57-69, WRITE at :243); OUT-ACCT-CURR-CYC-DEBIT is COMP-3."
+  },
+  "AWS.M2.CARDDEMO.ACCTDATA.VBPS": {
+   "layout": "text",
+   "reason": "D2. Variable-length file (RECORDING MODE V, 10 to 80 bytes, legacy/app/cbl/CBACT01C.cbl:80-85) with two records told apart by length only: VBRC-REC1 12 bytes and VBRC-REC2 39 bytes (:296-309, :123-130). Both are DISPLAY only (zoned overpunch is a character), so the bytes are characters; 80 is the maximum length, not a fixed one."
+  },
+  "AWS.M2.CARDDEMO.STATEMNT.PS": {
+   "layout": "text",
+   "reason": "D3. Statement print lines, FD record PIC X(80) (legacy/app/cbl/CBSTM03A.CBL:44-45)."
+  },
+  "AWS.M2.CARDDEMO.STATEMNT.HTML": {
+   "layout": "text",
+   "reason": "D3. HTML lines, FD record PIC X(100) (legacy/app/cbl/CBSTM03A.CBL:46-47, lines from HTML-LINES :148)."
+  },
+  "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS": {
+   "layout": "COSTM01:TRNX-RECORD",
+   "reason": "D4. The record read through CBSTM03B (FD X(32)+X(318), legacy/app/cbl/CBSTM03B.CBL:59-63) is moved into TRNX-RECORD (legacy/app/cbl/CBSTM03A.CBL:756, :839); 350 bytes, key = TRNX-CARD-NUM + TRNX-ID, as the sort that builds the file puts them (legacy/app/jcl/CREASTMT.JCL SORT FIELDS=(263,16,CH,A,1,16,CH,A))."
+  },
+  "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO": {
+   "layout": "CIPAUSMY:CIPAUSMY",
+   "reason": "D5. PAUDBUNL moves the root segment PENDING-AUTH-SUMMARY into the record it writes (legacy/app/app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL:227-233) and PAUDBLOD moves it back (PAUDBLOD.CBL:229)."
+  },
+  "AWS.M2.CARDDEMO.ACCTDATA.IMPORT": {
+   "layout": "CVACT01Y:ACCOUNT-RECORD",
+   "reason": "D6. The FD of ACCOUNT-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:86-89)."
+  },
+  "AWS.M2.CARDDEMO.CARDXREF.IMPORT": {
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "reason": "D6. The FD of XREF-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:91-94)."
+  },
+  "AWS.M2.CARDDEMO.CUSTDATA.IMPORT": {
+   "layout": "CVCUS01Y:CUSTOMER-RECORD",
+   "reason": "D6. The FD of CUSTOMER-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:81-84); CVEXPORT is the input record, not this file's."
+  },
+  "AWS.M2.CARDDEMO.TRANSACT.IMPORT": {
+   "layout": "CVTRA05Y:TRAN-RECORD",
+   "reason": "D6. The FD of TRANSACTION-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:96-99)."
+  },
+  "CARDOUT": {
+   "layout": "CVACT02Y:CARD-RECORD",
+   "reason": "D6. The FD of CARD-OUTPUT is the copybook (legacy/app/cbl/CBIMPORT.cbl:101-104)."
+  },
+  "AWS.M2.CARDDEMO.IMPORT.ERRORS": {
+   "layout": "text",
+   "reason": "D6. Written FROM WS-ERROR-RECORD, DISPLAY fields only (legacy/app/cbl/CBIMPORT.cbl:152-159, :439)."
+  },
+  "AWS.M2.CARDDEMO.EXPORT.DATA": {
+   "sample": "app/data/EBCDIC/AWS.M2.CARDDEMO.EXPORT.DATA.PS",
+   "key": {
+    "offset": 27,
+    "length": 4
+   },
+   "discriminator": {
+    "field": "EXPORT-REC-TYPE",
+    "values": {
+     "C": "EXPORT-CUSTOMER-DATA",
+     "A": "EXPORT-ACCOUNT-DATA",
+     "X": "EXPORT-CARD-XREF-DATA",
+     "T": "EXPORT-TRANSACTION-DATA",
+     "D": "EXPORT-CARD-DATA"
+    }
+   },
+   "columns": {
+    "EXPORT-RECORD-DATA": "bytea"
+   },
+   "reason": "D7. Discriminator: the EVALUATE of CBIMPORT (legacy/app/cbl/CBIMPORT.cbl:272-285). Sample: the 500 records of 500 bytes in the tree, not named by any load job. Key: the RECORD KEY the programs declare, EXPORT-SEQUENCE-NUM at offset 27 (CBIMPORT.cbl:40; CVEXPORT.cpy), not KEYS(4 28) of the cluster (legacy/app/jcl/CBEXPORT.jcl:32), which starts one byte later and splits two fields. EXPORT-RECORD-DATA holds binary and packed fields in four of its five readings, so its column keeps the bytes."
+  },
+  "INPFILE": {
+   "layout": "text",
+   "reason": "D8. Update cards of COBTUPDT, PIC X fields only (legacy/app/app-transaction-type-db2/cbl/COBTUPDT.cbl:39-46; card format in jcl/MNTTRDB2.jcl:8-16)."
+  },
+  "AWS.M2.CARDDEMO.DALYREJS(+1)": {
+   "layout": "text",
+   "reason": "D9. Written FROM REJECT-RECORD: the daily transaction (X(350), CVTRA06Y is DISPLAY only) and a trailer 9(04)+X(76) (legacy/app/cbl/CBTRN02C.cbl:176-182, :451)."
+  },
+  "AWS.M2.CARDDEMO.DATEPARM": {
+   "layout": "text",
+   "reason": "D10. Parameter card PIC X(80) read INTO two dates (legacy/app/cbl/CBTRN03C.cbl:88, :122-125, :221)."
+  },
+  "AWS.M2.CARDDEMO.TRANREPT(+1)": {
+   "layout": "text",
+   "reason": "D10. Report lines PIC X(133) moved from headers and edited totals (legacy/app/cbl/CBTRN03C.cbl:85, :295-329)."
+  },
+  "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS": {
+   "irregular_data_accepted": "The only sample is the record of low values that the definition job loads (legacy/app/jcl/TRANFILE.jcl:70-74); its three numeric fields are low values, carried as NULL by the destination.",
+   "reason": "Decisions D12 and D15, recorded for the data check by M25."
+  }
+ }
+}

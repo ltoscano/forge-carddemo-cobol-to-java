@@ -1,0 +1,8 @@
+{
+ "source": "tests/scenarios/COPAUS2C/codex-answer.md:3 (\"`when.link.commarea` supplies the input. Omitted input fields contain spaces for alphanumeric fields and zeros for numeric fields, including the declared decimal scale.\")",
+ "link": {
+  "initialize": [
+   "COPAUS2C:DFHCOMMAREA"
+  ]
+ }
+}

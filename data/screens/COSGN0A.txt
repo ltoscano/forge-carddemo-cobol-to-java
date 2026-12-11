@@ -1,0 +1,40 @@
+COSGN0A (map set COSGN00, app/bms/COSGN00.bms:26), 24x80
++--------------------------------------------------------------------------------+
+| Tran : ....         ........................................   Date : mm/dd/yy |
+| Prog : ........     ........................................   Time : Ahh:mm:ss|
+| AppID: ........                                                SysID:          |
+|                                                                                |
+|      This is a Credit Card Demo Application for Mainframe Modernization        |
+|                                                                                |
+|                     +========================================+                 |
+|                     |%%%%%%%  NATIONAL RESERVE NOTE  %%%%%%%%|                 |
+|                     |%(1)  THE UNITED STATES OF KICSLAND (1)%|                 |
+|                     |%$$              ___       ********  $$%|                 |
+|                     |%$    {x}       (o o)                 $%|                 |
+|                     |%$     ******  (  V  )      O N E     $%|                 |
+|                     |%(1)          ---m-m---             (1)%|                 |
+|                     |%%~~~~~~~~~~~ ONE DOLLAR ~~~~~~~~~~~~~%%|                 |
+|                     +========================================+                 |
+|                                                                                |
+|                Type your User ID and Password, then press ENTER:               |
+|                                                                                |
+|                             User ID     : ________ (8 Char)                    |
+|                             Password    : ________ (8 Char)                    |
+|                                                                                |
+|                                                                                |
+| .............................................................................. |
+| ENTER=Sign-on  F3=Exit                                                         |
++--------------------------------------------------------------------------------+
+
+Named fields (11):
+TRNNAME    row  1 col  9 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/COSGN00.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COSGN00.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COSGN00.bms:47)
+PGMNAME    row  2 col  9 len   8  output  FSET,NORM,PROT  BLUE  (app/bms/COSGN00.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COSGN00.bms:61)
+CURTIME    row  2 col 72 len   9  output  FSET,NORM,PROT  BLUE  (app/bms/COSGN00.bms:70)
+APPLID     row  3 col  9 len   8  output  FSET,NORM,PROT  BLUE  (app/bms/COSGN00.bms:80)
+SYSID      row  3 col 72 len   8  output  FSET,NORM,PROT  BLUE  (app/bms/COSGN00.bms:89)
+USERID     row 19 col 44 len   8  input   FSET,IC,NORM,UNPROT  GREEN  (app/bms/COSGN00.bms:156)
+PASSWD     row 20 col 44 len   8  input   DRK,FSET,UNPROT  GREEN  (app/bms/COSGN00.bms:175)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/bms/COSGN00.bms:197)

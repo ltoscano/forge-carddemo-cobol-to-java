@@ -1,0 +1,96 @@
+{
+ "step": "program-cards",
+ "output": "program-cards/REPORT.md",
+ "duration": {
+  "started_at": "2026-11-28T18:10:55+00:00",
+  "finished_at": "2026-11-28T18:20:17+00:00",
+  "seconds": 562.7
+ },
+ "phases": [
+  {
+   "phase": "1/9 Read what the previous step decided",
+   "started_at": "2026-11-28T18:10:57+00:00",
+   "seconds": 16.0
+  },
+  {
+   "phase": "2/9 Take the independent census",
+   "started_at": "2026-11-28T18:11:13+00:00",
+   "seconds": 17.0
+  },
+  {
+   "phase": "3/9 Extract the facts",
+   "started_at": "2026-11-28T18:11:30+00:00",
+   "seconds": 34.0
+  },
+  {
+   "phase": "4/9 Build the cards and run the first check",
+   "started_at": "2026-11-28T18:12:04+00:00",
+   "seconds": 9.0
+  },
+  {
+   "phase": "5/9 Close the differences, one cause at a time",
+   "started_at": "2026-11-28T18:12:13+00:00",
+   "seconds": 291.0
+  },
+  {
+   "phase": "6/9 Prove the check can fail",
+   "started_at": "2026-11-28T18:17:04+00:00",
+   "seconds": 18.0
+  },
+  {
+   "phase": "7/9 Explain what extraction could not resolve",
+   "started_at": "2026-11-28T18:17:22+00:00",
+   "seconds": 35.0
+  },
+  {
+   "phase": "8/9 Look at the whole",
+   "started_at": "2026-11-28T18:17:57+00:00",
+   "seconds": 29.0
+  },
+  {
+   "phase": "9/9 Finish the report, write the metrics, hand over",
+   "started_at": "2026-11-28T18:18:26+00:00",
+   "seconds": 111.7
+  }
+ ],
+ "session_id": "f40b20e1-f53c-40a9-926f-3d14eeef3876",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 54,
+    "input": 108,
+    "output": 57442,
+    "cache_read": 10376354,
+    "cache_write_5m": 0,
+    "cache_write_1h": 139787
+   },
+   "by_scope": {
+    "main": {
+     "requests": 54,
+     "input": 108,
+     "output": 57442,
+     "cache_read": 10376354,
+     "cache_write_5m": 0,
+     "cache_write_1h": 139787
+    }
+   },
+   "cost_usd": 4.3428,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 4.3428,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

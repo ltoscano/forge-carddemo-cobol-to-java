@@ -1,0 +1,76 @@
+{
+ "step": "implement-issue-23",
+ "output": ".agents/prog-CBSTM03B/issues/metrics/prog-CBSTM03B.md",
+ "duration": {
+  "started_at": "2026-12-01T16:53:47+00:00",
+  "finished_at": "2026-12-01T16:57:00+00:00",
+  "seconds": 193.1
+ },
+ "phases": [
+  {
+   "phase": "1/6 check dependencies and main",
+   "started_at": "2026-12-01T16:54:04+00:00",
+   "seconds": 6.0
+  },
+  {
+   "phase": "2/6 read source, context, contracts and tests",
+   "started_at": "2026-12-01T16:54:10+00:00",
+   "seconds": 141.0
+  },
+  {
+   "phase": "3/6 translate",
+   "started_at": "2026-12-01T16:56:31+00:00",
+   "seconds": 29.1,
+   "skipped": "stopped at reading: XREFFILE needs a sequential batch file over the cards api browse, which the shared core lacks"
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 36,
+    "input": 74,
+    "output": 19109,
+    "cache_read": 4431113,
+    "cache_write_5m": 151572,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 36,
+     "input": 74,
+     "output": 19109,
+     "cache_read": 4431113,
+     "cache_write_5m": 151572,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 2.0266,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 2.0266,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a61febcd11e999a66.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-01T16:53:44+00:00",
+  "last_at": "2026-12-01T16:57:14+00:00",
+  "seconds": 210.2
+ }
+}

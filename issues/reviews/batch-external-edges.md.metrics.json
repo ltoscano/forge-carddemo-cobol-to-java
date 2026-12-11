@@ -1,0 +1,86 @@
+{
+ "step": "review-unit-45",
+ "output": "issues/reviews/batch-external-edges.md",
+ "duration": {
+  "started_at": "2026-12-02T22:00:04+00:00",
+  "finished_at": "2026-12-02T22:01:56+00:00",
+  "seconds": 112.6
+ },
+ "phases": [
+  {
+   "phase": "1/5 mechanical",
+   "started_at": "2026-12-02T22:00:09+00:00",
+   "seconds": 10.0
+  },
+  {
+   "phase": "2/5 read",
+   "started_at": "2026-12-02T22:00:19+00:00",
+   "seconds": 49.0
+  },
+  {
+   "phase": "3/5 merge and record",
+   "started_at": "2026-12-02T22:01:08+00:00",
+   "seconds": 34.0
+  },
+  {
+   "phase": "4/5 stop",
+   "started_at": "2026-12-02T22:01:42+00:00",
+   "seconds": 0.0,
+   "skipped": "a pull request, not a stop"
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-02T22:01:42+00:00",
+   "seconds": 14.6
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 22,
+    "input": 46,
+    "output": 10232,
+    "cache_read": 1833094,
+    "cache_write_5m": 110968,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 22,
+     "input": 46,
+     "output": 10232,
+     "cache_read": 1833094,
+     "cache_write_5m": 110968,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.1263,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.1263,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-ac676664d7ebb6e89.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T21:59:58+00:00",
+  "last_at": "2026-12-02T22:02:05+00:00",
+  "seconds": 127.7
+ }
+}

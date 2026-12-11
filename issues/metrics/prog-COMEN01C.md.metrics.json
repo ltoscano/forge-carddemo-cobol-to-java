@@ -1,0 +1,76 @@
+{
+ "step": "implement-issue-9",
+ "output": ".agents/prog-COMEN01C/issues/metrics/prog-COMEN01C.md",
+ "duration": {
+  "started_at": "2026-11-30T20:15:54+00:00",
+  "finished_at": "2026-11-30T20:29:42+00:00",
+  "seconds": 828.4
+ },
+ "phases": [
+  {
+   "phase": "1/6 check that the issue can start",
+   "started_at": "2026-11-30T20:15:56+00:00",
+   "seconds": 220.0
+  },
+  {
+   "phase": "2/6 read the issue, context, contracts, source, tests",
+   "started_at": "2026-11-30T20:19:36+00:00",
+   "seconds": 140.0
+  },
+  {
+   "phase": "3/6 translate COMEN01C",
+   "started_at": "2026-11-30T20:21:56+00:00",
+   "seconds": 260.0
+  },
+  {
+   "phase": "4/6 prove it from a clean state",
+   "started_at": "2026-11-30T20:26:16+00:00",
+   "seconds": 197.0
+  },
+  {
+   "phase": "5/6 open the pull request",
+   "started_at": "2026-11-30T20:29:33+00:00",
+   "seconds": 9.4
+  }
+ ],
+ "session_id": "da77e125-c511-442d-a6f6-bea8a207c8c7",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 25,
+    "input": 52,
+    "output": 28022,
+    "cache_read": 2847955,
+    "cache_write_5m": 0,
+    "cache_write_1h": 82677
+   },
+   "by_scope": {
+    "main": {
+     "requests": 25,
+     "input": 52,
+     "output": 28022,
+     "cache_read": 2847955,
+     "cache_write_5m": 0,
+     "cache_write_1h": 82677
+    }
+   },
+   "cost_usd": 1.7917,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.7917,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "cache-write prices are assumed multipliers of the input price (see tools/pricing.json): verify before publishing"
+ ]
+}

@@ -1,0 +1,9 @@
+{"program": "CBTRN01C", "origin": "legacy-data",
+ "purpose": "No job runs CBTRN01C: DD names bound by the launch contract of decision S6 (an assumption), all to shipped samples",
+ "inputs": {"DALYTRAN": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS"},
+            "CUSTFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CUSTDATA.PS"},
+            "XREFFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDXREF.PS"},
+            "CARDFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.CARDDATA.PS"},
+            "ACCTFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.ACCTDATA.PS"},
+            "TRANFILE": {"legacy": "app/data/EBCDIC/AWS.M2.CARDDEMO.DALYTRAN.PS.INIT"}},
+ "stubs": ["stubs/CEE3ABD.cbl"], "expect_exit": 0}

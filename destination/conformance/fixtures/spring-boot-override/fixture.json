@@ -1,0 +1,6 @@
+{
+ "rule": "spring-boot",
+ "what": "module online overrides spring-boot-starter-webmvc to 4.0.0",
+ "command": "./conformance/check.sh spring-boot",
+ "expect_in_output": "conformance: FAIL spring-boot"
+}

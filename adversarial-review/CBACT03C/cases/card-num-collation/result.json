@@ -1,0 +1,31 @@
+{
+ "case": "CBACT03C/card-num-collation",
+ "program": "CBACT03C",
+ "origin": "constructed",
+ "parm": null,
+ "passed": true,
+ "exit": 0,
+ "expected_exit": 0,
+ "two_runs_identical": true,
+ "two_runs_differ_in": [],
+ "volatile": {},
+ "outputs": {
+  "XREFFILE": {
+   "sha256": "58230537fbd99d5344ae1d214a026d65dbfaf805a3666fe2faaf9b9521f2ac92",
+   "bytes": 150,
+   "records": 3,
+   "layout": "CVACT03Y:CARD-XREF-RECORD",
+   "written_by_the_program": false
+  }
+ },
+ "sysout_sha256": "bb5687aa2b5fb94c7733b37dd1509f38ba2d3ca7d481c1ffc4907df27f3be091",
+ "sysout_lines": 8,
+ "stderr_tail": "Warning: program compiled against libxml 212 using older 209\n",
+ "compiler": "cobc (GnuCOBOL) 3.2.0",
+ "compiler_options": "-std=ibm -fbinary-truncate -fsign=EBCDIC -fdefault-colseq=EBCDIC -ftraceall",
+ "image": "carddemo-cobol-reference:local",
+ "sources": {
+  "app/cbl/CBACT03C.cbl": "ee1019bc3ef7bc4e0f807b6e9b7167c9386ee7c2f647c63dfddc6fc464487855"
+ },
+ "compile_warnings": 0
+}

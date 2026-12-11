@@ -1,0 +1,254 @@
+{
+ "program": "CBIMPORT",
+ "path": "app/cbl/CBIMPORT.cbl",
+ "module": "base",
+ "lines": 487,
+ "code_lines": 381,
+ "family": "batch",
+ "starts": {
+  "transactions": [],
+  "jobs": [
+   {
+    "job": "CBIMPORT",
+    "step": "STEP01",
+    "path": "app/jcl/CBIMPORT.jcl",
+    "parm": null
+   }
+  ],
+  "called_by": [],
+  "control_from": []
+ },
+ "inputs": {
+  "linkage_parameters": false,
+  "screens": [],
+  "data": [
+   {
+    "store": "EXPFILE",
+    "dataset": "AWS.M2.CARDDEMO.EXPORT.DATA",
+    "access": "batch",
+    "operations": [
+     "READ"
+    ],
+    "records": [
+     "EXPORT-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBIMPORT.cbl:261",
+      "expect": "READ"
+     }
+    ],
+    "file": "EXPORT-INPUT",
+    "organization": "INDEXED",
+    "open_modes": [
+     "INPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "ims": false
+ },
+ "outputs": {
+  "screens": [],
+  "data": [
+   {
+    "store": "ACCTOUT",
+    "dataset": "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBIMPORT.cbl:341",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "ACCOUNT-OUTPUT",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   },
+   {
+    "store": "CARDOUT",
+    "dataset": null,
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBIMPORT.cbl:414",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "CARD-OUTPUT",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   },
+   {
+    "store": "CUSTOUT",
+    "dataset": "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBIMPORT.cbl:312",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "CUSTOMER-OUTPUT",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   },
+   {
+    "store": "ERROUT",
+    "dataset": "AWS.M2.CARDDEMO.IMPORT.ERRORS",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [
+     "WS-ERROR-RECORD"
+    ],
+    "evidence": [
+     {
+      "at": "app/cbl/CBIMPORT.cbl:439",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "ERROR-OUTPUT",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   },
+   {
+    "store": "TRNXOUT",
+    "dataset": "AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBIMPORT.cbl:391",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "TRANSACTION-OUTPUT",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   },
+   {
+    "store": "XREFOUT",
+    "dataset": "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+    "access": "batch",
+    "operations": [
+     "WRITE"
+    ],
+    "records": [],
+    "evidence": [
+     {
+      "at": "app/cbl/CBIMPORT.cbl:361",
+      "expect": "WRITE"
+     }
+    ],
+    "file": "XREF-OUTPUT",
+    "organization": "SEQUENTIAL",
+    "open_modes": [
+     "OUTPUT"
+    ]
+   }
+  ],
+  "sql": [],
+  "messages": [],
+  "jobs_submitted": []
+ },
+ "control": {
+  "calls": [
+   {
+    "target": "CEE3ABD",
+    "in_tree": false,
+    "evidence": {
+     "at": "app/cbl/CBIMPORT.cbl:484",
+     "expect": "CEE3ABD"
+    }
+   }
+  ],
+  "calls_dynamic": [],
+  "xctl": [],
+  "link": [],
+  "start": [],
+  "return_transid": [],
+  "other_cics_commands": {}
+ },
+ "copybooks": [
+  {
+   "name": "CVACT01Y",
+   "path": "app/cpy/CVACT01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBIMPORT.cbl:89",
+    "expect": "CVACT01Y"
+   }
+  },
+  {
+   "name": "CVACT02Y",
+   "path": "app/cpy/CVACT02Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBIMPORT.cbl:104",
+    "expect": "CVACT02Y"
+   }
+  },
+  {
+   "name": "CVACT03Y",
+   "path": "app/cpy/CVACT03Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBIMPORT.cbl:94",
+    "expect": "CVACT03Y"
+   }
+  },
+  {
+   "name": "CVCUS01Y",
+   "path": "app/cpy/CVCUS01Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBIMPORT.cbl:84",
+    "expect": "CVCUS01Y"
+   }
+  },
+  {
+   "name": "CVEXPORT",
+   "path": "app/cpy/CVEXPORT.cpy",
+   "evidence": {
+    "at": "app/cbl/CBIMPORT.cbl:113",
+    "expect": "CVEXPORT"
+   }
+  },
+  {
+   "name": "CVTRA05Y",
+   "path": "app/cpy/CVTRA05Y.cpy",
+   "evidence": {
+    "at": "app/cbl/CBIMPORT.cbl:99",
+    "expect": "CVTRA05Y"
+   }
+  }
+ ],
+ "unresolved": [
+  "DD name CARDOUT is not resolved to a dataset: no job step that runs this program defines it"
+ ],
+ "notes": null
+}

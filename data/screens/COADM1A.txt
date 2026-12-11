@@ -1,0 +1,49 @@
+COADM1A (map set COADM01, app/bms/COADM01.bms:26), 24x80
++--------------------------------------------------------------------------------+
+| Tran: ....          ........................................    Date: mm/dd/yy |
+| Prog: ........      ........................................    Time: hh:mm:ss |
+|                                                                                |
+|                                   Admin Menu                                   |
+|                                                                                |
+|                     .......................................                    |
+|                     .......................................                    |
+|                     .......................................                    |
+|                     .......................................                    |
+|                     .......................................                    |
+|                     .......................................                    |
+|                     .......................................                    |
+|                     .......................................                    |
+|                     .......................................                    |
+|                     .......................................                    |
+|                     .......................................                    |
+|                     .......................................                    |
+|                                                                                |
+|                                                                                |
+|               Please select an option : __                                     |
+|                                                                                |
+|                                                                                |
+| .............................................................................. |
+| ENTER=Continue  F3=Exit                                                        |
++--------------------------------------------------------------------------------+
+
+Named fields (20):
+TRNNAME    row  1 col  8 len   4  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:34)
+TITLE01    row  1 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COADM01.bms:38)
+CURDATE    row  1 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:47)
+PGMNAME    row  2 col  8 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:57)
+TITLE02    row  2 col 22 len  40  output  ASKIP,FSET,NORM  YELLOW  (app/bms/COADM01.bms:61)
+CURTIME    row  2 col 72 len   8  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:70)
+OPTN001    row  6 col 21 len  40  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:80)
+OPTN002    row  7 col 21 len  40  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:85)
+OPTN003    row  8 col 21 len  40  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:90)
+OPTN004    row  9 col 21 len  40  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:95)
+OPTN005    row 10 col 21 len  40  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:100)
+OPTN006    row 11 col 21 len  40  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:105)
+OPTN007    row 12 col 21 len  40  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:110)
+OPTN008    row 13 col 21 len  40  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:115)
+OPTN009    row 14 col 21 len  40  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:120)
+OPTN010    row 15 col 21 len  40  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:125)
+OPTN011    row 16 col 21 len  40  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:130)
+OPTN012    row 17 col 21 len  40  output  ASKIP,FSET,NORM  BLUE  (app/bms/COADM01.bms:135)
+OPTION     row 20 col 42 len   2  input   FSET,IC,NORM,NUM,UNPROT  (app/bms/COADM01.bms:145)
+ERRMSG     row 23 col  2 len  78  output  ASKIP,BRT,FSET  RED  (app/bms/COADM01.bms:154)

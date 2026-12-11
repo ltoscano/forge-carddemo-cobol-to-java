@@ -1,0 +1,51 @@
+{
+ "program": "CSUTLDTC",
+ "scenarios": [
+  {
+   "id": "bad-date-value",
+   "given": {
+    "CEEDAYS": {
+     "returns": {
+      "FEEDBACK-TOKEN-VALUE": {
+       "hex": "000309CC59C3C5C5"
+      },
+      "I-S-INFO": 0,
+      "OUTPUT-LILLIAN": 0
+     }
+    }
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "LS-DATE": "2022-02-30",
+      "LS-DATE-FORMAT": "YYYY-MM-DD",
+      "LS-RESULT": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+     }
+    }
+   }
+  },
+  {
+   "id": "bad-picture-string",
+   "given": {
+    "CEEDAYS": {
+     "returns": {
+      "FEEDBACK-TOKEN-VALUE": {
+       "hex": "000309D659C3C5C5"
+      },
+      "I-S-INFO": 0,
+      "OUTPUT-LILLIAN": 0
+     }
+    }
+   },
+   "when": {
+    "link": {
+     "commarea": {
+      "LS-DATE": "2022-06-10",
+      "LS-DATE-FORMAT": "XXXXXXXXXX",
+      "LS-RESULT": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+     }
+    }
+   }
+  }
+ ]
+}

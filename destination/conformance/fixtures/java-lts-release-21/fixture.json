@@ -1,0 +1,6 @@
+{
+ "rule": "java-lts",
+ "what": "module online compiles with maven.compiler.release=21",
+ "command": "./conformance/check.sh java-lts",
+ "expect_in_output": "conformance: FAIL java-lts"
+}

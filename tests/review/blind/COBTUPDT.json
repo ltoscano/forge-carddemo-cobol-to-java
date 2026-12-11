@@ -1,0 +1,148 @@
+{
+ "program": "COBTUPDT",
+ "scenarios": [
+  {
+   "id": "continue-after-errors-and-retain-message-tail",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "INPFILE",
+      "records": [
+       {
+        "INPUT-TYPE": "A",
+        "INPUT-TR-NUMBER": "01",
+        "INPUT-TR-DESC": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+       },
+       {
+        "INPUT-TYPE": "A",
+        "INPUT-TR-NUMBER": "01",
+        "INPUT-TR-DESC": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+       },
+       {
+        "INPUT-TYPE": "X",
+        "INPUT-TR-NUMBER": "02",
+        "INPUT-TR-DESC": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+       },
+       {
+        "INPUT-TYPE": "U",
+        "INPUT-TR-NUMBER": "01",
+        "INPUT-TR-DESC": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+       }
+      ]
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "absent": true
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "02",
+      "absent": true
+     }
+    ],
+    "responses": [
+     {
+      "command": "INSERT",
+      "SQLCODE": 0,
+      "rows_affected": 1
+     },
+     {
+      "command": "INSERT",
+      "SQLCODE": -803,
+      "rows_affected": 0
+     },
+     {
+      "command": "UPDATE",
+      "SQLCODE": 0,
+      "rows_affected": 1
+     }
+    ]
+   },
+   "when": {
+    "run": true
+   }
+  },
+  {
+   "id": "delete-existing-record",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "INPFILE",
+      "records": [
+       {
+        "INPUT-TYPE": "D",
+        "INPUT-TR-NUMBER": "01",
+        "INPUT-TR-DESC": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+       }
+      ]
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+      }
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "02",
+      "fields": {
+       "TR_TYPE": "02",
+       "TR_DESCRIPTION": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+      }
+     }
+    ],
+    "responses": [
+     {
+      "command": "DELETE",
+      "SQLCODE": 0,
+      "rows_affected": 1
+     }
+    ]
+   },
+   "when": {
+    "run": true
+   }
+  },
+  {
+   "id": "delete-other-positive-sqlcode",
+   "given": {
+    "commarea": null,
+    "data": [
+     {
+      "store": "INPFILE",
+      "records": [
+       {
+        "INPUT-TYPE": "D",
+        "INPUT-TR-NUMBER": "01",
+        "INPUT-TR-DESC": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+       }
+      ]
+     },
+     {
+      "store": "CARDDEMO.TRANSACTION_TYPE",
+      "key": "01",
+      "fields": {
+       "TR_TYPE": "01",
+       "TR_DESCRIPTION": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"
+      }
+     }
+    ],
+    "responses": [
+     {
+      "command": "DELETE",
+      "SQLCODE": 1,
+      "rows_affected": 1
+     }
+    ]
+   },
+   "when": {
+    "run": true
+   }
+  }
+ ]
+}

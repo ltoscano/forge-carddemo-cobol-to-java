@@ -1,0 +1,6 @@
+{
+ "rule": "artemis",
+ "what": "service artemis uses apache/activemq-artemis:2.44.0",
+ "command": "./conformance/check.sh artemis",
+ "expect_in_output": "conformance: FAIL artemis"
+}

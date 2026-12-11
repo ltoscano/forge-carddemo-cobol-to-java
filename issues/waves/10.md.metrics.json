@@ -1,0 +1,87 @@
+{
+ "step": "next-wave-10",
+ "output": "issues/waves/10.md",
+ "duration": {
+  "started_at": "2026-12-02T02:03:16+00:00",
+  "finished_at": "2026-12-02T02:08:50+00:00",
+  "seconds": 334.5
+ },
+ "phases": [
+  {
+   "phase": "1/5 main and reviews",
+   "started_at": "2026-12-02T02:03:16+00:00",
+   "seconds": 84.0
+  },
+  {
+   "phase": "2/5 what the last wave taught",
+   "started_at": "2026-12-02T02:04:40+00:00",
+   "seconds": 0.0,
+   "duration_unreliable": true
+  },
+  {
+   "phase": "3/5 decisions: owed shared part of TPR1 and ACR1",
+   "started_at": "2026-12-02T02:04:40+00:00",
+   "seconds": 73.0
+  },
+  {
+   "phase": "4/5 publish and open",
+   "started_at": "2026-12-02T02:05:53+00:00",
+   "seconds": 159.0
+  },
+  {
+   "phase": "5/5 report",
+   "started_at": "2026-12-02T02:08:32+00:00",
+   "seconds": 18.5
+  }
+ ],
+ "session_id": "2f4a2e91-6931-4f53-ac94-b6420dd979be",
+ "models": {
+  "claude-opus-5-5": {
+   "tokens": {
+    "requests": 40,
+    "input": 80,
+    "output": 24758,
+    "cache_read": 3685689,
+    "cache_write_5m": 125360,
+    "cache_write_1h": 0
+   },
+   "by_scope": {
+    "agent": {
+     "requests": 40,
+     "input": 80,
+     "output": 24758,
+     "cache_read": 3685689,
+     "cache_write_5m": 125360,
+     "cache_write_1h": 0
+    }
+   },
+   "cost_usd": 1.8594,
+   "cache_write_price_assumed": true
+  }
+ },
+ "tokens_not_measured": null,
+ "external_agents": [],
+ "cost": {
+  "currency": "USD",
+  "total_priced": 1.8594,
+  "complete": true,
+  "not_priced": [],
+  "pricing_checked_on": "2026-11-03"
+ },
+ "limits": [
+  "wall-clock duration includes the time spent waiting for the user",
+  "tokens spent after the finish command (the closing message) are not counted",
+  "cost is an equivalent at API list prices (tools/pricing.json), not an invoice",
+  "some phases lasted under 5 s without being declared skipped: they were probably marked after the work, so the per-phase durations are not reliable (the total is)",
+  "tokens are those of the whole transcript of the agent (attached after the run), not only those between start and finish; the duration is the one between start and finish"
+ ],
+ "tokens_from": {
+  "transcripts": [
+   "agent-a704fcc3c2b691f6f.jsonl"
+  ],
+  "whole_agent": true,
+  "first_at": "2026-12-02T02:02:33+00:00",
+  "last_at": "2026-12-02T02:09:06+00:00",
+  "seconds": 393.0
+ }
+}

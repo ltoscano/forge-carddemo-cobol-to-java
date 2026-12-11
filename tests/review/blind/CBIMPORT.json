@@ -1,0 +1,127 @@
+{
+ "program": "CBIMPORT",
+ "scenarios": [
+  {
+   "id": "unknown-types-write-padded-errors-and-truncate-sequence",
+   "given": {
+    "commarea": null,
+    "clock": "2022-01-10 10:00:00.12+01:00",
+    "data": [
+     {
+      "store": "EXPFILE",
+      "key": "000000001",
+      "fields": {
+       "EXPORT-REC-TYPE": "c"
+      },
+      "absent": false
+     },
+     {
+      "store": "EXPFILE",
+      "key": "000000002",
+      "fields": {
+       "EXPORT-REC-TYPE": " "
+      },
+      "absent": false
+     },
+     {
+      "store": "EXPFILE",
+      "key": "123456789",
+      "fields": {
+       "EXPORT-REC-TYPE": "Z",
+       "EXPORT-TIMESTAMP": "not-the-error-clock"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "run": true,
+    "parm": ""
+   }
+  },
+  {
+   "id": "duplicate-business-key-appends-in-export-key-order",
+   "given": {
+    "commarea": null,
+    "clock": "2022-01-10 10:00:00.12+01:00",
+    "data": [
+     {
+      "store": "EXPFILE",
+      "key": "000000002",
+      "fields": {
+       "EXPORT-REC-TYPE": "X",
+       "EXP-XREF-CARD-NUM": "4000000000000001",
+       "EXP-XREF-CUST-ID": "000000222",
+       "EXP-XREF-ACCT-ID": "00000000222"
+      },
+      "absent": false
+     },
+     {
+      "store": "EXPFILE",
+      "key": "000000001",
+      "fields": {
+       "EXPORT-REC-TYPE": "X",
+       "EXP-XREF-CARD-NUM": "4000000000000001",
+       "EXP-XREF-CUST-ID": "000000111",
+       "EXP-XREF-ACCT-ID": "00000000111"
+      },
+      "absent": false
+     }
+    ]
+   },
+   "when": {
+    "run": true,
+    "parm": "IGNORED"
+   }
+  },
+  {
+   "id": "error-write-failure-counts-and-continues",
+   "given": {
+    "commarea": null,
+    "clock": "2022-01-10 10:00:00.12+01:00",
+    "data": [
+     {
+      "store": "EXPFILE",
+      "key": "000000001",
+      "fields": {
+       "EXPORT-REC-TYPE": "Z"
+      },
+      "absent": false
+     },
+     {
+      "store": "EXPFILE",
+      "key": "000000002",
+      "fields": {
+       "EXPORT-REC-TYPE": "Z"
+      },
+      "absent": false
+     },
+     {
+      "store": "EXPFILE",
+      "key": "000000003",
+      "fields": {
+       "EXPORT-REC-TYPE": "X",
+       "EXP-XREF-CARD-NUM": "4000000000000001",
+       "EXP-XREF-CUST-ID": "000000123",
+       "EXP-XREF-ACCT-ID": "00000000123"
+      },
+      "absent": false
+     }
+    ],
+    "file_responses": [
+     {
+      "store": "ERROUT",
+      "operation": "WRITE",
+      "occurrence": 1,
+      "status": "30",
+      "record_written": false
+     }
+    ]
+   },
+   "when": {
+    "run": true,
+    "parm": ""
+   }
+  }
+ ]
+}

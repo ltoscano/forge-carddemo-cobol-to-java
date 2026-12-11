@@ -1,0 +1,1109 @@
+{
+ "critical_flows": {
+  "batch_scheduler": [
+   {
+    "cobol_programs": [
+     [],
+     [
+      "CBACT04C"
+     ],
+     [],
+     [
+      "COBSWAIT"
+     ],
+     []
+    ],
+    "contexts": [
+     "accounts",
+     "kernel"
+    ],
+    "folder": "MONTHLY-InterestCalculation",
+    "id": "BATCH-CLOSEFIL>INTCALC>COMBTRAN>WAITSTEP>OPENFIL",
+    "jobs": [
+     "CLOSEFIL",
+     "INTCALC",
+     "COMBTRAN",
+     "WAITSTEP",
+     "OPENFIL"
+    ],
+    "source": "scheduler (INCOND/OUTCOND)"
+   },
+   {
+    "cobol_programs": [
+     [],
+     []
+    ],
+    "contexts": [],
+    "folder": "WEEKLY-TransactionTypesDBRefresh",
+    "id": "BATCH-MNTTRDB2>TRANEXTR",
+    "jobs": [
+     "MNTTRDB2",
+     "TRANEXTR"
+    ],
+    "source": "scheduler (INCOND/OUTCOND)"
+   }
+  ],
+  "batch_standalone": [
+   {
+    "cobol_programs": [
+     [
+      "CBEXPORT"
+     ]
+    ],
+    "contexts": [
+     "branch-migration"
+    ],
+    "id": "BATCH-CBEXPORT",
+    "jobs": [
+     "CBEXPORT"
+    ]
+   },
+   {
+    "cobol_programs": [
+     [
+      "CBIMPORT"
+     ]
+    ],
+    "contexts": [
+     "branch-migration"
+    ],
+    "id": "BATCH-CBIMPORT",
+    "jobs": [
+     "CBIMPORT"
+    ]
+   },
+   {
+    "cobol_programs": [
+     [
+      "CBSTM03A"
+     ]
+    ],
+    "contexts": [
+     "accounts"
+    ],
+    "id": "BATCH-CREASTMT",
+    "jobs": [
+     "CREASTMT"
+    ]
+   },
+   {
+    "cobol_programs": [
+     [
+      "CBTRN02C"
+     ]
+    ],
+    "contexts": [
+     "transactions"
+    ],
+    "id": "BATCH-POSTTRAN",
+    "jobs": [
+     "POSTTRAN"
+    ]
+   },
+   {
+    "cobol_programs": [
+     [
+      "CBACT01C"
+     ]
+    ],
+    "contexts": [
+     "accounts"
+    ],
+    "id": "BATCH-READACCT",
+    "jobs": [
+     "READACCT"
+    ]
+   },
+   {
+    "cobol_programs": [
+     [
+      "CBACT02C"
+     ]
+    ],
+    "contexts": [
+     "cards"
+    ],
+    "id": "BATCH-READCARD",
+    "jobs": [
+     "READCARD"
+    ]
+   },
+   {
+    "cobol_programs": [
+     [
+      "CBCUS01C"
+     ]
+    ],
+    "contexts": [
+     "accounts"
+    ],
+    "id": "BATCH-READCUST",
+    "jobs": [
+     "READCUST"
+    ]
+   },
+   {
+    "cobol_programs": [
+     [
+      "CBACT03C"
+     ]
+    ],
+    "contexts": [
+     "transactions"
+    ],
+    "id": "BATCH-READXREF",
+    "jobs": [
+     "READXREF"
+    ]
+   },
+   {
+    "cobol_programs": [
+     [
+      "CBTRN03C",
+      "CBTRN03C"
+     ]
+    ],
+    "contexts": [
+     "transactions"
+    ],
+    "id": "BATCH-TRANREPT",
+    "jobs": [
+     "TRANREPT"
+    ]
+   }
+  ],
+  "cross_context_data": [
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-CBACT04C->CBEXPORT",
+    "reader": "CBEXPORT",
+    "reader_ctx": "branch-migration",
+    "runtime": "batch->batch",
+    "writer": "CBACT04C",
+    "writer_ctx": "accounts"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-CBACT04C->CBTRN01C",
+    "reader": "CBTRN01C",
+    "reader_ctx": "statements-consumers",
+    "runtime": "batch->batch",
+    "writer": "CBACT04C",
+    "writer_ctx": "accounts"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-CBACT04C->COACCT01",
+    "reader": "COACCT01",
+    "reader_ctx": "messaging",
+    "runtime": "batch->online",
+    "writer": "CBACT04C",
+    "writer_ctx": "accounts"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-CBTRN02C->CBACT01C",
+    "reader": "CBACT01C",
+    "reader_ctx": "accounts",
+    "runtime": "batch->batch",
+    "writer": "CBTRN02C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-CBTRN02C->CBEXPORT",
+    "reader": "CBEXPORT",
+    "reader_ctx": "branch-migration",
+    "runtime": "batch->batch",
+    "writer": "CBTRN02C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-CBTRN02C->CBSTM03B",
+    "reader": "CBSTM03B",
+    "reader_ctx": "accounts",
+    "runtime": "batch->batch",
+    "writer": "CBTRN02C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-CBTRN02C->CBTRN01C",
+    "reader": "CBTRN01C",
+    "reader_ctx": "statements-consumers",
+    "runtime": "batch->batch",
+    "writer": "CBTRN02C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-CBTRN02C->COACCT01",
+    "reader": "COACCT01",
+    "reader_ctx": "messaging",
+    "runtime": "batch->online",
+    "writer": "CBTRN02C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-CBTRN02C->COACTVWC",
+    "reader": "COACTVWC",
+    "reader_ctx": "accounts",
+    "runtime": "batch->online",
+    "writer": "CBTRN02C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-COACTUPC->CBEXPORT",
+    "reader": "CBEXPORT",
+    "reader_ctx": "branch-migration",
+    "runtime": "online->batch",
+    "writer": "COACTUPC",
+    "writer_ctx": "accounts"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-COACTUPC->CBTRN01C",
+    "reader": "CBTRN01C",
+    "reader_ctx": "statements-consumers",
+    "runtime": "online->batch",
+    "writer": "COACTUPC",
+    "writer_ctx": "accounts"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-COACTUPC->COACCT01",
+    "reader": "COACCT01",
+    "reader_ctx": "messaging",
+    "runtime": "online->online",
+    "writer": "COACTUPC",
+    "writer_ctx": "accounts"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-COBIL00C->CBACT01C",
+    "reader": "CBACT01C",
+    "reader_ctx": "accounts",
+    "runtime": "online->batch",
+    "writer": "COBIL00C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-COBIL00C->CBEXPORT",
+    "reader": "CBEXPORT",
+    "reader_ctx": "branch-migration",
+    "runtime": "online->batch",
+    "writer": "COBIL00C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-COBIL00C->CBSTM03B",
+    "reader": "CBSTM03B",
+    "reader_ctx": "accounts",
+    "runtime": "online->batch",
+    "writer": "COBIL00C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-COBIL00C->CBTRN01C",
+    "reader": "CBTRN01C",
+    "reader_ctx": "statements-consumers",
+    "runtime": "online->batch",
+    "writer": "COBIL00C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-COBIL00C->COACCT01",
+    "reader": "COACCT01",
+    "reader_ctx": "messaging",
+    "runtime": "online->online",
+    "writer": "COBIL00C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "ACCTDATA",
+    "id": "DATA-ACCTDATA-COBIL00C->COACTVWC",
+    "reader": "COACTVWC",
+    "reader_ctx": "accounts",
+    "runtime": "online->online",
+    "writer": "COBIL00C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "CARDDATA",
+    "id": "DATA-CARDDATA-COCRDUPC->CBEXPORT",
+    "reader": "CBEXPORT",
+    "reader_ctx": "branch-migration",
+    "runtime": "online->batch",
+    "writer": "COCRDUPC",
+    "writer_ctx": "cards"
+   },
+   {
+    "entity": "CARDDATA",
+    "id": "DATA-CARDDATA-COCRDUPC->CBTRN01C",
+    "reader": "CBTRN01C",
+    "reader_ctx": "statements-consumers",
+    "runtime": "online->batch",
+    "writer": "COCRDUPC",
+    "writer_ctx": "cards"
+   },
+   {
+    "entity": "CUSTDATA",
+    "id": "DATA-CUSTDATA-COACTUPC->CBEXPORT",
+    "reader": "CBEXPORT",
+    "reader_ctx": "branch-migration",
+    "runtime": "online->batch",
+    "writer": "COACTUPC",
+    "writer_ctx": "accounts"
+   },
+   {
+    "entity": "CUSTDATA",
+    "id": "DATA-CUSTDATA-COACTUPC->CBTRN01C",
+    "reader": "CBTRN01C",
+    "reader_ctx": "statements-consumers",
+    "runtime": "online->batch",
+    "writer": "COACTUPC",
+    "writer_ctx": "accounts"
+   },
+   {
+    "entity": "TCATBALF",
+    "id": "DATA-TCATBALF-CBTRN02C->CBACT04C",
+    "reader": "CBACT04C",
+    "reader_ctx": "accounts",
+    "runtime": "batch->batch",
+    "writer": "CBTRN02C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "TRANSACT",
+    "id": "DATA-TRANSACT-CBTRN02C->CBEXPORT",
+    "reader": "CBEXPORT",
+    "reader_ctx": "branch-migration",
+    "runtime": "batch->batch",
+    "writer": "CBTRN02C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "TRANSACT",
+    "id": "DATA-TRANSACT-CBTRN02C->CBTRN01C",
+    "reader": "CBTRN01C",
+    "reader_ctx": "statements-consumers",
+    "runtime": "batch->batch",
+    "writer": "CBTRN02C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "TRANSACT",
+    "id": "DATA-TRANSACT-COBIL00C->CBEXPORT",
+    "reader": "CBEXPORT",
+    "reader_ctx": "branch-migration",
+    "runtime": "online->batch",
+    "writer": "COBIL00C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "TRANSACT",
+    "id": "DATA-TRANSACT-COBIL00C->CBTRN01C",
+    "reader": "CBTRN01C",
+    "reader_ctx": "statements-consumers",
+    "runtime": "online->batch",
+    "writer": "COBIL00C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "TRANSACT",
+    "id": "DATA-TRANSACT-COTRN02C->CBEXPORT",
+    "reader": "CBEXPORT",
+    "reader_ctx": "branch-migration",
+    "runtime": "online->batch",
+    "writer": "COTRN02C",
+    "writer_ctx": "transactions"
+   },
+   {
+    "entity": "TRANSACT",
+    "id": "DATA-TRANSACT-COTRN02C->CBTRN01C",
+    "reader": "CBTRN01C",
+    "reader_ctx": "statements-consumers",
+    "runtime": "online->batch",
+    "writer": "COTRN02C",
+    "writer_ctx": "transactions"
+   }
+  ],
+  "online_xctl": [
+   {
+    "contexts": [
+     "accounts",
+     "navigation",
+     "users-security"
+    ],
+    "entry": "COSGN00C",
+    "id": "ONLINE-CAUP",
+    "owner_contexts_written": [
+     "ACCTDATA"
+    ],
+    "path": [
+     "COSGN00C",
+     "COMEN01C",
+     "COACTUPC"
+    ],
+    "path_len_ok": true,
+    "transactions": [
+     "CC00",
+     "CM00",
+     "CAUP"
+    ],
+    "why_critical": "writes persistent entities; path from the entry point via XCTL",
+    "writes": [
+     "ACCTDATA",
+     "CUSTDATA"
+    ]
+   },
+   {
+    "contexts": [
+     "navigation",
+     "transactions",
+     "users-security"
+    ],
+    "entry": "COSGN00C",
+    "id": "ONLINE-CB00",
+    "owner_contexts_written": [
+     "ACCTDATA",
+     "TRANSACT"
+    ],
+    "path": [
+     "COSGN00C",
+     "COMEN01C",
+     "COBIL00C"
+    ],
+    "path_len_ok": true,
+    "transactions": [
+     "CC00",
+     "CM00",
+     "CB00"
+    ],
+    "why_critical": "writes persistent entities; path from the entry point via XCTL",
+    "writes": [
+     "ACCTDATA",
+     "TRANSACT"
+    ]
+   },
+   {
+    "contexts": [
+     "cards",
+     "navigation",
+     "users-security"
+    ],
+    "entry": "COSGN00C",
+    "id": "ONLINE-CCUP",
+    "owner_contexts_written": [
+     "CARDDATA"
+    ],
+    "path": [
+     "COSGN00C",
+     "COMEN01C",
+     "COCRDUPC"
+    ],
+    "path_len_ok": true,
+    "transactions": [
+     "CC00",
+     "CM00",
+     "CCUP"
+    ],
+    "why_critical": "writes persistent entities; path from the entry point via XCTL",
+    "writes": [
+     "CARDDATA"
+    ]
+   },
+   {
+    "contexts": [
+     "navigation",
+     "transactions",
+     "users-security"
+    ],
+    "entry": "COSGN00C",
+    "id": "ONLINE-CT02",
+    "owner_contexts_written": [
+     "TRANSACT"
+    ],
+    "path": [
+     "COSGN00C",
+     "COMEN01C",
+     "COTRN02C"
+    ],
+    "path_len_ok": true,
+    "transactions": [
+     "CC00",
+     "CM00",
+     "CT02"
+    ],
+    "why_critical": "writes persistent entities; path from the entry point via XCTL",
+    "writes": [
+     "TRANSACT"
+    ]
+   },
+   {
+    "contexts": [
+     "navigation",
+     "users-security"
+    ],
+    "entry": "COSGN00C",
+    "id": "ONLINE-CU01",
+    "owner_contexts_written": [
+     "USRSEC"
+    ],
+    "path": [
+     "COSGN00C",
+     "COADM01C",
+     "COUSR01C"
+    ],
+    "path_len_ok": true,
+    "transactions": [
+     "CC00",
+     "CA00",
+     "CU01"
+    ],
+    "why_critical": "writes persistent entities; path from the entry point via XCTL",
+    "writes": [
+     "USRSEC"
+    ]
+   },
+   {
+    "contexts": [
+     "navigation",
+     "users-security"
+    ],
+    "entry": "COSGN00C",
+    "id": "ONLINE-CU02",
+    "owner_contexts_written": [
+     "USRSEC"
+    ],
+    "path": [
+     "COSGN00C",
+     "COADM01C",
+     "COUSR02C"
+    ],
+    "path_len_ok": true,
+    "transactions": [
+     "CC00",
+     "CA00",
+     "CU02"
+    ],
+    "why_critical": "writes persistent entities; path from the entry point via XCTL",
+    "writes": [
+     "USRSEC"
+    ]
+   },
+   {
+    "contexts": [
+     "navigation",
+     "users-security"
+    ],
+    "entry": "COSGN00C",
+    "id": "ONLINE-CU03",
+    "owner_contexts_written": [
+     "USRSEC"
+    ],
+    "path": [
+     "COSGN00C",
+     "COADM01C",
+     "COUSR03C"
+    ],
+    "path_len_ok": true,
+    "transactions": [
+     "CC00",
+     "CA00",
+     "CU03"
+    ],
+    "why_critical": "writes persistent entities; path from the entry point via XCTL",
+    "writes": [
+     "USRSEC"
+    ]
+   }
+  ]
+ },
+ "integration_components": [
+  [
+   "accounts",
+   "branch-migration",
+   "cards",
+   "messaging",
+   "statements-consumers",
+   "transactions",
+   "users-security"
+  ]
+ ],
+ "integration_pairs": [
+  {
+   "contexts": [
+    "accounts",
+    "branch-migration"
+   ],
+   "edge_count": 2,
+   "edges": [
+    {
+     "direction": "branch-migration->accounts",
+     "evidence": "app/cbl/CBEXPORT.cbl:329",
+     "from": "CBEXPORT",
+     "kind": "DATA-R",
+     "to": "ACCTDATA"
+    },
+    {
+     "direction": "branch-migration->accounts",
+     "evidence": "app/cbl/CBEXPORT.cbl:260",
+     "from": "CBEXPORT",
+     "kind": "DATA-R",
+     "to": "CUSTDATA"
+    }
+   ],
+   "programs_to_start": [
+    "CBEXPORT"
+   ]
+  },
+  {
+   "contexts": [
+    "accounts",
+    "messaging"
+   ],
+   "edge_count": 1,
+   "edges": [
+    {
+     "direction": "messaging->accounts",
+     "evidence": "app/app-vsam-mq/cbl/COACCT01.cbl:396",
+     "from": "COACCT01",
+     "kind": "DATA-R",
+     "to": "ACCTDATA"
+    }
+   ],
+   "programs_to_start": [
+    "COACCT01"
+   ]
+  },
+  {
+   "contexts": [
+    "accounts",
+    "statements-consumers"
+   ],
+   "edge_count": 2,
+   "edges": [
+    {
+     "direction": "statements-consumers->accounts",
+     "evidence": "app/cbl/CBTRN01C.cbl:243",
+     "from": "CBTRN01C",
+     "kind": "DATA-R",
+     "to": "ACCTDATA"
+    },
+    {
+     "direction": "statements-consumers->accounts",
+     "evidence": "app/cbl/CBTRN01C.cbl:273",
+     "from": "CBTRN01C",
+     "kind": "DATA-R",
+     "to": "CUSTDATA"
+    }
+   ],
+   "programs_to_start": [
+    "CBTRN01C"
+   ]
+  },
+  {
+   "contexts": [
+    "accounts",
+    "transactions"
+   ],
+   "edge_count": 9,
+   "edges": [
+    {
+     "direction": "accounts->transactions",
+     "evidence": "app/cbl/CBACT04C.cbl:394",
+     "from": "CBACT04C",
+     "kind": "DATA-R",
+     "to": "CARDXREF"
+    },
+    {
+     "direction": "accounts->transactions",
+     "evidence": "app/cbl/CBACT04C.cbl:326",
+     "from": "CBACT04C",
+     "kind": "DATA-R",
+     "to": "TCATBALF"
+    },
+    {
+     "direction": "accounts->transactions",
+     "evidence": "app/cbl/CBSTM03B.CBL:165",
+     "from": "CBSTM03B",
+     "kind": "DATA-R",
+     "to": "CARDXREF"
+    },
+    {
+     "direction": "transactions->accounts",
+     "evidence": "app/cbl/CBTRN02C.cbl:395",
+     "from": "CBTRN02C",
+     "kind": "DATA-R",
+     "to": "ACCTDATA"
+    },
+    {
+     "direction": "accounts->transactions",
+     "evidence": "app/cbl/COACTUPC.cbl:3654",
+     "from": "COACTUPC",
+     "kind": "DATA-R",
+     "to": "CARDXREF"
+    },
+    {
+     "direction": "accounts->transactions",
+     "evidence": "app/cbl/COACTVWC.cbl:727",
+     "from": "COACTVWC",
+     "kind": "DATA-R",
+     "to": "CARDXREF"
+    },
+    {
+     "direction": "transactions->accounts",
+     "evidence": "app/cbl/COBIL00C.cbl:345",
+     "from": "COBIL00C",
+     "kind": "DATA-R",
+     "to": "ACCTDATA"
+    },
+    {
+     "direction": "transactions->accounts",
+     "evidence": "app/cbl/CBTRN02C.cbl:554",
+     "from": "CBTRN02C",
+     "kind": "DATA-W",
+     "to": "ACCTDATA"
+    },
+    {
+     "direction": "transactions->accounts",
+     "evidence": "app/cbl/COBIL00C.cbl:379",
+     "from": "COBIL00C",
+     "kind": "DATA-W",
+     "to": "ACCTDATA"
+    }
+   ],
+   "programs_to_start": [
+    "CBACT04C",
+    "CBSTM03B",
+    "CBTRN02C",
+    "COACTUPC",
+    "COACTVWC",
+    "COBIL00C"
+   ]
+  },
+  {
+   "contexts": [
+    "branch-migration",
+    "cards"
+   ],
+   "edge_count": 1,
+   "edges": [
+    {
+     "direction": "branch-migration->cards",
+     "evidence": "app/cbl/CBEXPORT.cbl:513",
+     "from": "CBEXPORT",
+     "kind": "DATA-R",
+     "to": "CARDDATA"
+    }
+   ],
+   "programs_to_start": [
+    "CBEXPORT"
+   ]
+  },
+  {
+   "contexts": [
+    "branch-migration",
+    "transactions"
+   ],
+   "edge_count": 2,
+   "edges": [
+    {
+     "direction": "branch-migration->transactions",
+     "evidence": "app/cbl/CBEXPORT.cbl:393",
+     "from": "CBEXPORT",
+     "kind": "DATA-R",
+     "to": "CARDXREF"
+    },
+    {
+     "direction": "branch-migration->transactions",
+     "evidence": "app/cbl/CBEXPORT.cbl:448",
+     "from": "CBEXPORT",
+     "kind": "DATA-R",
+     "to": "TRANSACT"
+    }
+   ],
+   "programs_to_start": [
+    "CBEXPORT"
+   ]
+  },
+  {
+   "contexts": [
+    "cards",
+    "statements-consumers"
+   ],
+   "edge_count": 1,
+   "edges": [
+    {
+     "direction": "statements-consumers->cards",
+     "evidence": "app/cbl/CBTRN01C.cbl:309",
+     "from": "CBTRN01C",
+     "kind": "DATA-R",
+     "to": "CARDDATA"
+    }
+   ],
+   "programs_to_start": [
+    "CBTRN01C"
+   ]
+  },
+  {
+   "contexts": [
+    "statements-consumers",
+    "transactions"
+   ],
+   "edge_count": 2,
+   "edges": [
+    {
+     "direction": "statements-consumers->transactions",
+     "evidence": "app/cbl/CBTRN01C.cbl:229",
+     "from": "CBTRN01C",
+     "kind": "DATA-R",
+     "to": "CARDXREF"
+    },
+    {
+     "direction": "statements-consumers->transactions",
+     "evidence": "app/cbl/CBTRN01C.cbl:345",
+     "from": "CBTRN01C",
+     "kind": "DATA-R",
+     "to": "TRANSACT"
+    }
+   ],
+   "programs_to_start": [
+    "CBTRN01C"
+   ]
+  },
+  {
+   "contexts": [
+    "transactions",
+    "users-security"
+   ],
+   "edge_count": 5,
+   "edges": [
+    {
+     "direction": "transactions->users-security",
+     "evidence": "app/cbl/COBIL00C.cbl:281",
+     "from": "COBIL00C",
+     "kind": "XCTL",
+     "to": "COSGN00C"
+    },
+    {
+     "direction": "transactions->users-security",
+     "evidence": "app/cbl/CORPT00C.cbl:548",
+     "from": "CORPT00C",
+     "kind": "XCTL",
+     "to": "COSGN00C"
+    },
+    {
+     "direction": "transactions->users-security",
+     "evidence": "app/cbl/COTRN00C.cbl:192",
+     "from": "COTRN00C",
+     "kind": "XCTL",
+     "to": "COSGN00C"
+    },
+    {
+     "direction": "transactions->users-security",
+     "evidence": "app/cbl/COTRN01C.cbl:205",
+     "from": "COTRN01C",
+     "kind": "XCTL",
+     "to": "COSGN00C"
+    },
+    {
+     "direction": "transactions->users-security",
+     "evidence": "app/cbl/COTRN02C.cbl:508",
+     "from": "COTRN02C",
+     "kind": "XCTL",
+     "to": "COSGN00C"
+    }
+   ],
+   "programs_to_start": [
+    "COBIL00C",
+    "CORPT00C",
+    "COSGN00C",
+    "COTRN00C",
+    "COTRN01C",
+    "COTRN02C"
+   ]
+  }
+ ],
+ "params": {
+  "MAX_PATH": 4,
+  "SHELL_CONTEXTS": [
+   "kernel",
+   "navigation"
+  ],
+  "entry_program": "COSGN00C"
+ },
+ "scheduler_jobs": {
+  "CLOSEFIL": {
+   "folder": "MONTHLY-InterestCalculation",
+   "in": [],
+   "out": [
+    "MONTHLY-InterestCalculation-CLOSEFIL"
+   ]
+  },
+  "COMBTRAN": {
+   "folder": "MONTHLY-InterestCalculation",
+   "in": [
+    "MONTHLY-InterestCalculation-INTCALC"
+   ],
+   "out": [
+    "MONTHLY-InterestCalculation-COMBTRAN"
+   ]
+  },
+  "DISCGRP": {
+   "folder": "WEEKLY-DisclosureGroupsRefresh",
+   "in": [
+    "WEEKLY-DisclosureGroupsRefresh-CLOSEFIL"
+   ],
+   "out": [
+    "WEEKLY-DisclosureGroupsRefresh-DISCGRP"
+   ]
+  },
+  "INTCALC": {
+   "folder": "MONTHLY-InterestCalculation",
+   "in": [
+    "MONTHLY-InterestCalculation-CLOSEFIL"
+   ],
+   "out": [
+    "MONTHLY-InterestCalculation-INTCALC"
+   ]
+  },
+  "MNTTRDB2": {
+   "folder": "WEEKLY-TransactionTypesDBRefresh",
+   "in": [],
+   "out": [
+    "WEEKLY-TransactionTypesDBRefresh-MNTTRDB2"
+   ]
+  },
+  "OPENFIL": {
+   "folder": "MONTHLY-InterestCalculation",
+   "in": [
+    "MONTHLY-InterestCalculation-WAITSTEP"
+   ],
+   "out": []
+  },
+  "TRANBKP": {
+   "folder": "DAILY-TransactionBackup",
+   "in": [
+    "DAILY-TransactionBackup-CLOSEFIL"
+   ],
+   "out": [
+    "DAILY-TransactionBackup-TRANBKP"
+   ]
+  },
+  "TRANEXTR": {
+   "folder": "WEEKLY-DisclosureGroupsRefresh",
+   "in": [
+    "WEEKLY-TransactionTypesDBRefresh-MNTTRDB2"
+   ],
+   "out": []
+  },
+  "WAITSTEP": {
+   "folder": "MONTHLY-InterestCalculation",
+   "in": [
+    "MONTHLY-InterestCalculation-COMBTRAN"
+   ],
+   "out": [
+    "MONTHLY-InterestCalculation-WAITSTEP"
+   ]
+  }
+ },
+ "shell_pairs": [
+  {
+   "contexts": [
+    "accounts",
+    "navigation"
+   ],
+   "edge_count": 4
+  },
+  {
+   "contexts": [
+    "cards",
+    "navigation"
+   ],
+   "edge_count": 6
+  },
+  {
+   "contexts": [
+    "kernel",
+    "transactions"
+   ],
+   "edge_count": 2
+  },
+  {
+   "contexts": [
+    "navigation",
+    "transactions"
+   ],
+   "edge_count": 10
+  },
+  {
+   "contexts": [
+    "navigation",
+    "users-security"
+   ],
+   "edge_count": 12
+  }
+ ],
+ "unit_groups": {
+  "accounts": [
+   "CBACT01C",
+   "CBACT04C",
+   "CBCUS01C",
+   "CBSTM03A",
+   "CBSTM03B",
+   "COACTUPC",
+   "COACTVWC"
+  ],
+  "branch-migration": [
+   "CBEXPORT",
+   "CBIMPORT"
+  ],
+  "cards": [
+   "CBACT02C",
+   "COCRDLIC",
+   "COCRDSLC",
+   "COCRDUPC"
+  ],
+  "kernel": [
+   "COBSWAIT",
+   "CSUTLDTC"
+  ],
+  "messaging": [
+   "COACCT01",
+   "CODATE01"
+  ],
+  "navigation": [
+   "COADM01C",
+   "COMEN01C"
+  ],
+  "statements-consumers": [
+   "CBTRN01C"
+  ],
+  "transactions": [
+   "CBACT03C",
+   "CBTRN02C",
+   "CBTRN03C",
+   "COBIL00C",
+   "CORPT00C",
+   "COTRN00C",
+   "COTRN01C",
+   "COTRN02C"
+  ],
+  "users-security": [
+   "COSGN00C",
+   "COUSR00C",
+   "COUSR01C",
+   "COUSR02C",
+   "COUSR03C"
+  ]
+ }
+}
