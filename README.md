@@ -91,8 +91,13 @@ the two further lines of `totals.md` come from the host's logs, as the paper say
 
 ## Use the method on another application
 
-Put the application in `legacy/`, keep `.claude/skills/`, `tools/`, `collaterals/`, `.github/` and `CLAUDE.md`, and run the
-steps in order, each in a new Claude Code session, reviewing its result before the next:
+Put the application in `legacy/`, keep `.claude/skills/`, `tools/`, `collaterals/`, `.github/` and `CLAUDE.md`, and open
+the **orchestration session**: `claude` in this folder, then `/orchestration`. It stays open to the end; it checks the
+starting material, reads from the repository which step is done and which comes next
+(`.claude/skills/orchestration/scripts/state.py`), and tells you the skill to type in a new session; after each run it
+reviews the result and corrects the method where the run shows a defect. This skill was written after the run
+(decision M126): in the run the role came from the conversation with the author, and was tried afterwards only on
+the start of a migration and on taking one over. The steps, in order, each in a new Claude Code session:
 
 | Step | Skill | What it produces |
 | --- | --- | --- |
