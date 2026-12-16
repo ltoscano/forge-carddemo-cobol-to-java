@@ -82,6 +82,7 @@ The workflow in `.github/workflows/checks.yml` runs `tools/ci.sh` on every pull 
 | `adversarial-review/` | Sample, deliberate breaks (`<PROGRAM>/review.json`), invented cases, verification | 9 |
 | `evidence/github/` | Every issue and pull request of the repository where the work was done, one file each, with `index.json` | |
 | `decision-log.md`, `totals.md` | Every decision with its options; totals of time and cost | all |
+| `orchestration-replay/` | Three situations of the run replayed with the skill `orchestration`, compared with what was decided (M127) | |
 | `scripts/` | Scripts of the paper: `measures.py` (cost by kind of unit, concurrency), `agents.py` (agents of the workflows, from the host's logs), `screens/` (the screen captures of chapter 11) | |
 
 Every output of a step comes with a `<output>.metrics.json` (duration, tokens, cost at API list prices: an
