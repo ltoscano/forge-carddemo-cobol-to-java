@@ -116,7 +116,8 @@ the start of a migration and on taking one over. The steps, in order, each in a 
 `CLAUDE.md` holds the rules the skills assume (one step at a time, `legacy/` never written, a metrics
 file for every output, every choice in `decision-log.md` with its options, who decides). Start from an empty
 `decision-log.md` and without the outputs of this run.
-`tools/github_setup.sh OWNER/NAME` creates the labels the queue and the workflow use. Step 6 needs the Codex
+The labels the queue and the workflow use are created by the skills that need them (step 7 those of the queue and
+`method`, step 9 `finding`); `tools/github_setup.sh OWNER/NAME` creates them all at once beforehand, if preferred. Step 6 needs the Codex
 command line, signed in.
 
 ## About the record

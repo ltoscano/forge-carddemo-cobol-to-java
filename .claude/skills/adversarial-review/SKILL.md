@@ -67,8 +67,14 @@ python3 .claude/skills/adversarial-review/scripts/report.py --root . --out adver
 The report gives, per program and in total: breaks caught and breaks that survived; invented cases equal and
 different; the findings. Read every finding yourself before it counts: repeat a survived break or a
 difference from its evidence. Each confirmed finding becomes an issue (label `finding`), with the evidence
-and the command that shows it; a difference between legacy and translation is a defect of the migration and
-is said so in the report's first lines. Say what the sample does not show: it is a sample.
+and the command that shows it; create the label first, once (step 7 creates the labels of the queue, not this one):
+
+```bash
+gh label create finding --color b60205 --description "Found by the adversarial review: test hole, translation defect or reference doubt" --force
+```
+
+A difference between legacy and translation is a defect of the migration and is said so in the report's
+first lines. Say what the sample does not show: it is a sample.
 
 ### D. The totals
 
