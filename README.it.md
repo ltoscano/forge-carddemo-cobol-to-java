@@ -12,7 +12,7 @@ dicembre 2026, in italiano) e contiene ciò che serve a terzi per ripetere l'esp
 metodo (skill, strumenti, regole), l'applicazione migrata con i test che la giudicano e la documentazione del lavoro
 svolto citata nel paper (risultati e rapporto di ogni passo, registro delle decisioni, issue e pull request, misure di
 tempi e costi), con gli script che ricalcolano le misure. I comandi riportati nel paper si riferiscono al commit
-`6db57e9` (16 dicembre 2026); i commit successivi modificano soltanto la documentazione e i testi dei messaggi, non
+`6db57e9`; i commit successivi modificano soltanto la documentazione e i testi dei messaggi, non
 l'applicazione, i test o le skill.
 
 Questo è materiale di ricerca e dimostrazione, fornito senza garanzie: prima di usarne una parte in produzione leggere
