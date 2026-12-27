@@ -11,8 +11,8 @@ prove, tempi e costi di un caso completo da COBOL a Java*](https://zenodo.org/re
 holds what a third party needs to repeat the experiment: the legacy, the method
 (skills, tools, rules), the migrated application with the tests that judge it, and the record of the run that the
 paper cites (outputs and report of every step, decision log, issues and pull requests, measures of time and
-cost), with the scripts that recompute the measures of the run. The commands in the paper refer to commit `6db57e9`
-(16 December 2026); later commits change documentation and message texts
+cost), with the scripts that recompute the measures of the run. The commands in the paper refer to commit `6db57e9`;
+later commits change documentation and message texts
 only, not the application, the tests or the skills.
 
 This is research and demonstration material, provided without warranties: see "Disclaimer" below before using any part of
