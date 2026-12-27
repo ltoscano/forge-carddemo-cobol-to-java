@@ -163,7 +163,7 @@ def _compute(D, cfg, out, PARAMS, sens=False):
         if len(callers[n]) == 1 and cs and any(a['prog'] == n for a in ACC):
             assign[n] = assign[cs[0]]; rule[n] = 'R12'; ev(n, f"R12 single caller {cs[0]} ({loc(cs[0], P[cs[0]]['calls_line'][n])}) -> context {assign[n]}")
     # R12 runs before R8 because the caller may not be assigned yet: iterate after R8
-    # ---------------------------------------------------------------- R7 navigazione
+    # ---------------------------------------------------------------- R7 navigation
     def xctl_targets(n):
         return sorted({t for t in D['xctl'].get(n, []) if not t.startswith('?')})
     NAV = 'navigation'; KERN = 'kernel'; CONS = 'cross-context-consumers'
@@ -221,7 +221,7 @@ def _compute(D, cfg, out, PARAMS, sens=False):
             c = collections.Counter(assign[q] for q in tg); best = sorted(c, key=lambda k: (-c[k], k))[0]
             assign[n] = best; rule[n] = 'R9'
             ev(n, f"R9 submits PROC={subs} ({loc(n, P[n]['submits_line'][subs[0]])}) which runs {tg} -> {best}")
-    # ---------------------------------------------------------------- R10 utility tecniche -> nucleo
+    # ---------------------------------------------------------------- R10 technical utilities -> kernel
     for n in SCOPE:
         if n in assign: continue
         p = P[n]
