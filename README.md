@@ -190,6 +190,10 @@ who intends to use any part of this repository in production must verify it firs
 ## Licence
 
 Everything in this repository is under the Apache License 2.0 (`LICENSE`, `NOTICE`). `legacy/` is AWS CardDemo,
-unmodified, copyright Amazon.com, Inc. or its affiliates, under the same licence (`legacy/LICENSE`, `legacy/NOTICE`); the
-Java application and the recorded data are derived from it. The text of the paper is not in this repository and has its
-own licence, CC BY-NC-ND 4.0.
+unmodified, copyright Amazon.com, Inc. or its affiliates, under the same licence (`legacy/LICENSE`, `legacy/NOTICE`);
+the Java application and the recorded data are derived from it. Screenshots of the migrated application show layouts,
+text, programs and sample data derived from AWS CardDemo and remain subject to Apache-2.0 for that underlying material.
+The text of the paper is not in this repository and is distributed separately under CC BY-NC 4.0, except for third-party
+material and trademarks. Third-party trademarks, trade names and logos remain the property of their respective owners,
+are not licensed under Apache-2.0 or CC BY-NC 4.0, and are mentioned only to identify the technologies used, without
+implying sponsorship or endorsement.
