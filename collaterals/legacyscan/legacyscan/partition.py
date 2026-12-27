@@ -100,7 +100,7 @@ def _compute(D, cfg, out, PARAMS, sens=False):
     def eff(n):
         r = [a for a in ACC if a['prog'] == n]
         for c in sorted(P[n]['calls']):
-            if c in P and c in SCOPE_SET: r += [dict(a, via=a['via'] + f' [da CALL {c}]') for a in ACC if a['prog'] == c]
+            if c in P and c in SCOPE_SET: r += [dict(a, via=a['via'] + f' [from CALL {c}]') for a in ACC if a['prog'] == c]
         return r
     WV = {'WRITE', 'REWRITE', 'DELETE'}
     # ---------------------------------------------------------------- R3 writers

@@ -1,6 +1,6 @@
 """Golden-fixture generator for a COBOL batch program (GnuCOBOL `cobc`). It is run ONCE, on the legacy, and the output is versioned.
 Input : config.golden.demo {program, source_glob, copybook_dirs, input_dd:{DD:{source,record_len,key_offset,key_len}}}
-Output: <out>/golden/<program>/{expected.stdout, case.json, manifest.json, loader.cbl} + <out>/golden/work (binari, non versionare)
+Output: <out>/golden/<program>/{expected.stdout, case.json, manifest.json, loader.cbl} + <out>/golden/work (binaries, do not commit)
 manifest.json: sha256 of source, input, included copybooks, expected.stdout, cobc version, commands run.
 If `cobc` is not installed: exits with code 2 and a message (no invented fixture)."""
 import os, sys, json, glob, hashlib, shutil, subprocess

@@ -1,5 +1,5 @@
 """Characterization-test runner: compares the output of the new system with the golden fixture, field by field, with masking.
-Uso  : legacyscan characterize --golden-dir <dir fixture> --actual <file output nuovo> --config ... --out ...
+Usage: legacyscan characterize --golden-dir <fixture dir> --actual <new output file> --config ... --out ...
 Fixture: manifest.json (hash), case.json {record_layout: {copybook, record, header_lines, footer_lines}, mask: [fields], ...}, expected.stdout
 Comparison: first checks integrity (sha256 of the manifest), then line by line, field by field according to the copybook layout;
            fields in 'mask' do not take part in the comparison. Output: characterize-report.json. Exit code: 0 equal, 1 differences, 2 corrupted fixture."""
@@ -36,4 +36,4 @@ def run(cfg, golden_dir, actual):
     diffs = compare(exp, act, layout, set(case.get('mask', [])), rl.get('header_lines', 0), rl.get('footer_lines', 0))
     rep = {'golden': golden_dir, 'actual': actual, 'record_length': total, 'masked': sorted(case.get('mask', [])), 'differences': diffs, 'equal': not diffs}
     json.dump(rep, open(os.path.join(os.path.dirname(golden_dir), 'characterize-report.json'), 'w'), indent=1)
-    print('characterize:', 'EQUAL' if not diffs else f'{len(diffs)} differenze'); return 0 if not diffs else 1
+    print('characterize:', 'EQUAL' if not diffs else f'{len(diffs)} differences'); return 0 if not diffs else 1
