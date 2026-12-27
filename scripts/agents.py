@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Agents started by the workflows of the orchestration session, by kind and by launch (chapter 4).
+"""Agents started by the workflows of the orchestration session, by kind and by launch (paper, section 3.5).
 Source: the meta.json files Claude Code keeps on the host under the session's subagents/workflows/wf_*/ folders.
 They are NOT in the repository. Usage: python3 agents.py <folder "subagents" of the orchestration session>
 """

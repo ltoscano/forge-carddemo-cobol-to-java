@@ -3,9 +3,9 @@
 
   python3 scripts/measures.py --root .
 
-1. Cost by kind of unit (chapter 4): the metrics files under issues/metrics/, each attributed to its unit of
+1. Cost by kind of unit (paper, section 3.5): the metrics files under issues/metrics/, each attributed to its unit of
    issues/plan.json (a file "<unit>-resumed*.md.metrics.json" belongs to <unit>), summed by kind.
-2. Concurrency (chapter 5): from started_at and finished_at of every metrics file of the implementation (units,
+2. Concurrency (paper, section 4.2): from started_at and finished_at of every metrics file of the implementation (units,
    reviews, openings of the waves), the hours in which exactly k of them were open, inside the window that goes
    from the first start to the last end of a unit.
 It estimates nothing; a file without a cost counts 0 and is listed.

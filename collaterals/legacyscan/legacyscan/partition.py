@@ -220,7 +220,7 @@ def _compute(D, cfg, out, PARAMS, sens=False):
         if tg:
             c = collections.Counter(assign[q] for q in tg); best = sorted(c, key=lambda k: (-c[k], k))[0]
             assign[n] = best; rule[n] = 'R9'
-            ev(n, f"R9 sottomette PROC={subs} ({loc(n, P[n]['submits_line'][subs[0]])}) che esegue {tg} -> {best}")
+            ev(n, f"R9 submits PROC={subs} ({loc(n, P[n]['submits_line'][subs[0]])}) which runs {tg} -> {best}")
     # ---------------------------------------------------------------- R10 utility tecniche -> nucleo
     for n in SCOPE:
         if n in assign: continue
@@ -390,7 +390,7 @@ def _compute(D, cfg, out, PARAMS, sens=False):
         m = M[c]
         w(f"| {lab(c)} | {m['programs']} | {m['out_domain']} | {m['in_domain']} | **{m['M_domain']}** | {m['M_total']} | {'yes' if c in cand else 'no'} |")
     w(f"\n**Chosen: `{lab(chosen)}`** (minimum M_domain among the eligible ones; tie-break: fewer programs, then name).\n")
-    w('### Copybook condivisi (R13)\n')
+    w('### Shared copybooks (R13)\n')
     w('| Copybook | Class | Contexts that include it |\n|---|---|---|')
     for k, v in sorted(cpy_class.items()):
         if v[0] in ('kernel', 'boundary', 'external-CICS') or True: w(f"| {k} | {v[0]} | {', '.join(lab(x) for x in v[1])} |")

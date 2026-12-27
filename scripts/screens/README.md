@@ -1,4 +1,4 @@
-# The screens of chapter 11 ("Provare l'applicazione")
+# The screens of section 4.1 of the paper ("Provare l'applicazione migrata")
 
 `walk.js` drives a headless Google Chrome along the online application of a running destination stack and
 captures the terminal after the steps that name a `shot`; `steps.json` is the walk used for the paper.
@@ -18,7 +18,7 @@ project `carddemo-zen`, ui published on 18080 because 8080 was taken on that mac
 - `s03-account-before.png`: a first walk (sign-on, option 1, account `00000000001`) right after `up`, before any
   batch job;
 - then the sample datasets were copied, `--job=DEFGDGB` and `--schedule=posting --odate=20220610` were run
-  (commands in chapter 11);
+  (commands in section 4.1);
 - the other six images come from `steps.json`, run after the batch. The walk ends on the user list of the
   administrator.
 

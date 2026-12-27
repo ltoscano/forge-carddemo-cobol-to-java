@@ -4,11 +4,20 @@
 its DB2, IMS and MQ modules: 44 programs) migrated to Java in containers by AI agents, with FORGE, a method made
 of Claude Code skills that can be used again on another legacy application.
 
-This repository is the companion of the paper *Migrare un'applicazione mainframe con agenti: costruire la
-fabbrica* (preprint on Zenodo) and holds what a third party needs to repeat the experiment: the legacy, the method
+This repository is the companion of the paper *Migrare un'applicazione mainframe con una fabbrica di agenti. Metodo,
+prove, tempi e costi di un caso completo da COBOL a Java* (L. Toscano, version 1.0, December 2026, in Italian) and
+holds what a third party needs to repeat the experiment: the legacy, the method
 (skills, tools, rules), the migrated application with the tests that judge it, and the record of the run that the
 paper cites (outputs and report of every step, decision log, issues and pull requests, measures of time and
-cost), with the scripts that recompute the paper's numbers. Every path the paper names is here.
+cost), with the scripts that recompute the measures of the run. The commands in the paper refer to commit `6db57e9`
+(16 December 2026); later commits change documentation and message texts
+only, not the application, the tests or the skills.
+
+Two ways to start:
+
+- **Try the migrated application**: see "Run the application" below, and section 4.1 of the paper.
+- **Migrate another application with FORGE**: prepare a new repository, open Claude Code in it and type
+  `/orchestration`. See "Use the method on another application" below, and sections 2.5 and 4.4 of the paper.
 
 ## The stack
 
@@ -25,7 +34,8 @@ Every version below is pinned in the files named; the images are pinned by diges
 | Reference compiler (tests only) | GnuCOBOL 3.2 on Debian trixie | `destination/tools/cobol-reference/Dockerfile` |
 | End-to-end script | Python 3.15.2 | `destination/compose.yaml` |
 
-On the host: Docker with Compose, Git, and Python 3 for `tools/ci.sh`. No JDK, Maven, Node or COBOL compiler.
+On the host: Docker with Compose, Git, and Python 3.10 or later for `tools/ci.sh`. No JDK, Maven, Node or COBOL compiler.
+To use the method on another application, see the further tools listed in its section below.
 
 ## Run the application
 
@@ -48,8 +58,8 @@ docker compose run --rm --no-deps batch --job=DEFGDGB
 docker compose run --rm --no-deps batch --schedule=posting --odate=20220610
 ```
 
-The paper (chapter 11) walks through the screens, compares the output of the posting chain with the recording of
-the COBOL program, and shows the tests catching a deliberate break. The passwords in `compose.yaml` are those of
+The paper walks through the screens and compares the output of the posting chain with the recording of the COBOL
+program (section 4.1), then shows the tests catching a deliberate break (section 4.2). The passwords in `compose.yaml` are those of
 a demonstration. To stop and remove everything: `docker compose down -v`.
 
 ## Check it
@@ -82,43 +92,76 @@ The workflow in `.github/workflows/checks.yml` runs `tools/ci.sh` on every pull 
 | `adversarial-review/` | Sample, deliberate breaks (`<PROGRAM>/review.json`), invented cases, verification | 9 |
 | `evidence/github/` | Every issue and pull request of the repository where the work was done, one file each, with `index.json` | |
 | `decision-log.md`, `totals.md` | Every decision with its options; totals of time and cost | all |
-| `orchestration-replay/` | Three situations of the run replayed with the skill `orchestration`, compared with what was decided (M127) | |
-| `scripts/` | Scripts of the paper: `measures.py` (cost by kind of unit, concurrency), `agents.py` (agents of the workflows, from the host's logs), `screens/` (the screen captures of chapter 11) | |
+| `orchestration-replay/` | Three situations of the run replayed with the skill `orchestration`, compared with what was decided (M127); the transcripts are in Italian | |
+| `scripts/` | Scripts of the paper: `measures.py` (cost by kind of unit, concurrency), `agents.py` (agents of the workflows, from the host's logs), `screens/` (the screen captures of section 4.1) | |
 
 Every output of a step comes with a `<output>.metrics.json` (duration, tokens, cost at API list prices: an
 equivalent, not an invoice). `python3 tools/totals.py --root . --out totals.md` sums them (815.07 USD for the files;
 the two further lines of `totals.md` come from the host's logs, as the paper says), and
-`python3 scripts/measures.py --root .` gives the other measures of chapters 9 and 10.
+`python3 scripts/measures.py --root .` gives the cost by kind of unit and the agents active at the same time (sections
+3.5 and 4.2).
 
 ## Use the method on another application
 
-Put the application in `legacy/`, keep `.claude/skills/`, `tools/`, `collaterals/`, `.github/` and `CLAUDE.md`, and open
-the **orchestration session**: `claude` in this folder, then `/orchestration`. It stays open to the end; it checks the
-starting material, reads from the repository which step is done and which comes next
-(`.claude/skills/orchestration/scripts/state.py`), and tells you the skill to type in a new session; after each run it
-reviews the result and corrects the method where the run shows a defect. This skill was written after the run
-(decision M126): in the run the role came from the conversation with the author, and was tried afterwards only on
-the start of a migration and on taking one over. The steps, in order, each in a new Claude Code session:
+**1. Prepare a new repository.** Do not start from a full copy of this one: it holds the results of the CardDemo run, so
+`/orchestration` would report the steps as already done. Section 4.4 of the paper gives the commands. In short, the new
+repository holds your application in `legacy/`, read-only, with `.claude/`, `tools/`, `collaterals/`, `.github/` and
+`CLAUDE.md` copied from here, an empty `decision-log.md` (its heading only) and a GitHub remote. On the host, besides the
+tools above: Claude Code and the Codex command line, both signed in; the GitHub command line (`gh`), signed in; PyYAML
+(`pip install pyyaml`) and ripgrep (`rg`) for the extractors.
 
-| Step | Skill | What it produces |
-| --- | --- | --- |
-| 0 | `/pre-analysis-2-java` | Census of the legacy and the destination stack, component by component |
-| 1 | `/program-cards` | One card per program, the dependency graph, readers and writers of every data store |
-| 2 | `/bounded-contexts` | Programs grouped by data ownership, interfaces, order of parallel work |
-| 3 | `/foundation-2-java` | The Java project, the containers, conformance checks proven able to fail, the shared core |
-| 4 | `/data-2-java` | Record layouts, tables, a loader proven by a byte-identical round trip |
-| 5 | `/legacy-references` | The batch programs run in the reference container, their outputs recorded |
-| 6 | `/parity-tests-2-java` | The tests the translation must pass, written before it |
-| 7 | `/issues-2-java` | The migration as a queue of GitHub issues, with a manifest that covers every file |
-| 8 | `/implement-issue-2-java <n>` | One agent, one issue, one pull request (with `/next-wave` and `/review-unit` to open and merge) |
-| 9 | `/adversarial-review` | Deliberate breaks on a sample of programs, and the totals of time and cost |
+**2. Start the orchestration session.** In the folder of the new repository:
 
-`CLAUDE.md` holds the rules the skills assume (one step at a time, `legacy/` never written, a metrics
-file for every output, every choice in `decision-log.md` with its options, who decides). Start from an empty
-`decision-log.md` and without the outputs of this run.
-The labels the queue and the workflow use are created by the skills that need them (step 7 those of the queue and
-`method`, step 9 `finding`); `tools/github_setup.sh OWNER/NAME` creates them all at once beforehand, if preferred. Step 6 needs the Codex
-command line, signed in.
+```bash
+claude
+```
+
+then, at the prompt of Claude Code:
+
+```
+/orchestration
+```
+
+This is the only skill to remember. The session stays open to the end of the migration. It checks the starting material,
+reads from the repository which step is done and which comes next (`.claude/skills/orchestration/scripts/state.py`), and
+tells you the skill to type.
+
+**3. Follow what it says.** For each preparation step, open a *new* Claude Code session in the same folder and type the skill
+it named, for example `/program-cards`. When that session ends, go back to the orchestration session and say so: it
+reviews the result, corrects the method where the run shows a defect, and names the next skill. If the orchestration
+session is lost, open a new one and type `/orchestration` again: the state is in the repository, not in the conversation.
+
+Once the issues are published, the pilot and the first waves are started by hand, one skill at a time. From the third wave
+the orchestration session can launch the loop that starts the agents by itself. It asks you once before the first launch,
+because the loop has no spending limit: agree on one and check the cost after every wave.
+
+Where the paper explains it: section 2.2 (the six phases), section 2.5 and Figure 7 (how a migration is conducted and who
+does what), section 4.3 (how to estimate time and cost before starting), section 4.4 (preparing the repository, the first
+units, resuming after a stop).
+
+The skill `orchestration` was written after the run (decision M126): in the run the role came from the conversation with
+the author, and was tried afterwards only on the start of a migration and on taking one over.
+
+The steps, in order, each in a new Claude Code session:
+
+| Phase in the paper | Step | Skill | What it produces |
+| --- | --- | --- | --- |
+| A | 0 | `/pre-analysis-2-java` | Census of the legacy and the destination stack, component by component |
+| A | 1 | `/program-cards` | One card per program, the dependency graph, readers and writers of every data store |
+| A | 2 | `/bounded-contexts` | Programs grouped by data ownership, interfaces, order of parallel work |
+| B | 3 | `/foundation-2-java` | The Java project, the containers, conformance checks proven able to fail, the shared core |
+| B | 4 | `/data-2-java` | Record layouts, tables, a loader proven by a byte-identical round trip |
+| C | 5 | `/legacy-references` | The batch programs run in the reference container, their outputs recorded |
+| C | 6 | `/parity-tests-2-java` | The tests the translation must pass, written before it |
+| D | 7 | `/issues-2-java` | The migration as a queue of GitHub issues, with a manifest that covers every file |
+| E | 8 | `/implement-issue-2-java <n>` | One agent, one issue, one pull request (with `/next-wave` and `/review-unit` to open and merge) |
+| F | 9 | `/adversarial-review` | Deliberate breaks on a sample of programs, and the totals of time and cost |
+
+`CLAUDE.md` holds the rules the skills assume (one step at a time, `legacy/` never written, a metrics file for every
+output, every choice in `decision-log.md` with its options, who decides). The labels the queue and the workflow use are
+created by the skills that need them (step 7 those of the queue and `method`, step 9 `finding`);
+`tools/github_setup.sh OWNER/NAME` creates them all at once beforehand, if preferred. Step 6 needs the Codex command line,
+signed in.
 
 ## About the record
 
@@ -133,5 +176,5 @@ are in the metrics files. Paths of the machine where the work was done appear as
 
 ## Licence
 
-Apache-2.0 (`LICENSE`, `NOTICE`). `legacy/` is AWS CardDemo, unmodified, under the same licence; the Java
+Apache-2.0 (`LICENSE`, `NOTICE`). The text of the paper is not in this repository and has its own licence (CC BY-NC-ND 4.0). `legacy/` is AWS CardDemo, unmodified, under the same licence; the Java
 application and the recorded data are derived from it.
