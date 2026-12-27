@@ -13,6 +13,9 @@ cost), with the scripts that recompute the measures of the run. The commands in 
 (16 December 2026); later commits change documentation and message texts
 only, not the application, the tests or the skills.
 
+This is research and demonstration material, provided without warranties: see "Disclaimer" below before using any part of
+it in production.
+
 Two ways to start:
 
 - **Try the migrated application**: see "Run the application" below, and section 4.1 of the paper.
@@ -174,7 +177,19 @@ it was asked and what it answered is kept (`prompt.md`, `codex-answer.md`, `aske
 are in the metrics files. Paths of the machine where the work was done appear as `<repo>`, `<workspace>`,
 `<disk>`, `<home>`.
 
+## Disclaimer
+
+This repository is research and demonstration material. The application, the skills and the tools are provided "as is",
+without warranties of any kind, and the authors are not liable for damages arising from their use, to the extent and
+within the limits stated in sections 7 and 8 of the Apache License 2.0 (`LICENSE`).
+
+The migrated application has not been validated for production. Its data, users and passwords are those of a
+demonstration, and the known differences from the original are listed in `adversarial-review/declared-limits.md`. Anyone
+who intends to use any part of this repository in production must verify it first, under their own responsibility.
+
 ## Licence
 
-Apache-2.0 (`LICENSE`, `NOTICE`). The text of the paper is not in this repository and has its own licence (CC BY-NC-ND 4.0). `legacy/` is AWS CardDemo, unmodified, under the same licence; the Java
-application and the recorded data are derived from it.
+Everything in this repository is under the Apache License 2.0 (`LICENSE`, `NOTICE`). `legacy/` is AWS CardDemo,
+unmodified, copyright Amazon.com, Inc. or its affiliates, under the same licence (`legacy/LICENSE`, `legacy/NOTICE`); the
+Java application and the recorded data are derived from it. The text of the paper is not in this repository and has its
+own licence, CC BY-NC-ND 4.0.
