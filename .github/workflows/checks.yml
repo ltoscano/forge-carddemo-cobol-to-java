@@ -10,6 +10,7 @@ on:
     paths-ignore:
       - 'decision-log.md'
       - 'README.md'
+      - 'README.it.md'
       - 'issues/**'
 concurrency:
   group: checks-${{ github.ref }}
