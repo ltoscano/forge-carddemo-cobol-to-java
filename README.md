@@ -6,8 +6,9 @@
 its DB2, IMS and MQ modules: 44 programs) migrated to Java in containers by AI agents, with FORGE, a method made
 of Claude Code skills that can be used again on another legacy application.
 
-This repository is the companion of the paper [*Migrare un'applicazione mainframe con una fabbrica di agenti. Metodo,
-prove, tempi e costi di un caso completo da COBOL a Java*](https://zenodo.org/records/25687773) (L. Toscano, version 1.0, December 2026, in Italian) and
+This repository is the companion of the paper [*Migrating a mainframe application with an agentic factory. Method,
+evidence, time and cost of a complete case from COBOL to Java*](https://zenodo.org/records/25789245) (L. Toscano,
+version 1.0, December 2026; also available [in Italian](https://zenodo.org/records/25687773)) and
 holds what a third party needs to repeat the experiment: the legacy, the method
 (skills, tools, rules), the migrated application with the tests that judge it, and the record of the run that the
 paper cites (outputs and report of every step, decision log, issues and pull requests, measures of time and
