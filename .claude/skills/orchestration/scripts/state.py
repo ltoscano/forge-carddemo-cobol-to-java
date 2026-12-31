@@ -77,14 +77,18 @@ def approved(root):
     log = os.path.join(root, 'decision-log.md')
     if not os.path.isfile(log):
         return False
-    return any(re.match(r'\|\s*S0\s*\|', l) and re.search(r'\*\*Approved\*\*', l) for l in open(log, encoding='utf-8'))
+    # the status is the last column; the word may stand elsewhere in the row without being the status
+    return any(re.match(r'\|\s*S0\s*\|', l) and l.rstrip().rstrip('|').rsplit('|', 1)[-1].strip(' *').lower() == 'approved'
+               for l in open(log, encoding='utf-8'))
 
 
 def queue(root):
     """(done, units, line) from tools/queue.py status, or None if it cannot be read."""
     r = subprocess.run([sys.executable, 'tools/queue.py', 'status'], cwd=root, stdin=subprocess.DEVNULL, capture_output=True, text=True)
-    m = re.search(r'queue: (\d+) done; (\d+) units', r.stdout + r.stderr)
-    return (int(m.group(1)), int(m.group(2)), m.group(0)) if m else None
+    # the line names only the states that hold a unit: "queue: 10 done, 2 ready, 88 waiting; 100 units"
+    m = re.search(r'^queue: ((?:\d+ [a-z-]+(?:, )?)+); (\d+) units', r.stdout, re.M) if r.returncode == 0 else None
+    done = re.search(r'\b(\d+) done\b', m.group(1)) if m else None
+    return (int(done.group(1)) if done else 0, int(m.group(2)), m.group(0)) if m else None
 
 
 def where(root, read_queue):
