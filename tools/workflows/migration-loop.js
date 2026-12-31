@@ -125,7 +125,9 @@ for (let n = 1; n <= MAX_WAVES; n++) {
     report.cost_usd += w.cost_usd || 0
     if (!w.main_green) { report.stopped_because = 'main is not green'; break }
     if (!w.opened.length) { report.stopped_because = w.stop || 'nothing can be opened'; break }
-    units = w.opened
+    // the size asked for is a limit, not a wish: what is left out stays labelled ready and the next wave returns it
+    units = w.opened.slice(0, MAX_UNITS)
+    if (w.opened.length > MAX_UNITS) log(`${w.opened.length - MAX_UNITS} of the units returned are left out: the wave is capped at ${MAX_UNITS}`)
   }
   log(`wave ${n}: ${units.map(u => '#' + u.number + ' ' + u.id).join(', ')}`)
 
