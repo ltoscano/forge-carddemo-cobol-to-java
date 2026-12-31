@@ -25,6 +25,8 @@ import subprocess
 import sys
 import time
 
+# `gh` cuts a list at --limit without saying so (its default is 30). A list as long as the limit may be cut: stop.
+LIMIT = 100000
 WORKING = ('ready', 'in-progress', 'in-review')
 MUST_SAY = (('Closes #', 'the line that closes the issue'), ('not specific', 'what was written that is not specific to the unit'),
             ('ecision', 'the decisions taken'), (('USD', 'attached'), 'duration and cost (or that the cost is attached later, for an agent of the loop: M68)'))
@@ -37,10 +39,21 @@ def gh(*args):
     return r.stdout.decode()
 
 
+def gh_list(kind, *args):
+    out = json.loads(gh(kind, 'list', *args, '--limit', str(LIMIT)))
+    if len(out) >= LIMIT:
+        sys.exit(f'queue: GitHub returned {len(out)} items for "{kind} list", the limit asked for: the list may be cut; raise LIMIT in tools/queue.py')
+    return out
+
+
 def load():
     units = json.load(open('issues/plan.json'))['units']
     number = json.load(open('issues/published.json'))
-    issues = {i['number']: i for i in json.loads(gh('issue', 'list', '--state', 'all', '--limit', '1000', '--json', 'number,state,labels'))}
+    issues = {i['number']: i for i in gh_list('issue', '--state', 'all', '--json', 'number,state,labels')}
+    lost = [i for i, n in number.items() if n not in issues]
+    if lost:
+        sys.exit(f"queue: {len(lost)} published units have no issue in the answer of GitHub (first: {lost[0]}, #{number[lost[0]]}): "
+                 'wrong repository, issues deleted, or an incomplete list')
     for u in units:
         u['number'] = number.get(u['id'])
         i = issues.get(u['number'])
@@ -89,7 +102,7 @@ def status(a):
     print('queue: ' + ', '.join(f"{count.get(s, 0)} {s}" for s in ('done', 'in-review', 'in-progress', 'ready', 'stopped', 'waiting', 'unpublished') if count.get(s))
           + f"; {len(units)} units, {sum(1 for u in units if u['kind'] == 'program' and u['state'] == 'done')} of "
           f"{sum(1 for u in units if u['kind'] == 'program')} programs translated")
-    prs = {p['headRefName']: p for p in json.loads(gh('pr', 'list', '--state', 'open', '--json', 'number,headRefName,mergeable,statusCheckRollup'))}
+    prs = {p['headRefName']: p for p in gh_list('pr', '--state', 'open', '--json', 'number,headRefName,mergeable,statusCheckRollup')}
     for s in ('stopped', 'in-review', 'in-progress', 'ready'):
         for u in (u for u in units if u['state'] == s):
             p = prs.get(u['id'])
