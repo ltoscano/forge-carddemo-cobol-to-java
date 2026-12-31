@@ -48,9 +48,9 @@ def write(kind, d):
 F_ISSUE = 'number,title,state,labels,createdAt,closedAt,body,comments'
 F_PULL = F_ISSUE + ',headRefName,mergedAt,mergeCommit,statusCheckRollup,changedFiles,additions,deletions,files'
 index = []
-for n in sorted(x['number'] for x in gh('issue', 'list', '--state', 'all', '--limit', '5000', '--json', 'number')):
+for n in sorted(x['number'] for x in gh('issue', 'list', '--state', 'all', '--limit', '100000', '--json', 'number')):
     index.append(write('issue', gh('issue', 'view', str(n), '--json', F_ISSUE)))
-for n in sorted(x['number'] for x in gh('pr', 'list', '--state', 'all', '--limit', '5000', '--json', 'number')):
+for n in sorted(x['number'] for x in gh('pr', 'list', '--state', 'all', '--limit', '100000', '--json', 'number')):
     index.append(write('pull', gh('pr', 'view', str(n), '--json', F_PULL)))
 index.sort(key=lambda x: x['number'])
 json.dump({'repository': a.repo, 'items': index}, open(os.path.join(a.out, 'index.json'), 'w'), indent=1)
